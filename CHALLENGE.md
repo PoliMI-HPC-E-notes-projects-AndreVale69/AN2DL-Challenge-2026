@@ -151,3 +151,65 @@ To tackle this challenge, use the frameworks we discussed during practical sessi
 For local GPU users, ensure that your device has the correct GPU drivers installed for your CUDA version.
 
 Good luck, and may the best model win!
+
+## Dataset Description
+
+### 🔭 The SPAGHETTI-1 Archive
+
+Welcome to Mission Control, cadet! SPAGHETTI-1 has been staring at the sky for weeks, and the scientists have sorted its best shots into **10 classes of galaxies**. Mission Control, being Italian, named them after pasta shapes:
+
+- **0 — Spaghetti alla rinfusa**: a tangled mess; nobody knows what happened here.
+- **1 — Gemelli**: two of them, getting a bit too close.
+- **2 — Gnocchi**: round, smooth, reassuringly boring.
+- **3 — Ravioli**: round-ish, smooth-ish, somewhere in between.
+- **4 — Penne**: smooth and cigar-shaped.
+- **5 — Fusilli con la sbarra**: a spiral with a bar across the middle.
+- **6 — Fusilli stretti**: a tightly wound spiral.
+- **7 — Riccioli**: a loose, relaxed spiral.
+- **8 — Linguine**: thin and flat, seen from the side.
+- **9 — Lasagna**: flat, seen from the side, with a bump in the middle.
+
+---
+
+### 📂 Files
+
+All images are RGB PNG files of **256 × 256 pixels**.
+
+| File | Description |
+|---|---|
+| `train/` | 4,328 training images, `train_00000.png` to `train_04327.png` |
+| `test/` | 14,736 test images, `test_00000.png` to `test_14735.png` (no labels provided) |
+| `train.csv` | the class of each training image: columns `id` (file name without extension) and `label` (0 to 9) |
+| `sample_submission.csv` | a valid submission, with every test `id` |
+
+One clean example of each class:
+
+![](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F23681321%2F2e96bdee6b65ebb6219df86f5a52e690%2Fdata_examples.png?generation=1795473121152502&alt=media)
+
+The classes are not balanced: some pasta shapes are much rarer than others.
+
+---
+
+### 🛰️ Data Loading
+
+```python
+import pandas as pd
+import numpy as np
+from PIL import Image
+
+train = pd.read_csv('train.csv')
+image = np.array(Image.open(f"train/{train.loc[0, 'id']}.png"))   # (256, 256, 3), values 0-255
+label = train.loc[0, 'label']
+```
+
+---
+
+### 🚨 A Word from Mission Control
+
+SPAGHETTI-1 has had a rough couple of weeks. Do not assume that the training archive and the new observations look alike, or that every entry in the archive can be trusted.
+
+---
+
+### 🗺️ Validation
+
+No validation split is provided. Plot your own course through the training data.
