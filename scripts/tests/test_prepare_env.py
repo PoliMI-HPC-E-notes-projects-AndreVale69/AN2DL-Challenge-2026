@@ -67,5 +67,29 @@ class DetectionTests(unittest.TestCase):
             uv.assert_called_once_with("sync", "--locked", "--python", "3.12", "--no-group", "cpu-default", "--extra", "xpu")
 
 
+class PromptTests(unittest.TestCase):
+    def test_numbered_choices_and_safe_default(self):
+        for response, expected in [("1", True), ("2", False), ("", False), ("yes", True), ("no", False)]:
+            with self.subTest(response=response), patch("builtins.input", return_value=response), patch("builtins.print"):
+                self.assertEqual(prepare.confirmed("Install?", False), expected)
+
+    def test_invalid_choice_reprompts(self):
+        with patch("builtins.input", side_effect=["invalid", "1"]) as prompt, patch("builtins.print"):
+            self.assertTrue(prepare.confirmed("Install?", False))
+            self.assertEqual(prompt.call_count, 2)
+
+    def test_unattended_mode_and_eof(self):
+        with patch("builtins.input", side_effect=AssertionError("Unexpected prompt")), patch("builtins.print"):
+            self.assertTrue(prepare.confirmed("Install?", True))
+        with patch("builtins.input", side_effect=EOFError), patch("builtins.print"):
+            self.assertFalse(prepare.confirmed("Install?", False))
+
+    def test_no_color_when_redirected_or_disabled(self):
+        with patch.object(prepare.sys.stdout, "isatty", return_value=False):
+            self.assertEqual(prepare.styled("OK", "32"), "OK")
+        with patch.object(prepare.sys.stdout, "isatty", return_value=True), patch.dict(prepare.os.environ, {"NO_COLOR": ""}):
+            self.assertEqual(prepare.styled("OK", "32"), "OK")
+
+
 if __name__ == "__main__":
     unittest.main()

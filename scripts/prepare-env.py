@@ -146,13 +146,53 @@ def detect() -> tuple[str, str]:
     return "cpu", reason
 
 
-def confirmed(message: str, yes: bool) -> bool:
+def styled(text: str, color: str) -> str:
+    """Use ANSI colors only in a capable interactive terminal."""
+    if not sys.stdout.isatty() or "NO_COLOR" in os.environ or os.environ.get("TERM") == "dumb":
+        return text
+    if os.name == "nt":
+        # Enable virtual terminal processing for legacy Windows consoles.
+        try:
+            import ctypes
+            kernel = ctypes.windll.kernel32
+            handle = kernel.GetStdHandle(-11)
+            mode = ctypes.c_ulong()
+            if not kernel.GetConsoleMode(handle, ctypes.byref(mode)):
+                return text
+            if not kernel.SetConsoleMode(handle, mode.value | 4):
+                return text
+        except (AttributeError, OSError):
+            return text
+    return f"\033[{color}m{text}\033[0m"
+
+
+def stage(number: int, title: str) -> None:
+    print("\n" + styled(f"[{number}/4] {title}", "1;36"), flush=True)
+
+
+def status(message: str, color: str = "32") -> None:
+    print(styled(message, color), flush=True)
+
+
+def confirmed(message: str, yes: bool, *, accept: str = "Continue", decline: str = "Cancel") -> bool:
+    """A numbered menu, with a safe default and readable noninteractive output."""
+    print("\n" + styled(message, "1"), flush=True)
     if yes:
+        status(f"  [1] {accept} (automatically selected)", "32")
         return True
-    try:
-        return input(f"{message} [y/N] ").strip().lower() in {"y", "yes"}
-    except (EOFError, KeyboardInterrupt):
-        return False
+    print("  " + styled(f"[1] {accept}", "32"))
+    print(f"  [2] {decline} (default)")
+    while True:
+        try:
+            answer = input("  Choose 1 or 2 [2]: ").strip().lower()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return False
+        if answer in {"1", "y", "yes"}:
+            return True
+        if answer in {"", "2", "n", "no"}:
+            return False
+        status("  Please enter 1 or 2.", "33")
 
 
 def uv(*args: str) -> None:
@@ -217,32 +257,75 @@ def main() -> int:
         extras = tomllib.load(handle)["project"]["optional-dependencies"]
     if profile not in extras:
         parser.error(f"Profile {profile!r} is not defined in pyproject.toml")
-    print(f"System: {platform.system()} {platform.machine()}\nDetected: {reason}\nSelected profile: {profile}", flush=True)
+    stage(1, "Your computer")
+    print(f"  Operating system : {platform.system()} {platform.machine()}")
+    print(f"  Hardware         : {reason}")
+    labels = {
+        "cpu": "CPU / Apple MPS",
+        "cu126": "NVIDIA GPU (CUDA 12.6)",
+        "cu130": "NVIDIA GPU (CUDA 13.0)",
+        "cu132": "NVIDIA GPU (CUDA 13.2)",
+        "xpu": "Intel GPU (XPU)",
+    }
+    status(f"  Selected profile : {profile} - {labels[profile]}", "1;32")
     if profile == "cpu" and args.extra == "auto" and platform.system() != "Darwin":
-        print("Warning: falling back to CPU.", file=sys.stderr, flush=True)
+        status("  No supported accelerator detected; using CPU.", "33")
     if args.detect_only:
         return 0
+
+    stage(2, "Install Python packages")
     uv("lock", "--check")
-    if not confirmed(f"Synchronize .venv with the locked {profile} dependencies? GPU builds can be several GB.", args.yes):
-        print("Cancelled; project dependencies were not installed.")
+    print("  Only the selected backend is installed. GPU downloads can be several GB.")
+    print("  The shared lockfile will not change.")
+    if not confirmed(f"Prepare .venv with {labels[profile]}?", args.yes,
+                     accept="Install / update environment", decline="Exit without installing"):
+        status("Setup cancelled. Project dependencies were not installed.", "33")
         return 1
     try:
         sync(profile)
+        stage(3, "Check PyTorch training")
         smoke_test(profile)
     except subprocess.CalledProcessError:
-        if profile == "cpu" or not confirmed(f"{profile} installation or smoke test failed. Fall back to CPU?", args.yes):
-            print("Setup failed. Check the driver and wheel compatibility, then rerun.", file=sys.stderr)
+        status(f"  The {profile} setup or training check failed.", "1;31")
+        if profile == "cpu" or not confirmed("Try the CPU version instead?", args.yes,
+                                             accept="Install CPU version", decline="Stop setup"):
+            status("Setup failed. Check driver compatibility and run again.", "31")
             return 1
         profile = "cpu"
         sync(profile)
+        stage(3, "Check PyTorch training on CPU")
         smoke_test(profile)
-    if not args.skip_kaggle and confirmed("Install the optional global kaggle-cli shortcut?", args.yes):
+    status("  [OK] Training check passed.")
+
+    stage(4, "Kaggle command (optional)")
+    kaggle_installed = False
+    if args.skip_kaggle:
+        print("  Skipped by request.")
+    elif confirmed("Make kaggle-cli available from any folder?", args.yes,
+                   accept="Install global Kaggle shortcut", decline="Skip for now"):
         completion = ["--completion", "bash"] if Path(os.environ.get("SHELL", "")).name == "bash" else []
         try:
             uv("run", "--locked", "--no-sync", "python", "scripts/kaggle-cli/install.py", *completion)
+            kaggle_installed = True
+            status("  [OK] Kaggle shortcut configured.")
         except subprocess.CalledProcessError:
-            print("Environment ready; optional Kaggle shortcut installation failed. See README.", file=sys.stderr)
-    print(f"Ready: {profile}. Launch notebooks with: uv run --locked --no-sync jupyter lab src", flush=True)
+            status("  Environment ready; shortcut installation failed. See README.", "33")
+    else:
+        print("  Skipped. You can install it later.")
+
+    print("\n" + styled("=" * 54, "36"))
+    status("  SETUP COMPLETE", "1;32")
+    print(f"  PyTorch backend : {profile} - {labels[profile]}")
+    print("  Environment     : .venv (Python 3.12)")
+    print("  Training check  : passed")
+    print(f"  Kaggle shortcut : {'configured' if kaggle_installed else 'not installed by this run'}")
+    print("\n  Start Jupyter:")
+    print("    uv run --locked --no-sync jupyter lab src")
+    if kaggle_installed:
+        print("  Sign in to Kaggle when needed:")
+        print("    kaggle-cli auth login")
+    print("  If a new command is not found, reopen your terminal.")
+    print(styled("=" * 54, "36"), flush=True)
     return 0
 
 
