@@ -1,0 +1,66 @@
+"""Offline tests for the accelerator selection logic (no GPU or downloads needed)."""
+import importlib.util
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location("prepare_env", Path(__file__).resolve().parents[1] / "prepare-env.py")
+prepare = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(prepare)
+
+
+class CudaSelectionTests(unittest.TestCase):
+    def select(self, cuda, capabilities):
+        banner = f"CUDA Version: {cuda}"
+        rows = "\n".join(f"GPU {i}, {cc}, 590.00" for i, cc in enumerate(capabilities))
+        return prepare.choose_cuda(banner, rows)[0]
+
+    def test_pascal_requires_legacy_wheel(self):
+        self.assertEqual(self.select("13.2", ["6.1"]), "cu126")
+        self.assertIsNone(self.select("12.4", ["6.1"]))
+
+    def test_blackwell_requires_modern_wheel(self):
+        self.assertEqual(self.select("13.2", ["12.0"]), "cu132")
+        self.assertEqual(self.select("13.0", ["12.0"]), "cu130")
+        self.assertIsNone(self.select("12.8", ["12.0"]))
+
+    def test_turing_chooses_highest_supported_build(self):
+        for cuda, expected in [("13.4", "cu132"), ("13.0", "cu130"), ("12.8", "cu126")]:
+            with self.subTest(cuda=cuda):
+                self.assertEqual(self.select(cuda, ["7.5"]), expected)
+
+    def test_mixed_architectures(self):
+        self.assertEqual(self.select("13.2", ["6.1", "8.6"]), "cu126")
+        self.assertIsNone(self.select("13.2", ["6.1", "12.0"]))
+
+    def test_unknown_or_missing_metadata(self):
+        self.assertIsNone(self.select("13.2", ["N/A"]))
+        self.assertIsNone(self.select("13.2", ["14.0"]))
+        self.assertIsNone(self.select("13.2", []))
+        self.assertIsNone(prepare.choose_cuda("", "GPU, 8.6, 590.00")[0])
+
+
+class DetectionTests(unittest.TestCase):
+    def test_intel_and_cpu(self):
+        with patch.object(prepare, "gpu_platform", return_value=True), patch.object(prepare, "nvidia_executable", return_value=None):
+            with patch.object(prepare, "intel_gpu", return_value="Intel Arc"):
+                self.assertEqual(prepare.detect()[0], "xpu")
+            with patch.object(prepare, "intel_gpu", return_value=""):
+                self.assertEqual(prepare.detect()[0], "cpu")
+
+    def test_apple_silicon(self):
+        with patch.object(prepare.platform, "system", return_value="Darwin"):
+            self.assertEqual(prepare.detect()[0], "cpu")
+
+    def test_nvidia_preferred(self):
+        with patch.object(prepare, "gpu_platform", return_value=True), patch.object(prepare, "nvidia_executable", return_value="nvidia-smi"), patch.object(prepare, "capture", side_effect=["CUDA Version: 13.2", "RTX 5090, 12.0, 590.00"]):
+            self.assertEqual(prepare.detect()[0], "cu132")
+
+    def test_sync_flags(self):
+        with patch.object(prepare, "uv") as uv:
+            prepare.sync("xpu")
+            uv.assert_called_once_with("sync", "--locked", "--python", "3.12", "--no-group", "cpu-default", "--extra", "xpu")
+
+
+if __name__ == "__main__":
+    unittest.main()

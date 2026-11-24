@@ -2,6 +2,6 @@
 set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 if [ -n "${_ARGCOMPLETE:-}" ]; then
-    exec uv run --project "$root" --locked python "$root/scripts/kaggle-cli/complete.py"
+    exec uv run --project "$root" --locked --no-sync python "$root/scripts/kaggle-cli/complete.py"
 fi
-exec uv run --project "$root" --locked kaggle "$@"
+exec uv run --project "$root" --locked --no-sync kaggle "$@"
