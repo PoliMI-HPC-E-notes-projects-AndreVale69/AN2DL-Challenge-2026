@@ -1,0 +1,65 @@
+name: Environment smoke tests
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - pyproject.toml
+      - uv.lock
+      - .python-version
+      - scripts/**
+      - .github/workflows/environment-smoke.yml
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare environment (Linux/macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          ./scripts/prepare-env.sh --yes --skip-kaggle
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Prepare environment (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./scripts/prepare-env.ps1 --yes --skip-kaggle
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "$HOME\.local\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Validate activated environment and notebook execution (Linux/macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          source .venv/bin/activate
+          python scripts/tests/smoke_environment.py
+          python -m unittest discover -s scripts/tests -v
+          jupyter lab --version
+          scripts/kaggle-cli/kaggle-cli --version
+          deactivate
+      - name: Validate activated environment and notebook execution (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          . .venv/Scripts/Activate.ps1
+          python scripts/tests/smoke_environment.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s scripts/tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          jupyter lab --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          scripts/kaggle-cli/kaggle-cli.cmd --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          deactivate
+      - name: Check lockfile was not changed
+        shell: bash
+        run: git diff --exit-code -- pyproject.toml uv.lock
