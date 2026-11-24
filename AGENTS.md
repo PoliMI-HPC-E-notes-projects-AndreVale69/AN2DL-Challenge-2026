@@ -2,15 +2,16 @@
 
 ## Project and status
 
-This is the Artificial Neural Networks and Deep Learning (AN2DL) course project at Politecnico di Milano, A.Y. 2026/2027, developed by **Al Dente Layers**. This year's course has one coding challenge. The official challenge statement, dataset, evaluation metric, submission format, and competition rules are not yet available in this repository.
+This is the Artificial Neural Networks and Deep Learning (AN2DL) course project at Politecnico di Milano, A.Y. 2026/2027, developed by **Al Dente Layers**. This year's course has one coding challenge. The official challenge overview has been released and is recorded in the root `CHALLENGE.md`, including the task, evaluation metric, submission format, and final report requirements. The separate Kaggle Data and Rules tabs are not yet included in that document.
 
-The root `README.md` will contain the official challenge description once released. Do not invent requirements, labels, dataset structure, architecture, or competition constraints before reading it. The final code deliverable is a Jupyter notebook (.ipynb); additional submission/report requirements must be checked against the official rules.
+Read [CHALLENGE.md](CHALLENGE.md) before working on the challenge. It preserves the official Kaggle Overview text; consult the [competition page](https://www.kaggle.com/competitions/an2dl2627) for the Data and Rules tabs and any updates. Do not invent requirements, labels, dataset structure, architecture, or competition constraints. The deliverables include a predictions CSV, a PDF report, and a ZIP archive of fully executed, well-commented, reproducible Jupyter notebooks, as specified in `CHALLENGE.md`.
 
 The course introduction explicitly cautions that using an LLM to solve the challenge can undermine learning and evaluation. All team members are expected to understand the whole solution and report for the oral interview (course introduction, slides 17–18). Assist the team with explanation, implementation, debugging, experimental design and review within the applicable academic-integrity and challenge rules. Do not conceal AI assistance or fabricate results. Every important design decision must be explainable by all team members.
 
 ## Repository layout
 
-- `README.md`: setup, accelerator profiles, notebook/Kaggle workflow and official challenge statement when released.
+- `README.md`: setup, accelerator profiles and notebook/Kaggle workflow.
+- `CHALLENGE.md`: official challenge overview, evaluation metric, dates and submission/report requirements, transcribed from Kaggle.
 - `scripts/prepare-env.sh` / `scripts/prepare-env.ps1`: bootstrap Python/uv and select a hardware-compatible PyTorch backend; shared logic in `scripts/prepare-env.py`.
 - `scripts/kaggle-cli/`: local launchers and optional shortcut/completion installer for the official Kaggle CLI.
 - `src/`: challenge Jupyter notebooks containing architectures and experiments, from data preparation through training, validation and inference. This is the main development area; do not put challenge architectures in the knowledge package.
@@ -21,7 +22,7 @@ Keep datasets, generated checkpoints, predictions, experiment outputs and local 
 
 ## Sources of truth and startup workflow
 
-1. Read the root README when available; identify the task, data contract, metric, allowed resources and submission requirements. If missing, report that the specification is pending and limit work to setup.
+1. Read the root `CHALLENGE.md` and check the official Kaggle Data and Rules tabs before making task-specific decisions; identify the task, data contract, metric, allowed resources and submission requirements. Read `README.md` for setup and workflow. If any necessary specification is missing, report the gap and do not assume it.
 2. Check the official instructor logbook for current announcements as described below.
 3. Use `course_info(include_sources=True)` or browse `knowledge/course-materials/` to identify relevant lectures and labs. Inspect only the relevant material.
 4. Inspect the current notebooks under `src/`, experiment notes, and Git status before editing. Preserve teammates' changes.
@@ -53,7 +54,7 @@ Distinguish literal instructor clarifications from team interpretations and hypo
 - Develop architecture and experiment notebooks under `src/` with descriptive filenames (e.g. `baseline.ipynb` when appropriate) and logical Markdown sections, configuration, data checks, EDA, preprocessing, model, training, evaluation and inference/submission as applicable. Keep important tensor shapes, assumptions and design choices documented. Avoid unnecessary abstraction and duplicate code; use helper modules only when useful and permitted.
 - Keep the submission notebook executable from a clean kernel, top-to-bottom, without relying on hidden notebook state, private absolute paths, or unavailable helper files. If helpers are used in development, ensure the final deliverable is self-contained or explicitly allowed by the rules. Validate notebook structure and run a small smoke test before expensive training. Run a full reproducibility check when resources allow.
 - Do not launch expensive training, install major dependencies, upload submissions or use external compute without team approval. Report failures and limitations honestly. Never invent metrics, results, citations or completed runs.
-- Keep the root README for human setup/workflow documentation and the official challenge description; do not replace it with AI instructions. Keep experiment rationale and measured outcomes in the relevant notebooks or concise experiment records as needed. Do not create unrelated documentation or framework scaffolding by default.
+- Keep the root README for human setup/workflow documentation and `CHALLENGE.md` for the official challenge description; do not replace it with AI instructions. Keep experiment rationale and measured outcomes in the relevant notebooks or concise experiment records as needed. Do not create unrelated documentation or framework scaffolding by default.
 
 ## Repository hygiene
 
@@ -68,7 +69,7 @@ Use these as examples of development organization and lessons learned, not as a 
 
 ## Course knowledge retrieval (MCP)
 
-The project ships a prebuilt, local course-material knowledge base at `knowledge/course-rag.sqlite3`. Its release identity is in `knowledge/manifest.json`. It covers the current year's lecture PDFs and lab notebook source cells. **Use this knowledge base proactively** when proposing architecture, preprocessing, training, validation, metrics, or implementation patterns; search the relevant lecture and lab examples before making important course-specific decisions. It supplements, not overrides, the challenge README and instructor logbook.
+The project ships a prebuilt, local course-material knowledge base at `knowledge/course-rag.sqlite3`. Its release identity is in `knowledge/manifest.json`. It covers the current year's lecture PDFs and lab notebook source cells. **Use this knowledge base proactively** when proposing architecture, preprocessing, training, validation, metrics, or implementation patterns; search the relevant lecture and lab examples before making important course-specific decisions. It supplements, not overrides, `CHALLENGE.md`, the official competition rules and the instructor logbook.
 
 - Prefer the read-only `an2dl-course-rag` MCP server. Use `course_info` to check corpus version, source coverage, retrieval mode and manifest consistency; optionally request the source inventory. Use `search_course` with a focused natural-language question, source filter or exact technical identifier. Search always uses hybrid retrieval with neural reranking. Do not bypass either component. Use `get_source` with the returned source ID and locator to inspect the complete passage or code cell and adjacent context.
 - Project MCP definitions for Claude Code, Codex, Antigravity/agy, OpenCode and Junie are provided. Compatible clients launch the server via `uv run --locked --python 3.12` with `--project knowledge` in the dedicated `knowledge/.rag-venv`. Do not start a second server manually. Open the repository root, accept the client trust/approval prompt if needed, and make sure `uv` is available on PATH. Verify that the chosen client actually discovers the server; client support varies by version. Do not claim a connection without testing it. The first launch may install dependencies; the first model-backed query may download pinned public model weights. If the client times out on a cold installation, initialize the environment explicitly as described in `knowledge/README.md` and restart the client.
