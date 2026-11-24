@@ -227,3 +227,15 @@ __marimo__/
 
 # Claude Code
 .claude/
+
+# PyTorch and model artifacts
+# Serialized PyTorch models and TorchScript files; generated binaries can be large.
+*.pt
+# PyTorch state dictionaries; weights can be regenerated from training code.
+*.pth
+# Training checkpoints, including optimizer state, are generated and often large.
+*.ckpt
+# Safetensors weight files are generated model binaries, not source code.
+*.safetensors
+# ONNX exports are generated deployment artifacts that can be recreated from a model.
+*.onnx
