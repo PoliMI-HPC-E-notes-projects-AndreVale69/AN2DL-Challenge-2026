@@ -1,0 +1,14 @@
+[project]
+name = "an2dl-challenge-2026"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "argcomplete>=3.6,<4",
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.6",
+    "kaggle>=2.2.5,<3",
+    "six>=1.17", # Kaggle 2.2.5 imports six without declaring it.
+]
+
+[tool.uv]
+package = false
