@@ -15,5 +15,60 @@ dependencies = [
     "six>=1.17", # Kaggle 2.2.5 imports six without declaring it.
 ]
 
+[project.optional-dependencies]
+cpu = ["torch==2.14.1"]
+cu126 = ["torch==2.14.1; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and (platform_machine == 'AMD64' or platform_machine == 'x86_64'))"]
+cu130 = ["torch==2.14.1; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and (platform_machine == 'AMD64' or platform_machine == 'x86_64'))"]
+cu132 = ["torch==2.14.1; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and (platform_machine == 'AMD64' or platform_machine == 'x86_64'))"]
+xpu = ["torch==2.14.1; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and (platform_machine == 'AMD64' or platform_machine == 'x86_64'))", "triton-xpu==3.8.0; (sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'win32' and (platform_machine == 'AMD64' or platform_machine == 'x86_64'))"]
+
+[dependency-groups]
+dev = []
+cpu-default = ["torch==2.14.1"]
+
 [tool.uv]
 package = false
+default-groups = ["dev", "cpu-default"]
+# uv installs default groups automatically; disable cpu-default for accelerator extras.
+conflicts = [
+    [{ group = "cpu-default" }, { extra = "cu126" }, { extra = "cu130" }, { extra = "cu132" }, { extra = "xpu" }],
+    [{ extra = "cpu" }, { extra = "cu126" }, { extra = "cu130" }, { extra = "cu132" }, { extra = "xpu" }],
+]
+environments = ["sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')", "sys_platform == 'win32' and (platform_machine == 'AMD64' or platform_machine == 'x86_64')", "sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[tool.uv.sources]
+triton-xpu = [{ index = "pytorch-xpu", marker = "sys_platform != 'darwin'" }]
+torch = [
+    { index = "pytorch-cpu", group = "cpu-default", marker = "sys_platform != 'darwin'" },
+    { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform != 'darwin'" },
+    { index = "pytorch-cu126", extra = "cu126", marker = "sys_platform != 'darwin'" },
+    { index = "pytorch-cu130", extra = "cu130", marker = "sys_platform != 'darwin'" },
+    { index = "pytorch-cu132", extra = "cu132", marker = "sys_platform != 'darwin'" },
+    { index = "pytorch-xpu", extra = "xpu", marker = "sys_platform != 'darwin'" },
+]
+
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-xpu"
+url = "https://download.pytorch.org/whl/xpu"
+explicit = true
