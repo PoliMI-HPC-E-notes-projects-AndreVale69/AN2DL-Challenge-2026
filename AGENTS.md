@@ -10,7 +10,9 @@ The course introduction explicitly cautions that using an LLM to solve the chall
 
 ## Repository layout
 
-- `README.md`: official challenge statement, when released.
+- `README.md`: setup, accelerator profiles, notebook/Kaggle workflow and official challenge statement when released.
+- `scripts/prepare-env.sh` / `scripts/prepare-env.ps1`: bootstrap Python/uv and select a hardware-compatible PyTorch backend; shared logic in `scripts/prepare-env.py`.
+- `scripts/kaggle-cli/`: local launchers and optional shortcut/completion installer for the official Kaggle CLI.
 - `src/`: challenge Jupyter notebooks containing architectures and experiments, from data preparation through training, validation and inference. This is the main development area; do not put challenge architectures in the knowledge package.
 - `knowledge/`: self-contained course retrieval project, with original lecture/lab materials, released SQLite corpus and manifest, MCP server, CLI, dedicated dependency lockfile and its own tests. See `knowledge/README.md`. Treat this as reference infrastructure, not part of the submitted architecture or its training environment.
 - Root `AGENTS.md` is the canonical shared agent guidance. Root MCP/client configuration files are integration entry points, not challenge code. Keep client-specific instructions thin and consistent with this file.
@@ -42,13 +44,16 @@ Distinguish literal instructor clarifications from team interpretations and hypo
 ## Development and notebook requirements
 
 - Prefer Python and PyTorch, as used in the course, unless the official rules require otherwise. Keep dependencies minimal and record versions, device, random seeds and environment.
+- The root project uses Python 3.12 and one uv lock for CPU (default), CUDA 12.6/13.0/13.2 and Intel XPU profiles, with PyTorch 2.14.1. The setup script detects the driver and compute capability, checks a real training step, and offers CPU fallback. Apple Silicon uses the native CPU/MPS wheel. Use the README for explicit extras; the GPU profiles must disable `cpu-default`.
+- Preserve the chosen backend: after setup run `uv run --locked --no-sync` for notebooks/scripts; plain `uv run`/sync can switch back to CPU. For dependency edits use `uv add --no-sync` or `uv remove --no-sync` and explicitly resync the intended profile. Never silently change the backend or the PyTorch pin. Interactive users may activate the prepared .venv and run Python/Jupyter directly; agents and automation must use uv run --locked --no-sync for root-project execution, not implicit synchronization. Bootstrap and intentional locked sync are separate operations. Keep accelerator-specific requirements in the corresponding profile and do not use all extras together.
+- Write device-independent training code, verify accelerator availability at runtime, and keep a CPU fallback. Do not assume a GPU is faster for every workload; measure synchronized execution when benchmarking. Local Intel XPU is available on the tested Dell, but that is not a guarantee for other computers. Do not mix the root training environment and knowledge/RAG environment.
 - Establish a simple reproducible baseline before adding complexity. Inspect data and labels, validate shapes/types/ranges, identify duplicates, missing values, outliers and imbalance when relevant.
 - Define the validation strategy and official metric before tuning. Split at the correct independent unit (e.g. subject/group/time when relevant); fit preprocessing only on training folds; avoid leakage. Do not tune on hidden labels, use prohibited external data, or exploit leaderboard feedback as a substitute for validation.
 - Use course-relevant methods and compare alternatives on the same split, metric, and comparable budget. Track configuration, seed, data split, metric, runtime and observations; distinguish measured results from proposed experiments.
 - Develop architecture and experiment notebooks under `src/` with descriptive filenames (e.g. `baseline.ipynb` when appropriate) and logical Markdown sections, configuration, data checks, EDA, preprocessing, model, training, evaluation and inference/submission as applicable. Keep important tensor shapes, assumptions and design choices documented. Avoid unnecessary abstraction and duplicate code; use helper modules only when useful and permitted.
 - Keep the submission notebook executable from a clean kernel, top-to-bottom, without relying on hidden notebook state, private absolute paths, or unavailable helper files. If helpers are used in development, ensure the final deliverable is self-contained or explicitly allowed by the rules. Validate notebook structure and run a small smoke test before expensive training. Run a full reproducibility check when resources allow.
 - Do not launch expensive training, install major dependencies, upload submissions or use external compute without team approval. Report failures and limitations honestly. Never invent metrics, results, citations or completed runs.
-- Keep the root README for the official challenge description; do not replace it with AI instructions. Keep experiment rationale and measured outcomes in the relevant notebooks or concise experiment records as needed. Do not create unrelated documentation or framework scaffolding by default.
+- Keep the root README for human setup/workflow documentation and the official challenge description; do not replace it with AI instructions. Keep experiment rationale and measured outcomes in the relevant notebooks or concise experiment records as needed. Do not create unrelated documentation or framework scaffolding by default.
 
 ## Repository hygiene
 
