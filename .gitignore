@@ -224,3 +224,6 @@ __marimo__/
 
 # Serena
 .serena/
+
+# Claude Code
+.claude/
