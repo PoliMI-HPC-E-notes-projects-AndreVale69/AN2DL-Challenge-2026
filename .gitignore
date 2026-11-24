@@ -226,7 +226,8 @@ __marimo__/
 .serena/
 
 # Claude Code
-.claude/
+/.claude/*
+!/.claude/settings.json
 
 # PyTorch and model artifacts
 # Serialized PyTorch models and TorchScript files; generated binaries can be large.
@@ -239,3 +240,43 @@ __marimo__/
 *.safetensors
 # ONNX exports are generated deployment artifacts that can be recreated from a model.
 *.onnx
+
+# Original course PDFs and notebooks are shareable within the private team.
+!/knowledge/course-materials/
+!/knowledge/course-materials/**/*.pdf
+!/knowledge/course-materials/**/*.ipynb
+
+# Challenge data and generated experiment artifacts (keep code and notes tracked).
+/data/
+/outputs/
+/checkpoints/
+/runs/
+
+# Keep private/team AI client integration files only; omit all local state and credentials.
+/.codex/*
+!/.codex/config.toml
+/.agents/*
+!/.agents/mcp_config.json
+/.gemini/
+/.junie/*
+!/.junie/mcp/
+/.junie/mcp/*
+!/.junie/mcp/mcp.json
+/knowledge/visuals/
+/knowledge/*.tmp
+# Root .mcp.json and .claude/settings.json are shareable; local Claude overrides remain ignored.
+
+# Local agent state, isolated RAG environment, and unfinished alternate DB
+/.opencode/
+/.agy/
+/.rag-venv/
+/knowledge/.rag-venv/
+/knowledge/course-rag-dense.sqlite3
+
+# Unpublished knowledge-base candidates
+/knowledge/candidate-manifest.json
+/knowledge/*.json.tmp
+
+# Released corpus.
+!/knowledge/course-rag.sqlite3
+!/knowledge/manifest.json
