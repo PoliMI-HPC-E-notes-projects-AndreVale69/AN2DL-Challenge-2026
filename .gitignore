@@ -280,3 +280,7 @@ __marimo__/
 # Released corpus.
 !/knowledge/course-rag.sqlite3
 !/knowledge/manifest.json
+
+# Local Kaggle credentials (never commit).
+.kaggle/
+kaggle.json
