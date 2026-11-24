@@ -42,18 +42,23 @@ class CudaSelectionTests(unittest.TestCase):
 
 class DetectionTests(unittest.TestCase):
     def test_intel_and_cpu(self):
-        with patch.object(prepare, "gpu_platform", return_value=True), patch.object(prepare, "nvidia_executable", return_value=None):
+        with patch.object(prepare.platform, "system", return_value="Linux"), patch.object(prepare, "gpu_platform", return_value=True), patch.object(prepare, "nvidia_executable", return_value=None):
             with patch.object(prepare, "intel_gpu", return_value="Intel Arc"):
                 self.assertEqual(prepare.detect()[0], "xpu")
             with patch.object(prepare, "intel_gpu", return_value=""):
                 self.assertEqual(prepare.detect()[0], "cpu")
+
+    def test_hidden_gpu_in_container(self):
+        # sysfs/PCI discovery alone is insufficient when /dev/dri is absent.
+        with patch.object(prepare.platform, "system", return_value="Linux"), patch.object(prepare.Path, "glob", return_value=[]):
+            self.assertEqual(prepare.intel_gpu(), "")
 
     def test_apple_silicon(self):
         with patch.object(prepare.platform, "system", return_value="Darwin"):
             self.assertEqual(prepare.detect()[0], "cpu")
 
     def test_nvidia_preferred(self):
-        with patch.object(prepare, "gpu_platform", return_value=True), patch.object(prepare, "nvidia_executable", return_value="nvidia-smi"), patch.object(prepare, "capture", side_effect=["CUDA Version: 13.2", "RTX 5090, 12.0, 590.00"]):
+        with patch.object(prepare.platform, "system", return_value="Linux"), patch.object(prepare, "gpu_platform", return_value=True), patch.object(prepare, "nvidia_executable", return_value="nvidia-smi"), patch.object(prepare, "capture", side_effect=["CUDA Version: 13.2", "RTX 5090, 12.0, 590.00"]):
             self.assertEqual(prepare.detect()[0], "cu132")
 
     def test_sync_flags(self):

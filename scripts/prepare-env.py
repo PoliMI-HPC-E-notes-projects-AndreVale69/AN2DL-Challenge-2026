@@ -84,6 +84,18 @@ def choose_cuda(banner: str, devices: str) -> tuple[str | None, str]:
 
 def intel_gpu() -> str:
     if platform.system() == "Linux":
+        # A container may see host PCI/sysfs entries without permission to open
+        # the GPU. Require an accessible Intel DRM render node before selecting XPU.
+        accessible = []
+        for render in Path("/sys/class/drm").glob("renderD*"):
+            try:
+                node = Path("/dev/dri") / render.name
+                if (render / "device/vendor").read_text().strip() == "0x8086" and os.access(node, os.R_OK | os.W_OK):
+                    accessible.append(render)
+            except OSError:
+                continue
+        if not accessible:
+            return ""
         # PCI descriptions distinguish supported Arc/Core Ultra from older UHD iGPUs.
         lines = capture(["lspci", "-nn"]).splitlines()
         devices = [line for line in lines if re.search(r"VGA compatible|3D controller|Display controller", line, re.I)]
@@ -91,7 +103,8 @@ def intel_gpu() -> str:
             if "Intel" in line and INTEL_GPU.search(line):
                 return line
         # lspci may be missing. Identify the tested Meteor Lake graphics PCI ID.
-        for device in Path("/sys/class/drm").glob("renderD*/device"):
+        for render in accessible:
+            device = render / "device"
             try:
                 if (device / "vendor").read_text().strip() == "0x8086" and (device / "device").read_text().strip() == "0x7d55":
                     return "Intel Meteor Lake graphics (8086:7d55)"
