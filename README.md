@@ -190,6 +190,22 @@ kaggle-cli kernels output OWNER/NOTEBOOK -p outputs/run  # Download results.
 
 Add `--accelerator NvidiaTeslaT4` to `kernels push` to request a GPU, subject to availability.
 
+### Challenge notebooks
+
+Extract the competition data to `data/` (`train/`, `test/`, `train.csv`, `sample_submission.csv`) and run the notebooks in `src/` in order: each writes cached results to `outputs/` (ignored by Git) for the next. `01` fixes the validation split, `02`–`03` analyse and detect corrupted training images, `04`–`07` cover preprocessing, features and baselines, `08` trains the CNN longer and writes a candidate submission. Experiments and measured results are summarised in [src/RESEARCH_LOG.md](src/RESEARCH_LOG.md).
+
+```bash
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute src/01_dataset_reading.ipynb --output-dir outputs/executed
+```
+
+To review corruption candidates (development training images only), run the local review tool after notebook 03 and open <http://127.0.0.1:8765>:
+
+```bash
+uv run --locked --no-sync python src/review_app.py --reviewer YOUR_INITIALS
+```
+
+Decisions are appended to `outputs/review/annotations_v1.csv`. The dataset itself is never modified.
+
 ## PyTorch backends
 
 All profiles share PyTorch **2.14.1** and a single `uv.lock`. Normally, the setup script chooses the correct profile for you.
