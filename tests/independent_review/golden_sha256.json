@@ -1,0 +1,22 @@
+{
+  "MANIFEST.json": "0142450389ac74c4b2d4e9b3d263fa615617e7646443db23c85d889f660fdb7c",
+  "aggregation.npz": "829b8b6debc4c5884f1a2a01e024e2029706e07bb9d38a6d6b3cbbe9f69089bc",
+  "architecture_efficientnet.npz": "5eef554d61d9b1eab05ba7fc9fd1b13e9f6af3ac10ac6c2d8ce540c5f67d3f13",
+  "architectures_x58.npz": "182da126bde9405f5c1ad0ac38e19d84082d5a2ae6c307594d1290c46ddb0581",
+  "bootstrap.csv": "cb6ed2906a34085ee704020a8ed9201d83019942f46d33caffe9fca7a2aa3524",
+  "bootstrap_run/bootstrap.csv": "cb6ed2906a34085ee704020a8ed9201d83019942f46d33caffe9fca7a2aa3524",
+  "bootstrap_run/complementarity.csv": "9d5c77e057c1b586de76e42499194cf47c5ec2d564b71e3a5d0d594bb60f4536",
+  "bootstrap_run/dell_oof.csv": "992e7099f34ac13536b9766966018946ad470217614f4b55047cb66fd7d8fa97",
+  "bootstrap_run/fold_metrics.csv": "8289c065dfca48e124c13cd2e6efc93134ef71605d2f5294bf37121f0e8d0adb",
+  "bootstrap_run/hp2_oof.csv": "9f94fa8f2b19550d328dc3ea28f5e7c6de723bd47a87d8d616995d94eb272f46",
+  "bootstrap_run/metrics.json": "574ad5a75475eab9292d2de97e57d2626739ca993034a17ffe6eda441ce3322f",
+  "bootstrap_run/mix_oof.csv": "2d4f1f7020af12b9ed6240b3fb8008b006294c804127f270b695e66382e96a69",
+  "bootstrap_run/summary.csv": "fe9b7a532cd0d99c06ed7c23840df618e79a59f83dfb3f50d9dd6c4192f42ef1",
+  "checkpoints.npz": "3f11c73bb4c11b3b378cce7777ebec62ada04d56f6b0239f5bd4a9433d8cc9dc",
+  "metrics.json": "33c27376c9a2c2508b4426d8db7958d955e73308a43d4d536063fe6a52200d30",
+  "preprocessing.npz": "950b97d95646bbad749ad1d0b812190a6cdb3b5e43809b9d9e02cc4706085f5d",
+  "probabilities_synthetic.csv": "b516a8dd75658bf4959031553e6ec0069177eb5ba4a13f3a93b0e385672bcf36",
+  "schedules.npz": "cb3772783f4c69c6bbaedfd72fec0bc56d1f949734ebac8fb5d898feba82db84",
+  "submission_synthetic.csv": "d5120bde76a583dc803eb0d837f006982970f22a6805e343bcdd3d359678ec7d",
+  "symmetry.npz": "937fccd0d1e04a14bd529a43e8aa6410ea6cda68f034180872e1d7a0ab94e323"
+}

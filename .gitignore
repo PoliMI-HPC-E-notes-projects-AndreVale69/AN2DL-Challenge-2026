@@ -309,3 +309,6 @@ kaggle.json
 **/kaggle.json
 **/.kaggle
 **/.ipynb_checkpoints
+
+# Private independent-review golden fixtures (restore from artifact archive).
+/tests/independent_review/equivalence/golden

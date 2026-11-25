@@ -1,0 +1,58 @@
+{
+ "M1_kl_reversed": {
+  "detected": true,
+  "failing_checks": {
+   "check_kl_identical_nonnegative_direction": "AssertionError: not KL(p_clean || p_grey)",
+   "check_teacher_detached_student_gradients": "AssertionError: teacher branch contributes head gradient"
+  }
+ },
+ "M2_embedding_not_detached": {
+  "detected": true,
+  "failing_checks": {
+   "check_teacher_detached_student_gradients": "AssertionError: embedding: gradient reaches the clean/teacher input"
+  }
+ },
+ "M3_teacher_with_grad": {
+  "detected": true,
+  "failing_checks": {
+   "check_teacher_detached_student_gradients": "AssertionError: teacher branch contributes head gradient"
+  }
+ },
+ "M4_grey_row_off_by_one": {
+  "detected": true,
+  "failing_checks": {
+   "check_no_evaluation_or_crossfold_exposure": "AssertionError: prediction: pair source outside training subset",
+   "check_pair_alignment_and_group_weighting": "AssertionError: paired grey without its clean source in the batch"
+  }
+ },
+ "M5_lambda_ignored": {
+  "detected": true,
+  "failing_checks": {
+   "check_normalisation_and_weighting": "AssertionError: prediction: total loss is not CE + lambda * auxiliary"
+  }
+ },
+ "M6_no_pair_normalisation": {
+  "detected": true,
+  "failing_checks": {
+   "check_normalisation_and_weighting": "AssertionError: prediction: per-update normalisation is not a per-pair mean over the epoch"
+  }
+ },
+ "M7_no_copy_cycling": {
+  "detected": true,
+  "failing_checks": {
+   "check_pair_alignment_and_group_weighting": "AssertionError: multi-copy groups do not cycle their copies"
+  }
+ },
+ "M8_student_with_dropout": {
+  "detected": true,
+  "failing_checks": {
+   "check_teacher_detached_student_gradients": "AssertionError: teacher branch contributes head gradient"
+  }
+ },
+ "M9_macro_without_ten_labels": {
+  "detected": true,
+  "failing_checks": {
+   "check_explicit_ten_class_macro": "AssertionError: explicit 10-class macro contract violated"
+  }
+ }
+}
