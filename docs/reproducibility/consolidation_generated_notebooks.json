@@ -1,0 +1,8 @@
+[
+  {
+    "path": "src/dell_wave6_kd.ipynb",
+    "sha256": "cca1f80e521e72d67958aabc3b6e13227dba901c1b6712a276fabc09ab0c6f49",
+    "code_cells": 7,
+    "status": "executed from recorded existing metrics; no training"
+  }
+]
