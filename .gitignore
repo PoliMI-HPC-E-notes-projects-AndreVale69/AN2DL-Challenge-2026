@@ -284,3 +284,28 @@ __marimo__/
 # Local Kaggle credentials (never commit).
 .kaggle/
 kaggle.json
+
+# Research snapshots: local data, artifacts and environments, including symlinks.
+/tmp
+/data
+/outputs
+/checkpoints
+/runs
+/.venv
+/.rag-venv
+/knowledge/.rag-venv
+/an2dl2627.zip
+*.npz
+*.npy
+*.log
+*.tar
+*.tar.gz
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/kaggle.json
+**/kaggle.json
+**/.kaggle
+**/.ipynb_checkpoints
