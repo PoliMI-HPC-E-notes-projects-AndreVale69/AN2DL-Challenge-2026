@@ -1,0 +1,51 @@
+{
+  "id": "X58-003_smallcnn256_seed42",
+  "size": 256,
+  "arch": "baseline",
+  "seed": 42,
+  "inner": 4,
+  "epochs": 80,
+  "micro": 32,
+  "effective_batch": 64,
+  "peak_lr": 0.002,
+  "weight_decay": 0.0001,
+  "warmup_epochs": 3,
+  "label_smoothing": 0.1,
+  "max_shift": 16,
+  "precision": "fp32",
+  "class_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "manifest_hashes": {
+    "outputs/splits/split_v1.csv": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "outputs/manifests/data_manifest_v1.csv": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9"
+  },
+  "commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+  "code_hashes": {
+    "qualify.py": "ea6abb4d46defb4f7ad41d80c4cd47769153e2132add01ad1c9973bc0ddcebe4",
+    "models.py": "df64efc25d1032090e7b06c84a2ac58ab0fbc560614c56a5dfc7e0202ec8ca66",
+    "train.py": "dc1922a65a5f499c8c78b27652bd607c70c728bba95421688daab1a08b2d127f"
+  },
+  "torch": "2.14.1+cu126",
+  "python": "3.12.14",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce GTX 1050 Ti",
+  "train_n": 1779,
+  "inner_n": 603,
+  "train_folds": [
+    1,
+    2,
+    3
+  ],
+  "validation_fold": 4,
+  "outer_access": false
+}

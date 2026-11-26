@@ -1,0 +1,13 @@
+{
+  "seed": 44,
+  "epoch": 80,
+  "parameters": 584170,
+  "train_n": 2985,
+  "runtime_s": 3109.993618743996,
+  "final_training_loss": 0.7656666355716124,
+  "peak_gpu_mib": 1227.0078125,
+  "checkpoint_sha256": "47635b257080873929b56dd65f68f0b6ebd411f12e211e1ed7e2ce466c7aec52",
+  "config_sha256": "c1cc683bbdb994a7cb67d44ff6e16ae80819cfd7d7c621b2f52a014e84361ba3",
+  "history_sha256": "585d7c51e03ba3d45df127980f1716ec7616f191ede2ba5fb80e066d14c7f58e",
+  "training_membership_sha256": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9"
+}
