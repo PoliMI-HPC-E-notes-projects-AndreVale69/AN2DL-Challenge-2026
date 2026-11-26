@@ -1,0 +1,11 @@
+{
+  "weighted_f1": 0.7110258968384052,
+  "macro_f1": 0.6884284213435157,
+  "accuracy": 0.7153652392947103,
+  "mean_abs_delta": 0.00122411104314784,
+  "max_abs_delta": 0.07674685531051634,
+  "agreement": 0.9953820319059614,
+  "seconds": 16.13714027899914,
+  "cache_sha256": "059dad80130c4515a35a12bec96fe16fcecaf4f2de682e874a6708149207be9c",
+  "method": "independent train-fold standard scaler + L2 logistic C1 on all 4 views, average held-out probabilities; matches received HP source float32 input and max_iter=2000; cross-environment solver differences possible"
+}

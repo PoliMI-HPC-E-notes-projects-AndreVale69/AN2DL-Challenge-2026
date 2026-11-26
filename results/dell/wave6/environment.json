@@ -1,0 +1,37 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 15:28:01) [GCC 15.2.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "packages": {
+    "torch": "2.14.1+xpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "pillow": "13.0.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1"
+  },
+  "targeted_deps": [
+    "huggingface_hub-2.4.0.dist-info",
+    "safetensors-0.8.0.dist-info",
+    "torchvision-0.29.1+xpu.dist-info",
+    "timm-1.0.31.dist-info"
+  ],
+  "lock_sha256": "d6e8b77f639499bbffc285d518880fa09b7c0e2d2703dfaa6c99093b44cae7cd",
+  "source_hashes": {
+    "src/dell_wave6_teacher.py": "53f972dbe74c295386a2e0598dc3cf103d32d4b2d76450b406e278aac3be11a3",
+    "src/dell_wave6_teacher_v2.py": "d873666fe98b88f50935c83b898edff9e73fdfb5a74e6d7d05bbbdafadd345bf",
+    "src/dell_wave6_audit_complete.py": "b4a6e067677834d0a3bb014f0620853280bd0ef09c5ff7d20b317cccbc7ee8e7",
+    "src/dell_wave6_student.py": "346ee8eab8e1cf5af5fa5b6f7e1823e38859a9b88c92cdc83095cce447d8916d",
+    "src/dell_wave6_tests.py": "42cbbbe6da5601d8e14a69288f42f433967210d41545bdfb55cd220422a1eb31",
+    "src/dell_wave6_integrate.py": "49f01479cbce004a40cc05a36e6d6e0957c05b3ef545b3bf37668656d9e576f5"
+  },
+  "review_hashes": {
+    "KNOWLEDGE_DISTILLATION_DESIGN.md": "b4f0fecf6fc5d16a3522ee1bd8ac1301c2f9deca46cb73e2fae379b19c825538",
+    "MODEL_ERROR_COMPLEMENTARITY.md": "4a5e690e0d40f9bcea409a85605eca3e07eff3751c49ea3bafed1283ab0c7198",
+    "WAVE5_CONSISTENCY_REVIEW.md": "045e81013f4bd6b83e35761061dd1e3544db7e91006810d1b8e4779a1209ce39",
+    "ENVIRONMENT_REPRODUCIBILITY_PLAN.md": "1f264d2ab5337fdae05103b7df5ac0dabeb849b83aea4ee3d3369399f32e02e8"
+  },
+  "protected_count": 110,
+  "device": "Intel Arc XPU, oneDNN Level Zero 1.14.37020",
+  "teacher_attention": "math SDPA; original fused primitive unsupported",
+  "student_precision": "BF16 training, FP32 inference"
+}

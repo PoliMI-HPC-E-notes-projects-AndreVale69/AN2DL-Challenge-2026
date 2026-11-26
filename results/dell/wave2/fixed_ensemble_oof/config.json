@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "method": "fixed equal probability mean; no fitting",
+  "sources": {
+    "dino_radial": "acfece5576f377ba67f4f4d13b684066ac8058e3df250724bf9689dfda13c85d",
+    "efficientnet": "27dd8066493aae61879260c6aae47de618ddd8dbb92154ac139c7847d7f05bf1",
+    "physical": "a0fb5c4d5fb5b2e7546ac76774c314b3f85d449f9ea95173da91931b87143258",
+    "convnext": "31866abc3f393b19a5503e60315ac3f634062c1bc0a68cb15c17d262d4edf102",
+    "dino_radial_efficientnet_physical": "73d8ce3b65932d11ccfa378302bff8319ca4fb735e598667595725787d679e86"
+  },
+  "class_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "runtime": 4.45832227199935
+}

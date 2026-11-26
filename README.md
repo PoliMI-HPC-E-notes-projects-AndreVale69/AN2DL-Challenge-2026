@@ -1,5 +1,10 @@
 <h1>AN2DL Challenge 2026/2027 — Al Dente Layers</h1>
 
+## Research results — DELL
+
+[Browse the experiment outputs](results/dell/README.md) — metrics, histories, configurations and aggregate analyses. [Research log](src/RESEARCH_LOG_DELL.md).
+
+
 <h2>Contents</h2>
 
 - [Quick start](#quick-start)

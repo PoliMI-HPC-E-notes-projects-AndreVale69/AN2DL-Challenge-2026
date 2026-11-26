@@ -1,0 +1,9 @@
+{
+  "regularized": null,
+  "corrected": null,
+  "gates": "regularized D4 +.01 vs Wave2 hybrid D4 fold4 with macro nondecrease; corruption clean single +.015 vs matched group-balanced clean and synthetic F1 nondecrease",
+  "baseline_hybrid_fold4": 0.7446084014599796,
+  "seed_selection": "highest pooled D4 among existing image baseline and promoted regularized hybrid, require >=.005 improvement to replace baseline; corrected-data confirmation separate due different inference protocol",
+  "limitations": "post-screen model selection on development, no final unbiased claims",
+  "seed_arm": "010i"
+}

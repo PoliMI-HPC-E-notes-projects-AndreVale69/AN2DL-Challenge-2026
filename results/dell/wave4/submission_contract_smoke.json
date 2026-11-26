@@ -1,0 +1,19 @@
+{
+  "development_ensemble_max_abs_delta": 1.1102230246251565e-16,
+  "sample_template_format": {
+    "valid": true,
+    "rows": 14736,
+    "sha256": "417de953194f8497793abf5952baac3ed0ac832570979b41af6a3a026a65a73d",
+    "probabilities_sha256": null,
+    "uploaded": false
+  },
+  "no_test_predictions_created": true,
+  "draft_blocks_outer": true,
+  "draft_blocks_final": true,
+  "draft_blocks_test": true,
+  "reject_duplicate": true,
+  "reject_missing": true,
+  "reject_nan": true,
+  "reject_non_normalized": true,
+  "reject_wrong_class_order": true
+}

@@ -1,0 +1,87 @@
+{
+  "verified_counts": {
+    "original_edges": 1470,
+    "confirmed_direct": 1249,
+    "overlay_false": 208,
+    "weak_false": 13,
+    "new_links": 80,
+    "new_cross_fold": 62,
+    "greys": 996,
+    "clean_source_greys": 993,
+    "uncertain_source_greys": 3,
+    "old_corrections_agree": 721,
+    "conflicting_clean_groups": [
+      125,
+      279,
+      875
+    ],
+    "clean_fold_changes": 0
+  },
+  "eligible_pairs": 735,
+  "eligible_new": 14,
+  "eligible_previous": 721,
+  "eligible_sources": 525,
+  "eligible_groups": 525,
+  "eligible_different_original_groups": 14,
+  "reasons_nonexclusive": {
+    "fold0_locked": 209,
+    "eligible": 735,
+    "cross_fold": 62,
+    "ambiguous_or_missing_clean_source": 4,
+    "conflicting_clean_group": 1,
+    "grey_uncertain_overlay_or_blank": 14,
+    "no_genuinely_clean_source": 3
+  },
+  "fold_counts": {
+    "1": {
+      "evaluation_pairs": 183,
+      "training_pairs": 552,
+      "evaluation_source_groups": 129,
+      "training_source_groups": 396
+    },
+    "2": {
+      "evaluation_pairs": 185,
+      "training_pairs": 550,
+      "evaluation_source_groups": 130,
+      "training_source_groups": 395
+    },
+    "3": {
+      "evaluation_pairs": 184,
+      "training_pairs": 551,
+      "evaluation_source_groups": 134,
+      "training_source_groups": 391
+    },
+    "4": {
+      "evaluation_pairs": 183,
+      "training_pairs": 552,
+      "evaluation_source_groups": 132,
+      "training_source_groups": 393
+    }
+  },
+  "source_hashes": {
+    "DUPLICATE_DETECTION_REVIEW.md": "a9b5742f5b0648d329808cf46188cfce001293ed94aca33922804be9929ce398",
+    "STATISTICAL_CLARIFICATION.md": "bec1406f20ad85a71cf52a5de3352949dc5a59332e193105f78b1eecc26b1db9",
+    "DATASET_V2_PROPOSAL.md": "667b1ad969f2e146ebf05a0874b289a773a043493bd5464ea2c3b281f4d92e91",
+    "REPRODUCIBILITY_INVENTORY.md": "f9d9a1bb733572e9598751c6c4ff5f18e6638ff2ceb56fb34340a94656866960",
+    "ACADEMIC_CHECKLIST.md": "e4f630e375c4839467f7aa0885484d20c6f57155d745cfeb8cd6eb15b80ac887",
+    "proposed_duplicate_pairs_v2.csv": "ca308b4d2e79abc4f0f65ec83e85575917d43efa124029b40e6c9ccad8d74413",
+    "dataset_v2_proposal/grey_pairs_v2.csv": "23ea2d3e9549af751260a1dfe8c64c544b84330f74f88328198bfaf529bf43ae",
+    "dataset_v2_proposal/v1_direct_edges_classified.csv": "0234a376ac030b2ba703bdf2cfa0042bd1b01dd4221dad71f3097ae0991a2ef4",
+    "dataset_v2_proposal/multi_clean_groups_reconciliation.csv": "bb43a651774829556a92efe2cd9420649bca9ef4591d9f085e9942eddcd01e7e",
+    "dataset_v2_proposal/proposed_groups_and_folds_v2.csv": "33bb67b77eb9d11ba6d46bccaa734aa86f395a7709b3837559587f3aa73d448d",
+    "dataset_v2_proposal/summary.json": "5fcc6bc13c6e3b82ea895efc3bd5ed0c7455d2a5224d970ecfd0d74450e71d03",
+    "equivalence/golden/MANIFEST.json": "0142450389ac74c4b2d4e9b3d263fa615617e7646443db23c85d889f660fdb7c",
+    "reproducibility/reproducibility_inventory.csv": "a99b75c89e388354613caf5a7e7c59e427226a084e171c66b3a88926e4c4731f",
+    "reproducibility/reproducibility_environment.json": "66cbee01ba322fdae8d92816ab44ab98b572f5dedc2ef9acd10c2c728939a4d5"
+  },
+  "pairs_sha256": "0680ab2c136f151c9b889801d275c413df98fcb3f2f81936eab97ce0ea362261",
+  "audit_sha256": "064718cd21a6f5609dfae0a21f257228b40d5385f3aa873c725c1d8fe399dd74",
+  "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+  "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+  "limitations": [
+    "Independent table-level cross-check, not exhaustive image-level redetection.",
+    "New same-fold pairs can connect different original groups; evaluation grouping remains v1.",
+    "Corrected grey labels are hypotheses, not independent truth.",
+    "No fold0 identity rows in development pair exports; fold0 exclusions counted in aggregate."
+  ]
+}

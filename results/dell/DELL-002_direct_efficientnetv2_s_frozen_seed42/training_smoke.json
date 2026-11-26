@@ -1,0 +1,1 @@
+{"loss": 2.3017749786376953, "update": true, "resume": true, "scope": "frozen backbone, trainable linear head"}

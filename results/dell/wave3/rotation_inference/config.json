@@ -1,0 +1,70 @@
+{
+  "provenance": {
+    "003": {
+      "1": {
+        "checkpoint": "b2ce649ea134f69aea3617353f0f3c19eb6abb5d8a289e25a84e9be58ce40f2b",
+        "config": "bba633e859d323857aa56d7596883a447d021de5d4807bb6f1362b99d543c8dd",
+        "scaler": "56095cd2f4a4f663a11f5ea9af45a138773766398f4dec04866853991bbdec77",
+        "identity_max_abs": 3.7908962249866285e-06,
+        "peak_xpu_mib": 168.51904296875
+      },
+      "2": {
+        "checkpoint": "5680f2518d07f504a31ad0bcf5c5b7ab49ccaf7321c4ad8d1c0aeaa694dc921f",
+        "config": "1091fe611891f07f38fe88c646fbafbf6c14534a739d4e986793c8969d09c108",
+        "scaler": "7c49ba9d6ff1fac6bba83f4ce7dac547d1c6cf5d84d06efd25447f669f0acacc",
+        "identity_max_abs": 4.1135458374030875e-06,
+        "peak_xpu_mib": 171.275390625
+      },
+      "3": {
+        "checkpoint": "012709a958dba7e0b45817daab4e29efbc4590b477c6d49e2f175ba2cb91cc8d",
+        "config": "0540abd9acab8b15a7d0484a4d455753862927db8e51296d30c690482ca7d29a",
+        "scaler": "be45b07047ba8293c829f76d548382a4f67e8f4118b56ae03efcdeb3f3606ecd",
+        "identity_max_abs": 3.186459350601467e-06,
+        "peak_xpu_mib": 169.90087890625
+      },
+      "4": {
+        "checkpoint": "6d4628442e11f6c3a9ed33fda70243c00c799cbb8d85cae00876856e17c43739",
+        "config": "b12a93067c171a2ebc830c5425cd1bb163bc451babfdec25a1b1b95136a957d8",
+        "scaler": "ee6b58eb4adb801f68d9a1627cda791076c620b457ff86d747826b3bbd4aeea0",
+        "identity_max_abs": 2.44080108641187e-06,
+        "peak_xpu_mib": 169.90087890625
+      }
+    },
+    "004": {
+      "1": {
+        "checkpoint": "6266161cc0235106af9332366ba4faf05c0eff508cd83d9a7dd2fa7a7f1c5f82",
+        "config": "ac2ac88eb623ae2e953eae011e6efb2058e3ec7bdf6fd051080749b24400edc5",
+        "scaler": "56095cd2f4a4f663a11f5ea9af45a138773766398f4dec04866853991bbdec77",
+        "identity_max_abs": 3.3994949341087377e-06,
+        "peak_xpu_mib": 168.078125
+      },
+      "2": {
+        "checkpoint": "a33ff073dc7ebc78847e129a336ffc97521e069afd36044749b7bae930a8ef51",
+        "config": "017294d8422901a3a239501b36c4beff8acb9a3697d8092762c4e626d8682771",
+        "scaler": "7c49ba9d6ff1fac6bba83f4ce7dac547d1c6cf5d84d06efd25447f669f0acacc",
+        "identity_max_abs": 3.3982261657961033e-06,
+        "peak_xpu_mib": 169.91845703125
+      },
+      "3": {
+        "checkpoint": "5e62954e37e581cd294a7752595413839a873b4c756faea8da02f1428139cacb",
+        "config": "d84d96615996e9b27b9e1aadfaca026d0c3f4cbb50307ab838536b802fb383c5",
+        "scaler": "be45b07047ba8293c829f76d548382a4f67e8f4118b56ae03efcdeb3f3606ecd",
+        "identity_max_abs": 2.6246604919455407e-06,
+        "peak_xpu_mib": 169.91845703125
+      },
+      "4": {
+        "checkpoint": "053981f393366c52dc7f9a4359b817530d2d90e7ac7ca1467f93e091935bf328",
+        "config": "6d15f8641f902d2a62225cf3a5c76e75e1fd79a03585352d9238bc179af7414e",
+        "scaler": "ee6b58eb4adb801f68d9a1627cda791076c620b457ff86d747826b3bbd4aeea0",
+        "identity_max_abs": 2.170117950450745e-06,
+        "peak_xpu_mib": 169.91845703125
+      }
+    }
+  },
+  "cache_metadata_sha256": "40689e9d0b4e0e1e8c09bb07c7fb1800e10ae8d0560a482b4752cd6b5d34e482",
+  "physical": "canonical original-view object descriptors retained for exact D4 transformations; numerical invariance not assumed; separate audit",
+  "precision": "FP32 evaluation, same as Wave2",
+  "manifest": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+  "split": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+  "script_sha256": "dd7b11dceb1c485c5e3512e2d46738b3cf04c2ed06f07edef19be0b8e30ddda8"
+}

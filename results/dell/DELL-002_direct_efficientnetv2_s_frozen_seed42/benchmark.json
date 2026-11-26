@@ -1,0 +1,82 @@
+[
+  {
+    "device": "xpu",
+    "precision": "fp32",
+    "batch": 4,
+    "images_per_second": 68.44969977707753,
+    "seconds_per_batch": 0.05843707149961119,
+    "peak_allocated_mib": 113.18310546875
+  },
+  {
+    "device": "xpu",
+    "precision": "bf16",
+    "batch": 4,
+    "images_per_second": 79.79408020508481,
+    "seconds_per_batch": 0.05012903199985885,
+    "peak_allocated_mib": 97.10498046875
+  },
+  {
+    "device": "xpu",
+    "precision": "fp16",
+    "batch": 4,
+    "images_per_second": 99.86884225144748,
+    "seconds_per_batch": 0.04005253199920844,
+    "peak_allocated_mib": 97.09521484375
+  },
+  {
+    "device": "xpu",
+    "precision": "fp32",
+    "batch": 8,
+    "images_per_second": 89.8409973254457,
+    "seconds_per_batch": 0.08904620649991557,
+    "peak_allocated_mib": 147.65576171875
+  },
+  {
+    "device": "xpu",
+    "precision": "bf16",
+    "batch": 8,
+    "images_per_second": 103.14712781802785,
+    "seconds_per_batch": 0.0775591155006623,
+    "peak_allocated_mib": 115.49951171875
+  },
+  {
+    "device": "xpu",
+    "precision": "fp16",
+    "batch": 8,
+    "images_per_second": 114.49911364457459,
+    "seconds_per_batch": 0.06986953649993666,
+    "peak_allocated_mib": 115.47998046875
+  },
+  {
+    "device": "xpu",
+    "precision": "fp32",
+    "batch": 16,
+    "images_per_second": 94.03455342589014,
+    "seconds_per_batch": 0.1701502204996359,
+    "peak_allocated_mib": 225.78857421875
+  },
+  {
+    "device": "xpu",
+    "precision": "bf16",
+    "batch": 16,
+    "images_per_second": 139.90032818600451,
+    "seconds_per_batch": 0.11436713700004475,
+    "peak_allocated_mib": 156.88232421875
+  },
+  {
+    "device": "xpu",
+    "precision": "fp16",
+    "batch": 16,
+    "images_per_second": 139.5277278547693,
+    "seconds_per_batch": 0.1146725475000494,
+    "peak_allocated_mib": 156.84326171875
+  },
+  {
+    "device": "cpu",
+    "precision": "fp32",
+    "batch": 4,
+    "images_per_second": 38.00716391338608,
+    "seconds_per_batch": 0.10524331699980394,
+    "peak_allocated_mib": null
+  }
+]

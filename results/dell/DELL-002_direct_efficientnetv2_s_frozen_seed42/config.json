@@ -1,0 +1,73 @@
+{
+  "model": "tf_efficientnetv2_s.in1k",
+  "checkpoint_url": "https://huggingface.co/timm/tf_efficientnetv2_s.in1k/resolve/3af791b42d7e895c9da9b5aa4ed4e6b648e4ac0b/model.safetensors",
+  "checkpoint_sha256": "b8a4b5462df66612e3c0e63781f73f7890ccdac8bcd950b4fc0ba0c0f29bda1f",
+  "revision": "3af791b42d7e895c9da9b5aa4ed4e6b648e4ac0b",
+  "license_code": "Apache-2.0 (timm)",
+  "license_weights": "Apache-2.0 (timm registry)",
+  "pretraining": "ImageNet-1k supervised",
+  "normalization": {
+    "tag": "in1k",
+    "custom_load": false,
+    "input_size": [
+      3,
+      300,
+      300
+    ],
+    "test_input_size": [
+      3,
+      384,
+      384
+    ],
+    "fixed_input_size": false,
+    "interpolation": "bicubic",
+    "crop_pct": 1.0,
+    "crop_mode": "center",
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "num_classes": 1000,
+    "pool_size": [
+      10,
+      10
+    ],
+    "first_conv": "conv_stem",
+    "classifier": "classifier"
+  },
+  "actual_resolution": 224,
+  "geometry": "full bicubic resize, no crop",
+  "views": 1,
+  "device": "xpu",
+  "precision": "float32",
+  "batch": 8,
+  "seed": 42,
+  "encoder_parameters": 20177488,
+  "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+  "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+  "git_commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+  "script_sha256": "cead3ef0a2f9d1f8f172634426a8691b585e9ca4c67805b80b508c4cfa26f8bb",
+  "python": "3.12.16",
+  "torch": "2.14.1+xpu",
+  "torchvision": "0.29.1+xpu",
+  "timm": "1.0.31",
+  "class_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "feature_dim": 1280
+}

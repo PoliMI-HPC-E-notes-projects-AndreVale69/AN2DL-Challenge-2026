@@ -1,0 +1,24 @@
+{
+  "dev_rows": 3462,
+  "outer_rows": 866,
+  "manual_folder_count": 333,
+  "manual_dev_hash_verified": 272,
+  "manual_outer_count_quarantined": 61,
+  "dev_automatic_alien": 271,
+  "dev_grey": 796,
+  "dev_blank": 1,
+  "dev_uncertain": 25,
+  "dev_uncertain_grey": 13,
+  "dev_clean_v1": 2382,
+  "dev_clean_reviewed_conservative": 2382,
+  "dev_automatic_aliens_missing_from_manual": [],
+  "proposed_grey_corrections": 721,
+  "approved_grey_corrections": 0,
+  "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+  "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+  "limitations": [
+    "Only development file hashes verified; outer manual review quarantined.",
+    "No new visual recall claim or image-pair verification.",
+    "No proposed correction used in supervised training."
+  ]
+}
