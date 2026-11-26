@@ -1,0 +1,267 @@
+{
+  "experiment": "HP-009",
+  "backbone": "dinov2_vits14",
+  "rep": "radial",
+  "classifier": "logreg",
+  "fold": 3,
+  "seed": 42,
+  "trainable_parameters": 11530,
+  "backbone_parameters": 22056576,
+  "seconds": 0.783414253999581,
+  "peak_vram_mib": 0,
+  "train_count": 1789,
+  "val_count": 593,
+  "classes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "cache": {
+    "model": "dinov2_vits14",
+    "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth",
+    "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "source": "https://github.com/facebookresearch/dinov2",
+    "license_code": "Apache-2.0",
+    "license_weights": "Apache-2.0",
+    "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+    "parameters": 22056576,
+    "commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+    "script_sha256": "04b8d7ad93fd4bc02dd1987daa5b509ca7d1d82d67ecf2daf6f64935f0477826",
+    "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+    "resolution": 224,
+    "preprocessing": "PIL full image bicubic resize; RGB /255; ImageNet mean/std; no crop",
+    "views": 1,
+    "seed": 42,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce GTX 1050",
+    "precision": "float32",
+    "batch": 16,
+    "seconds": 55.196576418000404,
+    "images_per_second": 54.079441039871234,
+    "peak_vram_mib": 217.17431640625,
+    "sample_count": 2985,
+    "feature_dimensions": {
+      "cls": 384,
+      "mean": 384,
+      "max": 384,
+      "radial": 1152,
+      "intermediate": 768
+    },
+    "embedding_sha256": "577efdb35f68b475028492832c64e22b8c93b70c0407ba6532a26cb98fe787ce",
+    "torch": "2.14.1+cu126",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "python": "3.12.3"
+  },
+  "history": [],
+  "weighted_f1": 0.602454176647225,
+  "macro_f1": 0.5557683400329301,
+  "accuracy": 0.6070826306913997,
+  "per_class": {
+    "0": {
+      "precision": 0.19444444444444445,
+      "recall": 0.2,
+      "f1-score": 0.19718309859154928,
+      "support": 35.0
+    },
+    "1": {
+      "precision": 0.6307692307692307,
+      "recall": 0.6507936507936508,
+      "f1-score": 0.640625,
+      "support": 63.0
+    },
+    "2": {
+      "precision": 0.776595744680851,
+      "recall": 0.8390804597701149,
+      "f1-score": 0.8066298342541437,
+      "support": 87.0
+    },
+    "3": {
+      "precision": 0.6857142857142857,
+      "recall": 0.7058823529411765,
+      "f1-score": 0.6956521739130435,
+      "support": 68.0
+    },
+    "4": {
+      "precision": 0.4,
+      "recall": 0.15384615384615385,
+      "f1-score": 0.2222222222222222,
+      "support": 13.0
+    },
+    "5": {
+      "precision": 0.5333333333333333,
+      "recall": 0.47058823529411764,
+      "f1-score": 0.5,
+      "support": 68.0
+    },
+    "6": {
+      "precision": 0.5423728813559322,
+      "recall": 0.5423728813559322,
+      "f1-score": 0.5423728813559322,
+      "support": 59.0
+    },
+    "7": {
+      "precision": 0.42528735632183906,
+      "recall": 0.43023255813953487,
+      "f1-score": 0.4277456647398844,
+      "support": 86.0
+    },
+    "8": {
+      "precision": 0.7307692307692307,
+      "recall": 0.8085106382978723,
+      "f1-score": 0.7676767676767676,
+      "support": 47.0
+    },
+    "9": {
+      "precision": 0.7692307692307693,
+      "recall": 0.746268656716418,
+      "f1-score": 0.7575757575757576,
+      "support": 67.0
+    },
+    "accuracy": 0.6070826306913997,
+    "macro avg": {
+      "precision": 0.5688517276619917,
+      "recall": 0.5547575587154971,
+      "f1-score": 0.5557683400329301,
+      "support": 593.0
+    },
+    "weighted avg": {
+      "precision": 0.6014543220991279,
+      "recall": 0.6070826306913997,
+      "f1-score": 0.602454176647225,
+      "support": 593.0
+    }
+  },
+  "confusion": [
+    [
+      7,
+      6,
+      4,
+      2,
+      1,
+      5,
+      3,
+      7,
+      0,
+      0
+    ],
+    [
+      5,
+      41,
+      2,
+      3,
+      0,
+      0,
+      1,
+      9,
+      1,
+      1
+    ],
+    [
+      2,
+      3,
+      73,
+      5,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0
+    ],
+    [
+      6,
+      2,
+      7,
+      48,
+      0,
+      3,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      7,
+      2,
+      0,
+      0,
+      0,
+      0,
+      4
+    ],
+    [
+      4,
+      3,
+      2,
+      1,
+      0,
+      32,
+      7,
+      15,
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      4,
+      1,
+      0,
+      5,
+      32,
+      13,
+      2,
+      1
+    ],
+    [
+      9,
+      6,
+      2,
+      3,
+      0,
+      15,
+      12,
+      37,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      38,
+      6
+    ],
+    [
+      2,
+      4,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      8,
+      50
+    ]
+  ]
+}

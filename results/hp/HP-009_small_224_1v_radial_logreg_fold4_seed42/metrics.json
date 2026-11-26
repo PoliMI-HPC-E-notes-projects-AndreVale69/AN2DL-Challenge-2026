@@ -1,0 +1,267 @@
+{
+  "experiment": "HP-009",
+  "backbone": "dinov2_vits14",
+  "rep": "radial",
+  "classifier": "logreg",
+  "fold": 4,
+  "seed": 42,
+  "trainable_parameters": 11530,
+  "backbone_parameters": 22056576,
+  "seconds": 0.7516190219994314,
+  "peak_vram_mib": 0,
+  "train_count": 1779,
+  "val_count": 603,
+  "classes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "cache": {
+    "model": "dinov2_vits14",
+    "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth",
+    "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "source": "https://github.com/facebookresearch/dinov2",
+    "license_code": "Apache-2.0",
+    "license_weights": "Apache-2.0",
+    "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+    "parameters": 22056576,
+    "commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+    "script_sha256": "04b8d7ad93fd4bc02dd1987daa5b509ca7d1d82d67ecf2daf6f64935f0477826",
+    "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+    "resolution": 224,
+    "preprocessing": "PIL full image bicubic resize; RGB /255; ImageNet mean/std; no crop",
+    "views": 1,
+    "seed": 42,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce GTX 1050",
+    "precision": "float32",
+    "batch": 16,
+    "seconds": 55.196576418000404,
+    "images_per_second": 54.079441039871234,
+    "peak_vram_mib": 217.17431640625,
+    "sample_count": 2985,
+    "feature_dimensions": {
+      "cls": 384,
+      "mean": 384,
+      "max": 384,
+      "radial": 1152,
+      "intermediate": 768
+    },
+    "embedding_sha256": "577efdb35f68b475028492832c64e22b8c93b70c0407ba6532a26cb98fe787ce",
+    "torch": "2.14.1+cu126",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "python": "3.12.3"
+  },
+  "history": [],
+  "weighted_f1": 0.5918560605643269,
+  "macro_f1": 0.5597833850083181,
+  "accuracy": 0.5953565505804311,
+  "per_class": {
+    "0": {
+      "precision": 0.18181818181818182,
+      "recall": 0.15789473684210525,
+      "f1-score": 0.16901408450704225,
+      "support": 38.0
+    },
+    "1": {
+      "precision": 0.5737704918032787,
+      "recall": 0.5737704918032787,
+      "f1-score": 0.5737704918032787,
+      "support": 61.0
+    },
+    "2": {
+      "precision": 0.6756756756756757,
+      "recall": 0.8241758241758241,
+      "f1-score": 0.7425742574257426,
+      "support": 91.0
+    },
+    "3": {
+      "precision": 0.6956521739130435,
+      "recall": 0.6857142857142857,
+      "f1-score": 0.6906474820143885,
+      "support": 70.0
+    },
+    "4": {
+      "precision": 0.5,
+      "recall": 0.3,
+      "f1-score": 0.375,
+      "support": 10.0
+    },
+    "5": {
+      "precision": 0.5517241379310345,
+      "recall": 0.47761194029850745,
+      "f1-score": 0.512,
+      "support": 67.0
+    },
+    "6": {
+      "precision": 0.5238095238095238,
+      "recall": 0.5238095238095238,
+      "f1-score": 0.5238095238095238,
+      "support": 63.0
+    },
+    "7": {
+      "precision": 0.40425531914893614,
+      "recall": 0.4318181818181818,
+      "f1-score": 0.4175824175824176,
+      "support": 88.0
+    },
+    "8": {
+      "precision": 0.8604651162790697,
+      "recall": 0.7254901960784313,
+      "f1-score": 0.7872340425531915,
+      "support": 51.0
+    },
+    "9": {
+      "precision": 0.8,
+      "recall": 0.8125,
+      "f1-score": 0.8062015503875969,
+      "support": 64.0
+    },
+    "accuracy": 0.5953565505804311,
+    "macro avg": {
+      "precision": 0.5767170620378743,
+      "recall": 0.5512785180540138,
+      "f1-score": 0.5597833850083181,
+      "support": 603.0
+    },
+    "weighted avg": {
+      "precision": 0.5932254325476097,
+      "recall": 0.5953565505804311,
+      "f1-score": 0.5918560605643269,
+      "support": 603.0
+    }
+  },
+  "confusion": [
+    [
+      6,
+      6,
+      6,
+      4,
+      0,
+      1,
+      2,
+      11,
+      0,
+      2
+    ],
+    [
+      3,
+      35,
+      8,
+      5,
+      0,
+      1,
+      1,
+      8,
+      0,
+      0
+    ],
+    [
+      4,
+      4,
+      75,
+      2,
+      0,
+      1,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      6,
+      10,
+      48,
+      0,
+      1,
+      2,
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      4,
+      3,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      5,
+      1,
+      2,
+      0,
+      0,
+      32,
+      7,
+      19,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      6,
+      3,
+      0,
+      4,
+      33,
+      12,
+      1,
+      1
+    ],
+    [
+      12,
+      5,
+      3,
+      1,
+      0,
+      16,
+      12,
+      38,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      3,
+      37,
+      9
+    ],
+    [
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      0,
+      1,
+      3,
+      52
+    ]
+  ]
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "experiment": "HP-W2-002",
+    "backbone": "base",
+    "pooling": "cls_views",
+    "seed": 42,
+    "reference": "HP-W2-001",
+    "delta": 0.0045613984798086316,
+    "ci95": [
+      -0.012528166189750181,
+      0.02317496832584261
+    ],
+    "n_images": 2382,
+    "n_groups": 2370,
+    "reps": 2000
+  },
+  {
+    "experiment": "HP-W2-003",
+    "backbone": "base",
+    "pooling": "radial_views",
+    "seed": 42,
+    "reference": "HP-W2-001",
+    "delta": 0.02653313026358184,
+    "ci95": [
+      0.009653398782510734,
+      0.04308249964990788
+    ],
+    "n_images": 2382,
+    "n_groups": 2370,
+    "reps": 2000
+  },
+  {
+    "experiment": "HP-W2-004",
+    "backbone": "base",
+    "pooling": "radial_views",
+    "seed": 42,
+    "reference": "HP-W2-001",
+    "delta": 0.051536600108589514,
+    "ci95": [
+      0.03470050238563334,
+      0.06829353369853253
+    ],
+    "n_images": 2382,
+    "n_groups": 2370,
+    "reps": 2000
+  },
+  {
+    "experiment": "HP-W2-004b",
+    "backbone": "base",
+    "pooling": "radial_views",
+    "seed": 42,
+    "reference": "HP-W2-001",
+    "delta": 0.03119273719313831,
+    "ci95": [
+      0.015532331927711038,
+      0.04731910985957257
+    ],
+    "n_images": 2382,
+    "n_groups": 2370,
+    "reps": 2000
+  },
+  {
+    "experiment": "HP-W2-013c",
+    "backbone": "base",
+    "pooling": "cls",
+    "seed": 42,
+    "reference": "HP-W2-001",
+    "delta": -0.03558140160266088,
+    "ci95": [
+      -0.05547210002939125,
+      -0.015858528434558563
+    ],
+    "n_images": 2382,
+    "n_groups": 2370,
+    "reps": 2000
+  },
+  {
+    "experiment": "HP-W2-014",
+    "backbone": "base",
+    "pooling": "cls",
+    "seed": 42,
+    "reference": "HP-W2-001",
+    "delta": 0.11484236581829121,
+    "ci95": [
+      0.09708868131437831,
+      0.13326255897698236
+    ],
+    "n_images": 2382,
+    "n_groups": 2370,
+    "reps": 2000
+  },
+  {
+    "experiment": "HP-W2-014",
+    "backbone": "base",
+    "pooling": "cls",
+    "seed": 42,
+    "reference": "HP-W2-013c",
+    "delta": 0.1504237674209521,
+    "ci95": [
+      0.13205208268535618,
+      0.16946814108791655
+    ],
+    "n_images": 2382,
+    "n_groups": 2370,
+    "reps": 2000
+  }
+]

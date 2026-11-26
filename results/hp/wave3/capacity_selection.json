@@ -1,0 +1,9 @@
+{
+  "two_block_fold4": 0.799977288916663,
+  "reference": 0.7824124758994553,
+  "promote_two_block": true,
+  "threshold": 0.005,
+  "reason": "Compute allocation threshold; no claim of statistical superiority based on a screened fold.",
+  "combined_fold4": 0.7840899799611879,
+  "promote_combined": false
+}

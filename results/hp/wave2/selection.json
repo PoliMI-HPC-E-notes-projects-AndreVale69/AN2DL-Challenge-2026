@@ -1,0 +1,10 @@
+{
+  "winner": "cls",
+  "fold4_tuned": 0.7888135811816882,
+  "matched_head_only": 0.6345135065779534,
+  "delta": 0.15430007460373485,
+  "single_view_radial_reference": 0.6788546627842014,
+  "reason": "Promote best adapted head to CV if >0.005 above matched head-only or >0.015 above single-view frozen reference; otherwise prioritize lower-cost ViT-S adaptation before deciding additional B runs.",
+  "small_fold4_head_only": 0.5672780785141185,
+  "small_fold4_tuned": 0.7583252647946355
+}

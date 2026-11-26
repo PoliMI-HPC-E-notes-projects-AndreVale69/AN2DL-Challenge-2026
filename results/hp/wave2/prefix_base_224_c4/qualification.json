@@ -1,0 +1,13 @@
+{
+  "cls_max_abs": 0.0,
+  "patch_max_abs": 0.0,
+  "pool_max_abs": 0.0,
+  "ring_sizes": [
+    24,
+    72,
+    160
+  ],
+  "frozen_grad_none": true,
+  "trainable_grad_finite": true,
+  "trainable_grad_nonzero": 14
+}

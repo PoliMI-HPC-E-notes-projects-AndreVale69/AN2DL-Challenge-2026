@@ -1,0 +1,11 @@
+{
+  "screen_threshold": 0.005,
+  "reference_fold4": 0.799977288916663,
+  "rule": "promote four-block only if fold4 improves >=.005; require full CV and positive folds1-3 mean gain before deeper screening; no leaderboard feedback",
+  "four_block_fold4": 0.8161505321320475,
+  "promote_four_block": true,
+  "four_block_confirmed": true,
+  "llrd_fold4": 0.8049885984533075,
+  "six_block_skipped": "Batch32 GPU qualification passed in isolation but full training failed with CUDA OOM during backward; no completed epoch. Preserve attempted config and completed cache, defer smaller microbatch experiment rather than delay strongest validated candidate delivery.",
+  "lora": "Deferred; primary four-block result confirmed; no additional engineering or environment changes."
+}

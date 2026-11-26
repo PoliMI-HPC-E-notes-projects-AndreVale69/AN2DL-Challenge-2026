@@ -1,0 +1,255 @@
+{
+  "experiment": "HP-W2-031",
+  "backbone": "base",
+  "pooling": "radial",
+  "variant": "asinh",
+  "fold": 4,
+  "seed": 42,
+  "trainable_blocks": 0,
+  "trainable_parameters": 23050,
+  "seconds": 1.2000668109994876,
+  "peak_vram_mib": null,
+  "cache": {
+    "model": "dinov2_vitb14",
+    "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+    "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "source": "https://github.com/facebookresearch/dinov2",
+    "license_code": "Apache-2.0",
+    "license_weights": "Apache-2.0",
+    "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+    "parameters": 86580480,
+    "variant": "asinh",
+    "description": "per-channel 16px border median subtraction; divide by common median of RGB MAD noise (floor 0.5); clip(0.15+0.15*asinh(z/3),0,1), round to uint8",
+    "normalization": "ImageNet mean/std after uint8 RGB bicubic resize",
+    "resolution": 224,
+    "views": 1,
+    "ring_sizes": [
+      24,
+      72,
+      160
+    ],
+    "precision": "float32",
+    "batch": 16,
+    "sample_count": 2382,
+    "seconds": 183.63019255699874,
+    "images_per_second": 12.971723042008074,
+    "hardware": {
+      "cpu_max_rss_mib": 1707.26953125,
+      "peak_allocated_mib": 505.9375,
+      "peak_reserved_mib": 640.0,
+      "temperature_c": 72,
+      "gpu_utilization_pct": 0,
+      "device_used_mib": 793
+    },
+    "train_fold_clip_mean": [
+      2.1711681495339144e-05,
+      0.0
+    ],
+    "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+    "git_commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+    "script_sha256": "d2514ed36b45989497c522adbd8f6f300247d1cbfa30ffdfa70e91793b601c52",
+    "embedding_sha256": "0c996930a2d68a29c930f24cbe29379c20db3d37be7fe7e2d7834c8fb0b8b08c"
+  },
+  "weighted_f1": 0.6615928524086064,
+  "macro_f1": 0.6262765672768533,
+  "accuracy": 0.6666666666666666,
+  "per_class": {
+    "0": {
+      "precision": 0.3333333333333333,
+      "recall": 0.18421052631578946,
+      "f1-score": 0.23728813559322035,
+      "support": 38.0
+    },
+    "1": {
+      "precision": 0.6481481481481481,
+      "recall": 0.5737704918032787,
+      "f1-score": 0.6086956521739131,
+      "support": 61.0
+    },
+    "2": {
+      "precision": 0.7570093457943925,
+      "recall": 0.8901098901098901,
+      "f1-score": 0.8181818181818182,
+      "support": 91.0
+    },
+    "3": {
+      "precision": 0.8285714285714286,
+      "recall": 0.8285714285714286,
+      "f1-score": 0.8285714285714286,
+      "support": 70.0
+    },
+    "4": {
+      "precision": 0.38461538461538464,
+      "recall": 0.5,
+      "f1-score": 0.43478260869565216,
+      "support": 10.0
+    },
+    "5": {
+      "precision": 0.5161290322580645,
+      "recall": 0.47761194029850745,
+      "f1-score": 0.49612403100775193,
+      "support": 67.0
+    },
+    "6": {
+      "precision": 0.5857142857142857,
+      "recall": 0.6507936507936508,
+      "f1-score": 0.6165413533834586,
+      "support": 63.0
+    },
+    "7": {
+      "precision": 0.5,
+      "recall": 0.5795454545454546,
+      "f1-score": 0.5368421052631579,
+      "support": 88.0
+    },
+    "8": {
+      "precision": 0.9318181818181818,
+      "recall": 0.803921568627451,
+      "f1-score": 0.8631578947368421,
+      "support": 51.0
+    },
+    "9": {
+      "precision": 0.85,
+      "recall": 0.796875,
+      "f1-score": 0.8225806451612904,
+      "support": 64.0
+    },
+    "accuracy": 0.6666666666666666,
+    "macro avg": {
+      "precision": 0.6335339140253218,
+      "recall": 0.628540995106545,
+      "f1-score": 0.6262765672768533,
+      "support": 603.0
+    },
+    "weighted avg": {
+      "precision": 0.663915556303756,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6615928524086064,
+      "support": 603.0
+    }
+  },
+  "confusion": [
+    [
+      7,
+      8,
+      4,
+      2,
+      1,
+      2,
+      0,
+      12,
+      0,
+      2
+    ],
+    [
+      2,
+      35,
+      7,
+      3,
+      0,
+      5,
+      1,
+      8,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      81,
+      2,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      4,
+      58,
+      0,
+      1,
+      2,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      4,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      3,
+      1,
+      1,
+      0,
+      32,
+      10,
+      18,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      7,
+      0,
+      1,
+      3,
+      41,
+      11,
+      0,
+      0
+    ],
+    [
+      5,
+      2,
+      2,
+      0,
+      1,
+      17,
+      10,
+      51,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      41,
+      6
+    ],
+    [
+      0,
+      2,
+      1,
+      0,
+      4,
+      2,
+      1,
+      0,
+      3,
+      51
+    ]
+  ]
+}

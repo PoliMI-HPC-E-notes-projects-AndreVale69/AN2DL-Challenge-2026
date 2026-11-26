@@ -1,0 +1,23 @@
+[
+  {
+    "a": "two_block_seed42",
+    "b": "HP-W4-002_b2_seed43",
+    "prediction_agreement": 0.9147774979009236,
+    "error_disagreement": 0.06717044500419815,
+    "both_wrong": 0.17506297229219145
+  },
+  {
+    "a": "two_block_seed42",
+    "b": "HP-W4-003_b2_seed44",
+    "prediction_agreement": 0.910159529806885,
+    "error_disagreement": 0.0709487825356843,
+    "both_wrong": 0.1759026028547439
+  },
+  {
+    "a": "HP-W4-002_b2_seed43",
+    "b": "HP-W4-003_b2_seed44",
+    "prediction_agreement": 0.9109991603694374,
+    "error_disagreement": 0.07010915197313182,
+    "both_wrong": 0.17380352644836272
+  }
+]
