@@ -18,7 +18,7 @@ def record(name,**kw):
 def valid(name):
  p=O/'runs'/name
  if not (p/'completion.json').is_file():return False
- r=read(p/'completion.json');c=read(p/'config.json');return r['status']=='complete' and c['strict_sha256']==C['strict_sha256'] and c['protocol_sha256']==sha(PROTO) and c['source_hashes']==source_hashes() and all(sha(p/f)==h for f,h in r['files'].items())
+ r=read(p/'completion.json');c=read(p/'config.json');return r['status']=='complete' and c['strict_sha256']==C['strict_sha256'] and c['protocol_sha256']==sha(PROTO) and c['source_hashes']==source_hashes() and (O/'cache/complete.json').exists() and c['cache_metadata_sha256']==sha(O/'cache/complete.json') and all(sha(p/f)==h for f,h in r['files'].items())
 def remaining():return DEADLINE-time.time()-C['reserve_seconds']
 def execute(name,args,max_seconds):
  if remaining()<60:
@@ -75,7 +75,19 @@ def boot(d,a,b):
  tp=np.diagonal(v,axis1=2,axis2=3);su=v.sum(3);den=su+v.sum(2)
  ff=np.divide(2*tp,den,out=np.zeros_like(tp),where=den>0);w=(ff*su).sum(2)/su.sum(2);m=ff.mean(2)
  return dict(weighted_ci95=np.quantile(w[1]-w[0],[.025,.975]).tolist(),macro_ci95=np.quantile(m[1]-m[0],[.025,.975]).tolist())
+def comparison_inputs(a,b,folds,seed):
+ names=[f'{arm}_fold{f}_seed{seed}' for arm in (a,b) for f in folds]
+ require(all(valid(n) for n in names),'invalid comparison inputs')
+ return dict(protocol_sha256=sha(PROTO),cache_metadata_sha256=sha(O/'cache/complete.json'),runs={n:sha(O/'runs'/n/'completion.json') for n in names})
+def comparison_valid(q):
+ try:return q['inputs']==comparison_inputs(q['baseline'],q['candidate'],q['folds'],q['seed'])
+ except Exception:return False
 def compare(a,b,folds,seed,tag,gate):
+ inputs=comparison_inputs(a,b,folds,seed);dest=O/'metrics'/f'{tag}.json'
+ if dest.exists():
+  old=read(dest)
+  if comparison_valid(old) and old['gate']==gate:return old['passed']
+  dest.rename(dest.with_name(dest.stem+f'.invalid-{time.time_ns()}.json'))
  d,p=pooled(a,folds,seed);_,q=pooled(b,folds,seed);ma=summarize(d,p);mb=summarize(d,q)
  dc=mb['clean_d4']['weighted_f1']-ma['clean_d4']['weighted_f1'];dm=mb['clean_d4']['macro_f1']-ma['clean_d4']['macro_f1'];dr=mb['mixture_A']['weighted_f1']-ma['mixture_A']['weighted_f1']
  recalls=np.array(mb['clean_d4']['recall'])-np.array(ma['clean_d4']['recall']);support=np.array(ma['clean_d4']['support']);minor=(support<np.median(support))&(support>=gate['minority_min_support'])
@@ -83,7 +95,7 @@ def compare(a,b,folds,seed,tag,gate):
  for f in folds:
   i=d.fold.eq(f).to_numpy();per.append(dict(fold=f,baseline_clean=metrics(d.label[i],p['clean_d4'][i])['weighted_f1'],candidate_clean=metrics(d.label[i],q['clean_d4'][i])['weighted_f1'],mixed_delta=metrics(d.label[i],q['mixture_A'][i])['weighted_f1']-metrics(d.label[i],p['mixture_A'][i])['weighted_f1']))
  passed=bool(dr>=gate['mixed_gain'] and dc>=-gate['clean_drop'] and dm>=-gate['macro_drop'] and (recalls[minor]>=-gate['minority_recall_drop']).all() and sum(r['mixed_delta']>0 for r in per)>=gate.get('positive_mixed_folds',1))
- result=dict(baseline=a,candidate=b,seed=seed,folds=folds,n=len(d),groups=int(d.group.nunique()),baseline_metrics=ma,candidate_metrics=mb,clean_delta=dc,macro_delta=dm,mixed_delta=dr,clean_ci=boot(d,p['clean_d4'],q['clean_d4']),mixed_ci=boot(d,p['mixture_A'],q['mixture_A']),per_fold=per,recall_delta=recalls.tolist(),minority_guard_classes=np.flatnonzero(minor).tolist(),gate=gate,passed=passed,interpretation='nominal conditional paired group intervals; screen not proof of equivalence')
+ result=dict(inputs=inputs,baseline=a,candidate=b,seed=seed,folds=folds,n=len(d),groups=int(d.group.nunique()),baseline_metrics=ma,candidate_metrics=mb,clean_delta=dc,macro_delta=dm,mixed_delta=dr,clean_ci=boot(d,p['clean_d4'],q['clean_d4']),mixed_ci=boot(d,p['mixture_A'],q['mixture_A']),per_fold=per,recall_delta=recalls.tolist(),minority_guard_classes=np.flatnonzero(minor).tolist(),gate=gate,passed=passed,interpretation='nominal conditional paired group intervals; screen not proof of equivalence')
  atomic(O/'metrics'/f'{tag}.json',result)
  for name,ps in ((a,p),(b,q)):
   out=O/'predictions'/f'{tag}_{name}';out.mkdir(exist_ok=True)
@@ -159,7 +171,7 @@ def compatible():
 def seed_summary():
  results={}
  for arm in ('none','perm'):
-  seeds=[s for s in (42,43,44) if all(valid(f'{arm}_fold{f}_seed{s}') for f in (1,2,3,4))]
+  seeds=[s for s in (42,43,44) if all(valid(f'{a}_fold{f}_seed{s}') for a in ('none','perm') for f in (1,2,3,4))]
   if len(seeds)<2:continue
   d,first=pooled(arm,[1,2,3,4],seeds[0]);ps=[first]+[pooled(arm,[1,2,3,4],s)[1] for s in seeds[1:]]
   scores={str(s):summarize(d,p) for s,p in zip(seeds,ps)};avg={k:np.mean([p[k] for p in ps],axis=0) for k in ALL}
@@ -181,12 +193,21 @@ def report():
  dec=[]
  for p in sorted((O/'metrics').glob('*.json')):
   a=read(p)
-  if isinstance(a,dict) and 'passed' in a:dec.append(dict(comparison=p.stem,passed=a['passed'],folds=a['folds'],seed=a['seed'],clean=a['clean_delta'],macro=a['macro_delta'],mixed=a['mixed_delta'],clean_ci=a['clean_ci']['weighted_ci95'],mixed_ci=a['mixed_ci']['weighted_ci95'],minority_classes=a['minority_guard_classes'],recall_delta=a['recall_delta'],per_fold=a['per_fold']))
+  if isinstance(a,dict) and 'passed' in a and comparison_valid(a):dec.append(dict(comparison=p.stem,passed=a['passed'],folds=a['folds'],seed=a['seed'],clean=a['clean_delta'],macro=a['macro_delta'],mixed=a['mixed_delta'],clean_ci=a['clean_ci']['weighted_ci95'],mixed_ci=a['mixed_ci']['weighted_ci95'],minority_classes=a['minority_guard_classes'],recall_delta=a['recall_delta'],per_fold=a['per_fold']))
  integ=read(O/'metrics/integration.json') if (O/'metrics/integration.json').exists() else {}
  protected=read(O/'protocols/protected_sha256.json');bad=[p for p,h in protected.items() if not Path(p).is_file() or sha(p)!=h]
- atomic(O/'reports/integrity.json',dict(checked=len(protected),mismatches=bad))
+ cache_checked=0;cache_bad=[]
+ if (O/'cache/complete.json').exists():
+  cm=read(O/'cache/complete.json')
+  for k,h in cm['conditions'].items():
+   if time.time()>DEADLINE-120:cache_bad.append('deadline prevented complete cache rehash');break
+   m=O/'cache'/k/'metadata.json'
+   if sha(m)!=h or sha(m.parent/'prefix.npy')!=read(m)['sha256']:cache_bad.append(k)
+   cache_checked+=1
+ atomic(O/'reports/integrity.json',dict(checked=len(protected),mismatches=bad,cache_checked=cache_checked,cache_mismatches=cache_bad))
+ bad+=cache_bad
  counts={k:sum(v.get('status')==k for v in reg.values()) for k in ('complete','failed','skipped','running')}
- promoted=next((r['passed'] for r in dec if r['comparison']=='primary_oof'),False)
+ promoted=not bad and next((r['passed'] for r in dec if r['comparison']=='primary_oof'),False)
  recipe='Propose strict identity EfficientNet with p=.5 uniform nonidentity RGB permutations for team review' if promoted else 'Retain existing Dell recipe; strict evidence has not passed the full promotion gate'
  report_text=f'''# Dell Wave 9 — overnight robustness report
 
@@ -232,7 +253,7 @@ Run only inside the existing Dell research worktree with locked environment and 
  pooled_rows=[]
  for p in sorted((O/'metrics').glob('*.json')):
   q=read(p)
-  if not isinstance(q,dict) or q.get('folds')!=[1,2,3,4] or 'baseline_metrics' not in q:continue
+  if not isinstance(q,dict) or q.get('folds')!=[1,2,3,4] or 'baseline_metrics' not in q or not comparison_valid(q):continue
   for key,arm in [('baseline_metrics',q['baseline']),('candidate_metrics',q['candidate'])]:
    mm=q[key];pooled_rows.append(dict(comparison=p.stem,arm=arm,seed=q['seed'],clean=mm['clean_d4']['weighted_f1'],macro=mm['clean_d4']['macro_f1'],mixed=mm['mixture_A']['weighted_f1'],ece=mm['clean_d4']['ece15'],scope='complete strict OOF'))
  atomic(O/'metrics/pooled_summary.json',pooled_rows)
@@ -241,6 +262,7 @@ Run only inside the existing Dell research worktree with locked environment and 
  # Hash all finished metadata/checkpoints/predictions; cache hashes already in each metadata record.
  files={}
  for p in O.rglob('*'):
+  if time.time()>DEADLINE-60:event('inventory_deadline',reason='partial inventory; per-run and cache manifests remain authoritative');break
   if p.is_file() and p.name not in ('artifact_sha256.json','controller.lock','status.json') and not p.name.endswith('.tmp') and p.suffix!='.npy' and '__pycache__' not in p.parts:files[str(p.relative_to(O))]=sha(p)
  atomic(O/'reports/artifact_sha256.json',files)
  log=ROOT/'src/RESEARCH_LOG_DELL.md';marker='## Wave 9 — overnight strict robustness (2026-11-26)'
@@ -261,13 +283,15 @@ def queue():
  if not compare('none','perm',[1,2,3,4],42,'primary_oof',C['promotion']):
   event('stop',reason='pooled primary practical gate failed');return
  # Prioritize replication; no best-seed selection.
+ passed_seeds=[]
  for seed in (43,44):
   if remaining()<C['max_run_seconds']*2:break
-  if pair('none','perm',4,seed) and compare('none','perm',[4],seed,f'seed{seed}_screen',C['screen']):
-   ok=True
-   for f in (1,2,3):
-    if not pair('none','perm',f,seed):ok=False;break
-   if ok:compare('none','perm',[1,2,3,4],seed,f'seed{seed}_oof',C['promotion'])
+  if pair('none','perm',4,seed) and compare('none','perm',[4],seed,f'seed{seed}_screen',C['screen']):passed_seeds.append(seed)
+ for seed in passed_seeds:
+  ok=True
+  for f in (1,2,3):
+   if not pair('none','perm',f,seed):ok=False;break
+  if ok:compare('none','perm',[1,2,3,4],seed,f'seed{seed}_oof',C['promotion'])
  # Secondary one-arm schedule and matched multiview consistency, no broad grid.
  if remaining()>C['max_run_seconds'] and run('balanced',4,42):
   if compare('perm','balanced',[4],42,'balanced_screen',C['secondary']):
@@ -297,7 +321,9 @@ def main():
   atomic(REG,reg)
   try:seed_summary()
   except Exception:event('seed_summary_error',traceback=traceback.format_exc())
-  try:compatible()
+  try:
+   if time.time()<DEADLINE-600:compatible()
+   else:event('integration_deferred',reason='finalization reserve')
   except Exception:event('integration_error',traceback=traceback.format_exc())
   try:
    counts=report();status('finished',counts=counts,report='REPORT.md',dashboard='reports/dashboard.json')

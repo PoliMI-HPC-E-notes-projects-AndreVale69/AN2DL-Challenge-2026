@@ -95,7 +95,8 @@ def build_cache():
  # Identity replay proves historical prefix preprocessing equals new path.
  with torch.inference_mode():
   x=torch.stack([transform(id,'identity',c) for id in d.id.iloc[:4]]).to(DEVICE)
-  q=prefix(m,x).cpu().numpy();require(np.allclose(q,z[0,indices[:4]],atol=3e-5,rtol=2e-4),'identity replay')
+  for v in range(8):
+   q=prefix(m,view(x,v).contiguous()).cpu().numpy();require(np.allclose(q,z[v,indices[:4]],atol=3e-5,rtol=2e-4),'historical D4 view replay')
  for cond in CONDS:
   resources();p=O/'cache'/cond
   if (p/'metadata.json').exists():bank(d,cond);continue
@@ -119,7 +120,7 @@ def build_cache():
   print('CACHE COMPLETE',cond,flush=True)
  atomic(O/'cache/complete.json',dict(strict_sha256=C['strict_sha256'],clean_cache_sha256=md['sha256'],prefix_sha256=ph,conditions={k:sha(O/'cache'/k/'metadata.json') for k in CONDS}))
 def metrics(y,p):
- y=np.asarray(y,dtype=int);p=np.asarray(p,dtype=np.float64);require(p.shape==(len(y),10) and np.isfinite(p).all() and (p>=0).all() and np.allclose(p.sum(1),1,atol=1e-5,rtol=0),'probability contract')
+ raw=np.asarray(y);require(np.issubdtype(raw.dtype,np.number) and np.isfinite(raw).all() and ((raw>=0)&(raw<=9)&(raw==np.floor(raw))).all(),'integer labels 0..9');y=raw.astype(int);p=np.asarray(p,dtype=np.float64);require(p.shape==(len(y),10) and np.isfinite(p).all() and (p>=0).all() and np.allclose(p.sum(1),1,atol=1e-5,rtol=0),'probability contract')
  q=p.argmax(1);z=confusion_matrix(y,q,labels=np.arange(10));su=z.sum(1);rec=np.divide(z.diagonal(),su,out=np.zeros(10,dtype=float),where=su>0);conf=p.max(1);ok=q==y
  bins=[];ece=0.
  for i in range(15):
@@ -137,13 +138,25 @@ def save_preds(dest,d,ps):
   a=d[COLS].copy();a[PC]=p;a.to_csv(dest/f'{k}.csv',index=False)
 def train(arm,fold,seed):
  resources();d,histrows=strict();z,md,idx=cache_info(d,histrows);banks={k:bank(d,k)[0] for k in CONDS}
- cm=read(O/'cache/complete.json');tr=np.flatnonzero(d.fold.to_numpy()!=fold);va=np.flatnonzero(d.fold.to_numpy()==fold)
+ cm=read(O/'cache/complete.json')
+ require(cm['strict_sha256']==C['strict_sha256'] and cm['clean_cache_sha256']==md['sha256'] and set(cm['conditions'])==set(CONDS),'complete cache identity')
+ require(all(cm['conditions'][k]==sha(O/'cache'/k/'metadata.json') for k in CONDS),'cache marker metadata chain')
+ tr=np.flatnonzero(d.fold.to_numpy()!=fold);va=np.flatnonzero(d.fold.to_numpy()==fold)
  require(set(d.iloc[tr].group).isdisjoint(d.iloc[va].group) and set(d.iloc[tr].fold)==set(range(1,5))-{fold},'leakage')
  dest=O/'runs'/f'{arm}_fold{fold}_seed{seed}';dest.mkdir(exist_ok=True)
  cfg=dict(arm=arm,fold=fold,seed=seed,epochs=C['epochs'],batch=C['batch'],model='tf_efficientnetv2_s.in1k',precision='bf16 train / fp32 eval',pretrained=WEIGHT,strict_sha256=C['strict_sha256'],manifest=MAN,split=SPL,train_count=len(tr),eval_count=len(va),train_ids_sha256=digest_ids(d.iloc[tr]),eval_ids_sha256=digest_ids(d.iloc[va]),class_order=list(range(10)),protocol_sha256=sha(PROTO),source_hashes=source_hashes(),cache_metadata_sha256=sha(O/'cache/complete.json'),git_revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),python=platform.python_version(),torch=str(torch.__version__),device='xpu',head_lr=C['head_lr'],backbone_lr=C['backbone_lr'],weight_decay=C['weight_decay'],dropout=C['dropout'],gradient_clip=C['gradient_clip'],scheduler='epoch warmup2 cosine floor .1',evaluation=C['stress_evaluation'],policy=arm)
  if (dest/'config.json').exists():require(read(dest/'config.json')==cfg,'resume config mismatch')
- else:
-  atomic(dest/'config.json',cfg);d.iloc[tr].to_csv(dest/'training_membership.csv',index=False);d.iloc[va].to_csv(dest/'evaluation_membership.csv',index=False)
+ else:atomic(dest/'config.json',cfg)
+ # Config and both membership files are independently restart-safe.
+ for tag,expected in [('training',d.iloc[tr]),('evaluation',d.iloc[va])]:
+  f=dest/f'{tag}_membership.csv';good=False
+  if f.exists():
+   try:good=pd.read_csv(f).equals(expected.reset_index(drop=True))
+   except Exception:pass
+   if not good:f.rename(dest/f'{tag}_membership.invalid-{time.time_ns()}.csv')
+  if not good:
+   tmp=f.with_suffix('.tmp');expected.to_csv(tmp,index=False);tmp.replace(f)
+  require(pd.read_csv(f).equals(expected.reset_index(drop=True)),'membership integrity')
  m,h,opt=model(seed);require(prefix_hash(m)==cm['prefix_sha256'],'prefix identity')
  frozen,bn=frozen_hash(m),bn_hash(m);history=[];start_epoch=1;updates=0;exposure=0
  ckpt=dest/'last.pt'
