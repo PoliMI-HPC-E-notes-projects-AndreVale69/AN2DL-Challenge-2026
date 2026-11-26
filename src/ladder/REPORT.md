@@ -69,13 +69,37 @@ Left and middle: background level against noise. The normal training images sit 
 
 Six random test images of each kind. Share of test images outside the range of 98 % of the normal training images: darker 21 %, blurred 28 %, brighter 10 %, less colour 7 %, more colour 6 %, noisier 2 %; at least one of these: 57 %.
 
-### What this changes for the next steps
+### What the findings mean
 
-- **Step 2 (naive baseline)** stays naive on purpose: all 4,328 images, random split. Expectation: a validation score that looks fine and a lower leaderboard score.
-- **Step 3 (honest measuring):** split by repeat group, so a picture and its copies never straddle training and validation; score on normal images only; and add a second, *test-like* score on the same validation images after darkening, blurring and colour changes in the proportions measured on the test set.
-- **Step 4 (cleaning):** three separate experiments. Aliens: keep or drop. Bright copies: keep as they are, drop, or swap their labels back. Which label of a pair is right: ask a model trained without any copy.
-- **Step 5 (augmentation)** has a clear target: besides flips and rotations, make training images look like test images (brightness, blur, colour, noise).
-- **Later:** normalising each image by its own background level should cancel most of the brightness differences, and class imbalance matters more than expected (56 normal images in class 4).
+![Big picture](figures/L01_big_picture.png)
+
+A network learns whatever in the pictures predicts the given answers, and it trusts those answers completely. Three things go wrong:
+
+1. **The copies are a trap, not random noise.** The wrong label is tied to something visible: the picture is bright and noisy. The rule "bright and noisy → answer the other class of the pair" fits all 996 copies, so a network can learn it without contradicting the originals. In the test set 10 % of the images are brighter than normal, and there the rule gives wrong answers, in the four classes that hold almost half of the normal images. The copies also distort the class shares (44 % of the images labelled 3 are copies of class-2 pictures), and they make validation lie when a copy and its original fall on different sides of the split.
+2. **An alien image teaches nothing.** Its label belongs to a galaxy the picture does not show, and the same alien appears about 33 times in every class, so it says nothing about the class. The test set has none.
+3. **The test set is "printed" differently.** A network leans on everything that never changes in training, including background brightness and noise grain. In the test set these change. We expect blur to be the hard case, because it removes the fine detail that separates look-alike classes, and brightness the easy one, because the shape stays intact. A validation set made of normal training images resembles only 43 % of the test set, so it should score higher than the leaderboard.
+
+### What we do about it
+
+| Problem | What we do | Step | How sure |
+|---|---|---|---|
+| A validation score that lies | keep a picture and its copies on the same side of the split; score on normal images, and separately on the same images altered like the test set | 3 | necessary |
+| Aliens | remove them from training | 4 | almost sure: the test set has none |
+| Bright copies | remove them; then compare with "give the copy its original's label and keep it" | 4 | removing is safe; the alternative has to be measured |
+| The test set looks different | not a cleaning problem: random darkening, brightening, blur and colour changes during training; later, normalise each image by its own background | 5, 7 | expected to matter most: 57 % of the test set |
+| Unbalanced classes | later: class 4 has 56 normal images, and 2 % of the score | 8 | low priority |
+
+**Why removing the copies comes first.**
+
+- Nothing is lost: a copy is a repeat, and all 723 originals stay.
+- With repaired labels, bright images would still exist in four classes only, which invites a new shortcut: "bright → one of classes 2, 3, 5, 6".
+- The copies are brighter than about 99 % of the test images, so they prepare the network for something the test set hardly contains.
+- Some galaxies would count up to seven times.
+- What repaired copies could teach (brightness and noise do not change the answer), augmentation teaches for every class, at the strength found in the test set.
+
+Both options rest on one assumption, that the original carries the right label. The team's first analysis supports it (a model trained without copies gave the copies their original's label far more often than their own), and step 4 repeats that test.
+
+**Why one problem at a time, starting with a naive baseline.** With three changes at once, one number cannot say which of them worked; an "obvious" fix can turn out to change nothing; and each decision in the final report needs its own measured effect. Step 2 therefore trains the simplest network on the data exactly as given: the reference point for everything after it.
 
 ### Still open
 
