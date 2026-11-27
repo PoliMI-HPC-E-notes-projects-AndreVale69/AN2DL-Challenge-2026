@@ -6,11 +6,14 @@ One short section per step: the question, what we did, what we found, what we do
 
 ## Results at a glance
 
-| Step | Model | Offline weighted F1 | Public leaderboard | Lesson in one line |
-|---|---|---|---|---|
-| floor | always the largest class | 0.050 | – | weighted F1 gives almost nothing for getting one class out of ten |
-| floor | random guess with the class frequencies | 0.122 | – | a real model must be far above this |
-| 2 | E01 naive baseline: the lab's CNN, 128 px, data as given, random split | 0.461 ± 0.014 (naive validation, 3 seeds) | not submitted yet | the network learns its training images by heart and picks up the bright-copy trap; this validation score cannot be trusted |
+| Step | Model | Offline weighted F1, clean | Offline weighted F1, test-like | Public leaderboard | Lesson in one line |
+|---|---|---|---|---|---|
+| floor | always the largest class | 0.050 | 0.050 | – | weighted F1 gives almost nothing for getting one class out of ten |
+| floor | random guess with the class frequencies | 0.122 | 0.122 | – | a real model must be far above this |
+| 2 | E01 naive baseline: the lab's CNN, 128 px, data as given, random split | 0.453 ± 0.020 (naive validation: 0.461 ± 0.014) | 0.386 ± 0.019 | not submitted yet | the network learns its training images by heart and picks up the bright-copy trap; its naive validation score was right by accident |
+| 3 | E02: the same network and recipe under the frozen protocol | 0.516 ± 0.011 | 0.426 ± 0.010 | not submitted | the reference row for every later step; shuffled colour channels and brighter images are what this network cannot stand |
+
+Mean ± standard deviation of three seeds. *Clean*: normal validation images the network has never seen. *Test-like*: the same images with the look of random test images (step 3). The row of E01 was measured in step 3 on the 478 fair images of its own validation part; from E02 on every row is measured on the same 598 pictures of the frozen protocol, so only rows from E02 on can be compared with each other.
 
 ## Step 1: look at the data (26/11)
 
@@ -69,6 +72,8 @@ Left and middle: background level against noise. The normal training images sit 
 ![Test kinds](figures/L01_test_kinds.jpg)
 
 Six random test images of each kind. Share of test images outside the range of 98 % of the normal training images: darker 21 %, blurred 28 %, brighter 10 %, less colour 7 %, more colour 6 %, noisier 2 %; at least one of these: 57 %.
+
+*Refined in step 3:* a third of the test images also have shuffled colour channels, which these statistics cannot see; "less colour" is mostly a side effect of blur and "noisier" of brightening. With the shuffle, about three test images in four are altered.
 
 ### What the findings mean
 
@@ -225,3 +230,146 @@ One change per step, each measured with the protocol that step 3 freezes, three 
 
 - The public leaderboard score of E01: `outputs/ladder/L02/submission_E01.csv` (14,736 rows, format checked) is ready and not uploaded yet. The second prediction waits for it.
 - How much of the confusion 2 ↔ 3 and 5 ↔ 6 comes from the copies and how much from the classes looking alike: step 4 measures it by training without the copies.
+
+## Step 3: honest measuring, E02 (27/11)
+
+Notebook: [L03_honest_measuring.ipynb](L03_honest_measuring.ipynb). It runs in about 30 minutes on the laptop's Intel GPU and logs every stage to `outputs/ladder/L03/run.log`:
+
+```bash
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 src/ladder/L03_honest_measuring.ipynb
+```
+
+**Question.** How good is the baseline really, and how do we measure every later step so that two numbers can be compared?
+
+**Course link.** Slides 03, pp. 3–10 (generalisation, validation set, cross-validation) and the lab of Lecture 3.
+
+**Predictions** (Valeriia, before seeing any result): the clean score is about the same as the naive 0.46; on test-like copies the score hardly falls (less than 0.03); brighter images hurt most; no prediction for the leaderboard.
+
+### What we did
+
+The model and the training recipe are those of E01, unchanged. Only the measuring changes.
+
+| What | Step 2 (E01) | From step 3 on |
+|---|---|---|
+| Split | by file, at random | **by picture**: a picture and its copies always on the same side. Five folds, fold 0 is the validation side |
+| Scored images | all 866 validation images | the 598 normal images of the validation side with a clear label |
+| Scores | one | two: **clean** (the scored images as they are) and **test-like** (three copies of each, with the look of a random test image) |
+| Bright copies and aliens of the validation side | scored | never scored; kept as diagnostics |
+| Early stopping | on the 866 images | on the clean score; the test-like score never steers training |
+| Uncertainty | spread of three seeds | spread of three seeds and a 95 % bootstrap interval over pictures |
+
+![What the validation part of step 2 was made of](figures/L03_step2_validation.png)
+
+Of the 866 validation images of step 2, only 478 were fair questions: normal pictures the network had never seen, with a label we trust. The new split keeps only this kind, by construction: 3,441 training images (2,399 normal, 776 bright copies, 266 aliens, as given), 887 on the validation side, 598 of them scored.
+
+### What was done to the test images
+
+To make copies that look like test images we first had to find out what the hosts did to them. Two new kinds of evidence, both from unlabelled images.
+
+![Twins](figures/L03_twins.jpg)
+
+**Twins.** Eight test images show the same picture as a normal training image. Each group of three panels: the training image, the test image, and the value of every pixel in the test image against its value in the training image. A straight line through the origin is a brightness factor (× 0.71, × 1.22); a straight line that misses the origin is lowered contrast; a curve bent upwards is a gamma below 1. Three twins have their colour channels in another order, three have stronger colours. The twins are evidence about the operations and nothing else: no test image gets a label from them.
+
+![Colour of the objects](figures/L03_channel_evidence.png)
+
+**Shuffled channels.** The light of stars and galaxies is orange-yellow or blue in normal images. The test set has four more colour clusters, exactly where the other channel orders put the orange one. Treated as a mix of the six orders, the test set is 66 % RGB and 6.5 % to 7.1 % for each of the five others: **a third of the test images have shuffled channels**. Step 1 could not see it: brightness, noise and colourfulness do not change when channels are swapped.
+
+| Operation in the test set | How we know | In our copies |
+|---|---|---|
+| Brightness factor, gamma curve, lowered contrast (40 % of the test images carry a sign) | twins; background level against white point | yes: one tone curve, `y = 255 · k · (x / 255)^g` |
+| Gaussian blur followed by noise of sigma 3 (28 % clearly, about half at all) | no test image has less noise than 3.0; on that floor the noise is fine-grained and uncorrelated between channels | yes, where the blur takes an image out of the normal range |
+| Channel shuffle (34 %) | colour of the objects; 3 of 8 twins | yes |
+| Saturation (3 of 8 twins), raised contrast | twins | no: it cannot be read from a single test image |
+| Shift, zoom, flip | positions and sizes of the objects are as in training; twins are found only unflipped | not present |
+
+Step 1 said that 57 % of the test images are altered. With the channel shuffle it is about three in four.
+
+### The test-like copies
+
+![Validation images and their copies](figures/L03_borrowed_looks.jpg)
+
+Every copy **borrows the look of one randomly drawn test image**: its background level and white point if they are outside the range of normal training images, its sharpness if its noise is below that range, and a shuffled channel order with the share measured in the test set. Where the test image is inside the normal range, the copy is left alone (23 % of the copies). No strength is set by hand, and what comes together in the test set comes together in the copies.
+
+Checks, on copies of training-side images:
+
+- A classifier on the nine plain statistics of step 1 tells normal images from test images with AUC 0.90, and the copies from test images with 0.67. Closer, not identical.
+- "Less colour", a kind of step 1 that we did not model, comes out almost by itself (5 % against 7 %: a blur removes colour noise). "More colour" does not (2 % against 6 %): that is the saturation change we leave out.
+- The step 2 network answers our brighter copies with the same odd mix of classes as the real brighter test images.
+
+### Results
+
+![Estimates](figures/L03_estimates_vs_leaderboard.png)
+
+| Network | Naive | Clean | Test-like |
+|---|---|---|---|
+| Step 2 network (E01), seed 42, the one submitted | 0.457 | 0.459 | 0.391 |
+| Step 2 network, three seeds | 0.461 ± 0.014 | 0.453 ± 0.020 | 0.386 ± 0.019 |
+| E02, seed 42 | – | 0.523 | 0.432 |
+| E02, three seeds | – | 0.516 ± 0.011 | 0.426 ± 0.010 |
+
+For seed 42 of the step 2 network, clean minus test-like on the same pictures is 0.068, with a 95 % interval from 0.044 to 0.094.
+
+![What hurts](figures/L03_what_hurts.png)
+
+The step 2 network on the same 478 images with one alteration at a time (mean of three seeds):
+
+| Alteration | Weighted F1 | Loss | Share of the test set |
+|---|---|---|---|
+| none | 0.453 | – | – |
+| darker | 0.452 | 0.001 | 21 % |
+| brighter | 0.354 | 0.099 | 10 % |
+| white point lowered | 0.445 | 0.008 | 9 % |
+| blurred | 0.449 | 0.004 | 28 % |
+| channels RBG, GRB, GBR, BRG, BGR | 0.356, 0.441, 0.229, 0.255, 0.205 | 0.156 on average | 34 % |
+| saturation × 1.4, contrast × 1.3 (controls, not in the copies) | 0.449, 0.432 | 0.005, 0.021 | unknown |
+
+![Clean and test-like score while training](figures/L03_two_scores.png)
+
+E02 by seed:
+
+| Seed | Epochs run | Best epoch | Clean | Test-like |
+|---|---|---|---|---|
+| 42 | 27 | 17 | 0.523 | 0.432 |
+| 43 | 44 | 34 | 0.521 | 0.433 |
+| 44 | 24 | 14 | 0.503 | 0.415 |
+| **mean ± std** | | | **0.516 ± 0.011** | **0.426 ± 0.010** |
+
+**Predictions against results.** Clean about the same as naive: right (0.459 against 0.457). Almost no loss on test-like copies: wrong, the loss is 0.07. Brighter hurts most: it is second; shuffled channels cost more. Leaderboard: open until the file is uploaded.
+
+### What the results mean
+
+1. **The naive score of step 2 was right by accident.** It mixed three scores, and the bright copies pushed it up as much as the aliens pulled it down. On the fair questions alone the same weights score the same 0.46. With another share of copies or aliens the two would have drifted apart.
+2. **The network knows its pictures in one "outfit" only.** The same galaxies with the same labels cost it 0.07 as soon as they look like test images. *Why:* a network learns whatever predicts the labels of its training images, and there the channel order and the background level never change. Nothing forces it to look at the shape alone.
+3. **Shuffled channels are the largest loss.** Swapping red and green costs almost nothing (the two channels look alike); every order that moves blue costs 0.10 to 0.25. A third of the test set is shuffled, so about 0.05 of the 0.07 comes from here. Step 1 did not know this alteration existed.
+4. **Brighter comes second, blur costs nothing.** A brighter image costs 0.10, on a tenth of the test set. Step 1 expected blur to be the hard case and brightness the easy one; for this network it is the other way round. *Why:* at 128 px, after averaging 2 × 2 pixels, it uses no detail fine enough to be blurred away; but it has learned absolute pixel values, and a bright background had a meaning in its training set (point 5).
+5. **The bright-copy trap is a rule, not only memory.** On copies of pictures it had trained on, the step 2 network answered the swapped label in 64 % of the cases. On the 220 bright copies of the new validation side, pictures E02 has never seen, it is 41 %, against 14 % for the "other label of the pair" on normal images of the same classes. So part of the 64 % was memory (the leak), and part is a learned rule: bright and noisy means the other class.
+6. **0.52 for E02 is not progress over 0.46.** Same network, same recipe. What differs is the draw of the validation pictures (a score on 598 pictures is known to ± 0.04) and the epoch, which E02 chooses on its scored images (this flatters by about 0.016). On the 92 pictures that are validation pictures in both splits the two networks score the same (0.49 and 0.51). This is what a frozen protocol is for: from now on a difference between two numbers has to mean a difference between two models.
+7. **Chance is larger than we thought.** The seeds move a score by ± 0.01, the draw of the pictures by ± 0.04. Later steps are compared on the same pictures (paired bootstrap), and small differences will stay undecided.
+
+### The frozen protocol
+
+In `src/ladder/protocol/`: `split.csv` (side and "scored" flag of every training image), `alterations.csv` (the 1,794 test-like copies, one row of parameters each), `leaderboard.csv` and `PROTOCOL.md` (the rules). Same images, same metric (weighted F1), same seeds (42, 43, 44) from now on; early stopping watches the clean score only; three checksums are asserted by every notebook before it scores anything.
+
+Known limits: every brightened copy gets a gamma curve, although a gain is used too; saturation and raised contrast are left out (they cost this network at most 0.02); mild alterations that leave an image inside the normal range are not reproduced; the class shares of the test set are unknown; the comparison with the leaderboard rests on one point so far.
+
+### Compared with the team's first analysis
+
+Read after our protocol was frozen (`src/RESEARCH_LOG.md` on `andre/main`). The same idea for the split: `StratifiedGroupKFold` with five folds and fold 0 held out, 603 clean validation images there, 598 here (other pictures: his folds are dealt over all images, ours over the normal ones). He also compares models by a paired bootstrap, and stops early on a separate fold, which costs training images and avoids the flattery we measured. New here: the test-like score, the twins and the channel shuffle. His leaderboard scores are 0.05 to 0.08 below his clean validation scores; a third of the test set with shuffled channels would explain a gap of that size, and his models have probably not seen shuffled channels either.
+
+### What we do next
+
+| Step | The one thing that changes | What of step 3 it attacks |
+|---|---|---|
+| 4 (E03) | The training set: aliens removed; bright copies removed, or kept with their original's label | the learned rule "bright and noisy: the other class" (point 5) |
+| 5 (E04) | Augmentation: flips, quarter turns, shifts; then the operations the twins showed, at the strengths measured here: channel shuffle, gain, gamma, contrast, blur with noise, saturation | points 2, 3 and 4: the network sees every picture in many outfits |
+| 6 (E05) | Test-time augmentation: average the answers over flips and turns, and over channel orders | single answers that depend on chance |
+| 7 (E06) | A better CNN and recipe; among the changes, scaling each image by its own background level and white point | the dependence on absolute brightness (point 4) |
+| 9, 10 (E08, E09) | A pretrained network, frozen and then fine-tuned | too few images to learn good features from scratch |
+
+One idea outside the ladder: the channel order of a test image can be estimated from the colour of its objects, so it could be put back before the network sees the image. To try after step 5, and to tell Andrea.
+
+### Still open
+
+- The public leaderboard score of E01: it decides which of the two estimates, clean or test-like, we report as "offline" from now on.
+- A second point for that comparison: `outputs/ladder/L03/submission_E02.csv` is ready; uploading it costs one of the team's 20 daily submissions.
+- Whether a gain or a gamma curve is the better imitation of brightened test images: the white point cannot tell once it is at 255.
