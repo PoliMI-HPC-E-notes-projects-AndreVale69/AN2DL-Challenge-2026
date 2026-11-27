@@ -1,0 +1,29 @@
+{
+ "dell": {
+  "n": 603,
+  "views": "d4",
+  "max_abs_diff": 1.0167640686065127e-06,
+  "argmax_agree": 1.0,
+  "wF1_reproduced": 0.7499847150797868,
+  "wF1_saved": 0.7499847150797868,
+  "seconds": 58.967464133005706
+ },
+ "hp": {
+  "n": 603,
+  "views": "c4",
+  "max_abs_diff": 7.148112487809222e-06,
+  "argmax_agree": 1.0,
+  "wF1_reproduced": 0.799977288916663,
+  "wF1_saved": 0.799977288916663,
+  "seconds": 50.600243109001894
+ },
+ "x58": {
+  "n": 603,
+  "views": "ordinary",
+  "max_abs_diff": 8.960250854617158e-07,
+  "argmax_agree": 1.0,
+  "wF1_reproduced": 0.7616087603411847,
+  "wF1_saved": 0.7616087603411847,
+  "seconds": 12.119962737997412
+ }
+}
