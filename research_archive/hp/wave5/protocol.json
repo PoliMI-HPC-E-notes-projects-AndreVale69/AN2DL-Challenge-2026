@@ -1,0 +1,74 @@
+{
+  "scope": "strict development folds 1\u20134 only",
+  "strict_manifest_sha256": "2bca20c60ad9c00664dba534eef76db2a4842f93cbf7584c2b4cc20651f809e8",
+  "gates": {
+    "weighted_delta": 0.005,
+    "macro_max_drop": 0.005,
+    "nll_max_increase": 0.1,
+    "targeted_confusion_max_increase": 3,
+    "qualification_max_fold_seconds": 5400,
+    "max_confirmed_candidates": 2,
+    "confirmation_min_pooled_delta": 0.005,
+    "confirmation_min_better_folds_123": 2
+  },
+  "specs": {
+    "hp4_control": {
+      "blocks": 4,
+      "pooling": "cls",
+      "micro": 32,
+      "mode": "conventional",
+      "checkpointing": false
+    },
+    "six_block": {
+      "blocks": 6,
+      "pooling": "cls",
+      "micro": 16,
+      "mode": "conventional",
+      "checkpointing": false
+    },
+    "hybrid_qv_r8": {
+      "blocks": 6,
+      "pooling": "cls",
+      "micro": 16,
+      "mode": "hybrid",
+      "checkpointing": false
+    },
+    "full_qv_r8": {
+      "blocks": 12,
+      "pooling": "cls",
+      "micro": 8,
+      "mode": "full_lora",
+      "checkpointing": true
+    },
+    "hp4_cls_radial": {
+      "blocks": 4,
+      "pooling": "cls_radial",
+      "micro": 32,
+      "mode": "conventional",
+      "checkpointing": false
+    }
+  },
+  "seed": 42,
+  "epochs": 20,
+  "exposure_policy": "one random C4 orientation per eligible source per epoch; effective batch32; no validation selection",
+  "sequence": [
+    "strict HP4 fold4",
+    "six conventional fold4",
+    "hybrid rank8 QV blocks7\u20138 plus HP4 fold4",
+    "full-depth QV rank8 only if realistic memory and projected 90-minute fold budget pass",
+    "HP4 CLS+radial fold4 if frozen probe gate passed",
+    "strict HP4 folds1\u20133",
+    "at most two passing candidates folds1\u20133"
+  ],
+  "source_sha256": {
+    "hp_wave5_audit.py": "484721796721c97582851f70b07650cbd46e95e597216546b47f01224c81a19a",
+    "hp_wave5_probes.py": "0379b43a40eab8a2adf6af6fc83dab9bac1d7698d4cc96c604c517b34fe66ab4",
+    "hp_wave5_train.py": "9a23a1699ca0904706bdee6d7b56fc8f2e3561f7fb81065affa0db2ae1ad1070",
+    "hp_wave5_pipeline.py": "c00076edd3a9168561c5241cf088fa4b2cc5f974ebc0313a8105362dc1e6d43d"
+  },
+  "promotion_note": "Budget gate and architecture criteria fixed before seeing any adapted candidate results. Strict X58 unavailable; research promotion not competition authorization.",
+  "seed_variability": "No new seed sweep until architecture evidence; historical HP2/HP4 seed findings not treated as strict estimates.",
+  "public_scores": "Team-reported .8282/.8274; historical only; not used for selection",
+  "limits": "No new final training or inference; no fold0 pixels, labels or related groups enter any fit; no dataset v2 or unapproved labels",
+  "alternatives": "DINOv2-L official generic Apache-2.0 available 1,217,586,395 bytes; current rules inaccessible; no new checkpoint downloaded; existing S/B frozen probes only"
+}
