@@ -1,0 +1,56 @@
+[
+ {
+  "id": "D1",
+  "decision": "HP6 is the strongest fully strict standalone model",
+  "evidence": "0.816131; +0.0265 [0.0152,0.0382] vs HP4, 4/4 folds",
+  "status": "accepted"
+ },
+ {
+  "id": "D2",
+  "decision": "HP6 benefits from original Shared C4 (B, C supported)",
+  "evidence": "B-A +0.0082 [0.0003,0.0161] 4/4 folds; C-A +0.0066 [0.0022,0.0113] 4/4",
+  "status": "accepted (B lower bound marginal)"
+ },
+ {
+  "id": "D3",
+  "decision": "HP4 CLS+radial adds no useful information to HP6",
+  "evidence": "R1/R2/R3 vs A all CIs span 0; error corr .737",
+  "status": "accepted"
+ },
+ {
+  "id": "D4",
+  "decision": "Dell permutation does not improve clean F1 of HP6 ensembles beyond Dell no-perm at predefined weights",
+  "evidence": "D-DN +0.0010, E-EN +0.0010 (CIs span 0); Astra post-hoc 0.2 slot +0.0036 [0.0005,0.0070]",
+  "status": "accepted with recorded disagreement"
+ },
+ {
+  "id": "D5",
+  "decision": "Dell permutation improves corruption robustness of HP6 ensembles",
+  "evidence": "D-DN perm_pooled +0.0073 [0.0042,0.0105], mixture +0.0050 [0.0002,0.0100]; F-B perm_pooled +0.0066 [0.0031,0.0103]",
+  "status": "accepted"
+ },
+ {
+  "id": "D6",
+  "decision": "Fixed raw-probability averaging retained; learned weights and per-model calibration rejected",
+  "evidence": "cal_B-B -0.0167 [-0.0249,-0.0084]; nested learned weights never beat B",
+  "status": "accepted"
+ },
+ {
+  "id": "D7",
+  "decision": "Submit S3 first (manual)",
+  "evidence": "Structural B (supported on strict dev), averages two X58 seeds, direct successor of 0.8282",
+  "status": "recommended; no automatic upload"
+ },
+ {
+  "id": "D8",
+  "decision": "Dell final fitting: prepared and qualified, not executed",
+  "evidence": "Needs authorization; justified only as a robustness (F-type) candidate",
+  "status": "awaiting team authorization"
+ },
+ {
+  "id": "D9",
+  "decision": "X58 robust variants remain exploratory; small mild share (G3/G4) worth confirming",
+  "evidence": "fold 4 only: G3-G1 blur +0.0093 [0.0019,0.0179], clean 0.0, class-0 F1 unchanged",
+  "status": "deferred to X58"
+ }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "topic": "Best ensemble headline",
+  "primary": "B (0.8244) highest predefined clean F1",
+  "astra": "F (0.8233) as anchor blend",
+  "resolution": "F-B clean -0.0011 [-0.0074,+0.0050]: indistinguishable on clean; F better on permutations (post-hoc). Both views recorded; F preferred if a Dell final model exists, B-type (S3) for what is ready now."
+ },
+ {
+  "topic": "Necessity of Dell permutation slot",
+  "primary": "Null at predefined 0.3/0.25 Dell weights",
+  "astra": "0.2 slot: perm beats no-perm by +0.0036, CI excludes 0",
+  "resolution": "Reproduced exactly; weight-dependent and post-hoc among 3 related tests, so treated as weak clean evidence. Robustness benefit is strong and uncontested."
+ },
+ {
+  "topic": "HP corruption evidence",
+  "primary": "Generated complete HP6/HP4 corruption OOF in Wave 10",
+  "astra": "Stated HP system-level robustness unknown (inputs predated the inference)",
+  "resolution": "Astra limitation resolved by Stage D; HP6 shown intrinsically robust to blur."
+ }
+]

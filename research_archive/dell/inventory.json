@@ -1,0 +1,398 @@
+[
+  {
+    "original": "outputs/runs/dell/photometric_shift/REPORT.md",
+    "archived": "research_archive/dell/photometric_shift/REPORT.md",
+    "original_sha256": "c2363bdd67ab15915080b5991fc654570ead84d1cb745b72c1002bf6e2f1f876",
+    "archived_sha256": "c2363bdd67ab15915080b5991fc654570ead84d1cb745b72c1002bf6e2f1f876"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/results/stageD_results.csv",
+    "archived": "research_archive/dell/photometric_shift/results/stageD_results.csv",
+    "original_sha256": "d1f6c49aa687314fb0514a10e25cb62ac105a33622372a5f990aaa212643247b",
+    "archived_sha256": "d1f6c49aa687314fb0514a10e25cb62ac105a33622372a5f990aaa212643247b"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/results/stageB_metrics.csv",
+    "archived": "research_archive/dell/photometric_shift/results/stageB_metrics.csv",
+    "original_sha256": "2f68b5a9bd53036811271265a9edef88b2be5b6ef63b78a84c4c0acc34c5eb5e",
+    "archived_sha256": "2f68b5a9bd53036811271265a9edef88b2be5b6ef63b78a84c4c0acc34c5eb5e"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/results/stageB_model_verification.json",
+    "archived": "research_archive/dell/photometric_shift/results/stageB_model_verification.json",
+    "original_sha256": "014ed01a9a8e29e5007158fe65b3b652c2b91a3e3b7354a893ba9e1029fa4196",
+    "archived_sha256": "014ed01a9a8e29e5007158fe65b3b652c2b91a3e3b7354a893ba9e1029fa4196"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/results/stageC_canonicalisation.csv",
+    "archived": "research_archive/dell/photometric_shift/results/stageC_canonicalisation.csv",
+    "original_sha256": "64b4cfe50904945c863e72ed5eb47e263afc2a184bbf6ce900a3238212bb73ad",
+    "archived_sha256": "64b4cfe50904945c863e72ed5eb47e263afc2a184bbf6ce900a3238212bb73ad"
+  },
+  {
+    "original": "outputs/runs/dell/wave9_overnight_robustness_20261126/REPORT.md",
+    "archived": "research_archive/dell/wave9_overnight_robustness_20261126/REPORT.md",
+    "original_sha256": "5301c2df034d5091de07f743121570143d32a6c39b8e9d6b56ab1ffbce2592ef",
+    "archived_sha256": "5301c2df034d5091de07f743121570143d32a6c39b8e9d6b56ab1ffbce2592ef"
+  },
+  {
+    "original": "outputs/runs/dell/wave9_overnight_robustness_20261126/reproduce.md",
+    "archived": "research_archive/dell/wave9_overnight_robustness_20261126/reproduce.md",
+    "original_sha256": "4369f06887f602343dd873d789fac604b4cb6cab0ece7a6fc4e2ca00b2e3040e",
+    "archived_sha256": "4369f06887f602343dd873d789fac604b4cb6cab0ece7a6fc4e2ca00b2e3040e"
+  },
+  {
+    "original": "outputs/runs/dell/wave9_overnight_robustness_20261126/metrics/pooled_summary.json",
+    "archived": "research_archive/dell/wave9_overnight_robustness_20261126/metrics/pooled_summary.json",
+    "original_sha256": "d65e823a84ad053dba9d4164d30a1bf480998fdc15e921b20a5b03806a9aa67c",
+    "archived_sha256": "d65e823a84ad053dba9d4164d30a1bf480998fdc15e921b20a5b03806a9aa67c"
+  },
+  {
+    "original": "outputs/runs/dell/wave9_overnight_robustness_20261126/metrics/seed_summary.json",
+    "archived": "research_archive/dell/wave9_overnight_robustness_20261126/metrics/seed_summary.json",
+    "original_sha256": "8cb1ffac595d73bbb67616cc9d24fd393906305d0cecd246a0ed652cd24d3355",
+    "archived_sha256": "8cb1ffac595d73bbb67616cc9d24fd393906305d0cecd246a0ed652cd24d3355"
+  },
+  {
+    "original": "outputs/runs/dell/wave9_overnight_robustness_20261126/reports/integrity.json",
+    "archived": "research_archive/dell/wave9_overnight_robustness_20261126/reports/integrity.json",
+    "original_sha256": "e9ca219a3afc214372d770225989c9aca4a4e480ba8201c81fc0cc18031c5087",
+    "archived_sha256": "e9ca219a3afc214372d770225989c9aca4a4e480ba8201c81fc0cc18031c5087"
+  },
+  {
+    "original": "outputs/runs/dell/wave9_overnight_robustness_20261126/metrics/primary_oof.json",
+    "archived": "research_archive/dell/wave9_overnight_robustness_20261126/metrics/primary_oof.json",
+    "original_sha256": "537883ee7aedbcf29748fe19dc9585bb9e3558a799b708c0300e865315f493c0",
+    "archived_sha256": "537883ee7aedbcf29748fe19dc9585bb9e3558a799b708c0300e865315f493c0"
+  },
+  {
+    "original": "outputs/runs/dell/wave9_overnight_robustness_20261126/metrics/seed43_oof.json",
+    "archived": "research_archive/dell/wave9_overnight_robustness_20261126/metrics/seed43_oof.json",
+    "original_sha256": "a6285e3c0606ed66ac2fb4776d9b6bafa818afa6cd42b8e2b0f77dc298a3dda3",
+    "archived_sha256": "a6285e3c0606ed66ac2fb4776d9b6bafa818afa6cd42b8e2b0f77dc298a3dda3"
+  },
+  {
+    "original": "outputs/runs/dell/wave9_overnight_robustness_20261126/metrics/seed44_oof.json",
+    "archived": "research_archive/dell/wave9_overnight_robustness_20261126/metrics/seed44_oof.json",
+    "original_sha256": "fb841f2a2623f24ea5b9852dfc33b480481e70e550ad9932489bf24a3ac33d65",
+    "archived_sha256": "fb841f2a2623f24ea5b9852dfc33b480481e70e550ad9932489bf24a3ac33d65"
+  },
+  {
+    "original": "outputs/runs/dell/wave9_overnight_robustness_20261126/metrics/balanced_screen.json",
+    "archived": "research_archive/dell/wave9_overnight_robustness_20261126/metrics/balanced_screen.json",
+    "original_sha256": "1e1865ed9f14940f7aa10061c2c3518da0dc69a896abbe0498d03ec94d0f002a",
+    "archived_sha256": "1e1865ed9f14940f7aa10061c2c3518da0dc69a896abbe0498d03ec94d0f002a"
+  },
+  {
+    "original": "outputs/runs/dell/wave9_overnight_robustness_20261126/metrics/js_matched_screen.json",
+    "archived": "research_archive/dell/wave9_overnight_robustness_20261126/metrics/js_matched_screen.json",
+    "original_sha256": "6b9bb0d12b66ba6501bbc802ecb4700a04e6e12ede547a5d7e97895d4298da90",
+    "archived_sha256": "6b9bb0d12b66ba6501bbc802ecb4700a04e6e12ede547a5d7e97895d4298da90"
+  },
+  {
+    "original": "outputs/runs/dell/wave9_overnight_robustness_20261126/metrics/js_vs_perm_screen.json",
+    "archived": "research_archive/dell/wave9_overnight_robustness_20261126/metrics/js_vs_perm_screen.json",
+    "original_sha256": "88e39aa07d64fe0b692c7d12d7daeba8f6951dc925e81239265923447450d213",
+    "archived_sha256": "88e39aa07d64fe0b692c7d12d7daeba8f6951dc925e81239265923447450d213"
+  },
+  {
+    "original": "outputs/runs/dell/wave9_overnight_robustness_20261126/reviews/preflight/disposition.md",
+    "archived": "research_archive/dell/wave9_overnight_robustness_20261126/reviews/preflight/disposition.md",
+    "original_sha256": "1b41efc02a276c9b0b16851d0e0907d6c24efd7e15a8b977a6bf1766d1639b8a",
+    "archived_sha256": "1b41efc02a276c9b0b16851d0e0907d6c24efd7e15a8b977a6bf1766d1639b8a"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/REPORT.md",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/REPORT.md",
+    "original_sha256": "a977e43ef0f0d8efa014fb9a0f39633d91ede598afa8bb56293c7a2efb9097b6",
+    "archived_sha256": "34888bfaa05a0e1b40d81363aebb8139c860973a5dec3f0c79962ed6f5664a8f"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/reproduce.md",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/reproduce.md",
+    "original_sha256": "b08f6dd9a6b0e8b3071fafa27b53b606ad817bf2ba7787e434bbf906598b6569",
+    "archived_sha256": "b08f6dd9a6b0e8b3071fafa27b53b606ad817bf2ba7787e434bbf906598b6569"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/configs/primary_ensemble_matrix.json",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/configs/primary_ensemble_matrix.json",
+    "original_sha256": "59a9714d78d8d61168d2f5b6a17cfcd7bb7c191e1b3ce300312d1f743ec68c7e",
+    "archived_sha256": "59a9714d78d8d61168d2f5b6a17cfcd7bb7c191e1b3ce300312d1f743ec68c7e"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/configs/robustness_matrix.json",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/configs/robustness_matrix.json",
+    "original_sha256": "e4aab10c4a5afaaac3c159b0a86ef877ef17138147ec70a3507c98e09d162f3e",
+    "archived_sha256": "e4aab10c4a5afaaac3c159b0a86ef877ef17138147ec70a3507c98e09d162f3e"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/ensemble_results/primary_matrix_table.csv",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/ensemble_results/primary_matrix_table.csv",
+    "original_sha256": "168a0b35f64a3a66cafe90c2780e496f6fd25fe82cfc96c60d1570cd351e4dd4",
+    "archived_sha256": "168a0b35f64a3a66cafe90c2780e496f6fd25fe82cfc96c60d1570cd351e4dd4"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/ensemble_results/paired_comparisons.csv",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/ensemble_results/paired_comparisons.csv",
+    "original_sha256": "e19d1f3cc234fef2a9c529c64dd97098edae1a777c43481b181a7c9ebe12083d",
+    "archived_sha256": "e19d1f3cc234fef2a9c529c64dd97098edae1a777c43481b181a7c9ebe12083d"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/robustness_results/robustness_summary.csv",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/robustness_results/robustness_summary.csv",
+    "original_sha256": "d4af85e19af2dbbe531877638b0a785c84acf89cbcad006a4088e48992f7e0b2",
+    "archived_sha256": "d4af85e19af2dbbe531877638b0a785c84acf89cbcad006a4088e48992f7e0b2"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/reports/decisions.json",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/reports/decisions.json",
+    "original_sha256": "c5fae96ede4e3dfea269c0c77f68de1198b23b37557896e8a720dfae876d5b70",
+    "archived_sha256": "c5fae96ede4e3dfea269c0c77f68de1198b23b37557896e8a720dfae876d5b70"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/reports/disagreements.json",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/reports/disagreements.json",
+    "original_sha256": "506cad67b2722bc49265429f3a91faa39a7bbb79b52c22d6386a4d1bafd95348",
+    "archived_sha256": "506cad67b2722bc49265429f3a91faa39a7bbb79b52c22d6386a4d1bafd95348"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/dell_final_training_preparation/README.md",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/dell_final_training_preparation/README.md",
+    "original_sha256": "8ff860f12c08babd9f36b3af7e8f1c98c24c90909ebf5dadfd97552dabc53827",
+    "archived_sha256": "8ff860f12c08babd9f36b3af7e8f1c98c24c90909ebf5dadfd97552dabc53827"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/astra_research_review.md",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/astra_research_review.md",
+    "original_sha256": "b795f0f3fcbd359d6cd1f1eaae107b6d05891b022fdf670263e85e343332f24f",
+    "archived_sha256": "b795f0f3fcbd359d6cd1f1eaae107b6d05891b022fdf670263e85e343332f24f"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/primary_reproduction.json",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/primary_reproduction.json",
+    "original_sha256": "0fd571968661d86db0b215ee5a7ecc560943602dd3c7423e4049bdff4da8ac2a",
+    "archived_sha256": "0fd571968661d86db0b215ee5a7ecc560943602dd3c7423e4049bdff4da8ac2a"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_features.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_features.py",
+    "original_sha256": "2dbf4bedf04645a548b1a9a1e5440d686c4ae550795b01dae2fcb7b316d1cc26",
+    "archived_sha256": "2dbf4bedf04645a548b1a9a1e5440d686c4ae550795b01dae2fcb7b316d1cc26"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_metrics.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_metrics.py",
+    "original_sha256": "cf0eeaa3d0217c1430ba0dba1df1f1a93fe0c63670725580ae41ea189f2e2751",
+    "archived_sha256": "cf0eeaa3d0217c1430ba0dba1df1f1a93fe0c63670725580ae41ea189f2e2751"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_models.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_models.py",
+    "original_sha256": "90dd3b27d466b9f99e35d12677b72b335cfbcd180bb91941135541a63b28257f",
+    "archived_sha256": "90dd3b27d466b9f99e35d12677b72b335cfbcd180bb91941135541a63b28257f"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_stageA.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_stageA.py",
+    "original_sha256": "3eccacfc48113504dddef3ee76d1a4f8d9a1aafa2e72cd101c97db7ec6d82f4d",
+    "archived_sha256": "3eccacfc48113504dddef3ee76d1a4f8d9a1aafa2e72cd101c97db7ec6d82f4d"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_stageB.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_stageB.py",
+    "original_sha256": "0940fb2611ec08cec5bb761f1e57a742171b204b2580fbfe3383caf5d69cd880",
+    "archived_sha256": "0940fb2611ec08cec5bb761f1e57a742171b204b2580fbfe3383caf5d69cd880"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_stageB_analyse.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_stageB_analyse.py",
+    "original_sha256": "4a94e8881f4254c4afee74a4778ef307ca4c18a15959d4ec6ab3b33e13ee656d",
+    "archived_sha256": "4a94e8881f4254c4afee74a4778ef307ca4c18a15959d4ec6ab3b33e13ee656d"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_stageC.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_stageC.py",
+    "original_sha256": "d90f661103133b7a6b83625d33e8cfcd0d9f11ccb991b908cff6c3cb5ff94968",
+    "archived_sha256": "d90f661103133b7a6b83625d33e8cfcd0d9f11ccb991b908cff6c3cb5ff94968"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_stageC_analyse.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_stageC_analyse.py",
+    "original_sha256": "fba0cd2146f49f1e1ae52fc8dcba7369304ca7a5f93b8ea60396b21081dda702",
+    "archived_sha256": "fba0cd2146f49f1e1ae52fc8dcba7369304ca7a5f93b8ea60396b21081dda702"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_stageD.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_stageD.py",
+    "original_sha256": "86c52e833769b7f3b5823b7c34151552c80369dab51844cf822fa5fbf9b4bdce",
+    "archived_sha256": "86c52e833769b7f3b5823b7c34151552c80369dab51844cf822fa5fbf9b4bdce"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_stageD_analyse.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_stageD_analyse.py",
+    "original_sha256": "63b543894903f22fe1e6447d24b12546e59f94d820d339878d34ed242e132f82",
+    "archived_sha256": "63b543894903f22fe1e6447d24b12546e59f94d820d339878d34ed242e132f82"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_test_behaviour.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_test_behaviour.py",
+    "original_sha256": "f201e16d910383a3bc67dc367c3ad8cc3c71d199198ba10e5f16a7de164da2d3",
+    "archived_sha256": "f201e16d910383a3bc67dc367c3ad8cc3c71d199198ba10e5f16a7de164da2d3"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_transforms.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_transforms.py",
+    "original_sha256": "772f0b5aa73ed47690384c29bc8a0616fe564c447b6b539ff8bd4e5620b6b799",
+    "archived_sha256": "772f0b5aa73ed47690384c29bc8a0616fe564c447b6b539ff8bd4e5620b6b799"
+  },
+  {
+    "original": "outputs/runs/dell/photometric_shift/src/ps_verify_models.py",
+    "archived": "research_archive/dell/photometric_shift/src/ps_verify_models.py",
+    "original_sha256": "f999bfbc5db88b366a40066cafeebf0eec99355f073d01cc3698b8fceb147505",
+    "archived_sha256": "f999bfbc5db88b366a40066cafeebf0eec99355f073d01cc3698b8fceb147505"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/src/consolidate.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/src/consolidate.py",
+    "original_sha256": "8a725f8cddc6f2e0ca17b79297209449f5c39ebe85db9b947254a080b2b78962",
+    "archived_sha256": "8a725f8cddc6f2e0ca17b79297209449f5c39ebe85db9b947254a080b2b78962"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/src/figures.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/src/figures.py",
+    "original_sha256": "759e15a110882dd69d539d99e378160d4fa57e5afe771d2a9becb81cfeeaacfa",
+    "archived_sha256": "759e15a110882dd69d539d99e378160d4fa57e5afe771d2a9becb81cfeeaacfa"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/src/stage_a_protocol_registry.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/src/stage_a_protocol_registry.py",
+    "original_sha256": "058af01bf50300d34a421ead3de6fe6519e24fbfbdd045e5b7c4aac6d4a6c53d",
+    "archived_sha256": "058af01bf50300d34a421ead3de6fe6519e24fbfbdd045e5b7c4aac6d4a6c53d"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/src/stage_astra_reproduction.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/src/stage_astra_reproduction.py",
+    "original_sha256": "986d517c0eebefd27ebedb75c2ab998153d16702115db54b18f6c94538306c10",
+    "archived_sha256": "986d517c0eebefd27ebedb75c2ab998153d16702115db54b18f6c94538306c10"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/src/stage_b_ensembles.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/src/stage_b_ensembles.py",
+    "original_sha256": "2bc8f85052b16bdb27f50d0682d2dd022d4f31ffc915be0b99cf1c979497aa23",
+    "archived_sha256": "2bc8f85052b16bdb27f50d0682d2dd022d4f31ffc915be0b99cf1c979497aa23"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/src/stage_c_complementarity.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/src/stage_c_complementarity.py",
+    "original_sha256": "1e8ef589bee56129b5d86b1dae095be790496d17afd9aafefe0dc074e7bc9736",
+    "archived_sha256": "1e8ef589bee56129b5d86b1dae095be790496d17afd9aafefe0dc074e7bc9736"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/src/stage_d_hp_inference.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/src/stage_d_hp_inference.py",
+    "original_sha256": "87878376a0848bca20ab41d1dac0aaf1006f01a8fd9bae8bf4cb8bfa38ca4c57",
+    "archived_sha256": "87878376a0848bca20ab41d1dac0aaf1006f01a8fd9bae8bf4cb8bfa38ca4c57"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/src/stage_d_robustness.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/src/stage_d_robustness.py",
+    "original_sha256": "f57b2315a22ccd5dfce60cd4f655790e9a66d47a348a1081df4d6199c1ca2740",
+    "archived_sha256": "f57b2315a22ccd5dfce60cd4f655790e9a66d47a348a1081df4d6199c1ca2740"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/src/stage_d_supplement_FvsB.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/src/stage_d_supplement_FvsB.py",
+    "original_sha256": "fa630ef76cd1631c7f6aa71f183a3a9f3c1bcdb877f4ebd7c160be89f1ca698b",
+    "archived_sha256": "fa630ef76cd1631c7f6aa71f183a3a9f3c1bcdb877f4ebd7c160be89f1ca698b"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/src/stage_e_candidates.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/src/stage_e_candidates.py",
+    "original_sha256": "c5fa2c3470e99aa45d5df58a0c847d6f9e1a2dc09dfc938cfb2311b3361eebbf",
+    "archived_sha256": "c5fa2c3470e99aa45d5df58a0c847d6f9e1a2dc09dfc938cfb2311b3361eebbf"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/src/stage_h_calibration.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/src/stage_h_calibration.py",
+    "original_sha256": "14747ad81fa11f6fd49581cf6c4d0ad47fa3603940bf085e72eaba876c08ebd3",
+    "archived_sha256": "14747ad81fa11f6fd49581cf6c4d0ad47fa3603940bf085e72eaba876c08ebd3"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/src/w10common.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/src/w10common.py",
+    "original_sha256": "e3e07aa2db825a1ccdc56d0f81c935844d73e5eaca57034eb47d25da4f431799",
+    "archived_sha256": "e3e07aa2db825a1ccdc56d0f81c935844d73e5eaca57034eb47d25da4f431799"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/dell_final_training_preparation/final_fit.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/dell_final_training_preparation/final_fit.py",
+    "original_sha256": "c97319cb954ddfe20632bd22746f8b940daa9408351e17dac10f7ae635b05dae",
+    "archived_sha256": "c97319cb954ddfe20632bd22746f8b940daa9408351e17dac10f7ae635b05dae"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/checkpoints.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/checkpoints.py",
+    "original_sha256": "3f076dd3846f0e59b9486bfe5b886c4f9fafb620b4ed50eac8654b5c2040b8db",
+    "archived_sha256": "3f076dd3846f0e59b9486bfe5b886c4f9fafb620b4ed50eac8654b5c2040b8db"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/colour_residual.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/colour_residual.py",
+    "original_sha256": "6b5b4bd79402379d71a50bbeccf8dda5ca841f3306bc570ed5bd216f170c7dc9",
+    "archived_sha256": "6b5b4bd79402379d71a50bbeccf8dda5ca841f3306bc570ed5bd216f170c7dc9"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/dell_seed_cost.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/dell_seed_cost.py",
+    "original_sha256": "1ae45603e58052fd8c3aaf794db58d3c5ab6c744ecbaad4e4f7f92d9660c64a8",
+    "archived_sha256": "1ae45603e58052fd8c3aaf794db58d3c5ab6c744ecbaad4e4f7f92d9660c64a8"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/extensions.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/extensions.py",
+    "original_sha256": "9a6b6e87124a73014839d13cc3b4f28dc6be41eb941ad330c34f7bf35ba96b18",
+    "archived_sha256": "9a6b6e87124a73014839d13cc3b4f28dc6be41eb941ad330c34f7bf35ba96b18"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/finalize.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/finalize.py",
+    "original_sha256": "9f5a7198b7ad6d3fc8d7cba3bf54b5edfc6ca99fe5c1ddbc453b365ae72b3538",
+    "archived_sha256": "9f5a7198b7ad6d3fc8d7cba3bf54b5edfc6ca99fe5c1ddbc453b365ae72b3538"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/images.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/images.py",
+    "original_sha256": "a91b51fac22de5169db29d8c8f45d5ae4cd6a52fad16db4e138fe98d3e6c0868",
+    "archived_sha256": "a91b51fac22de5169db29d8c8f45d5ae4cd6a52fad16db4e138fe98d3e6c0868"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/review.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/review.py",
+    "original_sha256": "1100e8ac06d98474709f63c98d572288d8e64a6874f1a9fb97140006911bac8b",
+    "archived_sha256": "1100e8ac06d98474709f63c98d572288d8e64a6874f1a9fb97140006911bac8b"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/shared.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/shared.py",
+    "original_sha256": "52a5eef8e27a77fb7c98867a6f7d921f94d981e1fb525f9dc4eb6ec5dfe09c39",
+    "archived_sha256": "52a5eef8e27a77fb7c98867a6f7d921f94d981e1fb525f9dc4eb6ec5dfe09c39"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/summaries.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/summaries.py",
+    "original_sha256": "a2e6e055cc218186d70d4ab49607d03b3ca772ad99a008279b8206d7570f3e0a",
+    "archived_sha256": "a2e6e055cc218186d70d4ab49607d03b3ca772ad99a008279b8206d7570f3e0a"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/views.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/views.py",
+    "original_sha256": "c4e07f39641f435128ffb422a68ee4d4ae3b674c9c156aad18d7520dc9873a64",
+    "archived_sha256": "c4e07f39641f435128ffb422a68ee4d4ae3b674c9c156aad18d7520dc9873a64"
+  },
+  {
+    "original": "outputs/runs/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/winding.py",
+    "archived": "research_archive/dell/wave10_heterogeneous_integration_20261127/astra_independent_review/work/winding.py",
+    "original_sha256": "d9ddf4547874a8638d13be203f7f6cf4a6e7f158304d390e1a4b4c6b96e7fe01",
+    "archived_sha256": "d9ddf4547874a8638d13be203f7f6cf4a6e7f158304d390e1a4b4c6b96e7fe01"
+  }
+]
