@@ -1,0 +1,112 @@
+{
+  "protocol_id": "HP-wave6-strict-v1",
+  "strict_sha256": "2bca20c60ad9c00664dba534eef76db2a4842f93cbf7584c2b4cc20651f809e8",
+  "gates": {
+    "perm_clean_drop": 0.005,
+    "macro_drop": 0.01,
+    "nll_max_increase": 0.1,
+    "ece_max_increase": 0.025,
+    "class0_f1_drop": 0.1,
+    "class0_recall_drop": 0.1,
+    "perm_mean_gain": 0.02,
+    "mixed_gain": 0.02,
+    "architecture_clean_gain": 0.005,
+    "architecture_mix_drop": 0.01
+  },
+  "arms": {
+    "hp6_perm": {
+      "spec": {
+        "blocks": 6,
+        "pooling": "cls",
+        "micro": 16,
+        "mode": "conventional",
+        "checkpointing": false
+      },
+      "perm": true
+    },
+    "hp4_perm": {
+      "spec": {
+        "blocks": 4,
+        "pooling": "cls",
+        "micro": 32,
+        "mode": "conventional",
+        "checkpointing": false
+      },
+      "perm": true
+    },
+    "hp6_radial": {
+      "spec": {
+        "blocks": 6,
+        "pooling": "cls_radial",
+        "micro": 16,
+        "mode": "conventional",
+        "checkpointing": false
+      },
+      "perm": false
+    },
+    "hp8": {
+      "spec": {
+        "blocks": 8,
+        "pooling": "cls",
+        "micro": 8,
+        "mode": "conventional",
+        "checkpointing": false
+      },
+      "perm": false
+    }
+  },
+  "conditions": [
+    "identity",
+    "perm_RBG",
+    "perm_GRB",
+    "perm_GBR",
+    "perm_BRG",
+    "perm_BGR",
+    "mixture_A",
+    "blur_0.7",
+    "blur_1.5",
+    "gain_0.6",
+    "noise_8"
+  ],
+  "seed": 42,
+  "epochs": 20,
+  "effective_batch": 32,
+  "bootstrap": {
+    "unit": "safety group, stratified by fold",
+    "reps": 2000,
+    "seed": 20261127
+  },
+  "schedule": [
+    "HP6-perm fold4 qualification and fit",
+    "matched HP6 robustness and primary screen",
+    "if passed, HP6-perm folds1-3 plus paired corruption evaluation",
+    "if passed, HP4-perm factorial fold4",
+    "HP6 radial fold4 and if passed remaining folds",
+    "conditional HP8 direct-stream qualification/pilot if budget",
+    "hybrid and combined interventions deferred pending evidence"
+  ],
+  "budget": {
+    "max_projected_fold_training_s": 5400,
+    "max_controller_hours": 17,
+    "min_disk_gib": 6,
+    "thermal_stop_c": 92,
+    "cooldown_between_epochs_above_c": 84,
+    "max_retry_thermal": 1
+  },
+  "source_sha256": {
+    "hp_wave6_audit.py": "5079ecc72f30a754faa59dfb173d4d376c7af01477a413aa894a09e96eabb770",
+    "hp_wave6_train.py": "ffa7912625a7d432be8e0d9569aa5461027486574d077aa198088e53aa95fa36",
+    "hp_wave6_analysis.py": "5d152632ed1b754fbe89fa2e6763ac6924b8760644bbef6ccdd9addd6bd32d73",
+    "hp_wave6_controller.py": "e3fb056bd6ac759ba77ef9535cec149fb41610fade30c4e0d9840a3542087ca7"
+  },
+  "audit_sha256": "e04d303718eb234385f99cd210e8c13d00b91ec96c9c58b8f5bb5856baafc574",
+  "benchmark": "native Dell/X58 transform source; ImageNet normalization; C4 softmax mean; native sigma units; seed fixed per ID; no test",
+  "gating": "all practical thresholds must pass; all fixed clean and mixed ensemble deltas >= -0.005; no minority collapse; confirmation requires 3 positive mixed folds for perm or 2/3 new clean folds for architecture; not proof of equivalence",
+  "scope": "development only, strict folds1-4. No final fit, test inference, leaderboard selection, uploads, commits or pushes. Public HP6 .8250 team-reported context only.",
+  "alternative_cache_estimates": {
+    "all_20_nonidentity_views_bytes": 33222328320,
+    "one_nonidentity_view_per_source_bytes": 1661116416,
+    "resized_uint8_training_bank_bytes_approx": 237834240,
+    "decision": "reuse existing identity FP32 prefixes; stream actual nonidentity prefix exactly, no restricted augmentation bank or quantization. HP8 streams identity prefix instead of new 6.6GB cache; stop if projected budget exceeded."
+  }
+}

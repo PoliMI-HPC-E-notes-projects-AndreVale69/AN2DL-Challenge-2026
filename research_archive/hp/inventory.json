@@ -1,0 +1,74 @@
+[
+  {
+    "original": "outputs/runs/hp/wave5/research_report.md",
+    "archived": "research_archive/hp/wave5/research_report.md",
+    "original_sha256": "3515c802be69a9be75ea5727b389e6da6c47b1d60b6ef3a039e8061bee44919e",
+    "archived_sha256": "3515c802be69a9be75ea5727b389e6da6c47b1d60b6ef3a039e8061bee44919e"
+  },
+  {
+    "original": "outputs/runs/hp/wave5/oof_summary.json",
+    "archived": "research_archive/hp/wave5/oof_summary.json",
+    "original_sha256": "69556d0ed29106c4a38d3e3f9f3e6a257af99ee4c0ab2bdd06cad3ff870ca23f",
+    "archived_sha256": "69556d0ed29106c4a38d3e3f9f3e6a257af99ee4c0ab2bdd06cad3ff870ca23f"
+  },
+  {
+    "original": "outputs/runs/hp/wave5/decisions.json",
+    "archived": "research_archive/hp/wave5/decisions.json",
+    "original_sha256": "083eb23a591fd1b0aa1754e0ea8325a4d3043caff7c18f5f4c24ec63f2ddf620",
+    "archived_sha256": "083eb23a591fd1b0aa1754e0ea8325a4d3043caff7c18f5f4c24ec63f2ddf620"
+  },
+  {
+    "original": "outputs/runs/hp/wave5/reproduce.md",
+    "archived": "research_archive/hp/wave5/reproduce.md",
+    "original_sha256": "96f1e3eef3fc0a3bf8677289887b914d4dd271eea1d89d08794893426956ccce",
+    "archived_sha256": "96f1e3eef3fc0a3bf8677289887b914d4dd271eea1d89d08794893426956ccce"
+  },
+  {
+    "original": "outputs/runs/hp/wave5/protocol.json",
+    "archived": "research_archive/hp/wave5/protocol.json",
+    "original_sha256": "f970af59fe26bfaa83c49be772a00efa157171ff253dcfd32ffd24be6a0bdd80",
+    "archived_sha256": "f970af59fe26bfaa83c49be772a00efa157171ff253dcfd32ffd24be6a0bdd80"
+  },
+  {
+    "original": "outputs/runs/hp/wave6_robust_foundation_20261127/REPORT.md",
+    "archived": "research_archive/hp/wave6_robust_foundation_20261127/REPORT.md",
+    "original_sha256": "e39cf5caadb71e2fe45520623613ae358fcbd014eb987131f92157dcc61c7a57",
+    "archived_sha256": "e39cf5caadb71e2fe45520623613ae358fcbd014eb987131f92157dcc61c7a57"
+  },
+  {
+    "original": "outputs/runs/hp/wave6_robust_foundation_20261127/reproduce.md",
+    "archived": "research_archive/hp/wave6_robust_foundation_20261127/reproduce.md",
+    "original_sha256": "520a3d2eb357a81f68539c64eed8f98fd0ba120a5e2df9f91ce1f48719c0683e",
+    "archived_sha256": "520a3d2eb357a81f68539c64eed8f98fd0ba120a5e2df9f91ce1f48719c0683e"
+  },
+  {
+    "original": "outputs/runs/hp/wave6_robust_foundation_20261127/protocol.json",
+    "archived": "research_archive/hp/wave6_robust_foundation_20261127/protocol.json",
+    "original_sha256": "527191dcfb35819f2690484bcdb1005703be5b0c4d44a27d7fbdd3b8aa97edc3",
+    "archived_sha256": "527191dcfb35819f2690484bcdb1005703be5b0c4d44a27d7fbdd3b8aa97edc3"
+  },
+  {
+    "original": "outputs/runs/hp/wave6_robust_foundation_20261127/comparison_summary.csv",
+    "archived": "research_archive/hp/wave6_robust_foundation_20261127/comparison_summary.csv",
+    "original_sha256": "acb7bb31283cdcbd575b1258f177f7642ff68d24a54bc58e25fc538e8489a357",
+    "archived_sha256": "acb7bb31283cdcbd575b1258f177f7642ff68d24a54bc58e25fc538e8489a357"
+  },
+  {
+    "original": "outputs/runs/hp/wave6_robust_foundation_20261127/fit_summary.csv",
+    "archived": "research_archive/hp/wave6_robust_foundation_20261127/fit_summary.csv",
+    "original_sha256": "227bf9062a3927322748c9ee910513bd76d1468ad589638c717db59881d8d65d",
+    "archived_sha256": "227bf9062a3927322748c9ee910513bd76d1468ad589638c717db59881d8d65d"
+  },
+  {
+    "original": "outputs/runs/hp/wave6_robust_foundation_20261127/decisions.json",
+    "archived": "research_archive/hp/wave6_robust_foundation_20261127/decisions.json",
+    "original_sha256": "56f802af0026d704817efad29caede8f0d82a2e7e9cb17a98f68a361a10a707c",
+    "archived_sha256": "56f802af0026d704817efad29caede8f0d82a2e7e9cb17a98f68a361a10a707c"
+  },
+  {
+    "original": "outputs/runs/hp/wave6_robust_foundation_20261127/dashboard.json",
+    "archived": "research_archive/hp/wave6_robust_foundation_20261127/dashboard.json",
+    "original_sha256": "adbd89c5d14ff8d5a47f36a954969ed61ddc61937c7a116d28ad478a3254bbb3",
+    "archived_sha256": "adbd89c5d14ff8d5a47f36a954969ed61ddc61937c7a116d28ad478a3254bbb3"
+  }
+]
