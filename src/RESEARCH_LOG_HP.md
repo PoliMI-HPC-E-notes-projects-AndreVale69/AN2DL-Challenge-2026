@@ -667,3 +667,1342 @@ HP-W4-005,4,42,4,0.8049885984533075,0.7817639649393283,0.7918157577514648,0.1034
 
 ~~~
 Limitations: fold4 screening is exploratory; no fitted calibration temperature; no new competition submission; no nested teachers; LoRA deferred unless primary evidence justifies it.
+
+
+## Independent HP submission V2 — measured completion
+
+{
+  "architecture": "DINOv2 ViT-B/14; last four blocks; CLS; RGB224; FP32; seed42; fixed20; C4 probability",
+  "training": {
+    "training_seconds": 3112.877012480021,
+    "final_training_loss": 0.006256826235924441,
+    "peak_allocated_mib": 2435.57861328125,
+    "peak_reserved_mib": 2802.0,
+    "peak_host_rss_mib": 11625.65234375,
+    "final_checkpoint_sha256": "3d19346d7165b40da5f2a83d9188824eed75becfa5346a2e508c7c462d718e22",
+    "last_checkpoint_sha256": "e87b769f75d636396297a8392309e852199010068cad3b0433a537038b15bb7f",
+    "frozen_unchanged": true,
+    "restoration_exact": true,
+    "epochs": 20,
+    "training_count": 2985,
+    "trainable_parameters": 28365322
+  },
+  "cache": {
+    "sha256": "f14ae867b3af78eeda9675aa4aaee65db9362b398bc808fe14d3eab8757ce6bf",
+    "ids_csv_sha256": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9",
+    "manifest_sha256": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9",
+    "original_manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+    "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "training_ids_sha256": "b8199863fedd966cb78afb2d88ea570c79ef494047ece2d28c4dc6f77f7778dc",
+    "pretrained_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "prefix_boundary": 8,
+    "views": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "precision": "float32",
+    "shape": [
+      2985,
+      4,
+      257,
+      768
+    ],
+    "bytes": 9426677888,
+    "reused_development_rows": 2382,
+    "extracted_training_only_fold0_rows": 603,
+    "source_prefix_sha256": "583981c8e5121b859fb148411bded43123b5c9950855e7fbcc9ea9bc232c5589",
+    "source_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "preprocessing": "Wave 1 full RGB bicubic resize 224, ImageNet mean/std",
+    "free_before_bytes": 39415869440,
+    "free_after_bytes": 29988917248,
+    "seconds": 181.09416691798833,
+    "hardware": {
+      "cpu_max_rss_mib": 11625.65234375,
+      "peak_allocated_mib": 424.3056640625,
+      "peak_reserved_mib": 2802.0,
+      "temperature_c": 52,
+      "gpu_utilization_pct": 0,
+      "device_used_mib": 2963
+    }
+  },
+  "inference": {
+    "member": "hp",
+    "scope": "test",
+    "approval_sha256": "bdfcaa64ec53f07d1fd8c86e3a2c689ccc58d945cd13a6d37e16a09636daf644",
+    "training_approval_sha256": "efdc2b93cc001209b0e0e80654dcfd0e0c1a80e52405eae717be081b9c2586cf",
+    "training_manifest_sha256": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9",
+    "training_ids_sha256": "b8199863fedd966cb78afb2d88ea570c79ef494047ece2d28c4dc6f77f7778dc",
+    "checkpoint_sha256s": [
+      "3d19346d7165b40da5f2a83d9188824eed75becfa5346a2e508c7c462d718e22"
+    ],
+    "pretrained_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "probabilities_sha256": "63a91296a9bd2a2bebf41499999a9e0ccc1120a301f0d08e2562eeafaf67d32e",
+    "view_logits_sha256": "28f1dd71c246087b316fcd7d94bec398b35f04cdcb6ddbaa4f9af4b9efe4f7ed",
+    "test_template_sha256": "417de953194f8497793abf5952baac3ed0ac832570979b41af6a3a026a65a73d",
+    "class_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "images": 14736,
+    "views": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "aggregation": "equal mean of four softmax probability vectors",
+    "blocks": 4,
+    "prefix_boundary": 8,
+    "preprocessing": "Wave 1 full RGB bicubic resize 224, ImageNet mean/std",
+    "precision": "float32",
+    "source_sha256": {
+      "hp_independent_v2.py": "d122f4696657113e116b4283b762edd83d868b0e2a1577beca818b3f48977b65",
+      "hp_independent_v1.py": "e6d6855e0341761755563dabcea44fc8c841bae81e6d37e0387cda4021e8ac0a",
+      "hp_independent_v1_validation.py": "310f79bc4ee96bf4c80e52ceba4345e0cbc9e06528e4bfa11f6b0941b449dd2f",
+      "hp_wave4_train.py": "62c193665556b66b6f18a760533647e5a70ede3613121d60f0f0211f497788fb",
+      "hp_wave4_pipeline.py": "156ea706e3b54a21d2004842919f6aa932667ab6346efa97821db342ccc2a852",
+      "hp_wave3.py": "67b2e600b1a2b0283eea3f4181c12726ca3473e0510daaa446225c994cc26884",
+      "dell_gate_hp_native_v2.py": "dbbdb9a7972bddf7bdf78448de356c23b04486c23280b250381b5304e20dd95f",
+      "dell_wave4_contract.py": "9e16ec6ba30435cb6c83cfed1c46451f6b072b6562c38dc1ffe759bf0a0120c3",
+      "hp_foundation.py": "04b8d7ad93fd4bc02dd1987daa5b509ca7d1d82d67ecf2daf6f64935f0477826",
+      "hp_wave2.py": "1565d53180d3440c033966dc1adc362d608081cbde33ad51f12ae485ed9a8f20",
+      "hp_wave2_train.py": "552b5e4defc558503d86ab6048143520e099988f3f0365144cb39302cc51044a",
+      "hp_wave3_train.py": "0dc193fad5c9de1a5a26ae089eca1afab0b4b697b46f58e96e65d8dbad414aa0"
+    },
+    "seconds": 4073.2323870719993,
+    "images_per_second": 3.6177655973596,
+    "hardware": {
+      "cpu_max_rss_mib": 11625.65234375,
+      "peak_allocated_mib": 510.39990234375,
+      "peak_reserved_mib": 2802.0,
+      "temperature_c": 74,
+      "gpu_utilization_pct": 0,
+      "device_used_mib": 2963
+    },
+    "uploaded": false
+  },
+  "validation": {
+    "valid": true,
+    "rows": 14736,
+    "sha256": "63dc1bd95346eb529b2cf4992a7317902a25c3b9ed7b66ba2f46e505c075e892",
+    "probabilities_sha256": "63a91296a9bd2a2bebf41499999a9e0ccc1120a301f0d08e2562eeafaf67d32e",
+    "uploaded": false,
+    "checkpoint_sha256": "3d19346d7165b40da5f2a83d9188824eed75becfa5346a2e508c7c462d718e22",
+    "training_manifest_sha256": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9",
+    "training_authorization_sha256": "efdc2b93cc001209b0e0e80654dcfd0e0c1a80e52405eae717be081b9c2586cf",
+    "test_authorization_sha256": "bdfcaa64ec53f07d1fd8c86e3a2c689ccc58d945cd13a6d37e16a09636daf644",
+    "view_logits_verified": true,
+    "normalized_probabilities": true,
+    "exact_class_order": true
+  },
+  "submission": "/home/andre/AN2DL-HP-foundation/outputs/runs/hp/independent_submission_v2/validated_candidate/submission.csv",
+  "probabilities": "/home/andre/AN2DL-HP-foundation/outputs/runs/hp/independent_submission_v2/inference/probabilities.csv",
+  "manifest_sha256": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9",
+  "files_sha256": {
+    "prior_integrity.json": "31dd1ce8104b3401d56e18494a0b641c47d14dd31594bbc9faa07715c01d61a4",
+    "final_train.csv": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9",
+    "final_training_authorization.json": "efdc2b93cc001209b0e0e80654dcfd0e0c1a80e52405eae717be081b9c2586cf",
+    "test_inference_authorization.json": "bdfcaa64ec53f07d1fd8c86e3a2c689ccc58d945cd13a6d37e16a09636daf644",
+    "environment.json": "4a16c4f94d4befe2774f735e02055a47e9dc5ff5d09df7d7724458607210a9be",
+    "qualification.json": "c1b32b955e9aaaf42335c6f3178db77900386a99c3c777dd138997280fa3fa7c",
+    "training_prefix/metadata.json": "4968eb9bc134aa94dcd627238e5301c09e405870b114950b883eb8fb89a6a7d5",
+    "training/config.json": "dd6042e0a59f9215b72ad3aab55a5e1fb20619fbb4d0f6c4154b00eca225b4a6",
+    "training/history.json": "f6cbd80999a63908a28c02e57134c3713b1678b99647de44292cdbde9aaf1a93",
+    "training/metrics.json": "019f810ebcdfdf7b8746ec921268f01c68c6c6ab17e062d8c26064a3ca609ddf",
+    "training/final.pt": "3d19346d7165b40da5f2a83d9188824eed75becfa5346a2e508c7c462d718e22",
+    "training/last.pt": "e87b769f75d636396297a8392309e852199010068cad3b0433a537038b15bb7f",
+    "inference/probabilities.csv": "63a91296a9bd2a2bebf41499999a9e0ccc1120a301f0d08e2562eeafaf67d32e",
+    "inference/view_logits.npz": "28f1dd71c246087b316fcd7d94bec398b35f04cdcb6ddbaa4f9af4b9efe4f7ed",
+    "inference/provenance.json": "b36167967ab40417e54419a6c56b792c0a5823ef7bd2ca75bb6ba1562398f593",
+    "validated_candidate/submission.csv": "63dc1bd95346eb529b2cf4992a7317902a25c3b9ed7b66ba2f46e505c075e892",
+    "submission_validation.json": "08e9fb0212543ce9a2ebf7ac0644263397d0f3f891b26784a7960ed02debce68",
+    "reproduction/hp_independent_v2.py": "d122f4696657113e116b4283b762edd83d868b0e2a1577beca818b3f48977b65",
+    "reproduction/hp_independent_v1.py": "e6d6855e0341761755563dabcea44fc8c841bae81e6d37e0387cda4021e8ac0a",
+    "reproduction/hp_independent_v1_validation.py": "310f79bc4ee96bf4c80e52ceba4345e0cbc9e06528e4bfa11f6b0941b449dd2f",
+    "reproduction/hp_wave4_train.py": "62c193665556b66b6f18a760533647e5a70ede3613121d60f0f0211f497788fb",
+    "reproduction/hp_wave4_pipeline.py": "156ea706e3b54a21d2004842919f6aa932667ab6346efa97821db342ccc2a852",
+    "reproduction/hp_wave3.py": "67b2e600b1a2b0283eea3f4181c12726ca3473e0510daaa446225c994cc26884",
+    "reproduction/dell_gate_hp_native_v2.py": "dbbdb9a7972bddf7bdf78448de356c23b04486c23280b250381b5304e20dd95f",
+    "reproduction/dell_wave4_contract.py": "9e16ec6ba30435cb6c83cfed1c46451f6b072b6562c38dc1ffe759bf0a0120c3",
+    "reproduction/hp_foundation.py": "04b8d7ad93fd4bc02dd1987daa5b509ca7d1d82d67ecf2daf6f64935f0477826",
+    "reproduction/hp_wave2.py": "1565d53180d3440c033966dc1adc362d608081cbde33ad51f12ae485ed9a8f20",
+    "reproduction/hp_wave2_train.py": "552b5e4defc558503d86ab6048143520e099988f3f0365144cb39302cc51044a",
+    "reproduction/hp_wave3_train.py": "0dc193fad5c9de1a5a26ae089eca1afab0b4b697b46f58e96e65d8dbad414aa0"
+  },
+  "competition_f1": null,
+  "uploaded": false,
+  "limitations": [
+    "Development OOF is not competition F1; fold0 included in fitting, never scored; original clean policy excludes uncertain/corrupted examples; single fixed seed; no test-dependent tuning."
+  ],
+  "development_reference": {
+    "weighted_f1": 0.8037214810291377,
+    "macro_f1": 0.7905142947441927,
+    "paired_ci95": [
+      0.00590333428025589,
+      0.029796496472807108
+    ]
+  }
+}
+
+Use of AI and External Tools: ChatGPT GPT-6.2 assisted code and execution via remote shell MCP; independent Astra 6.2 review reported by the team. Exact dependency versions in environment.json. General-purpose DINOv2 weights only; no external astronomy data or automatic Kaggle upload.
+
+
+## Heterogeneous competition submission V3 — 2026-11-26
+
+Fixed pre-evaluated probability combination: HP4 seed42 0.50, X58 Shared C4 seed42 0.25, X58 Shared C4 seed43 0.25. Development weighted F1 0.81110136962214, paired gain versus HP4 +0.007379888593002315, CI [-0.0006071830192600963, 0.015526132559082204]. No new training or inference; no public leaderboard tuning. All three source training manifests identical and checkpoint provenance verified; X58 ordinary internal C4 matched all eight development configurations. HP4 external C4 probability mean retained. No calibration or renormalization. SHA-256 verified input receipts, atomic publication and independent Decimal reproduction on Dell. 731/14736 argmax disagreements vs HP4, not accuracy claims. Existing validator passed. AI assistance: ChatGPT GPT-6.2 via MCP, no other new external data/tools beyond existing remote shell, Python and authenticated SSH. Public score unknown; no automatic upload.
+
+{
+  "completion": {
+    "status": "validated",
+    "rows": 14736,
+    "weights": {
+      "hp4": 0.5,
+      "x58_seed42": 0.25,
+      "x58_seed43": 0.25
+    },
+    "disagreements_vs_hp4": 731,
+    "agreements_vs_hp4": 14005,
+    "disagreement_fraction": 0.04960640608034745,
+    "development_weighted_f1": 0.81110136962214,
+    "public_kaggle_f1": null,
+    "submission_sha256": "9d579ce142a04333452c485727ad9b7b39d57084e786c2126a97eafe7ad4075e",
+    "probabilities_sha256": "dee31c3375179527ab14df5884078269d84f68a444cd30c9b0dd6b182d5ea415",
+    "validation": {
+      "valid": true,
+      "rows": 14736,
+      "unique_identifiers": 14736,
+      "missing_identifiers": 0,
+      "official_order": true,
+      "schema": [
+        "id",
+        "label"
+      ],
+      "class_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "finite": true,
+      "nonnegative": true,
+      "normalized": true,
+      "normalization_tolerance": 1e-05,
+      "max_row_sum_error": 1.2640994995205546e-07,
+      "labels_match_argmax": true,
+      "independent_regrouped_max_abs_delta": 1.1102230246251565e-16,
+      "independent_argmax_mismatches": 0,
+      "sha256": "9d579ce142a04333452c485727ad9b7b39d57084e786c2126a97eafe7ad4075e",
+      "probabilities_sha256": "dee31c3375179527ab14df5884078269d84f68a444cd30c9b0dd6b182d5ea415",
+      "uploaded": false
+    },
+    "runtime_seconds": 1.1800989939947613,
+    "limitations": [
+      "Disagreements on unlabeled test data are not correctness measurements.",
+      "Development blend gain is statistically uncertain; paired CI includes zero.",
+      "No new training, inference, test-distribution-based tuning or automatic upload."
+    ],
+    "hp_submission_path": "/home/andre/AN2DL-HP-foundation/outputs/runs/hp/heterogeneous_submission_v3/submission.csv",
+    "dell_submission_path": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/hp/heterogeneous_submission_v3/submission.csv",
+    "established_validator": {
+      "valid": true,
+      "rows": 14736,
+      "sha256": "9d579ce142a04333452c485727ad9b7b39d57084e786c2126a97eafe7ad4075e",
+      "probabilities_sha256": "dee31c3375179527ab14df5884078269d84f68a444cd30c9b0dd6b182d5ea415",
+      "uploaded": false
+    }
+  },
+  "dell_verification": {
+    "valid": true,
+    "independent_method": "Decimal (2*HP4+X58-42+X58-43)/4",
+    "rows": 14736,
+    "max_abs_probability_delta": "2E-16",
+    "argmax_mismatches": 0,
+    "disagreements_vs_hp4": 731,
+    "submission_sha256": "9d579ce142a04333452c485727ad9b7b39d57084e786c2126a97eafe7ad4075e",
+    "probabilities_sha256": "dee31c3375179527ab14df5884078269d84f68a444cd30c9b0dd6b182d5ea415",
+    "transfer_files_verified": 8,
+    "transfer": "authenticated SSH",
+    "manifest_sha256": "75fd33b7d1472fb593f7d8eaa45ba8462b5800a96e71bd4527192a30a5560b54",
+    "hp_source": "/home/andre/AN2DL-HP-foundation/outputs/runs/hp/heterogeneous_submission_v3",
+    "dell_destination": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/hp/heterogeneous_submission_v3",
+    "verified_at": "2026-11-26T18:35:25.292249+01:00"
+  }
+}
+
+
+## Wave 5 — strict audit and initial measured results
+
+# HP Wave 5 — Advanced foundation adaptation
+**Status:** Interim: audit, frozen probes and qualification measured; adaptation fits incomplete
+## 1. Executive summary and historical context
+Team-reported public scores: HP2 .7846, previous team best .8026, HP4/X58-42 .8274, HP4/X58-42/43 .8282. Historical HP4 OOF .803721; V3 OOF .811101. These are not strict Wave 5 metrics and were not used to tune experiments.
+Astra's most consequential finding is the conservative identity firewall, not new labels. Refit matched HP4 under that firewall before attributing gains to architecture.
+## 2. Dataset audit and source-family isolation
+Strict development membership: 2104 rows / 2097 safety groups; 278 historical clean development rows excluded. Folds {'1': 515, '2': 531, '3': 533, '4': 525}. Manifest SHA-256 2bca20c60ad9c00664dba534eef76db2a4842f93cbf7584c2b4cc20651f809e8. All four Astra pilot manifests checked against original clean IDs, labels, folds, original groups and safety ledger. No fold0 pixels or related families enter research.
+Astra: 4,328 labelled files, 2,985 clean rows representing 2,982 inferred source families, 328/332 overlays linked to clean, 993/996 grey rows linked to clean; no verified new independent labels. 272 cross-fold or locked-family embargoes plus six conflicting clean labels. Seven training-side borderlines require human review. Brightness restoration reduced pixel error without evidence of improved morphology; guarded shifts and conditional 0/6/7 losses failed gates. Do not repeat automatic recovery or relabeling.
+## 3. Hardware, precision and cache audit
+GPU NVIDIA GeForce GTX 1050, capability [6, 1]; Python 3.12.3, torch 2.14.1+cu126, CUDA 12.6. Native BF16 supported: False. Host CUDA works unlike Astra's sandbox. Previous six-block batch32 OOM during backward included optimizer/gradient/activation and resident device memory; one isolated step was insufficient. New qualification compares partitions of effective batch32, runs four real updates including AdamW state, checks gradients/frozen hashes and saves/restores state.
+FP32 retained: historical ViT-B batch8 frozen FP32 15.51 img/s vs FP16 8.96 img/s; this is not a claim about every FP16 training regime. Verified existing block8 and block6 prefix caches are indexed only by eligible IDs. No new multi-GiB cache or deletion. Full-depth Q/V LoRA requires raw training rendering and checkpointing, no reusable transformer prefix. Gradient accumulation reduces activation footprint, actual last effective batch normalization is preserved, stochastic dropout/rounding may differ.
+| experiment | parameters | micro | accum | allocated | reserved | gradient_l2 | img_s | estimated_fold_s | safe | merge_error |
+|---|---|---|---|---|---|---|---|---|---|---|
+| hp4_control | 28365322 | 32 | 1 | 2447.000977 | 2690.000000 | 0.000001 | 19.098836 | 1675.494797 | True | None |
+| six_block | 42544138 | 16 | 2 | 2225.984375 | 2480.000000 | 0.000001 | 12.595421 | 2540.605766 | True | None |
+## 4. Frozen representation screen
+| experiment | weighted_f1 | macro_f1 | nll | ece15 | trainable_parameters | seconds | exposures | updates |
+|---|---|---|---|---|---|---|---|---|
+| base_cls | 0.585498 | 0.529987 | 1.098948 | 0.093589 | 9226 | 2.344296 | 37896 | 600 |
+| base_radial | 0.674170 | 0.652014 | 0.866589 | 0.045324 | 27658 | 0.525565 | 37896 | 600 |
+| base_cls_radial | 0.688742 | 0.675821 | 0.855274 | 0.048726 | 36874 | 0.582386 | 37896 | 600 |
+| small_cls_radial | 0.599259 | 0.549354 | 1.018352 | 0.063356 | 18442 | 0.460230 | 37896 | 600 |
+| base_cls_radial_intermediate8 | 0.704080 | 0.683421 | 0.823942 | 0.059025 | 64522 | 0.775031 | 37896 | 600 |
+The base CLS+radial+intermediate8 vector is the strongest observed frozen probe. Three annuli preserve radial information lost in global pooling. The block-8 patch means are appended to the final CLS/radial vector. All probes use per-image LayerNorm, fixed 24 epochs and matched exposures. This is frozen-head evidence, not proof of fine-tuned HP4 superiority. Final-layer CLS+radial passed the predeclared gate for an independent HP4 head ablation; multilevel adaptive heads remain a hypothesis.
+Existing pinned DINOv2-S/B weights compared. Official ViT-L/14 is a 300M-parameter generic LVD-142M pretrained backbone, Apache-2.0 (https://github.com/facebookresearch/dinov2/blob/main/MODEL_CARD.md). Official weight HEAD HTTP 200, 1,217,586,395 bytes. New download and other families deferred pending current eligibility confirmation and bounded compute. No evidence that a different family is better or worse.
+## 5. Controlled adaptation and PEFT
+HP4 uses the same architecture, seed, dropout, LR, weight decay, schedule and random C4 as Wave4. Strict membership differs. Six original trainable blocks use micro16/accum2. Hybrid Q/V rank8 alpha16 adapters on blocks7–8 plus original last four blocks use block6 prefix, adapter LR3e-4. Full-depth Q/V rank8 freezes all original transformer weights, learns Q/V updates across 12 blocks plus CLS head, micro8/accum4 with non-reentrant activation checkpointing. LoRA initializes B=0; Q,V updates scale by alpha/rank=2, K unchanged. Qualification checks merged Q/V logits without mutating original weights.
+Fixed20, effective32, one view per source per epoch, matched exposure and optimizer updates within a fold. No evaluation-selected checkpoint. Each candidate requires realistic memory and compute qualification.
+No completed fits in this scope.
+## 6. Small-data generalization and robustness
+Compare loss, weighted/macro F1, NLL/Brier/ECE, targeted 0↔7 and 6↔7 errors, per-class precision/recall/F1 and class-normalized confusion. No fitted temperature, repeated class-weight or layerwise-LR grid. C4 view agreement, single-view score and separate horizontal reflection stress on fold4 are descriptive. Seed42 fixed; strict seed replication needed after architecture evidence.
+## 7. Complete strict OOF results and uncertainty
+No completed fits in this scope.
+Fold4 is exploratory. Paired group bootstrap intervals condition on fitted models and repeatedly explored folds, not complete model-selection or seed uncertainty. Historical HP4 is not a matched strict control.
+## 8. Corruption-aware adaptation and ensemble dependency
+Dell historical fold4 seed42 stageD results inspected without reading test statistics: permutation augmentation clean .742443→.745260, synthetic mixture_A .650533→.725232. One exploratory split, no strict confirmation or refreshed eligibility. No HP corruption intervention. When independently validated, transform training images before prefix extraction using a bounded identity-verified variant bank, match exposures, never reuse untransformed features.
+Historical HP4 and X58 fits use older duplicate-family safeguards. Restricting their predictions to strict IDs does not undo training leakage risks. Strict X58 seed42/43 OOF on this exact membership needed for valid fixed 50/50 and 50/25/25 comparisons. Strict manifest already delivered to Dell. No historical ensemble used for promotion.
+## 9. Decisions and next research direction
+Protocol gates frozen before adapted candidate results: >=0.005 weighted gain, no >0.005 macro drop, no >0.10 NLL increase, <=3 added targeted errors, realistic memory/runtime. At most two passing candidates receive rotating-fold confirmation; standalone confirmation requires >=0.005 pooled gain and gains on at least two of three confirmation folds. No final fit/submission authorized. Ensemble complementarity unresolved.
+~~~json
+{}
+~~~
+## 10. Reproduction, artifacts and limitations
+Reproduce.md, protocol.json, audit.json and all source hashes define the run. Existing V1/V2/V3 digests verified. All new histories, checkpoints, configs, metrics and predictions saved. Transfer omits large caches and optimizer states. No Git commit/push, no competition-data research, no Kaggle upload. Live rules unavailable on recheck; existing authorized generic DINOv2 only. Instructor logbook checked Nov26; course RAG transfer learning vs fine-tuning, 2026_AN2DL_08_CNN_TL_Data_Scarcity.pdf p122. AI assistance: ChatGPT GPT-6.2 via MCP shell; team-reported Astra 6.2 and Dell Opus independent investigations. Exact dependencies recorded, no invented version identifiers.
+Initial probe-summary helper expected a prediction column; fixed by deriving argmax from saved probabilities, all five fitted artifacts preserved without refitting.
+Interim limitations: HP4 control running. Six-block sustained training, LoRA predictive quality, full-depth feasibility, confirmation and best strict standalone model not yet known. Four-step qualification does not certify sustained training.
+
+
+## Wave 5 — measured final research
+
+# HP Wave 5 — Advanced foundation adaptation
+**Status:** Primary research complete (conditional dependencies may remain)
+## 1. Executive summary and historical context
+Team-reported public scores: HP2 .7846, previous team best .8026, HP4/X58-42 .8274, HP4/X58-42/43 .8282. Historical HP4 OOF .803721; V3 OOF .811101. These are not strict Wave 5 metrics and were not used to tune experiments.
+Astra's most consequential finding is the conservative identity firewall, not new labels. Refit matched HP4 under that firewall before attributing gains to architecture.
+## 2. Dataset audit and source-family isolation
+Strict development membership: 2104 rows / 2097 safety groups; 278 historical clean development rows excluded. Folds {'1': 515, '2': 531, '3': 533, '4': 525}. Manifest SHA-256 2bca20c60ad9c00664dba534eef76db2a4842f93cbf7584c2b4cc20651f809e8. All four Astra pilot manifests checked against original clean IDs, labels, folds, original groups and safety ledger. No fold0 pixels or related families enter research.
+Astra: 4,328 labelled files, 2,985 clean rows representing 2,982 inferred source families, 328/332 overlays linked to clean, 993/996 grey rows linked to clean; no verified new independent labels. 272 cross-fold or locked-family embargoes plus six conflicting clean labels. Seven training-side borderlines require human review. Brightness restoration reduced pixel error without evidence of improved morphology; guarded shifts and conditional 0/6/7 losses failed gates. Do not repeat automatic recovery or relabeling.
+## 3. Hardware, precision and cache audit
+GPU NVIDIA GeForce GTX 1050, capability [6, 1]; Python 3.12.3, torch 2.14.1+cu126, CUDA 12.6. Native BF16 supported: False. Host CUDA works unlike Astra's sandbox. Previous six-block batch32 OOM during backward included optimizer/gradient/activation and resident device memory; one isolated step was insufficient. New qualification compares partitions of effective batch32, runs four real updates including AdamW state, checks gradients/frozen hashes and saves/restores state.
+FP32 retained: historical ViT-B batch8 frozen FP32 15.51 img/s vs FP16 8.96 img/s; this is not a claim about every FP16 training regime. Verified existing block8 and block6 prefix caches are indexed only by eligible IDs. No new multi-GiB cache or deletion. Full-depth Q/V LoRA requires raw training rendering and checkpointing, no reusable transformer prefix. Gradient accumulation reduces activation footprint, actual last effective batch normalization is preserved, stochastic dropout/rounding may differ.
+| experiment | parameters | micro | accum | allocated | reserved | gradient_l2 | img_s | estimated_fold_s | safe | merge_error |
+|---|---|---|---|---|---|---|---|---|---|---|
+| full_qv_r8 | 302602 | 8 | 4 | 541.432129 | 1364.000000 | 0.000001 | 4.954982 | 6458.146187 | True | 0.000003 |
+| hp4_cls_radial | 28388362 | 32 | 1 | 2447.352539 | 2710.000000 | 0.000001 | 17.990008 | 1778.765224 | True | None |
+| hp4_control | 28365322 | 32 | 1 | 2447.000977 | 2690.000000 | 0.000001 | 19.098836 | 1675.494797 | True | None |
+| hybrid_qv_r8 | 28414474 | 16 | 2 | 1893.704102 | 2094.000000 | 0.000001 | 13.796526 | 2319.424498 | True | 0.000003 |
+| six_block | 42544138 | 16 | 2 | 2225.984375 | 2480.000000 | 0.000001 | 12.595421 | 2540.605766 | True | None |
+## 4. Frozen representation screen
+| experiment | weighted_f1 | macro_f1 | nll | ece15 | trainable_parameters | seconds | exposures | updates |
+|---|---|---|---|---|---|---|---|---|
+| base_cls | 0.585498 | 0.529987 | 1.098948 | 0.093589 | 9226 | 2.344296 | 37896 | 600 |
+| base_radial | 0.674170 | 0.652014 | 0.866589 | 0.045324 | 27658 | 0.525565 | 37896 | 600 |
+| base_cls_radial | 0.688742 | 0.675821 | 0.855274 | 0.048726 | 36874 | 0.582386 | 37896 | 600 |
+| small_cls_radial | 0.599259 | 0.549354 | 1.018352 | 0.063356 | 18442 | 0.460230 | 37896 | 600 |
+| base_cls_radial_intermediate8 | 0.704080 | 0.683421 | 0.823942 | 0.059025 | 64522 | 0.775031 | 37896 | 600 |
+The base CLS+radial+intermediate8 vector is the strongest observed frozen probe. Three annuli preserve radial information lost in global pooling. The block-8 patch means are appended to the final CLS/radial vector. All probes use per-image LayerNorm, fixed 24 epochs and matched exposures. This is frozen-head evidence, not proof of fine-tuned HP4 superiority. Final-layer CLS+radial passed the predeclared gate for an independent HP4 head ablation; multilevel adaptive heads remain a hypothesis.
+Existing pinned DINOv2-S/B weights compared. Official ViT-L/14 is a 300M-parameter generic LVD-142M pretrained backbone, Apache-2.0 (https://github.com/facebookresearch/dinov2/blob/main/MODEL_CARD.md). Official weight HEAD HTTP 200, 1,217,586,395 bytes. New download and other families deferred pending current eligibility confirmation and bounded compute. No evidence that a different family is better or worse.
+## 5. Controlled adaptation and PEFT
+HP4 uses the same architecture, seed, dropout, LR, weight decay, schedule and random C4 as Wave4. Strict membership differs. Six original trainable blocks use micro16/accum2. Hybrid Q/V rank8 alpha16 adapters on blocks7–8 plus original last four blocks use block6 prefix, adapter LR3e-4. Full-depth Q/V rank8 freezes all original transformer weights, learns Q/V updates across 12 blocks plus CLS head, micro8/accum4 with non-reentrant activation checkpointing. LoRA initializes B=0; Q,V updates scale by alpha/rank=2, K unchanged. Qualification checks merged Q/V logits without mutating original weights.
+Fixed20, effective32, one view per source per epoch, matched exposure and optimizer updates within a fold. No evaluation-selected checkpoint. Each candidate requires realistic memory and compute qualification.
+| experiment | fold | weighted_f1 | macro_f1 | accuracy | nll | brier | ece15 | final_loss | seconds | peak_allocated_mib | peak_reserved_mib | training_exposures | optimizer_updates | inference_seconds | targeted_confusions |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| hp4_cls_radial | 1 | 0.777502 | 0.771618 | 0.778641 | 1.009145 | 0.357662 | 0.145669 | 0.004603 | 1664.876063 | 2435.305176 | 2658.000000 | 31780 | 1000 | 49.395486 | {'0_7': 15, '6_7': 20} |
+| hp4_cls_radial | 2 | 0.790695 | 0.785422 | 0.794727 | 1.078508 | 0.328935 | 0.121280 | 0.000902 | 1644.959192 | 2435.305176 | 2658.000000 | 31460 | 1000 | 48.185030 | {'0_7': 17, '6_7': 19} |
+| hp4_cls_radial | 3 | 0.812837 | 0.781713 | 0.818011 | 0.961337 | 0.303520 | 0.102212 | 0.001120 | 1645.282800 | 2435.305176 | 2658.000000 | 31420 | 1000 | 49.162637 | {'0_7': 14, '6_7': 15} |
+| hp4_cls_radial | 4 | 0.813119 | 0.794647 | 0.817143 | 0.947258 | 0.299049 | 0.099816 | 0.000915 | 1667.305999 | 2435.305176 | 2658.000000 | 31580 | 1000 | 52.364219 | {'0_7': 20, '6_7': 12} |
+| hp4_control | 1 | 0.783357 | 0.768471 | 0.786408 | 0.960680 | 0.347572 | 0.131058 | 0.007966 | 1655.497958 | 2434.953613 | 2638.000000 | 31780 | 1000 | 46.682012 | {'0_7': 18, '6_7': 22} |
+| hp4_control | 2 | 0.774564 | 0.772299 | 0.781544 | 0.967290 | 0.339549 | 0.139361 | 0.002842 | 1633.369513 | 2434.953613 | 2638.000000 | 31460 | 1000 | 46.943249 | {'0_7': 25, '6_7': 17} |
+| hp4_control | 3 | 0.804277 | 0.789407 | 0.806754 | 0.914018 | 0.301834 | 0.113606 | 0.002463 | 1644.146868 | 2434.953613 | 2638.000000 | 31420 | 1000 | 48.838665 | {'0_7': 17, '6_7': 18} |
+| hp4_control | 4 | 0.792098 | 0.756183 | 0.796190 | 0.852256 | 0.312027 | 0.116086 | 0.004477 | 1643.339002 | 2434.953613 | 2638.000000 | 31580 | 1000 | 46.814238 | {'0_7': 18, '6_7': 14} |
+| hybrid_qv_r8 | 4 | 0.805840 | 0.794546 | 0.809524 | 0.764126 | 0.295876 | 0.100891 | 0.002950 | 2272.346257 | 1887.260254 | 2086.000000 | 31580 | 1000 | 70.229901 | {'0_7': 15, '6_7': 14} |
+| six_block | 1 | 0.785452 | 0.769066 | 0.788350 | 0.954689 | 0.342405 | 0.141297 | 0.008715 | 2478.378996 | 2219.772949 | 2492.000000 | 31780 | 1000 | 74.032388 | {'0_7': 13, '6_7': 20} |
+| six_block | 2 | 0.813631 | 0.811351 | 0.815443 | 0.957691 | 0.317986 | 0.125622 | 0.001377 | 2445.580061 | 2219.772949 | 2492.000000 | 31460 | 1000 | 74.917220 | {'0_7': 18, '6_7': 15} |
+| six_block | 3 | 0.829924 | 0.809196 | 0.833021 | 0.736718 | 0.262033 | 0.094918 | 0.007601 | 2440.349923 | 2219.772949 | 2492.000000 | 31420 | 1000 | 73.947438 | {'0_7': 16, '6_7': 15} |
+| six_block | 4 | 0.833884 | 0.816986 | 0.838095 | 0.629306 | 0.259174 | 0.079081 | 0.013502 | 2462.757937 | 2219.772949 | 2492.000000 | 31580 | 1000 | 75.232067 | {'0_7': 14, '6_7': 10} |
+## 6. Small-data generalization and robustness
+Compare loss, weighted/macro F1, NLL/Brier/ECE, targeted 0↔7 and 6↔7 errors, per-class precision/recall/F1 and class-normalized confusion. No fitted temperature, repeated class-weight or layerwise-LR grid. C4 view agreement, single-view score and separate horizontal reflection stress on fold4 are descriptive. Seed42 fixed; strict seed replication needed after architecture evidence.
+## 7. Complete strict OOF results and uncertainty
+| experiment | weighted_f1 | macro_f1 | accuracy | nll | brier | ece15 | mean_fold_f1 | sd_fold_f1 | confirmation_folds123_mean | trainable_parameters | seconds | paired_vs_strict_hp4 | confirmed_standalone_gain |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| hp4_control | 0.789585 | 0.775482 | 0.792776 | 0.923473 | 0.325091 | 0.121776 | 0.788574 | 0.012682 | 0.787400 | 28365322 | 6576.353342 | — | — |
+| six_block | 0.816131 | 0.803430 | 0.818916 | 0.819038 | 0.295114 | 0.106566 | 0.815723 | 0.022002 | 0.809669 | 42544138 | 9827.066917 | {'delta': 0.026545586317510916, 'ci95': [0.015230154709848193, 0.03807459795380803], 'n_images': 2104, 'n_groups': 2097, 'reps': 2000} | True |
+| hp4_cls_radial | 0.798970 | 0.783775 | 0.802281 | 0.999495 | 0.322071 | 0.112823 | 0.798538 | 0.017522 | 0.793678 | 28388362 | 6622.424053 | {'delta': 0.009384777067063088, 'ci95': [-0.002492361009146626, 0.02115118149285772], 'n_images': 2104, 'n_groups': 2097, 'reps': 2000} | True |
+Fold4 is exploratory. Paired group bootstrap intervals condition on fitted models and repeatedly explored folds, not complete model-selection or seed uncertainty. Historical HP4 is not a matched strict control.
+## 8. Corruption-aware adaptation and ensemble dependency
+Dell historical fold4 seed42 stageD results inspected without reading test statistics: permutation augmentation clean .742443→.745260, synthetic mixture_A .650533→.725232. One exploratory split, no strict confirmation or refreshed eligibility. No HP corruption intervention. When independently validated, transform training images before prefix extraction using a bounded identity-verified variant bank, match exposures, never reuse untransformed features.
+Historical HP4 and X58 fits use older duplicate-family safeguards. Restricting their predictions to strict IDs does not undo training leakage risks. Strict X58 seed42/43 OOF on this exact membership needed for valid fixed 50/50 and 50/25/25 comparisons. Strict manifest already delivered to Dell. No historical ensemble used for promotion.
+## 9. Decisions and next research direction
+Protocol gates frozen before adapted candidate results: >=0.005 weighted gain, no >0.005 macro drop, no >0.10 NLL increase, <=3 added targeted errors, realistic memory/runtime. At most two passing candidates receive rotating-fold confirmation; standalone confirmation requires >=0.005 pooled gain and gains on at least two of three confirmation folds. No final fit/submission authorized. Ensemble complementarity unresolved.
+~~~json
+{
+  "hp4_control": {
+    "status": "screen_complete",
+    "fold4": 0.7920975755965457
+  },
+  "six_block": {
+    "status": "screen_complete",
+    "comparison": {
+      "weighted_delta": 0.04178686233943152,
+      "macro_delta": 0.060802574056292524,
+      "nll_delta": -0.22294986248016357,
+      "targeted_confusion_delta": -8,
+      "paired": {
+        "delta": 0.04178686233943152,
+        "ci95": [
+          0.014957801862272722,
+          0.07226627536564113
+        ],
+        "n_images": 525,
+        "n_groups": 525,
+        "reps": 2000
+      },
+      "screen_pass": true
+    }
+  },
+  "hybrid_qv_r8": {
+    "status": "screen_complete",
+    "comparison": {
+      "weighted_delta": 0.01374229324870091,
+      "macro_delta": 0.038362578107613454,
+      "nll_delta": -0.0881299376487732,
+      "targeted_confusion_delta": -3,
+      "paired": {
+        "delta": 0.01374229324870091,
+        "ci95": [
+          -0.007952877047499193,
+          0.0361505189979047
+        ],
+        "n_images": 525,
+        "n_groups": 525,
+        "reps": 2000
+      },
+      "screen_pass": true
+    }
+  },
+  "full_qv_r8": {
+    "status": "qualification_budget_or_memory_stop",
+    "qualification": {
+      "experiment": "full_qv_r8",
+      "spec": {
+        "blocks": 12,
+        "pooling": "cls",
+        "micro": 8,
+        "mode": "full_lora",
+        "checkpointing": true
+      },
+      "trainable_parameters": 302602,
+      "effective_batch": 32,
+      "accum": 4,
+      "gradient_equivalence_microbatches": [
+        8,
+        4
+      ],
+      "gradient_relative_l2": 9.489949001158111e-07,
+      "gradient_equivalence_scope": "dropout disabled, same 32 examples; stochastic dropout/rounding differ during actual training",
+      "optimizer_updates": 4,
+      "training_losses": [
+        2.59343945980072,
+        2.4185795187950134,
+        2.733387053012848,
+        2.32743239402771
+      ],
+      "seconds": 25.832584746007342,
+      "images_per_second": 4.954982293043035,
+      "estimated_fold_training_seconds": 6458.1461865018355,
+      "hardware": {
+        "cpu_max_rss_mib": 1370.56640625,
+        "peak_allocated_mib": 541.43212890625,
+        "peak_reserved_mib": 1364.0,
+        "temperature_c": 84,
+        "gpu_utilization_pct": 100,
+        "device_used_mib": 1525
+      },
+      "physical_gpu_mib": 4031.875,
+      "safe": true,
+      "frozen_unchanged": true,
+      "all_trainable_tensors_changed": true,
+      "restore_exact": true,
+      "merge_max_abs_logit_error": 2.592802047729492e-06,
+      "checkpoint_sha256": "aa462b39b85900b969a52f06630c4870b3c2d32058552450e2a44453a0fcdf31",
+      "strict_manifest_sha256": "2bca20c60ad9c00664dba534eef76db2a4842f93cbf7584c2b4cc20651f809e8",
+      "pretrained": {
+        "model": "dinov2_vitb14",
+        "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+        "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+        "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "source": "https://github.com/facebookresearch/dinov2",
+        "license_code": "Apache-2.0",
+        "license_weights": "Apache-2.0",
+        "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+        "parameters": 86580480
+      }
+    }
+  },
+  "hp4_cls_radial": {
+    "status": "screen_complete",
+    "comparison": {
+      "weighted_delta": 0.021021633546567386,
+      "macro_delta": 0.03846401626610807,
+      "nll_delta": 0.09500271081924438,
+      "targeted_confusion_delta": 0,
+      "paired": {
+        "delta": 0.021021633546567386,
+        "ci95": [
+          -0.0009059188072997296,
+          0.04327898478695614
+        ],
+        "n_images": 525,
+        "n_groups": 525,
+        "reps": 2000
+      },
+      "screen_pass": true
+    }
+  },
+  "promotion_policy": {
+    "promoted": [
+      "six_block",
+      "hp4_cls_radial"
+    ],
+    "reason": "predeclared gate and bounded two-candidate confirmation budget"
+  },
+  "eight_or_all_conventional": {
+    "status": "deferred",
+    "reason": "Six-block conventional isolates depth first; no incompatible new multi-GiB cache, all-depth original-weight training not attempted."
+  },
+  "alternate_family": {
+    "status": "deferred",
+    "reason": "Existing S/B probes are complete. Official ViT-L general-purpose weights available, 1.217 GB; live Kaggle rules could not be refreshed; prioritize validated environment and adaptation. No new checkpoints downloaded in this run."
+  },
+  "corruption_augmentation": {
+    "status": "deferred",
+    "reason": "Dell stageD permutation screen is single-fold/single-seed under historical membership; no strict confirmation and live eligibility not established."
+  },
+  "ensemble": {
+    "status": "blocked",
+    "reason": "Historical X58 OOF fits used older family membership; strict X58 OOF needed. No historical predictions used for promotion or blending on strict rows."
+  }
+}
+~~~
+## 10. Reproduction, artifacts and limitations
+Reproduce.md, protocol.json, audit.json and all source hashes define the run. Existing V1/V2/V3 digests verified. All new histories, checkpoints, configs, metrics and predictions saved. Transfer omits large caches and optimizer states. No Git commit/push, no competition-data research, no Kaggle upload. Live rules unavailable on recheck; existing authorized generic DINOv2 only. Instructor logbook checked Nov26; course RAG transfer learning vs fine-tuning, 2026_AN2DL_08_CNN_TL_Data_Scarcity.pdf p122. AI assistance: ChatGPT GPT-6.2 via MCP shell; team-reported Astra 6.2 and Dell Opus independent investigations. Exact dependencies recorded, no invented version identifiers.
+Initial probe-summary helper expected a prediction column; fixed by deriving argmax from saved probabilities, all five fitted artifacts preserved without refitting.
+## 11. Explicit research answers
+Six or more: Six-block fixed20 training completed.
+LoRA: Matched hybrid/full QV comparisons above; no unconditional claim.
+Full depth: Not established; see qualification and budget decisions.
+Alternative family: not tested, S vs B measured. Spatial representation: strong frozen evidence; matched HP4 CLS+radial pilot completed.
+Corruption-aware: not tested; Dell dependency unresolved. Best complete standalone: six_block 0.816131 (strict OOF; see confirmation).
+Best heterogeneous contribution: not established, strict X58 unavailable. Abandon unsupported grey/alien recovery and failed Astra shift/loss interventions, reject adaptation arms failing gates. Next: strict X58, independently confirm promising architectures and seed sensitivity, separate authorized competition proposal only if warranted.
+
+
+## Independent HP6 submission V3 — measured completion
+
+{
+  "architecture": "DINOv2 ViT-B/14, last six blocks, CLS, seed42, FP32, micro16 accum2, fixed20, C4 probability average",
+  "development_reference": {
+    "passed": true,
+    "strict_manifest_sha256": "2bca20c60ad9c00664dba534eef76db2a4842f93cbf7584c2b4cc20651f809e8",
+    "protocol_sha256": "f970af59fe26bfaa83c49be772a00efa157171ff253dcfd32ffd24be6a0bdd80",
+    "wave5_oof_summary_sha256": "69556d0ed29106c4a38d3e3f9f3e6a257af99ee4c0ab2bdd06cad3ff870ca23f",
+    "wave5_decisions_sha256": "083eb23a591fd1b0aa1754e0ea8325a4d3043caff7c18f5f4c24ec63f2ddf620",
+    "results": {
+      "hp4_control": {
+        "weighted_f1": 0.789585279035625,
+        "macro_f1": 0.7754822981915057,
+        "nll": 0.9234730223465855,
+        "ece15": 0.12177567230038021,
+        "folds": [
+          {
+            "fold": 1,
+            "weighted_f1": 0.7833573591248797,
+            "macro_f1": 0.7684713138128816,
+            "config_sha256": "941e0e2b59eda748279650e05f7012962a44a9d4c692c175bbc5498f3f33f6d2",
+            "probabilities_sha256": "4b988edadfdaa5278f213b2e83cd0b28242744df9c4f804997dff6dc7e3dd400",
+            "checkpoint_sha256": "617aa0a31d83b03858693b95063277d29a497224f5a90a1c183b66e5acf78bdc"
+          },
+          {
+            "fold": 2,
+            "weighted_f1": 0.7745643841309288,
+            "macro_f1": 0.7722994415642646,
+            "config_sha256": "6c113e8687ed6c64ef91283ff4178bd8d1b184e3d7afb774770f1165c5d1bce3",
+            "probabilities_sha256": "44184ebfdd956ee32d3426619682bbf0f85f08e8712cf10f0c47d04a586a0e53",
+            "checkpoint_sha256": "5bc2c993c1ced9474f89a86c914b81cd5ca9fcaa1a68b82d2d7105fd841edb94"
+          },
+          {
+            "fold": 3,
+            "weighted_f1": 0.8042770187387838,
+            "macro_f1": 0.7894070660542143,
+            "config_sha256": "5badff0db2cd6cb80155a0ba0e42b22af8222a0761043aac64500e4f42ee8b48",
+            "probabilities_sha256": "ef76e4a8982caeed2c3c5f3ee6de1956784b603dbd644e69d6239de2bcf14f9f",
+            "checkpoint_sha256": "19736907019f932ed31e2645fd85970ad252bb143f42ab3ef7d239cee2683f4c"
+          },
+          {
+            "fold": 4,
+            "weighted_f1": 0.7920975755965457,
+            "macro_f1": 0.7561834412219219,
+            "config_sha256": "946de37bbaf4d7521ddf3aab5b81a82ad1d1d52e34716d4ddf50507b20b4a810",
+            "probabilities_sha256": "4dd661caeeca6a06abc96d293737a3029af75e4bd5821d8b3a6c5133d8278240",
+            "checkpoint_sha256": "7e2acf430f9c1d5e65f1c6663b0aa845986bc3997ae258483e9db898a83e31c9"
+          }
+        ],
+        "mean123": 0.7873995873315307
+      },
+      "six_block": {
+        "weighted_f1": 0.816130865353136,
+        "macro_f1": 0.8034304867131083,
+        "nll": 0.8190377133588704,
+        "ece15": 0.10656574307509499,
+        "folds": [
+          {
+            "fold": 1,
+            "weighted_f1": 0.7854515825964712,
+            "macro_f1": 0.7690657298834103,
+            "config_sha256": "37c0a9dccaadf2d47739ccce77739594f547899aaaba27797610649f3425e9eb",
+            "probabilities_sha256": "65e6ef19e28edda7b3a76f1b6d38b7f8ef64eb91d96d5256a86a8fb505338ebc",
+            "checkpoint_sha256": "d7a7ceea765a57a052c736f6449a24a7b6b3ce01acc23eca1b972e9d1425db2a"
+          },
+          {
+            "fold": 2,
+            "weighted_f1": 0.8136307130925778,
+            "macro_f1": 0.8113508603618153,
+            "config_sha256": "6d5a0109a4b652be678ec517256d388f3a98b7f924868dd1cc6dfa28c828eb59",
+            "probabilities_sha256": "952523575a039f1675c17390c259c945bb3f48425147d3d3b27b9d96566e98a9",
+            "checkpoint_sha256": "80e265e5d02f7b21f9c1980e4faee81922d7f5badcee57c611e24c52a899b34c"
+          },
+          {
+            "fold": 3,
+            "weighted_f1": 0.8299236611561192,
+            "macro_f1": 0.8091960005718922,
+            "config_sha256": "ea0d668678da773e4ba9a56fadb34f5b2a45eb4d3c9cb02f4ecf97bffce432a2",
+            "probabilities_sha256": "fe4313ab07c93c1214ff7d9a935035ad99823722d59b163c1ad7fd554bdb3a7c",
+            "checkpoint_sha256": "fa0e7606c96519cd2b9399aa55a4606a43cf8f3e35b49ef3d58fa88b8e2c184d"
+          },
+          {
+            "fold": 4,
+            "weighted_f1": 0.8338844379359772,
+            "macro_f1": 0.8169860152782145,
+            "config_sha256": "8d178c6f7bb951805f70f6fb40dd00f7879b4e6d31d2b8a5bcbe4c4ca22db856",
+            "probabilities_sha256": "3e2ff96acdd3778b49e05d3cc9193c4e199916e4f8e16a97db5e11a8bbc558c4",
+            "checkpoint_sha256": "69f1fef9f76b3837a2ac4d3beab24b51dfcbbbba743cbb7997e39b35344d91e7"
+          }
+        ],
+        "mean123": 0.8096686522817227
+      }
+    },
+    "pooled_delta": 0.026545586317510916,
+    "confirmation_better_folds123": 3,
+    "paired": {
+      "delta": 0.026545586317510916,
+      "ci95": [
+        0.015230154709848193,
+        0.03807459795380803
+      ],
+      "n_images": 2104,
+      "n_groups": 2097,
+      "reps": 2000
+    },
+    "screen": {
+      "weighted_delta": 0.04178686233943152,
+      "macro_delta": 0.060802574056292524,
+      "nll_delta": -0.22294986248016357,
+      "targeted_confusion_delta": -8,
+      "paired": {
+        "delta": 0.04178686233943152,
+        "ci95": [
+          0.014957801862272722,
+          0.07226627536564113
+        ],
+        "n_images": 525,
+        "n_groups": 525,
+        "reps": 2000
+      },
+      "screen_pass": true
+    },
+    "criteria": {
+      "weighted_delta": 0.005,
+      "macro_max_drop": 0.005,
+      "nll_max_increase": 0.1,
+      "targeted_confusion_max_increase": 3,
+      "qualification_max_fold_seconds": 5400,
+      "max_confirmed_candidates": 2,
+      "confirmation_min_pooled_delta": 0.005,
+      "confirmation_min_better_folds_123": 2
+    },
+    "limitations": "Single fixed seed; strict OOF excludes locked relatives; final fitting population differs; no leaderboard optimization; strict X58 complementarity not a prerequisite in user's explicit HP6 authorization."
+  },
+  "membership": {
+    "previous_count": 2985,
+    "training_count": 2979,
+    "independent_inferred_families": 2979,
+    "safety_groups": 2853,
+    "development_count": 2376,
+    "fold0_training_only_count": 603,
+    "reinstated_dev_isolation_only_count": 272,
+    "excluded_conflicting_ids": [
+      "train_00284",
+      "train_00713",
+      "train_00854",
+      "train_00944",
+      "train_01821",
+      "train_02152"
+    ],
+    "conflicting_families": [
+      100097,
+      100224,
+      100700
+    ],
+    "class_distribution": {
+      "0": 179,
+      "1": 310,
+      "2": 445,
+      "3": 340,
+      "4": 56,
+      "5": 345,
+      "6": 308,
+      "7": 442,
+      "8": 239,
+      "9": 315
+    },
+    "manifest_sha256": "dd19cf10197e9d7600c27748cfa5eb024f59ad69145597526c3a27f35856d797",
+    "family_manifest_sha256": "dbf6b01957d4bac1b980cd27189fbbc1058307ed554e6b16a5f598703bc03db1",
+    "ledger_sha256": "0156c8020e98163f53b24a4e345c8cc552dab47f5792384d4be9301666f95bc5",
+    "previous_manifest_sha256": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9",
+    "original_manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+    "original_split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "policy": "Use only original V1 conservative-clean rows. Remove every clean observation in any inferred acquisition family with unresolved discordant clean supplied labels (including any already flagged by Astra); reinstate otherwise approved clean observations excluded solely for development/locked-relative isolation. Do not select a representative or relabel. Do not adopt dataset v2. All folds in authorized final fitting only, never evaluated. Family count is inferred, not catalogue truth.",
+    "astra_sha256": {
+      "research_report.md": "92222d5f030dbc9e847d7ed8ba4c01fa2662d8ffef9a8102938390a54bb1292a",
+      "results.json": "93489d3fea2ee9f8fe26e4cd548d9b0dedf48d6665aca01375e476050766bafa",
+      "manifests/inventory.csv": "0460f5bf7f015da966b12ad964cb9a3a7c6293f88db8f97b46b4872c2398190d",
+      "manifests/duplicate_veto_dev.csv": "f74268aa10e73613de65c694f899f08f5643bdbb5b5187b1e00b9e68a41ab284",
+      "artifacts/group_source.csv": "33bb67b77eb9d11ba6d46bccaa734aa86f395a7709b3837559587f3aa73d448d",
+      "config/duplicate_firewall.json": "ab8aca3b5314d2db9c946c202457d885e036da71235a92b22728cb9c6ecc1f4e",
+      "tables/guard_reasons.json": "cb2975fc227772c67c18ec5d7e460574aaec50917c9c4a9e754e8fd7c10ba1f5"
+    }
+  },
+  "training": {
+    "training_seconds": 4631.5326533140615,
+    "final_training_loss": 0.006633644065752153,
+    "peak_allocated_mib": 2220.55419921875,
+    "peak_reserved_mib": 2492.0,
+    "temperature_max_c": 85,
+    "peak_host_rss_mib": 10443.0,
+    "training_exposures": 59580,
+    "optimizer_updates": 1880,
+    "final_checkpoint_sha256": "843d7d5e7f437f5da3eccca7cbd0ca1ad8edfe6478f3073107618b3cfe06227c",
+    "last_checkpoint_sha256": "feea5745b212e03c6079e276a4e8e32e33bb9d8d789ff0eb8efc1888c773ee78",
+    "frozen_unchanged": true,
+    "restoration_exact": true,
+    "epochs": 20,
+    "training_count": 2979,
+    "trainable_parameters": 42544138
+  },
+  "cache": {
+    "training_manifest_sha256": "dd19cf10197e9d7600c27748cfa5eb024f59ad69145597526c3a27f35856d797",
+    "ids_digest": "8239392c59a49f87d6390493a02c515a9dfb266be796f185f515d9c818359184",
+    "pretrained_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "boundary": 6,
+    "shape": [
+      603,
+      4,
+      257,
+      768
+    ],
+    "precision": "float32",
+    "views": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "source_prefix_sha256": "ee2e9ca76172a694b1f4e8ca49d65d4d13eb10dc56ac7d56545ee1ad047d8722",
+    "sha256": "c31a1248f0a574960e9133ea7eb0d52c3056a26cb842d5359bcc61669c4944dd",
+    "ids_sha256": "a33e9628edd3f05604306997c402dd3a29b987f92788367ca5afe16deffdd39e",
+    "reused_development_rows": 2376,
+    "new_fold0_training_rows": 603,
+    "new_cache_bytes": 1904283776,
+    "reused_cache_bytes": 7522394240,
+    "seconds": 103.75697838899214,
+    "free_before_bytes": 32788631552,
+    "free_after_bytes": 30884311040,
+    "hardware": {
+      "cpu_max_rss_mib": 3234.6796875,
+      "peak_allocated_mib": 501.2431640625,
+      "peak_reserved_mib": 616.0,
+      "temperature_c": 66,
+      "gpu_utilization_pct": 0,
+      "device_used_mib": 777
+    },
+    "preprocessing": "Wave 1 full RGB bicubic resize 224, ImageNet mean/std",
+    "source_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8"
+  },
+  "inference": {
+    "member": "hp6",
+    "scope": "test",
+    "approval_sha256": "a0a5f2de2a18e4fd9efd425ff0e2aefc61db074471b301a85b04f0190fbb1bfb",
+    "training_approval_sha256": "3cbae45505fb1362953a6ab688db1ba847d5fcb98d1e7766ac4f5fbc4a868b4d",
+    "training_manifest_sha256": "dd19cf10197e9d7600c27748cfa5eb024f59ad69145597526c3a27f35856d797",
+    "training_ids_sha256": "f40c0baf596ea4a904095eb5b0d2c44684cf58d7b8f8afec552861670c708417",
+    "checkpoint_sha256s": [
+      "843d7d5e7f437f5da3eccca7cbd0ca1ad8edfe6478f3073107618b3cfe06227c"
+    ],
+    "pretrained_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "probabilities_sha256": "50ca05992c117a921eb18cb54835b896307e662df8e13df5e3688e0cd8956dd7",
+    "view_logits_sha256": "7a92333b781ede3f790ffef7f77f8fe20c2c2242c352c4040a82280168b300cb",
+    "test_template_sha256": "417de953194f8497793abf5952baac3ed0ac832570979b41af6a3a026a65a73d",
+    "class_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "images": 14736,
+    "views": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "aggregation": "equal mean of four softmax probability vectors",
+    "blocks": 6,
+    "prefix_boundary": 6,
+    "preprocessing": "Wave 1 full RGB bicubic resize 224, ImageNet mean/std",
+    "precision": "float32",
+    "source_sha256": {
+      "hp_independent_v3_hp6.py": "9505d2bacd0b3be27ef0b50d5a1a985a6ffd5759940af6a205220037bb00bf12",
+      "hp_independent_v1.py": "e6d6855e0341761755563dabcea44fc8c841bae81e6d37e0387cda4021e8ac0a",
+      "hp_independent_v2.py": "d122f4696657113e116b4283b762edd83d868b0e2a1577beca818b3f48977b65",
+      "hp_independent_v1_validation.py": "310f79bc4ee96bf4c80e52ceba4345e0cbc9e06528e4bfa11f6b0941b449dd2f",
+      "hp_wave5_train.py": "9a23a1699ca0904706bdee6d7b56fc8f2e3561f7fb81065affa0db2ae1ad1070",
+      "hp_wave5_audit.py": "484721796721c97582851f70b07650cbd46e95e597216546b47f01224c81a19a",
+      "hp_wave5_pipeline.py": "c00076edd3a9168561c5241cf088fa4b2cc5f974ebc0313a8105362dc1e6d43d",
+      "hp_wave4_train.py": "62c193665556b66b6f18a760533647e5a70ede3613121d60f0f0211f497788fb",
+      "hp_wave3_train.py": "0dc193fad5c9de1a5a26ae089eca1afab0b4b697b46f58e96e65d8dbad414aa0",
+      "hp_wave3.py": "67b2e600b1a2b0283eea3f4181c12726ca3473e0510daaa446225c994cc26884",
+      "hp_foundation.py": "04b8d7ad93fd4bc02dd1987daa5b509ca7d1d82d67ecf2daf6f64935f0477826",
+      "hp_wave2.py": "1565d53180d3440c033966dc1adc362d608081cbde33ad51f12ae485ed9a8f20",
+      "hp_wave2_train.py": "552b5e4defc558503d86ab6048143520e099988f3f0365144cb39302cc51044a",
+      "hp_wave2_summary.py": "88de6d994341f55da7ae7611ad0f9f232b97107a62d7186a6fb944a41332af1b",
+      "hp_wave1_summary.py": "49921ebaafc457d921be1bd4a49842b01dd5cb334d75d8eda33e25fc041cbabe",
+      "dell_wave4_contract.py": "9e16ec6ba30435cb6c83cfed1c46451f6b072b6562c38dc1ffe759bf0a0120c3",
+      "dell_gate_hp_native_v2.py": "dbbdb9a7972bddf7bdf78448de356c23b04486c23280b250381b5304e20dd95f",
+      "dell_gate_smoke_contract.py": "bfa87130e6ae9bc42badf007a056e8f1e10956303113437cc324f600d6350c32"
+    },
+    "seconds": 4077.791696675995,
+    "images_per_second": 3.613720635120236,
+    "hardware": {
+      "cpu_max_rss_mib": 10585.671875,
+      "peak_allocated_mib": 510.46142578125,
+      "peak_reserved_mib": 630.0,
+      "temperature_c": 75,
+      "gpu_utilization_pct": 11,
+      "device_used_mib": 791,
+      "gpu_samples": 2020,
+      "temperature_max_c": 81,
+      "gpu_utilization_mean_pct": 95.42079207920793,
+      "device_used_peak_mib": 791
+    },
+    "replay": {
+      "rows": 16,
+      "indices": [
+        0,
+        982,
+        1964,
+        2947,
+        3929,
+        4911,
+        5894,
+        6876,
+        7858,
+        8841,
+        9823,
+        10805,
+        11788,
+        12770,
+        13752,
+        14735
+      ],
+      "max_abs_logit_error": 0.0,
+      "passed": true
+    },
+    "uploaded": false
+  },
+  "validation": {
+    "valid": true,
+    "rows": 14736,
+    "sha256": "b90159746ab1ec5561f34f5b4184f389846fcda2e7b8732d99ae94e1f9adb9ad",
+    "probabilities_sha256": "50ca05992c117a921eb18cb54835b896307e662df8e13df5e3688e0cd8956dd7",
+    "uploaded": false,
+    "checkpoint_sha256": "843d7d5e7f437f5da3eccca7cbd0ca1ad8edfe6478f3073107618b3cfe06227c",
+    "training_manifest_sha256": "dd19cf10197e9d7600c27748cfa5eb024f59ad69145597526c3a27f35856d797",
+    "training_authorization_sha256": "3cbae45505fb1362953a6ab688db1ba847d5fcb98d1e7766ac4f5fbc4a868b4d",
+    "test_authorization_sha256": "a0a5f2de2a18e4fd9efd425ff0e2aefc61db074471b301a85b04f0190fbb1bfb",
+    "view_logits_verified": true,
+    "replay": {
+      "rows": 16,
+      "indices": [
+        0,
+        982,
+        1964,
+        2947,
+        3929,
+        4911,
+        5894,
+        6876,
+        7858,
+        8841,
+        9823,
+        10805,
+        11788,
+        12770,
+        13752,
+        14735
+      ],
+      "max_abs_logit_error": 0.0,
+      "passed": true
+    },
+    "max_row_sum_error": 1.9400074002806633e-07,
+    "exact_class_order": true
+  },
+  "submission": "/home/andre/AN2DL-HP-foundation/outputs/runs/hp/independent_submission_v3_hp6/validated_candidate/submission.csv",
+  "probabilities": "/home/andre/AN2DL-HP-foundation/outputs/runs/hp/independent_submission_v3_hp6/inference/probabilities.csv",
+  "dell_submission": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/hp/received_independent_submission_v3_hp6_20261127/validated_candidate/submission.csv",
+  "dell_probabilities": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/hp/received_independent_submission_v3_hp6_20261127/inference/probabilities.csv",
+  "manifest_sha256": "dd19cf10197e9d7600c27748cfa5eb024f59ad69145597526c3a27f35856d797",
+  "files_sha256": {
+    "preflight.json": "9de46f758ea75aceae25ff0e0be678b2e9f9bb61bdc3b53575ee383830ca5e90",
+    "confirmation.json": "2a90ce251a36af906e43aabed4fce66f6c218516b14603749f29fcf2ec915fce",
+    "prior_integrity.json": "160247f747e5900a4c783e494c63d867b4493bfab8d65f2f7755599139b07fde",
+    "final_train.csv": "dd19cf10197e9d7600c27748cfa5eb024f59ad69145597526c3a27f35856d797",
+    "final_membership_with_families.csv": "dbf6b01957d4bac1b980cd27189fbbc1058307ed554e6b16a5f598703bc03db1",
+    "membership_ledger.csv": "0156c8020e98163f53b24a4e345c8cc552dab47f5792384d4be9301666f95bc5",
+    "membership_report.json": "8c3afa2f62ebfd14b3bf47bdc8f861f004d6eacb520dbb975b1d84f6f1625597",
+    "final_training_authorization.json": "3cbae45505fb1362953a6ab688db1ba847d5fcb98d1e7766ac4f5fbc4a868b4d",
+    "test_inference_authorization.json": "a0a5f2de2a18e4fd9efd425ff0e2aefc61db074471b301a85b04f0190fbb1bfb",
+    "environment.json": "6e8849400e0370fd878a2cc8beb1d80cd4af4ce96d49775431f775282ca21d40",
+    "qualification.json": "2616dfb183b4f6eb60225add46aeb8a644af9081f06edde5eb69289dafca9931",
+    "training_prefix/metadata.json": "acc4f0031a686b62766d407b8c89695052a5ba812db10d45590c88b9e36eb302",
+    "training_prefix/fold0_ids.csv": "a33e9628edd3f05604306997c402dd3a29b987f92788367ca5afe16deffdd39e",
+    "training/config.json": "70b612c7c3ef10b4b094d9b9d11ecb451cd4a720140e86d2ed0fc263c0cec61c",
+    "training/history.json": "16505f652cdc529c4da27726a5c6d3a29587a163d50a230ae5132bb66ce6a7e1",
+    "training/metrics.json": "6c9d3687b3ecb5829466f962946f41043e3cadb7bf2893fec67e739193c61c78",
+    "training/final.pt": "843d7d5e7f437f5da3eccca7cbd0ca1ad8edfe6478f3073107618b3cfe06227c",
+    "training/last.pt": "feea5745b212e03c6079e276a4e8e32e33bb9d8d789ff0eb8efc1888c773ee78",
+    "inference/probabilities.csv": "50ca05992c117a921eb18cb54835b896307e662df8e13df5e3688e0cd8956dd7",
+    "inference/view_logits.npz": "7a92333b781ede3f790ffef7f77f8fe20c2c2242c352c4040a82280168b300cb",
+    "inference/provenance.json": "e6cc86877eae079d1881e681831e9bbbb4ecfe61475be2cd5f3f9a4ac92e6732",
+    "validated_candidate/submission.csv": "b90159746ab1ec5561f34f5b4184f389846fcda2e7b8732d99ae94e1f9adb9ad",
+    "submission_validation.json": "ee31e2730fe6ba485cbbd125655e114a3342625bb0cdd42a797a3d9dcf642442",
+    "reproduction/hp_independent_v3_hp6.py": "9505d2bacd0b3be27ef0b50d5a1a985a6ffd5759940af6a205220037bb00bf12",
+    "reproduction/hp_independent_v1.py": "e6d6855e0341761755563dabcea44fc8c841bae81e6d37e0387cda4021e8ac0a",
+    "reproduction/hp_independent_v2.py": "d122f4696657113e116b4283b762edd83d868b0e2a1577beca818b3f48977b65",
+    "reproduction/hp_independent_v1_validation.py": "310f79bc4ee96bf4c80e52ceba4345e0cbc9e06528e4bfa11f6b0941b449dd2f",
+    "reproduction/hp_wave5_train.py": "9a23a1699ca0904706bdee6d7b56fc8f2e3561f7fb81065affa0db2ae1ad1070",
+    "reproduction/hp_wave5_audit.py": "484721796721c97582851f70b07650cbd46e95e597216546b47f01224c81a19a",
+    "reproduction/hp_wave5_pipeline.py": "c00076edd3a9168561c5241cf088fa4b2cc5f974ebc0313a8105362dc1e6d43d",
+    "reproduction/hp_wave4_train.py": "62c193665556b66b6f18a760533647e5a70ede3613121d60f0f0211f497788fb",
+    "reproduction/hp_wave3_train.py": "0dc193fad5c9de1a5a26ae089eca1afab0b4b697b46f58e96e65d8dbad414aa0",
+    "reproduction/hp_wave3.py": "67b2e600b1a2b0283eea3f4181c12726ca3473e0510daaa446225c994cc26884",
+    "reproduction/hp_foundation.py": "04b8d7ad93fd4bc02dd1987daa5b509ca7d1d82d67ecf2daf6f64935f0477826",
+    "reproduction/hp_wave2.py": "1565d53180d3440c033966dc1adc362d608081cbde33ad51f12ae485ed9a8f20",
+    "reproduction/hp_wave2_train.py": "552b5e4defc558503d86ab6048143520e099988f3f0365144cb39302cc51044a",
+    "reproduction/hp_wave2_summary.py": "88de6d994341f55da7ae7611ad0f9f232b97107a62d7186a6fb944a41332af1b",
+    "reproduction/hp_wave1_summary.py": "49921ebaafc457d921be1bd4a49842b01dd5cb334d75d8eda33e25fc041cbabe",
+    "reproduction/dell_wave4_contract.py": "9e16ec6ba30435cb6c83cfed1c46451f6b072b6562c38dc1ffe759bf0a0120c3",
+    "reproduction/dell_gate_hp_native_v2.py": "dbbdb9a7972bddf7bdf78448de356c23b04486c23280b250381b5304e20dd95f",
+    "reproduction/dell_gate_smoke_contract.py": "bfa87130e6ae9bc42badf007a056e8f1e10956303113437cc324f600d6350c32",
+    "reproduce.md": "7c1376f7c8f56e312438992e5148fc98bd21bb42dde17fe07bacc79face0779e"
+  },
+  "competition_f1": null,
+  "uploaded": false,
+  "limitations": [
+    "Strict OOF is not public test F1; final training population reinstates clean cross-fold relatives only after promotion. Single seed; no strict X58 blend claim without compatible OOF. No RGB permutations or test adaptation. Source-family count inferred."
+  ]
+}
+
+AI assistance: ChatGPT GPT-6.2 via MCP shell; previous Astra data audit and Wave5 sources pinned. No external data, new pretrained weights or automatic submission.
+
+
+## Wave 6 — audit and qualification
+
+# HP Wave 6 — corruption-resistant foundation models
+
+Status: interim measured audit and qualification; candidate fitting not yet concluded
+
+## Executive summary
+
+Best complete strict clean model observed: six_block 0.816131. Recommended new candidate for separate final authorization: none yet.
+
+## Prior evidence and integrity
+
+Wave5 strict HP4 .789585, HP4 CLS+radial .798970, HP6 .816131 (+.026546 CI [.01523,.03807], all four folds). HP6 final 2,979 approved rows, 20 epochs, 42,544,138 parameters; historical final checkpoint hash verified but never deserialized or used for development. Team reports public HP6 .8250, prior V3 ensemble .8282; no use for selection. Astra excludes all locked-relative/cross-fold families and unresolved labels in development. Strict 2,104 rows, 2,097 safety groups; manifest and all prior fit memberships/checkpoints verified.
+
+Dell Wave9 archived results verify 27 training fits; simple perm probability .5 with five uniform nonidentity orders improves all twelve matched seed/fold comparisons. Balanced scheduling and JS not repeated. X58 strict seed43 original .731748 pooled, augmented arms failed their gates and class0 recall/F1 severely deteriorated. Verified external sources, predictions and receipts in external/. Current authenticated Dell rules permit generic pretrained models only and no external data.
+
+## Protocol and augmentation/cache design
+
+Same seed42, same random C4 and effective batch32, same AdamW warmup/cosine, fixed20 and classifier. Training-only deterministic per-ID/epoch Bernoulli .5 then uniform nonidentity order reproduces Dell source exactly. All six uint8 permutations before ImageNet norm. Channel-wise bicubic resize commutes with permutation on representative inputs (bit exact). Identity cache reused by strict ID and original orientation; nonidentity prefixes streamed under no-grad, preserving full random support and avoiding a ~33GB transformed bank. Small raw resized training-only bank, no new multi-GiB disk cache. Assignments.csv records every exposure and cache_manifest.json pins prefix/weight/shape/source. No cached untransformed features substituted for transformed inputs.
+
+## GPU qualification and computational costs
+
+| experiment | parameters | allocated | reserved | temp | img_s | estimated_fold_seconds | gradient_relative_l2 |
+|---|---|---|---|---|---|---|---|
+| hp6_perm | 42544138 | 2226.972656 | 2490.000000 | 64 | 10.388946 | 3080.197070 | 0.000001 |
+
+Eight actual optimizer steps, frozen digest and exact restoration, same-batch gradient comparison dropout disabled, fold-specific baseline replay. GPU Pascal FP32 retained. Thermal stop 92C at epoch boundary with atomic checkpoint; cooldown before subsequent epochs; no device settings changed. Disk reserve 6GiB. Shared condition inference wall times are not independent per-model timings.
+
+## Controlled fits
+
+No completed measured results in this section.
+
+## Corruption robustness, morphology and statistical uncertainty
+
+No completed measured results in this section.
+
+All per-image condition probabilities, per-class precision/recall/F1, class-normalized confusion, true-class margin/rank/confidence, paired group bootstrap intervals, own-clean consistency and harm/rescue counts are in bench/ and comparisons/. Native Dell and X58 mixture assignments match all 2,104 IDs; X58 perm-only transforms after its own normalization whereas HP uses native raw before ImageNet normalization. Fixed synthetic blur uses native 256px sigma; 0.7/1.5, gain0.6, noise8 use X58 definitions. Rotation consistency recorded by view agreement; C4 orbit averaging is invariant to view order. Permutation mean F1 is different from pooled five-condition F1. Group bootstrap resamples within fold; no seed or model selection uncertainty.
+
+## Architecture interaction and ensemble contributions
+
+HP4-perm only follows a passing HP6 primary screen and confirmation priority. HP6 radial uses original annular CLS+patch aggregation, no simultaneous perm. HP8 qualified only after primary and spatial programme if runtime allows; no speculative full-depth LoRA repeat. Fixed 70/30 HP/Dell-perm three-seed, 50/50 HP/X58 seed43 and 50/25/25 comparisons with identical strict membership; no weight search. Complete OOF ensembles only when four folds available. Dell owns comprehensive integration.
+
+## Gates, negative results and technical failures
+
+~~~json
+
+{}
+
+~~~
+
+~~~json
+
+{}
+
+~~~
+
+## Independent scientific review and limitations
+
+Astra's completed prior data research is verified. Dell Wave10 review work in progress at audit; no completed handoff yet. External reviewer not required; deterministic numerical and provenance checks used. No new unverified labels, no class-specific policies, no final checkpoint evaluation, no leaderboard selection. Minor class support (especially disturbed and class4) limits intervals. Mechanism diagnostics are observational, not causal evidence for colour vs morphology.
+
+## Recommendation and reproduction
+
+Confirmed new candidates: []. Best measured complete clean model: ('six_block', 0.816130865353136). Any new final fitting requires separate user authorization. Use protocol.json and reproduce.md. For a promoted recipe retain exact source/configuration and planned augmentation schedule; estimate final fitting by measured per-image throughput for 2,979 approved rows, then separate C4 inference. No final data accessed in Wave6. All files preserved and milestone receipts verified by Dell.
+
+AI assistance: GPT-6.2 via MCP; Dell Wave9 and X58 Wave5 sources and Astra prior audit retained.
+
+
+## Wave 6 — bounded final research
+
+# HP Wave 6 — corruption-resistant foundation models
+
+Status: completed bounded programme; see rejected, skipped and incomplete arms
+
+## Executive summary
+
+Best complete strict clean model observed: six_block 0.816131. Recommended new candidate for separate final authorization: none yet.
+
+## Prior evidence and integrity
+
+Wave5 strict HP4 .789585, HP4 CLS+radial .798970, HP6 .816131 (+.026546 CI [.01523,.03807], all four folds). HP6 final 2,979 approved rows, 20 epochs, 42,544,138 parameters; historical final checkpoint hash verified but never deserialized or used for development. Team reports public HP6 .8250, prior V3 ensemble .8282; no use for selection. Astra excludes all locked-relative/cross-fold families and unresolved labels in development. Strict 2,104 rows, 2,097 safety groups; manifest and all prior fit memberships/checkpoints verified.
+
+Dell Wave9 archived results verify 27 training fits; simple perm probability .5 with five uniform nonidentity orders improves all twelve matched seed/fold comparisons. Balanced scheduling and JS not repeated. X58 strict seed43 original .731748 pooled, augmented arms failed their gates and class0 recall/F1 severely deteriorated. Verified external sources, predictions and receipts in external/. Current authenticated Dell rules permit generic pretrained models only and no external data.
+
+## Protocol and augmentation/cache design
+
+Same seed42, same random C4 and effective batch32, same AdamW warmup/cosine, fixed20 and classifier. Training-only deterministic per-ID/epoch Bernoulli .5 then uniform nonidentity order reproduces Dell source exactly. All six uint8 permutations before ImageNet norm. Channel-wise bicubic resize commutes with permutation on representative inputs (bit exact). Identity cache reused by strict ID and original orientation; nonidentity prefixes streamed under no-grad, preserving full random support and avoiding a ~33GB transformed bank. Small raw resized training-only bank, no new multi-GiB disk cache. Assignments.csv records every exposure and cache_manifest.json pins prefix/weight/shape/source. No cached untransformed features substituted for transformed inputs.
+
+## GPU qualification and computational costs
+
+| experiment | parameters | allocated | reserved | temp | img_s | estimated_fold_seconds | gradient_relative_l2 |
+|---|---|---|---|---|---|---|---|
+| hp6_perm | 42544138 | 2226.972656 | 2490.000000 | 64 | 10.388946 | 3080.197070 | 0.000001 |
+| hp6_radial | 42567178 | 2226.646484 | 2486.000000 | 86 | 12.852555 | 2489.777384 | 0.000001 |
+| hp8 | 56722954 | 1918.087891 | 2138.000000 | 83 | 7.997601 | 4001.199634 | 0.000001 |
+
+Eight actual optimizer steps, frozen digest and exact restoration, same-batch gradient comparison dropout disabled, fold-specific baseline replay. GPU Pascal FP32 retained. Thermal stop 92C at epoch boundary with atomic checkpoint; cooldown before subsequent epochs; no device settings changed. Disk reserve 6GiB. Shared condition inference wall times are not independent per-model timings.
+
+## Controlled fits
+
+| experiment | fold | weighted_f1 | macro_f1 | nll | ece15 | seconds | peak_allocated_mib | peak_reserved_mib | temperature_max_c | training_exposures | optimizer_updates | final_loss | inference_seconds |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| hp6_perm | 4 | 0.810408 | 0.788699 | 0.644145 | 0.093777 | 2989.813017 | 2222.304199 | 2494.000000 | 89 | 31580 | 1000 | 0.024687 | 72.689669 |
+| hp6_radial | 4 | 0.803806 | 0.780794 | 0.749951 | 0.107187 | 2460.809600 | 2220.858887 | 2478.000000 | 88 | 31580 | 1000 | 0.000955 | 70.804348 |
+| hp8 | 4 | 0.834965 | 0.820283 | 0.628171 | 0.086721 | 3944.888389 | 1913.243652 | 2138.000000 | 87 | 31580 | 1000 | 0.013866 | 146.617879 |
+
+## Corruption robustness, morphology and statistical uncertainty
+
+| experiment | folds | complete_oof | clean | macro | perm_mean | perm_worst | perm_pooled | mix | strong_blur | nll | ece | class0_f1 | class0_recall | targeted_errors | clean_delta | mixed_delta | clean_ci95 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| hp6_perm | [4] | False | 0.810408 | 0.788699 | 0.807564 | 0.792025 | 0.807586 | 0.779249 | 0.815811 | 0.644145 | 0.093777 | 0.327869 | 0.285714 | 28 | -0.023477 | 0.008667 | [-0.048092086298125225, 0.0015646243308271744] |
+| hp6_radial | [4] | False | 0.803806 | 0.780794 | 0.760642 | 0.742761 | 0.761184 | 0.759551 | 0.808748 | 0.749951 | 0.107187 | 0.354839 | 0.314286 | 30 | -0.030079 | -0.011031 | [-0.0542837070425351, -0.0064122896130596775] |
+| hp8 | [4] | False | 0.834965 | 0.820283 | 0.780028 | 0.753316 | 0.780706 | 0.791811 | 0.823231 | 0.628171 | 0.086721 | 0.354839 | 0.314286 | 27 | 0.001080 | 0.021229 | [-0.022058261070932735, 0.025180956233115368] |
+
+All per-image condition probabilities, per-class precision/recall/F1, class-normalized confusion, true-class margin/rank/confidence, paired group bootstrap intervals, own-clean consistency and harm/rescue counts are in bench/ and comparisons/. Native Dell and X58 mixture assignments match all 2,104 IDs; X58 perm-only transforms after its own normalization whereas HP uses native raw before ImageNet normalization. Fixed synthetic blur uses native 256px sigma; 0.7/1.5, gain0.6, noise8 use X58 definitions. Rotation consistency recorded by view agreement; C4 orbit averaging is invariant to view order. Permutation mean F1 is different from pooled five-condition F1. Group bootstrap resamples within fold; no seed or model selection uncertainty.
+
+## Architecture interaction and ensemble contributions
+
+HP4-perm only follows a passing HP6 primary screen and confirmation priority. HP6 radial uses original annular CLS+patch aggregation, no simultaneous perm. HP8 qualified only after primary and spatial programme if runtime allows; no speculative full-depth LoRA repeat. Fixed 70/30 HP/Dell-perm three-seed, 50/50 HP/X58 seed43 and 50/25/25 comparisons with identical strict membership; no weight search. Complete OOF ensembles only when four folds available. Dell owns comprehensive integration.
+
+## Gates, negative results and technical failures
+
+~~~json
+
+{
+  "hp6_perm": {
+    "screen": {
+      "passed": false,
+      "criteria": {
+        "clean": false,
+        "macro": false,
+        "nll": true,
+        "ece": "True",
+        "class0_f1": true,
+        "class0_recall": true,
+        "minority": true,
+        "collapse": true,
+        "ensemble": false,
+        "permutation": true,
+        "mixed": false
+      },
+      "scope": "exploratory",
+      "type": "perm",
+      "delta": {
+        "clean": -0.0234768310694774,
+        "macro": -0.028286973467955057,
+        "nll": 0.014839410781860352,
+        "ece": 0.014695373432976888,
+        "brier": 0.025976948976542902,
+        "perm_mean": 0.04632773519407474,
+        "perm_worst": 0.053339312466506805,
+        "perm_pooled": 0.04603679586094345,
+        "mix": 0.008667043753647019,
+        "strong_blur": -0.006275247316370192,
+        "class0_f1": -0.07891080855793281,
+        "class0_recall": -0.05714285714285716,
+        "targeted_errors": 4
+      },
+      "paired_clean_ci95": [
+        -0.048092086298125225,
+        0.0015646243308271744
+      ],
+      "paired_mix_ci95": [
+        -0.018588521999262607,
+        0.03477460981550666
+      ],
+      "paired_perm_mean_ci95": [
+        0.024174335683669373,
+        0.06684997097566013
+      ]
+    }
+  },
+  "hp6_radial": {
+    "screen": {
+      "passed": false,
+      "criteria": {
+        "clean": false,
+        "macro": false,
+        "nll": false,
+        "ece": "False",
+        "class0_f1": true,
+        "class0_recall": true,
+        "minority": true,
+        "collapse": true,
+        "ensemble": false,
+        "mixed": false
+      },
+      "scope": "exploratory",
+      "type": "architecture",
+      "delta": {
+        "clean": -0.030078511400052577,
+        "macro": -0.036192264434947274,
+        "nll": 0.12064534425735474,
+        "ece": 0.028105914365677637,
+        "brier": 0.027666025400054584,
+        "perm_mean": -0.0005940298275374234,
+        "perm_worst": 0.00407524112821489,
+        "perm_pooled": -0.00036487541772234344,
+        "mix": -0.011030855720584598,
+        "strong_blur": -0.013337624505629364,
+        "class0_f1": -0.051940951339529806,
+        "class0_recall": -0.02857142857142858,
+        "targeted_errors": 6
+      },
+      "paired_clean_ci95": [
+        -0.0542837070425351,
+        -0.0064122896130596775
+      ],
+      "paired_mix_ci95": [
+        -0.03457936718492284,
+        0.01149571913055014
+      ],
+      "paired_perm_mean_ci95": [
+        -0.016150501662421754,
+        0.014494514387562142
+      ]
+    }
+  },
+  "hp8": {
+    "screen": {
+      "passed": false,
+      "criteria": {
+        "clean": false,
+        "macro": true,
+        "nll": true,
+        "ece": "True",
+        "class0_f1": true,
+        "class0_recall": true,
+        "minority": true,
+        "collapse": true,
+        "ensemble": true,
+        "mixed": true
+      },
+      "scope": "exploratory",
+      "type": "architecture",
+      "delta": {
+        "clean": 0.0010802338135081913,
+        "macro": 0.0032972959221418963,
+        "nll": -0.0011345744132995605,
+        "ece": 0.007639717147463879,
+        "brier": -0.002668250648367898,
+        "perm_mean": 0.018791511385020554,
+        "perm_worst": 0.014629672288464013,
+        "perm_pooled": 0.019156189909842913,
+        "mix": 0.02122864744286701,
+        "strong_blur": 0.0011449850585270038,
+        "class0_f1": -0.051940951339529806,
+        "class0_recall": -0.02857142857142858,
+        "targeted_errors": 3
+      },
+      "paired_clean_ci95": [
+        -0.022058261070932735,
+        0.025180956233115368
+      ],
+      "paired_mix_ci95": [
+        -0.00501436425674536,
+        0.0467367642635391
+      ],
+      "paired_perm_mean_ci95": [
+        0.0004428295635041631,
+        0.03577410280690304
+      ]
+    }
+  }
+}
+
+~~~
+
+~~~json
+
+{
+  "fit_hp6_perm_fold4": {
+    "state": "complete",
+    "at": "2026-11-27T08:00:21+0100",
+    "log": "logs/fit_hp6_perm_fold4_1795759675331282413.log"
+  },
+  "bench_six_block_hp6_perm_fold4": {
+    "state": "complete",
+    "at": "2026-11-27T08:39:00+0100",
+    "log": "logs/bench_six_block_hp6_perm_fold4_1795762821778613465.log"
+  },
+  "hp6_perm": {
+    "state": "screen_rejected",
+    "at": "2026-11-27T08:39:02+0100",
+    "screen": false
+  },
+  "hp4_perm": {
+    "state": "skipped_primary_not_confirmed",
+    "at": "2026-11-27T08:39:02+0100"
+  },
+  "qualify_hp6_radial": {
+    "state": "complete",
+    "at": "2026-11-27T08:39:39+0100",
+    "log": "logs/qualify_hp6_radial_1795765142581469761.log"
+  },
+  "fit_hp6_radial_fold4": {
+    "state": "complete",
+    "at": "2026-11-27T09:23:03+0100",
+    "log": "logs/fit_hp6_radial_fold4_1795765179051515728.log"
+  },
+  "bench_six_block_hp6_radial_fold4": {
+    "state": "complete",
+    "at": "2026-11-27T09:49:03+0100",
+    "log": "logs/bench_six_block_hp6_radial_fold4_1795767783842369458.log"
+  },
+  "hp6_radial": {
+    "state": "screen_rejected",
+    "at": "2026-11-27T09:49:05+0100",
+    "screen": false
+  },
+  "qualify_hp8": {
+    "state": "complete",
+    "at": "2026-11-27T09:50:05+0100",
+    "log": "logs/qualify_hp8_1795769345266266003.log"
+  },
+  "fit_hp8_fold4": {
+    "state": "complete",
+    "at": "2026-11-27T11:00:00+0100",
+    "log": "logs/fit_hp8_fold4_1795769405673761856.log"
+  },
+  "bench_six_block_hp8_fold4": {
+    "state": "complete",
+    "at": "2026-11-27T11:25:56+0100",
+    "log": "logs/bench_six_block_hp8_fold4_1795773601422118378.log"
+  },
+  "hp8": {
+    "state": "screen_rejected",
+    "at": "2026-11-27T11:25:59+0100",
+    "screen": false
+  },
+  "hybrid_hp6_lora": {
+    "state": "deferred",
+    "at": "2026-11-27T11:25:59+0100",
+    "reason": "prioritize primary and spatial confirmation; full-depth Q/V cost failed Wave5 budget; no additional speculative search"
+  },
+  "combined_radial_perm": {
+    "state": "deferred",
+    "at": "2026-11-27T11:25:59+0100",
+    "reason": "separate interventions first; require independent evidence and separate compute budget"
+  }
+}
+
+~~~
+
+## Independent scientific review and limitations
+
+Astra's completed prior data research is verified. Dell Wave10 review work in progress at audit; no completed handoff yet. External reviewer not required; deterministic numerical and provenance checks used. No new unverified labels, no class-specific policies, no final checkpoint evaluation, no leaderboard selection. Minor class support (especially disturbed and class4) limits intervals. Mechanism diagnostics are observational, not causal evidence for colour vs morphology.
+
+## Recommendation and reproduction
+
+Confirmed new candidates: []. Best measured complete clean model: ('six_block', 0.816130865353136). Any new final fitting requires separate user authorization. Use protocol.json and reproduce.md. For a promoted recipe retain exact source/configuration and planned augmentation schedule; estimate final fitting by measured per-image throughput for 2,979 approved rows, then separate C4 inference. No final data accessed in Wave6. All files preserved and milestone receipts verified by Dell.
+
+AI assistance: GPT-6.2 via MCP; Dell Wave9 and X58 Wave5 sources and Astra prior audit retained.
