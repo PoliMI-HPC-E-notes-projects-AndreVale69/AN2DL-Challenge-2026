@@ -1,0 +1,196 @@
+[
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/REPORT.md",
+    "archived": "research_archive/x58/wave5_overnight_robustness_20261126/REPORT.md",
+    "original_sha256": "70ca008ba0b06f0a8dd2618e302dce4387039f399049114a2d0a3f6c990acafa",
+    "archived_sha256": "5c32505164f273ee36c82627b5706d9924e39e4bc96642398858c3275cb69c89"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/MORNING_DASHBOARD.md",
+    "archived": "research_archive/x58/wave5_overnight_robustness_20261126/MORNING_DASHBOARD.md",
+    "original_sha256": "a9b7cf19a90d1c36a48fef4c24717fffadf5dedf1097c984f1ebd3a65d5694d9",
+    "archived_sha256": "a9b7cf19a90d1c36a48fef4c24717fffadf5dedf1097c984f1ebd3a65d5694d9"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/reproduce.md",
+    "archived": "research_archive/x58/wave5_overnight_robustness_20261126/reproduce.md",
+    "original_sha256": "ded3f24b5a6bd378cf0523c31b1a4a118ef0b8a76b24cd29b44d650d075769cf",
+    "archived_sha256": "ded3f24b5a6bd378cf0523c31b1a4a118ef0b8a76b24cd29b44d650d075769cf"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/configs/protocol.json",
+    "archived": "src/x58/wave5/configs/protocol.json",
+    "original_sha256": "75ddd8bbc939fc5b364d06e1c19d3d4ddd9c9e720394a4339ec5ecbdd49b7a33",
+    "archived_sha256": "75ddd8bbc939fc5b364d06e1c19d3d4ddd9c9e720394a4339ec5ecbdd49b7a33"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/configs/protocol_addendum.json",
+    "archived": "src/x58/wave5/configs/protocol_addendum.json",
+    "original_sha256": "206b2abd7700197335a1f8984af3d3b7c255d82d7452a91c2fbca49ba83aeb10",
+    "archived_sha256": "206b2abd7700197335a1f8984af3d3b7c255d82d7452a91c2fbca49ba83aeb10"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/configs/screen_gate.json",
+    "archived": "research_archive/x58/wave5_overnight_robustness_20261126/configs/screen_gate.json",
+    "original_sha256": "9bd566fc130b6179fe73dc861626adfd9baeb4599a89bdc835d46ecd8b2b0534",
+    "archived_sha256": "9bd566fc130b6179fe73dc861626adfd9baeb4599a89bdc835d46ecd8b2b0534"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/src/bench.py",
+    "archived": "src/x58/wave5/src/bench.py",
+    "original_sha256": "d7cdc91b3f2b1a47326d6dbce948a9a9176a7645faef8182623b2945e6f7ba82",
+    "archived_sha256": "d7cdc91b3f2b1a47326d6dbce948a9a9176a7645faef8182623b2945e6f7ba82"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/src/common.py",
+    "archived": "src/x58/wave5/src/common.py",
+    "original_sha256": "bdc5ad0fd33582d13b377f822f905d244bc3be3055830b3ee1ecf2d6b8fc6eb5",
+    "archived_sha256": "bdc5ad0fd33582d13b377f822f905d244bc3be3055830b3ee1ecf2d6b8fc6eb5"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/src/controller.py",
+    "archived": "src/x58/wave5/src/controller.py",
+    "original_sha256": "0422eb8a6484bbe942401358924ca76699173ca4f31d2b104b214a2608001b43",
+    "archived_sha256": "0422eb8a6484bbe942401358924ca76699173ca4f31d2b104b214a2608001b43"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/src/ensemble.py",
+    "archived": "src/x58/wave5/src/ensemble.py",
+    "original_sha256": "d800b367b55e05b53685c6f3ca8ed094c3c48f0efcc9f6a8987bf49c2cec643e",
+    "archived_sha256": "d800b367b55e05b53685c6f3ca8ed094c3c48f0efcc9f6a8987bf49c2cec643e"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/src/gates.py",
+    "archived": "src/x58/wave5/src/gates.py",
+    "original_sha256": "e7a4e05e631dbc849f8b144fcc28d1dc5eeb692add0930b39bc0f1951e5d04e5",
+    "archived_sha256": "e7a4e05e631dbc849f8b144fcc28d1dc5eeb692add0930b39bc0f1951e5d04e5"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/src/postprocess.py",
+    "archived": "src/x58/wave5/src/postprocess.py",
+    "original_sha256": "6f7583c0167d4eecb5ad67dbac5d6b01e1bb55764fda1a38350d077c4e36d87f",
+    "archived_sha256": "6f7583c0167d4eecb5ad67dbac5d6b01e1bb55764fda1a38350d077c4e36d87f"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/src/qualify.py",
+    "archived": "src/x58/wave5/src/qualify.py",
+    "original_sha256": "115862b3a6dfd524d76b0ef491d2bcbe7a88be9f68c830f9b42bfe9c47fd1941",
+    "archived_sha256": "115862b3a6dfd524d76b0ef491d2bcbe7a88be9f68c830f9b42bfe9c47fd1941"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/src/report.py",
+    "archived": "src/x58/wave5/src/report.py",
+    "original_sha256": "a2d401e26c4f1acdc5bec634f57a910f1f8f34390146b56f29d840ec2f7b645e",
+    "archived_sha256": "a2d401e26c4f1acdc5bec634f57a910f1f8f34390146b56f29d840ec2f7b645e"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/src/robust_fit.py",
+    "archived": "src/x58/wave5/src/robust_fit.py",
+    "original_sha256": "46f5fc3842a711eda4bd1cc6b8afedb7d360522db526b61f60c569e24fd47e7c",
+    "archived_sha256": "46f5fc3842a711eda4bd1cc6b8afedb7d360522db526b61f60c569e24fd47e7c"
+  },
+  {
+    "original": "outputs/runs/x58/wave5_overnight_robustness_20261126/src/static_checks.py",
+    "archived": "src/x58/wave5/src/static_checks.py",
+    "original_sha256": "461320968506ab21f04b86600098dc70b5ad52b8455fb5ff660d1f1b06fd3ddf",
+    "archived_sha256": "461320968506ab21f04b86600098dc70b5ad52b8455fb5ff660d1f1b06fd3ddf"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/REPORT.md",
+    "archived": "research_archive/x58/wave6_morphology_recovery_20261127/REPORT.md",
+    "original_sha256": "20b950c1489fa267302c59c68edfc2b460e965ddeb0f1bd3aa238f701b104958",
+    "archived_sha256": "20b950c1489fa267302c59c68edfc2b460e965ddeb0f1bd3aa238f701b104958"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/DASHBOARD.md",
+    "archived": "research_archive/x58/wave6_morphology_recovery_20261127/DASHBOARD.md",
+    "original_sha256": "20b950c1489fa267302c59c68edfc2b460e965ddeb0f1bd3aa238f701b104958",
+    "archived_sha256": "20b950c1489fa267302c59c68edfc2b460e965ddeb0f1bd3aa238f701b104958"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/configs/protocol.json",
+    "archived": "src/x58/wave6/configs/protocol.json",
+    "original_sha256": "40b159ffb32b6d1d0497b1dd8cecda7c950b663884acdcac662c4431c7ee4ff2",
+    "archived_sha256": "40b159ffb32b6d1d0497b1dd8cecda7c950b663884acdcac662c4431c7ee4ff2"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/configs/confirmation_addendum.json",
+    "archived": "src/x58/wave6/configs/confirmation_addendum.json",
+    "original_sha256": "30792c102ac8f6143bb0cb546eaeca30552796c87ad074a4f6889b94648d0baa",
+    "archived_sha256": "30792c102ac8f6143bb0cb546eaeca30552796c87ad074a4f6889b94648d0baa"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/src/w6_audit.py",
+    "archived": "src/x58/wave6/src/w6_audit.py",
+    "original_sha256": "ec2c1856a6c6690aff25f396bd6d80a4603192b805c9f5286e882a9336b113d5",
+    "archived_sha256": "ec2c1856a6c6690aff25f396bd6d80a4603192b805c9f5286e882a9336b113d5"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/src/w6_colour.py",
+    "archived": "src/x58/wave6/src/w6_colour.py",
+    "original_sha256": "484abeafb715558c3d7fa7facf1854325b4107200d92e717fa6e84c136251dd3",
+    "archived_sha256": "484abeafb715558c3d7fa7facf1854325b4107200d92e717fa6e84c136251dd3"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/src/w6_common.py",
+    "archived": "src/x58/wave6/src/w6_common.py",
+    "original_sha256": "c0d08fdf4c0c4010b8095e52da407c8efd14ce997384e7a1e9cc126f632684bc",
+    "archived_sha256": "c0d08fdf4c0c4010b8095e52da407c8efd14ce997384e7a1e9cc126f632684bc"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/src/w6_complement.py",
+    "archived": "src/x58/wave6/src/w6_complement.py",
+    "original_sha256": "dde1657863d3adb1f5f0e6728f25b1a9fe06e71598a92e16992db363fbf82038",
+    "archived_sha256": "dde1657863d3adb1f5f0e6728f25b1a9fe06e71598a92e16992db363fbf82038"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/src/w6_confirm.py",
+    "archived": "src/x58/wave6/src/w6_confirm.py",
+    "original_sha256": "420a96c320c6c02a28b18e20082bee8dc33a91ba19b2f4e96ba9949e5224b077",
+    "archived_sha256": "420a96c320c6c02a28b18e20082bee8dc33a91ba19b2f4e96ba9949e5224b077"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/src/w6_controller.py",
+    "archived": "research_archive/x58/wave6_morphology_recovery_20261127/src/w6_controller.py",
+    "original_sha256": "ba44e7085ec61e63ff659441116a859186b6e8501c4f810d06a7e008627f8b76",
+    "archived_sha256": "ba44e7085ec61e63ff659441116a859186b6e8501c4f810d06a7e008627f8b76"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/src/w6_features.py",
+    "archived": "src/x58/wave6/src/w6_features.py",
+    "original_sha256": "4ea7a4a60f9b2f19f3001dd3987b0968ad57a5f9c1cd195131aa4177e70cfcec",
+    "archived_sha256": "6deb1b334af5c55a2a7a595e3ce937cc89925a731524378748d9f38b9988c2b9",
+    "normalization": "trailing whitespace only"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/src/w6_gallery.py",
+    "archived": "src/x58/wave6/src/w6_gallery.py",
+    "original_sha256": "d55fdef1e28bcf1b802d8e7ed72b6e88a0a1cbc3d843f21b0ccbcec9ed0485a6",
+    "archived_sha256": "d55fdef1e28bcf1b802d8e7ed72b6e88a0a1cbc3d843f21b0ccbcec9ed0485a6"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/src/w6_hp.py",
+    "archived": "src/x58/wave6/src/w6_hp.py",
+    "original_sha256": "5e673f3d7af22d837d6d6c3d2e3de8163c6b49e5c0c26db82e5c04449a782f3a",
+    "archived_sha256": "5e673f3d7af22d837d6d6c3d2e3de8163c6b49e5c0c26db82e5c04449a782f3a"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/src/w6_report.py",
+    "archived": "src/x58/wave6/src/w6_report.py",
+    "original_sha256": "a75bbe8eb8cefa9c2143db1a2c13909822fb2f2ebd0be0255554f2c1ea2f9b79",
+    "archived_sha256": "a75bbe8eb8cefa9c2143db1a2c13909822fb2f2ebd0be0255554f2c1ea2f9b79"
+  },
+  {
+    "original": "outputs/runs/x58/wave6_morphology_recovery_20261127/src/w6_signal_audit.py",
+    "archived": "src/x58/wave6/src/w6_signal_audit.py",
+    "original_sha256": "e08168ec96b693c54cc1fa8722b7ff7718bf9acf34b13563696ea3c44193d1bb",
+    "archived_sha256": "e08168ec96b693c54cc1fa8722b7ff7718bf9acf34b13563696ea3c44193d1bb"
+  },
+  {
+    "original": "src/12_x58_wave4.ipynb",
+    "archived": "src/12_x58_wave4.ipynb",
+    "original_sha256": "ff50b918a45ea078bf6cd6b6ddbd1f08cdce3e65f24e1d32cf25b2bf101d374c",
+    "archived_sha256": "ff50b918a45ea078bf6cd6b6ddbd1f08cdce3e65f24e1d32cf25b2bf101d374c",
+    "omitted_image_outputs": 0
+  }
+]
