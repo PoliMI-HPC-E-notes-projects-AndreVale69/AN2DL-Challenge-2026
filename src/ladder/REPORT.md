@@ -12,6 +12,9 @@ One short section per step: the question, what we did, what we found, what we do
 | floor | random guess with the class frequencies | 0.122 | 0.122 | – | a real model must be far above this |
 | 2 | E01 naive baseline: the lab's CNN, 128 px, data as given, random split | 0.453 ± 0.020 (naive validation: 0.461 ± 0.014) | 0.386 ± 0.019 | not submitted yet | the network learns its training images by heart and picks up the bright-copy trap; its naive validation score was right by accident |
 | 3 | E02: the same network and recipe under the frozen protocol | 0.516 ± 0.011 | 0.426 ± 0.010 | not submitted | the reference row for every later step; shuffled colour channels and brighter images are what this network cannot stand |
+| 4 | E03a: E02 trained without the 266 aliens | 0.513 ± 0.009 | 0.435 ± 0.002 | not submitted | no measurable effect: the aliens taught the network nothing, and they cost it nothing either |
+| 4 | **E03b: E02 trained without aliens and without the 776 bright copies** (kept) | 0.512 ± 0.026 | 0.454 ± 0.010 | not submitted yet | the clean score does not move; the test-like score gains 0.03 over E02; the rule "bright and noisy: the other class" is gone |
+| 4 | E03c: E02 trained without aliens, the bright copies given the label of their original | 0.504 ± 0.003 | 0.444 ± 0.003 | not submitted | not separable from E03b by the scores; it trades the trap for a new shortcut, "bright: one of four classes" |
 
 Mean ± standard deviation of three seeds. *Clean*: normal validation images the network has never seen. *Test-like*: the same images with the look of random test images (step 3). The row of E01 was measured in step 3 on the 478 fair images of its own validation part; from E02 on every row is measured on the same 598 pictures of the frozen protocol, so only rows from E02 on can be compared with each other.
 
@@ -109,7 +112,7 @@ Both options rest on one assumption, that the original carries the right label. 
 
 ### Still open
 
-- We assume the original, unaltered image carries the right label and the copy the wrong one. Step 4 tests it.
+- We assume the original, unaltered image carries the right label and the copy the wrong one. Step 4 tests it. *Tested in step 4:* all normal images follow one labelling, with or without a copy; the copies are what contradicts it.
 - Normal images may carry wrong labels that no repeat reveals. A model's confident disagreements with the labels can show them later.
 - Compared with the team's first analysis (`src/RESEARCH_LOG.md` on `andre/main`, read after our findings were written): the same 996 copies with the same label swap and the same 332 aliens. New here: the size and the kinds of the difference between the test set and the training set, which the later review suspected but did not measure.
 
@@ -229,7 +232,7 @@ One change per step, each measured with the protocol that step 3 freezes, three 
 ### Still open
 
 - The public leaderboard score of E01: `outputs/ladder/L02/submission_E01.csv` (14,736 rows, format checked) is ready and not uploaded yet. The second prediction waits for it.
-- How much of the confusion 2 ↔ 3 and 5 ↔ 6 comes from the copies and how much from the classes looking alike: step 4 measures it by training without the copies.
+- How much of the confusion 2 ↔ 3 and 5 ↔ 6 comes from the copies and how much from the classes looking alike: step 4 measures it by training without the copies. *Measured in step 4:* on normal images none of it comes from the copies; a network trained without them confuses the pairs as often.
 
 ## Step 3: honest measuring, E02 (27/11)
 
@@ -373,3 +376,144 @@ One idea outside the ladder: the channel order of a test image can be estimated 
 - The public leaderboard score of E01: it decides which of the two estimates, clean or test-like, we report as "offline" from now on.
 - A second point for that comparison: `outputs/ladder/L03/submission_E02.csv` is ready; uploading it costs one of the team's 20 daily submissions.
 - Whether a gain or a gamma curve is the better imitation of brightened test images: the white point cannot tell once it is at 255.
+
+## Step 4: cleaning the training set, E03 (28/11)
+
+Notebook: [L04_cleaning.ipynb](L04_cleaning.ipynb). It runs in about 70 minutes on the laptop's Intel GPU (nine training runs of 5 to 10 minutes) and logs every stage to `outputs/ladder/L04/run.log`:
+
+```bash
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 src/ladder/L04_cleaning.ipynb
+```
+
+**Question.** What do the 266 aliens and the 776 bright copies of the training side do to the network, and what should we do with them? And the assumption under every repair: which label of a pair is right, the original's or the copy's?
+
+**Course link.** Slides 03, pp. 3–10 (generalisation, validation set). Label noise is not a course topic; the method is an ablation, one change per experiment, measured with the protocol of step 3.
+
+**Predictions** (Valeriia, before seeing any result): without the aliens the scores get clearly better; the best test-like score belongs to the training set without the bright copies; a network that never saw a bright copy gives one its swapped label in between 14 % and 40 % of the cases.
+
+### What we did
+
+Step 3 changed the exam and left the textbook alone: E02 trained on the training side exactly as given. Here the network, the recipe (Adam, 128 px, batches of 64, early stopping with a patience of 10 on the clean score), the seeds (42, 43, 44) and the exam (598 scored images, 1,794 test-like copies, three checksums asserted) are those of E02. Only the training images change, one kind of problem at a time.
+
+| Experiment | Training images | The one thing that changes |
+|---|---|---|
+| E02 (step 3, the reference) | 3,441: 2,399 normal, 776 bright copies with swapped labels, 266 aliens | – |
+| **E03a** | 3,175: the aliens removed | no aliens |
+| **E03b** | 2,399: the bright copies removed as well | no bright copies |
+| **E03c** | 3,175: the images of E03a, the label of every bright copy swapped back (2 ↔ 3, 5 ↔ 6) | the labels of the copies |
+
+![The three kinds of training images](figures/L04_kinds.jpg)
+
+![The four training sets](figures/L04_training_sets.png)
+
+- A third of the training images labelled "cigar smooth" are aliens (22 of 66). Bright copies are 34 % to 44 % of the images labelled 2, 3, 5 or 6, and half of the normal images of these classes have one.
+- With the copies, the four classes fill about 60 % of the training set; among the normal images and among the scored validation images they are 48 %. E03b is the only variant with the class mix of the exam.
+- The repair of E03c is a rule that code applies to every copy: swap the label back. It gives the label of the original for all 995 copies whose original has one clear label.
+- E02 is not trained again: its stored answers give the scores of step 3 digit for digit. Run on the training set of E02, the training code of this notebook repeats the first two epochs of step 3 digit for digit (checked in the smoke test), so the three variants differ from E02 in their training images and in nothing else.
+- Never scored, used as diagnostics: the 220 bright copies (of 153 pictures) and the 66 aliens of the validation side.
+- **Written before the runs:** a difference counts when its 95 % interval on the same pictures does not contain zero and it is larger than the spread of the seeds; the aliens stay out unless removing them is decidedly worse; between removing and repairing the copies the decided winner is kept, and if nothing is decided, removing.
+
+### Results
+
+![Scores](figures/L04_scores.png)
+
+| Experiment | Training images | Clean | Test-like |
+|---|---|---|---|
+| E02, as given | 3,441 | 0.516 ± 0.011 | 0.426 ± 0.010 |
+| E03a, no aliens | 3,175 | 0.513 ± 0.009 | 0.435 ± 0.002 |
+| **E03b, no aliens, no bright copies** | 2,399 | 0.512 ± 0.026 | **0.454 ± 0.010** |
+| E03c, no aliens, copies relabelled | 3,175 | 0.504 ± 0.003 | 0.444 ± 0.003 |
+
+Mean ± standard deviation of three seeds. Each of these numbers is known to about ± 0.03 (95 % bootstrap interval over the validation pictures), so the bars overlap almost completely. Two experiments are therefore compared on the same pictures:
+
+![Paired comparisons](figures/L04_differences.png)
+
+| Comparison | What changes | Clean: difference (95 % interval) | Test-like: difference (95 % interval) | Verdict |
+|---|---|---|---|---|
+| E03a − E02 | aliens removed | − 0.003 (− 0.027 to + 0.021) | + 0.008 (− 0.010 to + 0.028) | undecided |
+| E03b − E03a | bright copies removed | − 0.001 (− 0.023 to + 0.022) | **+ 0.020 (+ 0.001 to + 0.038)** | test-like: counts, only just |
+| E03c − E03a | labels of the copies swapped back | − 0.009 (− 0.033 to + 0.014) | + 0.009 (− 0.012 to + 0.029) | undecided |
+| E03c − E03b | copies repaired instead of removed | − 0.008 (− 0.032 to + 0.015) | − 0.011 (− 0.032 to + 0.008) | undecided |
+| E03b − E02 | aliens and copies removed | − 0.004 (− 0.028 to + 0.022) | **+ 0.028 (+ 0.008 to + 0.048)** | test-like: counts |
+| E03c − E02 | aliens removed, copies repaired | − 0.012 (− 0.037 to + 0.012) | + 0.018 (− 0.003 to + 0.036) | undecided |
+
+The nine runs took 21 to 37 epochs; none came near the limit of 60. At the kept epoch a network scores 0.68 to 0.95 on its own training images and about 0.5 on new ones, in every variant.
+
+**The 220 bright copies of the validation side** (pictures no network has seen; mean of three seeds):
+
+![Bright copies](figures/L04_bright_copies.png)
+
+| Network | Bright copy: swapped label | Bright copy: label of the original | Bright copy: another class | The same pictures as normal images: own label, other label of the pair |
+|---|---|---|---|---|
+| E02 | 41 % | 43 % | 16 % | 47 %, 19 % |
+| E03a | 42 % | 45 % | 13 % | 48 %, 20 % |
+| **E03b** (never saw a bright copy) | **20 %** | 25 % | **55 %** | 49 %, 15 % |
+| E03c | 35 % | 51 % | 14 % | 48 %, 21 % |
+
+**The test-like copies, by what was done to them:**
+
+![By alteration](figures/L04_by_alteration.png)
+
+| Network | Accuracy on the 122 brightened copies (the same pictures as they are) | Brightened copy of classes 2, 3, 5, 6: other label of its pair (as it is) | Brightened copy of one of the other six classes: answered 2, 3, 5 or 6 (as it is) |
+|---|---|---|---|
+| E02 | 0.380 (0.514) | 27 % (18 %) | 34 % (14 %) |
+| E03a | 0.415 (0.505) | 30 % (19 %) | 44 % (16 %) |
+| **E03b** | 0.377 (0.473) | 18 % (20 %) | 17 % (20 %) |
+| E03c | 0.464 (0.514) | 22 % (18 %) | 46 % (26 %) |
+
+The last two columns rest on 66 and 56 copies: read the direction, not the digits.
+
+**Predictions against results.** Aliens out, clearly better: wrong, nothing moves. Best test-like score without the copies: right (0.454; decidedly ahead of E03a and E02, not separated from E03c). Swapped label between 14 % and 40 %: right, 20 %.
+
+### What the results mean
+
+1. **Cleaning did not move the clean score.** All six clean differences are inside ± 0.012. *Why:* the exam holds neither aliens nor bright copies, and a network with 433,578 adjustable numbers has room to learn 1,042 bad images by heart next to the good ones. The bad images sat in corners of their own ("an alien head", "bright and noisy") and did not disturb what the network knows about a normal picture. What limits this network is that it learns its images by heart (0.68 to 0.95 on its own images, 0.5 on new ones), and cleaning does not touch that.
+2. **Removing the bright copies is worth 0.02 to 0.03 on the test-like score.** + 0.028 against E02 (interval + 0.008 to + 0.048) and + 0.020 against E03a (+ 0.001 to + 0.038: it counts by our rule, and only just). The gain is spread over the kinds of copies (shuffled channels 0.39 against 0.34, two or three alterations 0.40 against 0.37, a little on the darker, blurred and untouched ones) and is *not* on the brightened ones, where we expected it (0.38 for both). We read twelve intervals; one that barely clears zero would be weak if it stood alone. It does not stand alone: points 3 and 5 show what changed inside the network.
+3. **The trap was a learned rule, and it is gone.** Trained with swapped copies, a network gives a bright copy the swapped label in 41 % of the cases; trained without them, in 20 %, close to the 15 % of ordinary confusion inside a pair. On brightened test-like copies of the four classes the same: 27 % and 30 % for E02 and E03a against 18 % to 19 % for the same pictures as they are, and no difference for E03b.
+4. **A network that never saw a bright image is lost on one.** E03b gives 55 % of the bright copies a class outside their pair (a quarter of its answers are "merging"; "barred spiral", the label of more than a quarter of the originals, comes in 1 %). Removing the copies removes a wrong rule; it does not teach the network what a galaxy looks like when it is bright. Every network still loses 0.05 to 0.13 of accuracy on a brightened copy and 0.16 to 0.23 on shuffled channels.
+5. **Repairing the labels trades one shortcut for another.** E03c gives a bright copy the label of its original most often (51 %), but with bright images in four classes only, it has learned "bright: one of these four". A brightened picture of one of the *other six* classes is answered 2, 3, 5 or 6 in 46 % of the cases (the same pictures as they are: 26 %); in E03b, 17 % against 20 %. Step 1 feared exactly this. E03c also answers one of the four classes too often on normal images (52 %; they are 48 % of the scored images) and on the test set (47 % of its answers; 40 % to 41 % for the other three).
+6. **The aliens taught nothing and cost nothing.** Every network answers the 66 aliens of the validation side at the level of guessing (0.10 to 0.13), whether it trained on 266 aliens or on none. The three networks that never saw one call an alien "merging" in about 60 % of the cases: two objects in one frame. Cigar smooth lost a third of its training images with the aliens, and its F1 shows no trace of it.
+7. **The confusion 2 ↔ 3 and 5 ↔ 6 on normal images does not come from the copies** (the question step 2 left open). Without a single copy, E03b confuses the classes of a pair as often as E02: 9 % to 18 % of the images of a class against 11 % to 19 %. On normal images these classes are confused because they look alike.
+8. **Single answers depend a lot on chance.** On the test set the seed-42 networks of the three variants give the same answer as E02 on 56 % to 63 % of the images.
+
+### Which label is right
+
+Both repairs assume that the normal image carries the right label and its bright copy the swapped one. Three measurements, none with a test label:
+
+- **The copies, seen by a network that never met one (E03b):** the swapped label falls from 41 % to 20 %. So the swapped label has no support in the picture once the rule is not taught. But E03b reads bright images badly (point 4): 25 % for the label of the original against 20 % for the swapped one cannot settle the question.
+- **The same pictures as normal images:** E03b gives them their own label in 49 % and the other label of the pair in 15 %.
+- **Normal images with and without a copy.** Half of the normal images of classes 2, 3, 5, 6 have a bright copy. E03b, trained on normal images only, gives a scored image of these classes its own label in 50 % of the cases when the picture has a copy and in 52 % when it has none, and the other label of the pair in 14 % and 13 %. If the images with a copy carried the swapped label, half of the normal images of a pair would contradict the other half, and no network could tell the two classes apart on new normal images. It can: 51 % against 14 %. **All normal images follow one labelling; the copies are what contradicts it.**
+
+Not provable offline: that the test labels follow the normal images. What speaks for it: a copy was made from its original (noise can be added to a picture, not taken away), every swap follows one fixed rule, and hardly any test image is as bright as a copy.
+
+### Decision
+
+By the rule written before the runs:
+
+- **Aliens: out.** Removing them is not worse on any score, the test set has none, and nothing is lost.
+- **Bright copies: removed (E03b).** Better on the test-like score, not worse on the clean one, no picture lost (every original stays), the class mix of the exam, and no rule tied to brightness. Repairing the labels (E03c) is not separated from it by the scores and brings the new shortcut of point 5.
+
+From here on the ladder trains on the **2,399 normal images of the training side**. Submission file of E03b (seed 42: clean 0.534, test-like 0.462): `outputs/ladder/L04/submission_E03b.csv`, 14,736 rows, format checked, not uploaded.
+
+### Compared with the team's first analysis
+
+Read after our own result (`src/RESEARCH_LOG.md` on `andre/main`, entries E02 and E12). The teammate compared training sets with a classical model on 36 scalar features: cleaned against as given − 0.016 on his clean validation fold, 95 % interval − 0.044 to + 0.013, "no measurable effect"; without the copies 0.604, copies relabelled 0.603. The same answer as ours for a clean score, now also for a CNN that learns its images by heart: his log had left that as the next experiment ("cleaning may matter more for a high-capacity model that can memorise swapped labels"). On clean images it does not.
+
+His test of the labels is sharper than our first measurement, because his features do not change with brightness: a model trained on normal images without a copy gives a bright copy the label of its original in 43 % of the cases and the copy's own label in 10 % (our CNN, on raw pixels: 25 % and 20 %, with 55 % for a third class). On normal images that have a copy his model gives the supplied label in 57 %, like on other normal images (54 %), and the swapped one in 5 %: the same conclusion as our third measurement.
+
+New here: the test-like score, which is where the copies cost something; what the trap does to brightened images; and the shortcut that repaired copies create.
+
+### What we do next
+
+| Step | The one thing that changes | What of step 4 it attacks |
+|---|---|---|
+| 5 (E04) | Augmentation on the 2,399 normal images: flips, quarter turns, shifts; then the operations of the test set at the measured strengths (channel shuffle, gain, gamma, contrast, blur with noise, saturation) | learning by heart (point 1); brightness and channel order for *every* class (points 4 and 5). Brightening is safe now: no training image carries a label that depends on how bright it is |
+| 6 (E05) | Test-time augmentation: average the answers over flips, turns and channel orders | single answers that depend on chance (point 8) |
+| 7 (E06) | A better CNN and recipe; among the changes, scaling each image by its own background level and white point | the dependence on absolute brightness (point 4) |
+
+### Still open
+
+- The public leaderboard scores of E01 and of E03b: both files are ready, and the upload is Valeriia's. Until then neither the clean nor the test-like score is called "the" offline score. If the leaderboard follows the test-like score, step 4 gained 0.03; if it follows the clean score, nothing.
+- The gain of E03b over E03a counts only just (interval + 0.001 to + 0.038). Three more seeds per variant would firm it up or dissolve it; the decision does not depend on it.
+- Whether relabelled copies would help once augmentation shows bright images of every class (the shortcut of point 5 would have nothing to hold on to). Not planned: the copies add no new galaxy.
+- Four normal training images carry a label that a repeat of the same picture contradicts (step 1, F4); they are still in the training set.
