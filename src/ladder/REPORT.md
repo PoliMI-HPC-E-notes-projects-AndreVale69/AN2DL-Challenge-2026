@@ -13,10 +13,13 @@ One short section per step: the question, what we did, what we found, what we do
 | 2 | E01 naive baseline: the lab's CNN, 128 px, data as given, random split | 0.453 ± 0.020 (naive validation: 0.461 ± 0.014) | 0.386 ± 0.019 | not submitted yet | the network learns its training images by heart and picks up the bright-copy trap; its naive validation score was right by accident |
 | 3 | E02: the same network and recipe under the frozen protocol | 0.516 ± 0.011 | 0.426 ± 0.010 | not submitted | the reference row for every later step; shuffled colour channels and brighter images are what this network cannot stand |
 | 4 | E03a: E02 trained without the 266 aliens | 0.513 ± 0.009 | 0.435 ± 0.002 | not submitted | no measurable effect: the aliens taught the network nothing, and they cost it nothing either |
-| 4 | **E03b: E02 trained without aliens and without the 776 bright copies** (kept) | 0.512 ± 0.026 | 0.454 ± 0.010 | not submitted yet | the clean score does not move; the test-like score gains 0.03 over E02; the rule "bright and noisy: the other class" is gone |
+| 4 | **E03b: E02 trained without aliens and without the 776 bright copies** (kept in step 4) | 0.512 ± 0.026 | 0.454 ± 0.010 | not submitted yet | the clean score does not move; the test-like score gains 0.03 over E02; the rule "bright and noisy: the other class" is gone |
 | 4 | E03c: E02 trained without aliens, the bright copies given the label of their original | 0.504 ± 0.003 | 0.444 ± 0.003 | not submitted | not separable from E03b by the scores; it trades the trap for a new shortcut, "bright: one of four classes" |
+| 5 | E04a: E03b with geometric augmentation (mirror, quarter turns, shift) | 0.677 ± 0.032 | 0.586 ± 0.026 | not submitted | the first change that moves the clean score (+ 0.165); the network stops learning its training images by heart (0.93 on them before, 0.73 now) |
+| 5 | **E04b: E04a with the looks of the test set in training** (kept) | 0.667 ± 0.004 | 0.644 ± 0.015 | **0.6574** (seed 42, 30/11; that network: clean 0.666, test-like 0.636) | the gap between the two scores closes (0.090 to 0.023); for this row the test-like score is not an independent judge; the class "disturbed" is all but lost, to tone and channel order together (follow-up of 30/11) |
+| 5, follow-up | E04b with one operation of its look left out: tone, blur with noise, saturation, channel order (four diagnostic variants, no new recipe) | 0.657 to 0.696 | 0.622 to 0.647 | not submitted | no single operation costs the class "disturbed": it comes back when tone or channel order is left out, at about 0.02 of the test-like score (counts for channel order only); the recipe stays E04b |
 
-Mean ± standard deviation of three seeds. *Clean*: normal validation images the network has never seen. *Test-like*: the same images with the look of random test images (step 3). The row of E01 was measured in step 3 on the 478 fair images of its own validation part; from E02 on every row is measured on the same 598 pictures of the frozen protocol, so only rows from E02 on can be compared with each other.
+Mean ± standard deviation of three seeds. *Clean*: normal validation images the network has never seen. *Test-like*: the same images with the look of random test images (step 3). The row of E01 was measured in step 3 on the 478 fair images of its own validation part; from E02 on every row is measured on the same 598 pictures of the frozen protocol, so only rows from E02 on can be compared with each other. The follow-up row of step 5 gives the range of the means of its four variants; each of them is in the table of that follow-up.
 
 ## Step 1: look at the data (26/11)
 
@@ -517,3 +520,232 @@ New here: the test-like score, which is where the copies cost something; what th
 - The gain of E03b over E03a counts only just (interval + 0.001 to + 0.038). Three more seeds per variant would firm it up or dissolve it; the decision does not depend on it.
 - Whether relabelled copies would help once augmentation shows bright images of every class (the shortcut of point 5 would have nothing to hold on to). Not planned: the copies add no new galaxy.
 - Four normal training images carry a label that a repeat of the same picture contradicts (step 1, F4); they are still in the training set.
+
+## Step 5: augmentation, E04 (28/11)
+
+Notebook: [L05_augmentation.ipynb](L05_augmentation.ipynb). It runs in about two hours on the laptop's Intel GPU (six training runs of 10 to 25 minutes) and logs every stage to `outputs/ladder/L05/run.log`:
+
+```bash
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=14400 src/ladder/L05_augmentation.ipynb
+```
+
+**Question.** The network of step 4 learns its training images by heart (0.93 on them, 0.51 on new ones) and knows every picture in one look only (it loses 0.06 as soon as a picture looks like a test image). What does augmentation do to each of the two?
+
+**Course link.** Slides 08, pp. 64–80: geometric and photometric transformations, the label must be preserved, invariance, overfitting, "watch out". Lab of Lecture 7, "Image Augmentation and Image Retrieval". The lab uses `torchvision.transforms`; here every operation is a few lines of `torch`.
+
+**Predictions** (Valeriia, before seeing any result of E04): the clean score of E04a is a little better, by 0.03 to 0.10; the gap between the network's own training images and new ones stays at about 40 of 100 ("it will learn them by heart anyway, it only needs more epochs"); about half of the loss on test-like copies stays after E04b.
+
+### What we did
+
+The network, the 2,399 training images (E03b), the seeds (42, 43, 44) and the exam (598 scored images, 1,794 test-like copies, three checksums asserted) are those of step 4. Only what is done to a training image on its way to the network changes, one kind of change at a time. Nothing is stored and no image is added: at every epoch every training image gets a fresh random change. Validation and test images are never changed.
+
+| Experiment | What is done to a training image | Aimed at |
+|---|---|---|
+| E03b (step 4, the reference) | nothing | – |
+| **E04a** | a random symmetry of the square (mirror, 0 to 3 quarter turns) and a shift of up to 12 px | learning by heart |
+| **E04b** | E04a, then a random look of the kind measured in the test set | the single look |
+
+![The same eight training images, as each experiment shows them](figures/L05_first_batch.jpg)
+
+- **E04a moves pixels and changes none**, so brightness, noise and colours stay what they were: 8 symmetries × 625 shifts = 5,000 variants of every image. No rotation by other angles and no zoom: both interpolate, which blurs, and blur is an alteration of the test set. The test set has no shift or flip (step 3), so E04a imitates nothing; it is aimed at overfitting.
+- **E04b draws every strength from a measurement of step 3**, on images of every class (an augmentation function gets the image and never the label):
+
+| Operation | How often | Strength | Measured in step 3 |
+|---|---|---|---|
+| Tone, one of four kinds: darker by gamma; darker by a factor; lower contrast; brighter by a factor with a gamma | 40 % | gamma 1.0 to 1.4; factor 0.7 to 1.0; contrast 0.7 to 1.0; factor 1.0 to 1.25 with gamma 0.8 to 1.0 | 40.4 % of the test images carry a sign of a tone change; the twins; backgrounds of 14.7 to 65 against a normal 33 |
+| Saturation | 25 % | × 1.0 to × 1.5 | 3 of 8 twins (× 1.31, × 1.34, × 1.52): the least certain share |
+| Gaussian blur, then noise | 30 % | sigma 0.5 to 2.0 px and noise of sigma 3 at full size | 28.5 % of the test images are smoother than normal; noise floor at 3.0 |
+| Channel order | 1/3 | the five wrong orders equally often | 33.9 % of the test images |
+
+![The operations of E04b on one image](figures/L05_looks.jpg)
+
+- **Half size.** The network sees 128 px images. Noise of sigma 3 on four pixels averages to 1.5; a blur of sigma s at 256 px is matched at 128 px by sigma 0.2 + 0.4 · s (measured: less than one grey level from the protocol's image; the naive s / 2 is no blur at all at s = 0.5).
+- **No row of `alterations.csv` is used in training.** Training looks are drawn from ranges; the test-like copies stay unseen combinations.
+- **Decided and written down before any run:** the patience of 10 stays (it is the rule that ends a run); the cap on the epochs goes from 60 to 200 (it is a safety cap that no earlier run came near, so no earlier experiment would have ended differently); E04a is kept if decidedly better on a score and not decidedly worse on the other; E04b is kept if decidedly better on the test-like score and not decidedly worse on the clean one.
+- **Checked:** without augmentation the new data set gives exactly the batches of step 4, and the training code repeats the first two epochs of E03b digit for digit (smoke test); the stored answers of E03b give its scores of step 4; the eight symmetries and the shifts leave the pixel values unchanged; our tone curve and channel order are the protocol's `tone` and `reorder`; 20,000 drawn looks have the planned shares.
+
+### Results
+
+![Scores](figures/L05_scores.png)
+
+| Experiment | Clean | Test-like | Clean minus test-like | Epochs run |
+|---|---|---|---|---|
+| E03b, no augmentation | 0.512 ± 0.026 | 0.454 ± 0.010 | 0.058 | 27, 37, 34 |
+| E04a, mirror, quarter turns, shift | 0.677 ± 0.032 | 0.586 ± 0.026 | 0.090 | 71, 107, 70 |
+| **E04b, E04a and the looks of the test set** | 0.667 ± 0.004 | **0.644 ± 0.015** | 0.023 | 83, 85, 90 |
+
+Mean ± standard deviation of three seeds. Of 100 new normal pictures the three networks answer 53, 68 and 69 right; of 100 pictures in the look of the test set, 46, 59 and 66.
+
+![Paired comparisons](figures/L05_differences.png)
+
+| Comparison | What changes | Clean: difference (95 % interval) | Test-like: difference (95 % interval) | Verdict |
+|---|---|---|---|---|
+| E04a − E03b | mirror, quarter turns, shift | **+ 0.165 (+ 0.135 to + 0.195)** | **+ 0.132 (+ 0.107 to + 0.159)** | both count |
+| E04b − E04a | the looks of the test set | − 0.010 (− 0.034 to + 0.013) | **+ 0.058 (+ 0.033 to + 0.081)** | clean: undecided; test-like: counts |
+| E04b − E03b | both | + 0.155 (+ 0.124 to + 0.187) | + 0.190 (+ 0.162 to + 0.219) | both count |
+
+![Training and validation scores while training](figures/L05_two_scores.png)
+
+No run came near the cap of 200; the old cap of 60 would have cut off all six (kept epochs 60 to 97).
+
+**Its own training images against new ones** (kept weights, the training images as they are, dropout off):
+
+![Own training images against new ones](figures/L05_own_against_new.png)
+
+| Weighted F1 on | E03b | E04a | E04b |
+|---|---|---|---|
+| its own training images | 0.93 | 0.73 | 0.71 |
+| its own training images, turned by a quarter | 0.47 | 0.73 | 0.71 |
+| new images (clean) | 0.51 | 0.68 | 0.67 |
+| new images in the look of the test set | 0.45 | 0.59 | 0.64 |
+
+**The test-like copies, by what was done to them** (accuracy on the copies, in brackets the same pictures as they are):
+
+![By alteration](figures/L05_by_alteration.png)
+
+| Copies | E03b | E04a | E04b |
+|---|---|---|---|
+| brighter only (122) | 0.38 (0.47) | 0.54 (0.66) | 0.66 (0.66) |
+| channels only (323) | 0.39 (0.56) | 0.49 (0.69) | 0.65 (0.70) |
+| two or three alterations (428) | 0.40 (0.51) | 0.50 (0.69) | 0.64 (0.68) |
+| darker (265) | 0.50 (0.51) | 0.66 (0.72) | 0.71 (0.73) |
+| blur only (239) | 0.54 (0.55) | 0.69 (0.68) | 0.68 (0.68) |
+
+**Does the answer change when the picture changes?** (the 598 scored images)
+
+![Same answer for all symmetries, for all channel orders](figures/L05_consistency.png)
+
+| | E03b | E04a | E04b |
+|---|---|---|---|
+| the same answer for all 8 symmetries of a picture | 21 % | 62 % | 61 % |
+| the same answer for all 6 channel orders | 31 % | 31 % | 80 % |
+| accuracy in the five wrong channel orders (as it is: 0.53, 0.68, 0.69) | 0.38 | 0.48 | 0.65 |
+
+**The 220 bright copies of the validation side** (never scored; about twice as bright as anything E04b draws):
+
+| | E03b | E04a | E04b |
+|---|---|---|---|
+| a bright copy gets the label of its original | 25 % | 10 % | 25 % |
+| the swapped label of its pair | 20 % | 8 % | 9 % |
+| a class outside the pair | 55 % | 82 % | 66 % |
+| the same pictures as normal images: own label | 49 % | 72 % | 73 % |
+
+A brightened test-like copy of one of the other six classes is answered 2, 3, 5 or 6 in 17 % of the cases by E04b, and so are the same pictures as they are (17 %): level, as it must be (E03b: 17 % and 20 %).
+
+![F1 per class](figures/L05_per_class.png)
+
+**Predictions against results.** E04a a little better, 0.03 to 0.10: the direction is right, the size is not (+ 0.165). The gap to its own training images stays: wrong, it fell from 41 to 5 of 100. Half of the loss on test-like copies stays: close (of 7 lost pictures in 100, 2 are still lost).
+
+### What the results mean
+
+1. **Mirror, quarter turns and shifts are the first change on the ladder that moves the clean score.** + 0.165, five times the spread of the seeds; in step 4 nothing moved it by more than 0.012. *Why:* the test and validation galaxies are new galaxies, and what limited the network was that it knew 2,399 arrays of pixels, not galaxies.
+2. **They work by ending the learning by heart, and the gap closes from both sides.** On its own training images the network falls from 0.93 to 0.73, on new images it rises from 0.51 to 0.68. E03b recognises its own training images only as it saw them: turned by a quarter they score 0.47, like strangers. *Why:* with 5,000 variants of every image nothing can be remembered image by image; what the network learns instead has to hold for every variant, and that also holds for a galaxy it has never seen.
+3. **Geometric augmentation teaches nothing about looks.** E04a is better on every kind of test-like copy, because it reads galaxies better, but it loses *more* than E03b to a change of look (0.20 against 0.17 on shuffled channels), and its gap between the two scores grows to 0.090.
+4. **The looks of the test set close most of that gap** (0.090 to 0.023) and cost nothing measurable on normal images (− 0.010, undecided). The loss to brightening is gone; of the loss to shuffled channels, 0.05 of 0.20 stays.
+5. **For E04b the test-like score is not an independent judge.** The looks of training and the looks of the copies come from the same measurements of step 3. + 0.058 says "the network learned the operations we modelled"; whether the real test set is made of them, only the leaderboard can say. For E04a both scores are independent.
+6. **Invariance is partial.** Trained on all eight symmetries, the network gives the same answer to all eight for six pictures in ten; in the six channel orders, for eight in ten. The slides warn that invariance "might not always be achieved in practice" (08, p. 74). Averaging the eight answers is step 6.
+7. **Augmentation teaches the range that is shown, not the idea behind it.** We expected E04b to read the bright copies better. It does not: the label of the original in 25 % of the cases, as for E03b, and a class outside the pair in 66 %. A copy is about twice as bright as its original (background 59 to 87; the brightest look of E04b gives 62). Inside the range of the test set the loss is gone, outside it nothing was learned.
+8. **A look can destroy a class.** With the looks in training the class "disturbed" is all but lost: F1 0.33 for E04a, 0.08 for E04b, in all three seeds; E04b answers "disturbed" for 1 % of the images, where the class is 6 %. Our guess on 28/11 was that darker tone, lower contrast and blur with noise hide the faint outer parts by which a disturbed galaxy is recognised (the warning of slides 08, pp. 68–69). Measured on 30/11 (follow-up below): it is not one operation. The class is lost when tone and channel order are in the look together and comes back in full when either is left out, so "tone hides the faint outer parts" is not the whole reason. The class weighs 0.015 of the weighted F1.
+9. **The classes are treated alike.** Brightening pulls no class towards 2, 3, 5 or 6 any more, and the two classes of a pair are confused far less (round answered in-between in 9 % of the cases before, 0.4 % now).
+10. **Training takes two to three times as many epochs, and where a run stops is partly luck.** The same recipe gave 0.646 at epoch 61 (seed 42) and 0.710 at epoch 97 (seed 43): a run ends when ten epochs bring no new best score, and on 598 images the score wobbles. One run sat on the starting plateau (one class for every image) for eight epochs; two more and early stopping would have ended it before it had learned anything.
+11. **What limits the network now is no longer memory.** All four scores of E04b lie between 0.64 and 0.71. It is hardly better on its own images than on new ones: too simple, or too little trained, for the task.
+
+### Decision
+
+By the rule written before the runs: **E04a is kept over E03b** (decidedly better on both scores) and **E04b over E04a** (decidedly better on the test-like score, not decidedly worse on the clean one). From here on the ladder trains with the augmentation of E04b. Submission file of E04b (seed 42: clean 0.666, test-like 0.636): `outputs/ladder/L05/submission_E04b.csv`, 14,736 rows, format checked, uploaded on 30/11 (public score 0.6574, see below); the file of E04a is written too. Two things stay open with this decision: the leaderboard has to say whether the test-like gain is real (point 5), and the lost class has to be looked into before the looks are taken for granted (point 8; done on 30/11, see the follow-up below: the recipe stays).
+
+### The first public score (30/11)
+
+Valeriia uploaded `submission_E04b.csv` on 30/11: **public leaderboard 0.6574** (computed by Kaggle on 40 % of the test images).
+
+| The network of E04b, seed 42 | Weighted F1 |
+|---|---|
+| clean validation images | 0.666 |
+| **public leaderboard** | **0.657** |
+| test-like copies | 0.636 |
+
+The public score lies between our two offline scores: 0.009 below the clean one and 0.021 above the test-like one. Both distances are inside the 95 % intervals of the offline scores (about ± 0.03), so this one point does not tell which of the two the leaderboard follows. What it tells: neither of them flatters this network. The teammate's CNN trained with geometric augmentation only lost 0.079 from its clean validation score to the leaderboard (next section). Whether the looks of the test set are what makes the difference is answered by the file of E04a (seed 42: clean 0.646, test-like 0.560): a public score near 0.56 would say that the test-like score is the one to follow and that the gain of the looks is real; a score near 0.65, that the clean score is.
+
+### Follow-up (30/11): which look costs the class "disturbed"?
+
+Notebook: [L05b_looks_ablation.ipynb](L05b_looks_ablation.ipynb). Twelve training runs of 11 to 30 minutes, four and a quarter hours on the laptop's Intel GPU; it logs every stage to `outputs/ladder/L05b/run.log`:
+
+```bash
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=43200 src/ladder/L05b_looks_ablation.ipynb
+```
+
+**Question.** Point 8 above: with the looks in training the class "disturbed" is all but lost. Of its 37 scored pictures E04a recognises 7, 8 and 10 (seeds 42, 43, 44), E04b 3, 1 and 1. Which of the four operations of a look does it, and what would leaving it out cost?
+
+**Two explanations to tell apart.** (1) One operation hides what makes the class: darker tone, lower contrast and blur fade the faint outer parts, so the label can no longer be read (slides 08, pp. 68–69). (2) The class was at the edge already and any harder training loses it: E03b, with no augmentation, recognised 6, 8 and 3 of the 37.
+
+**Prediction** (Valeriia, 30/11, before any run): leaving out tone gives back most of the class, and all of it comes back (7 to 10 of the 37).
+
+**What we did.** An ablation: E04b trained again four times, each time with one operation of its look left out and everything else as it was (network, 2,399 training images, seeds, stopping rule, both scores of the frozen protocol). E04a and E04b were not trained again. Saturation and channel order touch no faint structure, so they were the controls; a control is needed because leaving any operation out also leaves more images without a look (21 % in E04b, 28 % to 35 % in a variant). The look of an image is drawn exactly as in E04b and the left-out operation is then put back to "no change": for the same seed every training image gets the very geometric change and the very other operations E04b gave it (checked image by image over an epoch). With nothing left out the code repeats the first three epochs of E04b to the last digit.
+
+![The same eight training images as E04b and each variant show them](figures/L05b_first_batch.jpg)
+
+**Mind the noise.** Measured on the stored answers before any run: on seed 42 alone even the known difference between E04a and E04b (7 recognised against 3) cannot be told from zero (F1 of the class + 0.14, interval − 0.06 to + 0.33); with three seeds it is clear (+ 0.25, + 0.12 to + 0.37). So: three seeds per variant, twelve runs. Decided before the runs as well: an operation "gives the class back" if the F1 of the class rises against E04b on the same pictures, with an interval above zero and by more than the seeds spread; "all of it" if the variant is then not decidedly below E04a.
+
+**Results.**
+
+![Six measurements, the same six bars in each](figures/L05b_summary.png)
+
+| Mean of three seeds | E04b: all four | − tone | − blur with noise | − saturation | − channel order | E04a: no looks |
+|---|---|---|---|---|---|---|
+| disturbed pictures recognised, of 37 | 1.7 | **7.3** | 4.3 | 3.0 | **10.3** | 8.3 |
+| the same, by seed | 3, 1, 1 | 9, 7, 6 | 3, 6, 4 | 7, 1, 1 | 7, 8, 16 | 7, 8, 10 |
+| F1 of "disturbed", clean | 0.08 | 0.28 | 0.16 | 0.13 | 0.35 | 0.33 |
+| against E04b, same pictures (95 % interval) | – | + 0.21 (+ 0.10 to + 0.30) | + 0.08 (+ 0.001 to + 0.17) | + 0.05 (+ 0.003 to + 0.10); the seeds spread by 0.13 | + 0.27 (+ 0.15 to + 0.40) | + 0.25 (+ 0.12 to + 0.37) |
+| by the rule written before the runs | – | back, all of it | back, a part | undecided | back, all of it | – |
+| "disturbed" among the answers on the 14,736 test images (no labels) | 1.2 % | 3.5 % | 2.5 % | 1.3 % | 5.3 % | 5.1 % |
+| clean weighted F1 | 0.667 ± 0.004 | 0.679 ± 0.023 | 0.667 ± 0.016 | 0.657 ± 0.035 | 0.696 ± 0.016 | 0.677 ± 0.032 |
+| test-like weighted F1 | 0.644 ± 0.015 | 0.625 ± 0.034 | 0.647 ± 0.029 | 0.626 ± 0.031 | 0.622 ± 0.004 | 0.586 ± 0.026 |
+
+**What leaving an operation out costs** (the variant against E04b on the same pictures):
+
+| Left out | Clean score | Test-like score | Accuracy on the copies that carry the operation |
+|---|---|---|---|
+| tone | + 0.013 (− 0.008 to + 0.033), undecided | − 0.020 (− 0.038 to + 0.001), undecided | 0.605 against 0.671 on 726 copies: − 0.066, clear of zero; on the brightened ones 0.51 against 0.66 |
+| blur with noise | + 0.001, undecided | + 0.002, undecided | 0.650 against 0.640 on 498 copies: not clear of zero |
+| saturation | − 0.009, undecided | − 0.018, undecided (smaller than the seed spread) | cannot show: the copies of the protocol carry no change of saturation |
+| channel order | **+ 0.029 (+ 0.006 to + 0.052), counts** | **− 0.022 (− 0.044 to − 0.0003), counts, by a hair** | 0.502 against 0.645 on 613 copies: − 0.142, clear of zero |
+
+![Test-like copies by what was done to them](figures/L05b_by_alteration.png)
+
+**Prediction against result.** Leaving out tone gives the class back, all of it: right (7.3 of 37, a difference that counts). But tone is not the answer: leaving out channel order, a control, gives back at least as much.
+
+**What the results mean.**
+
+1. **No single operation costs the class.** In the six recipes it is lost, or mostly lost, whenever tone and channel order are both in the look (recognised of 37: E04b 1.7, without saturation 3.0, without blur 4.3), and it is there whenever one of the two is missing (7.3 and 10.3) or both (E04a, 8.3). The share of "disturbed" among the test answers, on 25 times as many images and with no labels, puts the six recipes in the same order.
+2. **"Tone hides the faint outer parts" is not the whole reason.** Channel order dims nothing and blurs nothing. Nor is it "any milder training": without saturation nothing comes back that can be decided.
+3. **Why the two together, we can only guess.** They are the two strong operations of the look, drawn for 40 % and 33 % of the images, and the two the baseline of step 3 could not stand. One reading: the network knows a disturbed galaxy by the brightness of its faint parts and by its colour; tone makes the first unreliable, channel order the second, and the class holds while one of them does. Another: two hard invariances at once are too much for this small network next to its hardest class. Not told apart here. The opposite design would tell (E04a plus tone, plus channel order, plus both), and would also show whether the two alone are enough, which no recipe here tested.
+4. **The two operations that cost the class are the two the test set asks for.** Of the test-like copies, four in ten carry a changed tone and a third shuffled channels. A network that was not shown the operation loses on those copies: 0.066 of accuracy without tone, 0.142 without channel order. With the class back, both variants are still about 0.02 lower on the test-like score (channel order: counts, by a hair; tone: undecided). The class is 6 % of the scored images: at the level of E04a it is worth about 0.015 of weighted F1.
+5. **Showing shuffled channels has a price on normal images.** Without it the clean score is 0.696, + 0.029 over E04b (counts), the highest of the ladder so far.
+6. **Blur with noise buys nothing we can measure,** on either score or on the blurred copies, and it costs a part of the class, by an interval that barely clears zero.
+7. **37 pictures need three seeds and a control.** Seed 42 alone would have said that leaving out saturation gives the class back (7 recognised) and leaving out blur does not (3). With tone and blur only, without the controls, the result would have read as a proof of the explanation we started with.
+
+**Decision.** By the rule written before the runs this experiment changes no recipe: the ladder still trains with E04b. What the result points to is another place to deal with the two operations: take them out of an image before the network sees it, instead of teaching them by augmentation. For tone that is scaling each image by its own background level and white point (planned for step 7); for channel order, estimating the order of a test image and putting it back (an idea of step 3, not tried). The twelve networks are saved in `outputs/ladder/L05b/` and can be scored that way without new training.
+
+**Compared with the team's analysis** (read after our own result). The teammate's notes call class 0 "the dominant failure mode" of his models (`docs/research/opus_model_error_complementarity.md` on `andre/research/galaxy-morphology-classification`): recall 0.28 for one family, its images answered loose spiral or smooth, as ours are. A review in his research archive (`research_archive/dell/wave10_heterogeneous_integration_20261127/` on `andre/research/galaxy-modern-cnn-hybrid`) looks at one of his models after training with channel permutation and blur: "training with permutation alone already causes most of the clean recall loss" of class 0, colour is "a supported contributor", and the evidence "disfavors blur as a necessary cause". That fits what we measured for channel order and for blur. New here: the controlled comparison, one operation left out at a time with three seeds and two controls; that in our network tone weighs as much as channel order, and that it takes both; and what each of them is worth on the copies that carry it.
+
+### Compared with the team's first analysis
+
+Read after our own result (`src/RESEARCH_LOG.md` on `andre/main`, entries E13 and E15). The teammate's small CNN (0.58 M parameters) was trained with the same kind of geometric augmentation from the start (the eight symmetries and a cyclic shift of ± 8 px), so his log has no "with against without". A first run of at most 30 epochs with a patience of 6 gave 0.590 on his clean validation fold, "still improving at epoch 30; inner-validation F1 very noisy". A second run of 80 epochs with a warm-up, a cosine decay of the learning rate and label smoothing gave 0.736 ± 0.013: "most of the gain arrives while the learning rate decays". Our E04a, with a constant learning rate and a patience of 10, sits between the two (0.677 ± 0.032), and its seeds spread as his note on the noisy validation score predicts. His test-time augmentation over the eight symmetries changed his score by less than 0.02.
+
+One number of his fits ours: his CNN trained with geometric augmentation only scored 0.745 on clean validation images and 0.666 on the public leaderboard, a gap of 0.079. Our E04a, also geometric only, loses 0.090 from the clean to the test-like score. New here: the effect of the geometric change alone (+ 0.165), the measurement of learning by heart on the network's own images, the looks of the test set in training (+ 0.058 on the test-like score) with what they repair and what they break, and how much invariance is actually reached.
+
+### What we do next
+
+| Step | The one thing that changes | What of step 5 it attacks |
+|---|---|---|
+| 6 (E05) | Test-time augmentation: the network answers the eight symmetries of an image and the answers are averaged (and, as a second experiment, the channel orders) | invariance is partial (point 6): four pictures in ten change their answer when turned |
+| 7 (E06) | A better CNN and recipe, one change at a time: batch norm and global average pooling, weight decay, a learning-rate schedule and the stopping rule (chosen by cross-validation on folds 1–4), 256 px input, scaling each image by its own background and white point | the network is no longer limited by memory (point 11); the stopping point is partly luck (point 10); a look outside the shown range is not read (point 7) |
+| done on 30/11 (follow-up above) | Which operation of E04b costs the class "disturbed": one operation left out at a time | point 8: no single one, tone and channel order together; the recipe stays |
+
+### Still open
+
+- The public leaderboard scores of E04a, E03b and E01: E04b has 0.6574 (30/11); the other files are ready, and the upload is Valeriia's. E04a against E04b tells whether the test-like gain of the looks is real; E01 and E03b tell which offline score the leaderboard follows for a network that never saw the looks.
+- Why tone and channel order together lose the class "disturbed" (follow-up of 30/11): two readings, not told apart. The opposite design (E04a plus tone, plus channel order, plus both; nine runs, about three and a half hours) would tell. Whether the cost of leaving one of them out is real on the test set is not known either: no variant was uploaded. What to do with the result (keep E04b as it is, drop blur with noise from the looks, run the opposite design) is Valeriia's decision.
+- The spread of E04a (0.646 to 0.710) comes with the stopping rule, which was kept on purpose; step 7 looks at it.
+- The share of the saturation change (25 %) rests on three twins of eight.
+- The shift wraps around the border: a star near the border can be cut in two. No effect was looked for.

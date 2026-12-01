@@ -1,3 +1,4 @@
 experiment,seed,file,public_score,date
 E01,42,outputs/ladder/L02/submission_E01.csv,,
 E02,42,outputs/ladder/L03/submission_E02.csv,,
+E04b,42,outputs/ladder/L05/submission_E04b.csv,0.6574,2026-11-30
