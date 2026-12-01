@@ -2219,3 +2219,56 @@ Paired group-bootstrap intervals for dual minus original: clean [0.0033389585226
 Class 0 remains weaker than baseline (18/133 versus 23/133 correct); aggregate gate passing does not establish equivalence. HP6 equal-family mixture loses 0.002523 clean F1 relative to original; 60/20/20 is exploratory and not proven superior. HP corrupted predictions unavailable. Two CNN evaluations, not a compute saving. Binary probe was unweighted despite the protocol wording. No matched two-original-seed strict control. No final fit or competition inference authorized.
 
 Sources and frozen policies: src/x58/wave5 and src/x58/wave6. Large artifacts remain in the private research output directories. Wave 4 notebook Git copy omits the embedded raw-image gallery; complete executed gallery remains in the local research bundle. AI assistance: GPT-6.2, independent Codex/Sol reviews and Astra evidence as recorded in the private reports.
+
+
+### Wave 7 — final dual CNN models and low-dose permutation — 2026-11-27
+
+- **Final fits (user-authorised):**
+  - Original and mild-blur Shared C4, seed 43, 80 epochs, on HP6's 2,979-image manifest (sha dd19cf…, byte-identical, six conflict images excluded, fold 0 training-only).
+  - Code: `src/x58/independent_v2_dual/run.py`, which imports the Wave 5 loop and policies unchanged.
+  - Outputs in `outputs/runs/x58/independent_submission_v2_dual_20261127/`, all 14,736-row matrices validated:
+    - original: submission 9c4ebccd…
+    - mild: submission f8119cd0…
+    - dual (0.5/0.5): submission 43823f28…
+  - Deterministic reruns, max Δ 0. The independent verifier `verify_artifacts.py` reported PASS. Nothing uploaded.
+- **Dell:** 43/43 hashes OK. Fixed candidates X1–X4 are built in `received_independent_submission_v2_dual_20261127/competition_candidates` (X4 exploratory). S1–S3 unchanged.
+- **Low-dose study (dev only):** p=0.125 permutation, strict fold-4 screen in `outputs/runs/x58/wave7_low_dose_robustness_20261127/`. Gate frozen beforehand. **FAIL.**
+  - Losses: clean −0.0126, macro −0.0228, class-0 F1 0.314→0.186, HP6 ensemble −0.0058.
+  - Gain: permutation +0.087.
+  - Class-0 vs class-7 AUROC 0.835 vs 0.853. Class-0 recall was highest at the epoch-40 snapshot (11/35), then 7 images drifted 0→7 by epoch 60.
+  - The Codex read-only review confirmed the gate. No confirmation runs; permutation exploration stopped.
+- **Next (not run):** a second mild seed; a matched original-control snapshot run to test whether the epoch-40 class-0 peak is generic.
+- **AI assistance:** Claude Opus 5.5 (execution), Codex gpt-6.2-sol (independent read-only review).
+
+
+### Wave 8 — acquisition-invariant residual C4-equivariant CNN — 2026-11-27/28
+
+- **Scope:** development only (strict folds 1–4, fold 0 locked, no test, no Kaggle), seed 43, random init, Wave 4 `train_strict` recipe replicated.
+  - Directory: `outputs/runs/x58/wave8_acquisition_invariant_equivariance_20261127/`; full write-up in its `REPORT.md`.
+  - Protocol frozen 22:08 UTC before any outcome. Two labelled addenda were frozen after the fold-4 screen but before any fold 1–3 data.
+- **Reproduction:** a same-recipe rerun of the archived Shared C4/N0 fold-4 baseline gave 0.7274 vs 0.7390 (CUDA nondeterminism, argmax agreement 0.92). Archived controls were not reused; A was retrained on folds 1–3.
+- **Stage A:** new N2 normaliser = white-equivalent low-frequency noise (8×8 block-difference MAD in the border ring).
+  - Blur σ0.7 denominator ratio: N2 .93 vs N0 .63; N1 (imgform k̂) .98.
+  - N2 is mode-uniform (A/B/C .94/.93/.93) and colour-preserving (class-0 |ΔR−B| .012 vs .075).
+  - Inference-only N1 on N0 checkpoints is a partial but not uniformly safe fix (fold 3, σ1.0: −.154). N2 needs retraining.
+- **New architecture:** ResGC4 (`src/gcnn.py`), 602,074 parameters.
+  - Built on the existing `LiftC4`/`GroupConvC4`/`GroupBN`; adds 1×1 group-conv skips, residual blocks, and anti-aliased C4-exact downsampling (max3 s1 → [1,3,3,1]² blur s2).
+  - FP64 equivariance ≤1e-15; 90% of Shared C4 training speed.
+- **Fold-4 factorial screen (frozen gates): B, C, D all FAIL.**
+  - B (Shared C4/N2): no blur benefit (+.004).
+  - C (ResGC4/N0): class-0 −.075; very blur/texture-sensitive (σ0.7 −.131, grayscale .27).
+  - D (ResGC4/N2): class-0 recall −.086 (3/35) and ECE +.041, despite clean +.024, σ0.7 +.048, HP6 blend +.0097 and best class-0/7 AUROC/AP (.865/.761).
+- **Strong interaction:** normalisation alone does not remove the blur shortcut once retrained (the net relearns sky texture). Only ResGC4 + N2 removes it, including the mode-B→C sky confusion.
+- **Drift:** not reproduced in the original control in any of 4 folds. Wave 7's late class-0→7 collapse is permutation-specific.
+- **Addendum H_D (PASS):**
+  - Folds 1–3: HP6 + D .8203 vs HP6 + A .8131 (+.0072 [−.0008, +.0155]); vs the archived second Shared C4 realisation +.0025.
+  - Standalone D vs A on folds 1–3: clean +.034 [+.014, +.053], class-0 F1 +.023, σ0.7 +.060, sky +.086; all original safety checks pass descriptively.
+  - Pooled 4-fold HP6 + D .8284 (+.0040 vs 0.824357).
+- **Addendum H_div (PASS), folds 1–3:**
+  - HP6 50 / A 25 / C 25: .8175 vs HP6 + A .8131 (+.0043) and vs the matched two-Shared-C4 blend .8154 (+.0021).
+  - HP6 + C equal blend: .8237 (+.0105 [+.0030, +.0189]).
+  - Standalone C (ResGC4/N0) vs A: clean +.041 [+.024, +.059] on folds 1–3; but blur-fragile (pooled σ0.7 .661 vs D .724).
+  - Conclusion: the architecture carries the clean/ensemble gain; N2 carries the robustness.
+- **Not run:** the anti-aliasing ablation E′ (05:15 cutoff) and Stage D background consistency (trigger not met).
+- **Recommendation:** multi-seed full confirmation of D vs ≥2 Shared C4 realisations. No competition fit or upload done.
+- **AI assistance:** Claude Opus 5.5 (design, code, execution, report). No external review this wave.
