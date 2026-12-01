@@ -2006,3 +2006,363 @@ Astra's completed prior data research is verified. Dell Wave10 review work in pr
 Confirmed new candidates: []. Best measured complete clean model: ('six_block', 0.816130865353136). Any new final fitting requires separate user authorization. Use protocol.json and reproduce.md. For a promoted recipe retain exact source/configuration and planned augmentation schedule; estimate final fitting by measured per-image throughput for 2,979 approved rows, then separate C4 inference. No final data accessed in Wave6. All files preserved and milestone receipts verified by Dell.
 
 AI assistance: GPT-6.2 via MCP; Dell Wave9 and X58 Wave5 sources and Astra prior audit retained.
+
+# HP Wave 7 — seed diversity, label-smoothing curriculum, epoch policy (2026-11-27)
+
+Outputs: `outputs/runs/hp/wave7_seed_diversity_20261127/` (Dell copy verified). Strict folds 1–4, fold 0 locked, no submissions.
+
+* **Seed 43 (HP6 recipe, folds 1–4):** pooled wF1 0.8127 vs seed 42 0.8161 (Δ −0.0034, CI [−0.0141, +0.0073]). Seed mean 0.8162 (Δ +0.0001). Seed errors highly correlated (φ 0.774, 8.2 % disagreement). Seed averaging improves calibration (NLL 0.819→0.743; ≥90 %-confidence errors 181→148) but not F1. **Not promoted.**
+* **Heterogeneous blends:** no seed-43 or seed-mean blend beat E1/60-20-20 references; replacing seed 42 by seed 43 in the X58 blend lost −0.0111 (CI [−0.021, −0.0008]).
+* **Epoch 16 vs 20 (seed 43):** epoch 20 better by +0.0116 (CI [+0.0039, +0.0193]); keep 20 epochs.
+* **ε=0.1 curriculum (epochs 1–4), fold-4 screen:** 0.8256 vs 0.8339 (Δ −0.0083), worse NLL/ECE, class-1 recall drop; X58 blend −0.0071. Screen failed; decay variant and confirmation folds not run (frozen). Replication of Astra's constant-ε epoch-4 checkpoint differs (max |Δp| 0.157, argmax agreement 0.977) — cross-hardware (X58 vs HP), not a protocol difference.
+* **Decision:** keep S3 (public 0.8371) and E1; abandon seed-43 replacement, the 4-epoch smoothing curriculum and an epoch-16 stop.
+
+# HP Wave 8 — DINOv3 foundation models and recurrent refinement (2026-11-27/28)
+
+Outputs: `outputs/runs/hp/wave8_new_foundation_recurrence_20261127/` (REPORT.md, results.json, protocol frozen 23:07 before any strict-label measurement; Dell copy `received_wave8_new_foundation_recurrence_20261127`, milestone 99_final_v2 verified). GTX 1050, FP32 throughout, peak 87 °C, ≈2.7 h wall time (23:43–02:23), well inside the 8 GPU-h budget.
+
+* **Provenance:** DINOv3 LVD-1689M ViT-S+/16 and ViT-S/16 from public ungated `timm/*.lvd1689m` redistributions (official `facebook/*` repos are gated; not accessed). SHA-256 matches Hub LFS. DINOv3 License stored with weights — **team must confirm licence acceptance.** No SAT-493M. ViT-B/16 not justified (S+ result below).
+* **Stage A precision:** FP16 autocast 1.7–3.3× slower than FP32 on Pascal; BF16 slower except DINOv2-B (1.26×, below 1.3× gate). FP32 chosen everywhere.
+* **Stage B frozen probes (pooled 4-fold wF1, cls_mean logreg):** DINOv3 S+ 0.6844, DINOv3 S 0.6771, DINOv2-B 0.6674, DINOv2-S 0.6287. DINOv3 S+ is the best frozen representation (+0.017 vs DINOv2-B, ⅓ parameters) but ≈0.13 below HP6. Every probe lowers the primary blend (B3−E1 −0.0085 … −0.0148, all CIs exclude 0; folds 1–3 negative). φ with HP6 0.38–0.44. None promoted.
+* **Restricted adaptation (DINOv3 S+, last 2 blocks, HP6 recipe):** fold 4 only — 0.7484 wF1 (HP6 0.8339), class-0 F1 0.20, B3−E1 −0.0047 (CI [−0.015, +0.006]). Screen failed; folds 1–3 not run.
+* **Stage C recurrent heads on frozen DINOv3 S+ tokens (65 tokens, d=256, 3-seed mean), pooled wF1:** R0 0.6881, R1 0.7054, R2 0.7136, R3 0.7197, I3 0.7111, R3mix 0.7157.
+  * R1−R0 +0.0173 [+0.0048, +0.0292]; R3−R1 +0.0143 [+0.0046, +0.0239], positive on all four folds (not compute-matched: 3× block applications).
+  * R3−I3 +0.0086 [−0.0011, +0.0183] at equal block applications and 2.6× fewer parameters (fold 4 only +0.0007): recurrence matches/at least does not lose to independent blocks.
+  * R3mix−R3 −0.0039; learned iteration weights ≈ (0.35, 0.35, 0.30) → soft mixing adds nothing here.
+  * Sample efficiency (50 % of training families): R3−R1 gap −0.0004 vs +0.0143 at 100 %; DiD −0.0147 [−0.0281, −0.0004]. **No sample-efficiency gain; the recurrence benefit needs more data, not less.**
+  * Best recurrent B3−E1 −0.0043 (R0) … −0.0093 (R1); none promoted. Blur_1.5 B3−E1 slightly positive for R3 (+0.0036) — observational only, not a gate.
+* **Bug and rerun:** first Stage C attempt crashed (loop variable shadowed the REC config); its `stageC_conditional` was computed from missing files and was overwritten by the measured rerun value. No protocol change.
+* **Decision:** keep S3/E1. Abandon frozen-probe ensemble members, recurrence-for-data-efficiency, R3mix, and last-2-block S+ adaptation at this budget. Only research follow-up: confirm R3>R1 with a compute-matched R1 control.
+
+AI assistance: Claude Opus 5.5 (Claude Code) planned, implemented and ran Waves 7–8 under the frozen protocols; all numbers above are read from the stored artifacts.
+
+# HP Wave 11 completion campaign: recovery and data-scarcity study (2026-11-29, in progress)
+
+Runbook and evidence: `outputs/runs/hp/campaign_w11_completion_20261129/REPRODUCIBILITY.md` (supervisor state, attempts, archive verification).
+
+* **Overnight stops.**
+  * Wave 11: C2 fold 2 stopped at epoch 15/20 by the per-epoch 90 °C assertion. The GPU sat at 88–89 °C for the whole fit. The atomic epoch-15 checkpoint with optimiser and scheduler is preserved.
+  * Scarcity: stopped before training because of a `strict_manifest_sha256` (Wave 5/7) vs `strict_sha256` (Wave 11) config-key mismatch.
+* **Repairs (execution-only protocol amendments 01, sealed; gates, objectives, design unchanged).**
+  * Strict-digest schema tolerance that rejects conflicts and mismatches.
+  * Adaptive thermal governor: the 90 °C limit is unchanged but now enforced per step.
+  * Deadline and confirmation-count budgets removed.
+  * Classified, bounded retries under a cron-watchdogged sequential supervisor.
+  * Verified, deferred-on-outage Dell transfers.
+  * Wave 7 seed-43 HP6 reused for `ce_p100_s43`.
+* **Verified before launch.**
+  * All 12 archived reference folds, CE s42 / GCE s42 / CE s43: pooled-fold checks pass, GCE folds 0.7903/0.8234/0.8277/0.8264.
+  * An interrupted and resumed GPU training run is bit-identical to an uninterrupted one.
+  * 31 unit and 9 supervisor recovery checks pass.
+* **GCE (C1)** stays a retained comparator: pooled OOF 0.817770 standalone, 0.833869 triple. It failed the unchanged confirmation gate (`gain`, `confirmation`).
+* **Shared mistakes (CPU, `outputs/runs/hp/wave11_shared_mistakes_20261129/`).**
+  * 203 joint HP6/ResGC4/D2 out-of-fold mistakes.
+  * In 70.4 % of them all three heterogeneous models predict the *same* wrong class.
+  * Heuristic acquisition, target-identification and spatial-detail flags are not enriched versus 1,437 all-correct controls (Fisher p 0.64 / 0.89 / 0.16). Spatial-detail flags are, if anything, rarer among the mistakes.
+  * HP6 error is not monotone in source size: radius quintiles 15.7 %, 21.1 %, 20.2 %, 17.6 %, 15.9 %.
+  * Working hypothesis: class-boundary ambiguity or label noise rather than image quality. This is not a verdict. Blinded triptych packets and a structured form are ready for human review.
+  * No label changed.
+* **Logbook 28/11 and 29/11** (read 2026-11-29). 28/11 "Confident Mistakes" was implemented as the blinded loudest-first review. 29/11 "Image Size" is a riddle without text and is recorded only as a resolution hypothesis.
+
+AI assistance: Claude Opus 5.5 (Claude Code) audited, repaired, tested and relaunched the campaign. All numbers are read from stored artifacts.
+* **Kaggle offload (scarcity amendment 02, sealed before the scarcity task started).**
+  * Assignment: the 48 draw-1 HP6 cells run on Kaggle T4×2. Two calibration cells re-train archived 100 % fold-2 CE/GCE fits with identical seeds to measure cross-hardware drift. HP keeps draw 0, the 100 %, frozen and convergence cells, so hardware is confounded only with the replication factor "draw".
+  * Data: competition data cannot be attached to Kaggle kernels (silently dropped). Inputs are therefore two private datasets: the sealed code/manifest bundle and the 2,382 dev-fold (1–4) training PNGs only, with no fold 0 and no test.
+  * Kernel safeguards: verification of every digest and every image hash, prefix-cache rebuild checked against an HP sample, no internet, and an audit hook that aborts on any test-image access.
+  * Integration: HP imports verified cells as the single writer, and falls back to training a cell itself if the offload fails.
+  * The local layout simulation passed (identical cell configuration).
+  * The first pilot kernel failed before training because the competition data was missing (no cell started). The fixed pilot was still in Kaggle's GPU queue when this entry was written.
+* **Kaggle pilot (b02) verified end to end.** T4×2, torch 2.11, Python 3.13: the rebuilt 6-block prefix is bit-identical to HP's (max |Δ| 0.0); 4 cells were verified in 47 min. Cross-hardware calibration at an identical seed on fold 2: CE 0.8136 (HP) → 0.8143 (Kaggle), Δ +0.0007, 97.6 % argmax agreement; GCE 0.8234 → 0.8181, Δ −0.0053, 92.8 % agreement. That is seed-change-sized drift (CE seed 42 vs 43 on fold 2 differs by 0.0066), so hardware is treated as an extra reseed. Draw-1 75→100 % comparisons are flagged hardware-mixed, and the data-quantity verdict uses single-hardware (draw-0) comparisons only. Full 12-cell batches run from b03.
+
+## 2026-11-29 evening — boundary rater + Wave 12 asinh-input DINOv3 (HP only)
+- S-next-3 OOF (Dell blend, strict folds 1-4): wF1 0.8315. Class 0 recall 50/133. Main confusions: 0<->7 (60), 6<->7 (54), 5->7 (16).
+- Nested per-class logit bias tuned for wF1: -0.0022 mean held-out delta, unstable biases. Rejected.
+- Codex blinded rater (outputs/runs/hp/wave11_boundary_rater_20261129/REPORT.md): consistent (0.79 self-agreement) but only ~45% agreement with labels on correctly classified controls. Inconclusive on label noise. Weak hint that the 0/7 errors carry a visible cue.
+- Wave 12 (src/hp_wave12_asinh.py, outputs/runs/hp/wave12_asinh_d2full_20261129):
+  - Dell D2_full recipe ported to HP with a dependency-free ConvNeXt (src/hp_convnext.py). It matches Dell's archived DINOv3 pre-logits to max_abs 0.002 (fp16 archive).
+  - Arms: base vs asinh input, both on HP FP32, folds 1-4. Predeclared gate in protocol.json.
+  - CPU smoke test and resume test pass; resumed run is bit-identical to a straight run.
+  - Queued in the supervisor after wave11_resume. A one-shot cron (scripts/hp-w12-insert-once.sh) restarts the supervisor at that task boundary.
+- Morphology stacking (src/hp_w12_morph_stack.py; outputs/runs/hp/wave12_morph_stack_20261129):
+  - Classic statistics (asymmetry, smoothness, concentration, Gini, colour gradient, faint-light fraction, neighbours) were added to a leave-one-fold-out logistic stacker over the S-next-3 OOF probabilities.
+  - wF1: argmax 0.8315; stacker on probabilities 0.8217; stacker on probabilities plus morphology 0.8178. Class-0 F1 rose 0.437 to 0.477, but overall wF1 fell. Rejected.
+  - Best class 0 vs 7 cues: colour gradient (AUC 0.75 inverted; class 0 is uniformly blue, class 7 has a redder core), size and faint light. Nothing usable for prediction.
+- Logbook 30/11 "Fine-Tuning" (gradual/discriminative unfreezing hint) is already covered by Dell D2_full_llrd and D2_progressive. 29/11 "Image Size" full text suggests trying the backbone's native training resolution, which Dell's native256 run covers. Hints, not requirements.
+- Grey swap diagnostic (outputs/runs/hp/grey_swap_20261129). Training grey copies have labels swapped 2<->3 and 5<->6 in 735/735 verified pairs. Their sky median is 60-105; clean images sit at 33-37.
+  - Test: sky median >55 in 355 images (2.4%), >60 in 145, >70 in only 28. Bright test images are predicted across all classes, which suggests ordinary bright-sky images, not the training corruption.
+  - User-authorized diagnostic submissions, S-next-3 with predictions swapped for flagged images: 65 rows (>60) gave public 0.8383; 183 rows (>55) gave 0.8312; S-next-3 itself scores 0.8413. Swapping hurts.
+  - Conclusion: the grey label swap is a training-set label-noise trap. Test labels follow visual morphology. Keep excluding grey images; never swap.
+- Test has 12.7% images with sky median <30, darker than any clean training image. HP6 is robust to gain 0.6 (0.8166 vs 0.8161).
+
+## 2026-11-29 22:00 — Dark-sky probe (Dell) and Dell night queue
+
+- Shift measured: clean train sky median 32.3–37.3 (1st–75th pct); test 1st/5th/10th pct 17.0/23.0/27.7; 12.7% of test <30, 2.9% <20. MAD/median ≈ constant (0.25 train, 0.24–0.30 dark test), so the shift is multiplicative (gain ≈ 0.5–0.8).
+- Probe (inference only, `outputs/runs/dell/darksky_probe_20261129/probe.py`): D2_full fold models re-predict their own strict validation folds with gain applied. gain 1.0 reproduces archived clean_d4 exactly (max diff 0.0). wF1 1.0/0.8/0.65/0.5 = 0.8210/0.8193/0.8184/0.8150. Worst-case −0.006 on ~3% of test → expected LB effect ≈ −0.0002. Conclusion: dark-sky shift is not a lever; gain-augmentation run not queued.
+- Dell night queue (`night_queue.sh`, `night_confirm.sh`): D2_full with one label-handling change each — `ls10` (label smoothing 0.1; motivated by boundary-label noise, raters matched the label on ~45% of correct controls) and `cwsqrt` (class-weighted CE ∝ n^-0.5; class-0 recall 50/133). Gate predeclared in `score.py` (blend with HP6 Δ ≥ +0.003, group bootstrap P ≥ 0.9, ≥3/4 folds ≥0; or class-0 F1 +0.03 with ≤0.005 drop; macro guard). Passing variants re-run automatically at seed 43 vs existing full224_seed43. Baselines reproduced: D2_full+HP6 0.8348, seed43+HP6 0.8356. No promotion, final fit or test inference without authorisation.
+
+## 2026-11-29 22:16 — Data inventory re-check and third-member blends (CPU, OOF folds 1–4)
+
+- Earlier `data_utilization_astra_20261126` study re-read: all 996 grey and 328/332 overlay files are copies of clean scenes; independently verified extra galaxies = 0; corrected-grey CE previously scored 0.7232 vs clean 0.7456 (fold-4 screen). No untapped labelled data exists; no relabelling run queued.
+- Third member on top of HP6+D2_full (0.8348): ResN2/N2/B/D1/Shared at 50/25/25, 1/3 each, 40/40/20 → range 0.8275–0.8358 (best Shared 40/40/20 +0.0010, not tested for significance, selected post hoc → not promoted). Two-model blend is saturated; remaining bets are label-noise handling (ls10, cwsqrt) and rotation augmentation (rot), queued on Dell.
+
+## 2026-11-29 22:50 — Dell ls10 (label smoothing 0.1) verdict: FAIL
+- Standalone 0.8235 (+0.0025 vs D2_full 0.8210), but HP6 blend 0.8315 (−0.0032), bootstrap P>0 0.15, per-fold +0.004/−0.001/−0.012/−0.006, class-0 F1 −0.019. Not promoted.
+- Observation (not tested, post hoc): smoothing flattens the DINOv3 probabilities, so in a 50/50 arithmetic mean HP6 effectively dominates; the standalone gain does not transfer to the blend.
+
+## 2026-11-29 23:26 — Dell cwsqrt (class-weighted CE ∝ n^-0.5) verdict: FAIL
+- Standalone 0.8161 (−0.0049), HP6 blend 0.8296 (−0.0051), P>0 0.06, per-fold +0.008/−0.005/−0.015/−0.008, class-0 F1 −0.016 (reweighting did not even help class 0). No seed-43 confirmations (no passes).
+- `rot` aborted at start: Dell accelerator lock held by a separate session's authorised S-next-6 final-fit/submission job (pid 987273, other checkout). Not touched; `rot` requeued (`night_queue3.sh`) to start after that pid exits.
+
+## 2026-11-30 00:45 — Dell rot FAIL; HP Wave 12 asinh PROMOTE (secondary) → Dell replication queued
+- Dell `rot` (continuous 0–90° rotation on top of D4, train only): standalone 0.8206 (−0.0004), HP6 blend 0.8333 (−0.0014), P>0 0.34, class-0 −0.013. FAIL. All three label/augmentation variants (ls10, cwsqrt, rot) failed: the D2_full recipe is not improved by these changes.
+- HP Wave 12 asinh (HP GTX 1050, fp32, micro 16): asinh+HP6 0.8340 vs base+HP6 0.8305 → Δ +0.0035, per fold +0.0076/+0.0038/+0.0049/−0.0015, bootstrap P>0 0.858 (primary fails at 0.9); class-0 F1 +0.040, standalone −0.0041, macro +0.0084 → secondary passes, guard holds → PROMOTE for follow-up (per protocol, not for submission).
+- Caveat: HP's own base+HP6 (0.8305) is below Dell's production D2_full+HP6 (0.8348); asinh+HP6 (0.8340) does not beat the production reference. Decisive test = same recipe on Dell vs Dell D2_full: `variants.py asinh` (exact HP formula, patched into worker.resize so train and evaluation both see it), queued in `night_queue4.sh`, seed-43 confirmation automatic if it passes.
+- HP supervisor resumed the scarcity study after Wave 12 as designed.
+
+## 2026-11-30 01:30 — Dell asinh FAIL (HP promotion not replicated); seed noise dominates
+- Dell D2_full_asinh (exact HP formula): standalone 0.8178 (−0.0032), HP6 blend 0.8294 (−0.0054), P>0 0.08, class-0 −0.023. HP's Wave 12 PROMOTE does not replicate on the production hardware/recipe → asinh rejected.
+- Seed spread of the unmodified recipe (HP6 blend): s42 0.8348, s43 0.8356, s44 0.8294 (mean 0.8333, range 0.006). All four night variants (0.8294–0.8333) lie inside that range; single-seed deltas of ±0.005 are not resolvable.
+- Averaging DINOv3 runs: 3-seed mean standalone 0.8302 → blend 0.8357 (+0.0024 vs mean single seed, +0.0009 vs s42, P>0 vs s42 0.66); all 7 runs → blend 0.8349. HP6+DINOv3 OOF plateau ≈ 0.835.
+- Queued (night_queue5.sh): unmodified D2_full seeds 45, 46 → 5-seed baseline distribution and 5-seed bag OOF. A seed-bagged final fit would need explicit authorisation.
+
+## 2026-11-30 02:56 — 5-seed D2_full baseline and seed-bag blend (Dell OOF folds 1–4)
+- Unmodified D2_full seeds 42–46. Standalone wF1 0.8210/0.8250/0.8199/0.8160/0.8196 (mean 0.8203, sd 0.0032). HP6 50/50 blend 0.8348/0.8356/0.8294/0.8333/0.8332 (mean 0.8333, sd 0.0024).
+  → Two single-seed arms differ with sd ≈ 0.0034; the +0.003 single-seed gate used tonight is ~1 sd and underpowered. Future recipe tests should use ≥3 seeds per arm.
+- 5-seed bag: standalone 0.8308; 50/50 HP6 blend 0.8344; geometric 0.8363. HP6 weight curve peaks at 0.30–0.35 (0.8379/0.8376, post hoc).
+- Nested weight choice (pick HP6 weight on 3 folds from {0.20…0.70}, score 4th): chosen 0.35/0.30/0.30/0.35, nested wF1 0.8367 (+0.0034 vs mean single-seed 50/50, +0.0019 vs s42 50/50). Stable weight → credible.
+- Proposal (needs explicit authorisation, not executed): S-next-7 = 0.35·HP6 + 0.65·mean(D2_full final fits, seeds 42–46), arithmetic. Requires 4 new final fits (seeds 43–46) on the approved clean final population + test inference on Dell. Expected LB gain small (≈ +0.002–0.004), within noise of the public LB.
+- Night totals: ls10, cwsqrt, rot, asinh (Dell) all FAIL; dark-sky shift negligible; no data lever remains.
+
+## 2026-11-30 05:50 — Powered (3-seed) re-test of ls10 and rot (Dell OOF folds 1–4)
+- Seed-matched single-seed HP6 50/50 blends, s42/s43/s44: base 0.8348/0.8356/0.8294 (mean 0.8333); ls10 0.8315/0.8313/0.8269 (mean 0.8299, worse on every seed, −0.0034); rot 0.8333/0.8345/0.8301 (mean 0.8327, −0.0006, neutral).
+- 3-seed bags: base 0.8357 (50/50) / 0.8358 (35/65); ls10 0.8299 / 0.8361 (P>0 vs base 0.54); rot 0.8346 / 0.8389 (P>0 vs base 0.81; the 35/65 weight came from the base 5-seed analysis, so not independent). 
+- Verdict: ls10 rejected (consistently negative); rot neutral at the predeclared 50/50 blend, no promotion. The only supported improvement remains the seed bag with a re-weighted HP6 blend (S-next-7 proposal), pending authorisation.
+- Night ended with Dell idle (queue6 done 05:33); HP continues the scarcity study under its supervisor.
+
+## 2026-11-30 07:30 — S-next-6 (0.8519) explained; HP6 RGB correction validated; S-next-7 launched (user "Ok go")
+- S-next-6 (other Dell session, submitted 2026-11-29 22:49, public 0.8519 vs S-next-3 0.8413): Dell RGB posterior flags 4,522/14,736 test images (31%) as channel-permuted with p>=0.80 (argmax spread ~1,000 per non-identity order); D2 replaced by soft RGB marginalisation there, HP6 left raw.
+- HP6 is not permutation-robust (OOF wF1 clean 0.816 → 0.751–0.787 under the 5 permutations).
+- OOF validation of also correcting HP6 (`final_s_next7_20261130/validate_hp6_rgb.py`, fold helpers, selective p>=.8): blend clean 0.8348 → 0.8356 (+0.0008); permutations +0.0141/+0.0159/+0.0213/+0.0158/+0.0252 (mean +0.0185). Predeclared gate passed.
+- Running: HP `src/hp_snext7_hp6_rgb.py` (HP6 soft-marginalised on the 4,522 flagged test images; reproduction check vs archived HP6 max abs 1.7e-7); scarcity paused via STOP+SIGTERM, to resume after. Dell `final_s_next7_20261130/queue.sh`: final fits D2_full seeds 43–46 on the approved 2,979 population, then selective-RGB test inference per seed. `combine.py`: S-next-6b (HP6 fix only) and S-next-7 (0.35 HP6_rgb + 0.65 five-seed bag).
+- Network note: HP → Dell SSH fails (192.168.1.164 no route); Dell → HP works via tailscale alias `andre-hp`.
+
+## 2026-11-30 08:05 — S-next-6b submitted (user-authorised, max 10/day with descriptions): public 0.8552
+- S-next-6b = 0.5 HP6_rgb + 0.5 D2 s42 selective RGB (332 labels changed vs S-next-6, all among the 4,522 flagged images). Public 0.8552 vs S-next-6 0.8519 (+0.0033), consistent in sign/size with the OOF validation (≈ +0.0185 on permuted rows × ~31% of test ≈ +0.005 expected). Daily submission count (UTC 2026-11-30): 1/10.
+
+## 2026-11-30 10:51 — S-next-7 submitted (public 0.8559)
+- Members: 0.35·HP6_rgb + 0.65·mean(D2_full final fits seeds 42–46), every D2 seed with selective soft RGB correction (4,522 flagged test images, p≥0.80). Fits s43–s46 and inference ran on the Dell XPU (queue finished 10:45).
+- Validation passed (14,736 rows). submission sha 5ed80f5a…, probabilities sha c935bad8…. Labels changed vs S-next-6: 671 (336 of them in the selected set).
+- OOF evidence: nested HP6 weight 0.30–0.35; 5-seed bag 0.8367 vs 0.8348 single seed.
+- Kaggle ref 59152033, public **0.8559** vs S-next-6b 0.8552 (+0.0007, inside the seed-noise band, sd≈0.0024 on OOF). Read: seed bagging is at most a small gain and the RGB correction was the main jump. Not used to select anything.
+- Note: HP's Kaggle OAuth token expired (09:20 UTC) and did not refresh, so this was submitted from Dell. The account has 3 submissions today (S-next-6b, E04b from another session, S-next-7).
+
+## 2026-11-30 10:56 — Scarcity study: resume bug found, fixed under amendment 03, restarted
+- Status at 10:50: scarcity `failed_permanent` since 07:58 (attempt 3, after the S-next-7 GPU pause), `AssertionError: provenance: milestone file changed`. HP GPU idle about 08:03–10:56.
+- Cause (code bug, not a scientific result): summary milestones are published as `summary_<cell>`, but `snapshot()` checked `milestones/<cell>.json`, which never exists. A resume therefore re-copied the live report into the already-sealed `snapshots/frozen_p100_d0_s42/`, and the provenance check correctly aborted. It surfaced now because this was the first resume after that cell's summary had been sealed (00:53).
+- Repair: the overwritten snapshot was moved to `wave11_scarcity_extension_20261128/quarantine_20261130/`, not deleted. The sealed files were restored from the verified Dell archive (`received_wave11_scarcity_extension_20261128`), and all milestone digests were re-verified: 0 mismatches. Fit and curve data were never affected.
+- Code: `snapshot(tag, milestone=None)`, with both summary call sites passing `"summary_"+cell`. `plan_protocol()` accepts a sealed amendment-03 chain. Sealed `protocol_amendment_03.json` (source 5dccd80f…, predecessor 098d109c…); runtime and claims are unchanged and the training path is untouched. PREFLIGHT PASS.
+- Supervisor: scarcity reset to pending (backup `state.before_reset_20261130T1053.json`, audit lines in watchdog.log). Attempt 5 is training (GPU 63 °C, 90 °C limit unchanged).
+- Watchdog fix: its grep matched old `finished_with_failures` entries in the state history and would never have restarted a resumed campaign. It now reads only the top-level `state` (backup in the session scratchpad).
+
+## 2026-11-30 11:30 — Next research block: image size and a larger DINOv3 backbone (Dell)
+- Logbook checked 11:20: new advice for 30/11 (fine-tuning: "wake the whole house, or in turn; different fire per room") and 01/12 (regularisation: "why chain the beast that never ran wild"). Dell phase 2 already covers 30/11: LLRD, discriminative rates, progressive unfreezing, last3, LoRA, adapters, EMA and SWA were tested, and D2_full (head 1e-3, backbone 2e-5/5e-5) won. 01/12 agrees with our ls10/cwsqrt failures: don't add regularisation.
+- Untested axis (logbook 29/11, image size): D2_full shrinks the native 256 px cutouts to 224 px. Queue7 on Dell (`darksky_probe_20261129/night_queue7.sh`): `res256` (native pixels, no resampling) and `res320` (bicubic upsampling), seeds 42–44 each, strict folds 1–4, train and evaluation at the same size. Gate vs the D2_full seeds 42–44 baseline in the HP6 blend: mean Δ>0 on 3/3 seeds.
+- Queue8 (after queue7): `cns` = DINOv3 ConvNeXt-Small (public timm weights `timm/convnext_small.dinov3_lvd1689m`, revision 9a0c319a, sha d6888643…, 49.7M params), identical recipe, seeds 42–44. Smoke test OK on CPU.
+- X58 busy (its Wave 10 campaign, GPU 100%); HP runs the scarcity study; Kaggle T4 is used by the scarcity offload.
+- Ideas requested from Astra 6.2 (Codex, medium effort) with a compact brief (no repo access).
+
+## 2026-11-30 11:45 — Astra 6.2 consult, Dell master queue, multi-seed scorer, decision offsets
+- Astra 6.2 (Codex `gpt-6.2-astra`, medium effort, brief only, no repo access; ~6.8k tokens) ranked: (1) native 256 px, then 320 only if 256 wins; (2) 24 epochs; (3) wd 0.01; (4) nested 0/7, 6/7 boundary offset; (5) DINOv3 ConvNeXt-S; (6) acquisition-mode calibration of the RGB detector; (7) distillation (low priority). Validation advice: 3 seeds per arm paired with the same baseline seeds; thousandth-level wins are provisional. Brief and answer in the session scratchpad (`astra/`).
+- Dell queue9 (`darksky_probe_20261129/night_queue9.sh`, replaces queue7/8): res256 s43,s44 → cns s42–44 → wd01 s42–44 → ep24 s42–44 → res320 s42–44 (last; `touch SKIP_res320` to drop). New variants `cns`, `cns256`, `ep24`, `wd01` in `variants.py`.
+- Found existing evidence: another session's `next_refinement_20261129/jobs/full256_seed42` (same recipe as res256 s42). It is a free replicate of res256 s42, which reruns anyway.
+- New `score_multi.py`: per-seed paired Δ against the baseline at the same seed (D2_full s42 phase2, s43/s44 next_refinement, s45/s46 confirm), seed-bag Δ, group bootstrap, plus blend NLL as a continuous signal. First table: ls10 bag +0.0003 (0.35/0.65) but −0.0058 at 50/50, bag NLL +0.004 → still rejected. **rot: blend NLL better on all 3 seeds (−0.010/−0.017/−0.011; bag −0.012)**, wF1 bag +0.0031 at 0.35/0.65 and −0.0011 at 50/50. A small, consistent probabilistic gain; candidate to combine later. res256 replicate (s42): +0.0031 at 0.35/0.65 but −0.0046 at 50/50, NLL −0.001.
+- Lesson: wF1 deltas of ~0.003 flip sign with the blend weight (0.35 vs 0.5) and the baseline seed, so NLL is reported alongside.
+- `decision_offsets.py` (nested over folds 1–4, S-next-7 OOF blend 0.8376): 0/7, 6/7 boundary offset +0.0013 (δ=0.15 in all folds, only 5 predictions changed; noise-level, not adopted). General per-class bias −0.0074 (overfits). Plain argmax stays.
+- D2_full training CE at epoch 12 is still 0.14–0.17 and falling (D4 aug, dropout 0.3): not over-fitted, consistent with logbook 01/12 and with the ep24 arm.
+
+### 2026-11-30 14:00 — Native 256 px (Dell queue9), 3 seeds: FAIL
+D2_full at native 256 px (no 256→224 resize) vs baseline at seeds 42/43/44, strict OOF folds 1–4, paired by seed (score_multi.py):
+per-seed Δ blend(.35/.65) +0.0029 / −0.0014 / +0.0027; bag Δ −0.0014; bag Δ 50/50 −0.0067; bootstrap P>0 0.34; bag ΔNLL −0.0057 (small NLL gain, not reflected in wF1).
+Verdict: FAIL on the predeclared gate. The 320 px upscale arm is skipped (SKIP_res320). Queue continues with ConvNeXt-S (started 13:55), wd 0.01 and 24 epochs.
+
+### 2026-11-30 17:00 — New execution units: Colab T4 (free) + Kaggle; asinh multi-seed: FAIL
+- Kaggle kernel `an2dl-d2arms-k1` (T4x2, private bundle `an2dl-d2arms-bundle` = hp_convnext.py + strict manifest 2bca20c6… + DINOv3 ConvNeXt-T a7637753…) pushed 15:07; still QUEUED at 17:00 (probably weekly GPU quota). Script: `outputs/runs/hp/kaggle_d2arms_20261130/kernel/run.py`.
+- Colab CLI on HP (free tier, T4): `colab/colab_job.sh SESSION "arm:seed,..."` uploads the 2,104 strict-dev images in 20 MB chunks (fold 0 excluded; tar sha f887a21f…), verifies digests, trains with fp16 autocast and syncs each finished fold to `colab_out/` every 2 min. T4 fp16 speed: 8 s/epoch (Dell XPU 48 s), so a 4-fold seed takes ~9 min. Free VMs are lost after ~40–45 min, so ~4 runs per session.
+- T4 base reproduces Dell: blend(.35 HP6/.65 D2) s42 0.8328 (Dell 0.8332), s43 0.8380, s44 0.8291.
+- asinh input (HP single-seed +0.0035, "PROMOTE" on its secondary class-0 rule) re-tested paired on T4: per-seed Δ blend −0.0023 / −0.0098, standalone −0.0110 / −0.0115, ΔNLL +0.0011 / +0.0044. Verdict: FAIL; HP's single-seed gain was seed noise. Stopped after 2 seeds (both clearly negative).
+- Scorer: `outputs/runs/hp/kaggle_d2arms_20261130/score_t4.py` (paired by seed vs T4 base, same gate as Dell score_multi.py).
+
+### 2026-11-30 17:40 — ConvNeXt-Small (DINOv3, Dell XPU) 3 seeds: best candidate so far, gate not yet passed
+D2_full recipe with the DINOv3 ConvNeXt-S backbone (public weights, sha d6888643…) vs D2_full ConvNeXt-T at the same seeds, strict OOF folds 1–4:
+per-seed Δ blend(.35/.65) +0.0022 / +0.0016 / +0.0054 (all positive); mean standalone Δ +0.0060; bag Δ +0.0034; bag Δ 50/50 −0.0076; bag ΔNLL −0.0071 (better); bootstrap P 0.80 (< 0.9). Gate: FAIL on the bootstrap only.
+The 50/50 drop suggests the stronger backbone wants less HP6 weight; no weight search is done on these folds.
+Action: Dell queue10 adds cns seeds 45/46 (paired with the existing base s45/s46) before the remaining wd01/ep24 items. Colab session d2d takes wd01 s43/44 and ep24 (the earlier Colab VMs were lost after 6–45 min).
+
+## 2026-11-30 20:15 — Kaggle k1/k2 results, ConvNeXt-S closed, ConvNeXt-B promising (AI-assisted, Claude)
+
+Paired T4 scorer (`outputs/runs/hp/kaggle_d2arms_20261130/score_t4.py`; arm vs T4 D2_full base at the same seed; 0.35·HP6 + 0.65·D2; strict OOF folds 1–4; fold 0 sealed):
+
+| arm | seeds | per-seed Δ blend | bag Δ blend | bag Δ standalone | bag ΔNLL | boot P | gate |
+|---|---|---|---|---|---|---|---|
+| asinh | 42–44 | +.0033 −.0107 −.0040 | +.0006 | −.0030 | +.0070 | .59 | FAIL |
+| wd01 | 42–44 | −.0002 −.0002 −.0002 | −.0007 | +.0070 | +.0026 | .40 | FAIL |
+| ep24 | 42–44 | −.0014 −.0126 −.0036 | −.0018 | −.0015 | +.0655 | .32 | FAIL |
+| cns (T4) | 42–44 | +.0018 −.0087 +.0061 | +.0033 | +.0058 | +.0082 | .79 | FAIL |
+| **cnb** | 42–44 | +.0039 −.0019 +.0101 | **+.0099** | +.0119 | **−.0126** | **1.00** | FAIL (s43 < 0) |
+
+Dell ConvNeXt-S, 5 seeds (42–46): per-seed Δ +.0022 +.0016 +.0054 +.0039 +.0003. Bag Δ −.0039, P .15 → **ConvNeXt-S closed**. asinh, wd01 and ep24 are closed too.
+
+ConvNeXt-B (DINOv3 LVD-1689M, timm rev 8e953102, sha afa69ae6) has the strongest signal of the campaign: NLL is better on every seed and standalone Δ is positive on every seed. It fails the gate only on s43. Pre-declared follow-up, with no change to the gate:
+- Kaggle k3: cnb + base at seeds 45–47 on T4.
+- Dell queue11: cnb at s45, s46, s42–44, paired with Dell's D2_full seeds.
+
+Decide only after ≥5 paired seeds per platform. No blend-weight search.
+
+HP note: while the scarcity job runs, the CPU package reads 95–96 °C on one core. ThermalGovernor monitors the GPU, which is at 78 °C. Flagged to the user; the job was not changed.
+
+## 2026-11-30 21:07 — ConvNeXt-B, 6 T4 seeds (k3 adds s45–47 with paired base)
+
+| | per seed (42–47) | bag (6 vs 6) |
+|---|---|---|
+| Δ blend .35/.65 | +.0039 −.0019 +.0101 +.0031 +.0093 −.0009 (mean +.0039) | +.0011, P .62 |
+| Δ standalone | +.0082 +.0062 +.0262 −.0008 +.0257 +.0101 | +.0107 |
+| ΔNLL blend | 5 of 6 better | −.0155 |
+
+50/50 bag: +.0046.
+
+Verdict under the predeclared gate: **FAIL**. The 3-seed P 1.00 did not hold up. ConvNeXt-B is a clearly better standalone, better-calibrated D2 member, but at the fixed 0.35/0.65 HP6 weight its blend gain is within seed noise.
+
+The Dell queue11 replication continues (cnb s45, s46, s42–44 vs Dell D2_full). There is no blend-weight search on OOF.
+
+## 2026-11-30 21:30 — Night plan (user: continue research; up to 10 submissions/day allowed; AI-assisted, Claude + Astra 6.2 medium)
+
+**Astra 6.2 (medium) proposals:**
+1. ConvNeXt-B with a fold-selected HP6 weight.
+2. A DINOv2 ViT-S/14-reg4 as a diverse third vote.
+3. Dual-view D2 (full frame + central 60% crop).
+
+**(1) Tested.** Leave-one-fold-out weight on the T4 6-seed bags (`kaggle_d2arms_20261130/nested_weight.py`):
+- cnb nested 0.8359 vs base nested 0.8353, a gain of only +0.0006.
+- Per seed, mixed sign.
+- Not a rescue.
+
+**New finding — ConvNeXt-B as a diversity member of D2** (equal model counts, HP6 fixed at 0.35):
+
+| comparison | result |
+|---|---|
+| T_s+B_s pair vs T_s+T_s' pair | +.0037 +.0002 +.0029 +.0030 +.0006 +.0054 (6/6 > 0) |
+| 3T+3B vs 6T, 20 splits | mean +.0022, 95% > 0 |
+| 12-model T+B | 0.8423 vs 6T 0.8386; NLL .489 vs .510 |
+
+**Actions:**
+- Dell `final_cnb_20261130/`: ConvNeXt-B final fits (seeds 42–44) on the approved 2,979-image population, with the identical S-next-7 inference (`s8cnb.py` = s7.py with the backbone swapped). Queue11 replication stopped after s45.
+- `s8combine.py` builds S-next-8 = 0.35·HP6_rgb + 0.65·(½·T-bag s42–46 + ½·B-bag). It checks that S-next-7 is reproduced.
+- Kaggle k4: ViT-S arm, seeds 42–47, paired with the T4 base. Evaluation plan:
+  - Astra's primary: 0.75·(0.35 HP6 + 0.65 T_s) + 0.25·V_s.
+  - Fair-count check: (T_s+V_s)/2 vs (T_s+T_s')/2.
+
+## 2026-11-30 22:15 — Diversity members, equal model count (`score_div.py`; T4 OOF, HP6 fixed at 0.35)
+
+Arms tested: Kaggle k4 (DINOv2 ViT-S/14-reg4) and k5 (Swin-T IN-22k, CLIP ViT-B/32), all on public pinned weights.
+
+| X | standalone wF1 | (T+X)/2 vs (T+T')/2 | vs (T+B)/2 | core 3T+2B+X vs +B | ΔNLL pair |
+|---|---|---|---|---|---|
+| cnb (ConvNeXt-B) | .8305 | **+.0026 (6/6)** | — | — | −.0143 |
+| vits | .8211 | +.0001 (4/6) | −.0025 | −.0004 (44%) | −.0211 |
+| swint | .7781 | −.0081 (0/3) | −.0104 | −.0019 | −.0099 |
+| clipb32 | .7656 | −.0055 (0/3) | −.0078 | −.0019 | −.0118 |
+| cns (ConvNeXt-S) | .8244 | −.0034 (0/3) | −.0056 | −.0022 | −.0030 |
+
+Three-model check:
+- T+B+T' vs T+T'+T'': +.0051 +.0001 +.0077 +.0022 +.0055 +.0005 (**mean +.0035, 6/6**).
+- T+B+V vs T+B+T': −.0002.
+- 6T .8386 · 3T+3B .8423 · 2T2B2V .8422 (NLL best: .476).
+
+Verdict: ConvNeXt-B is the only diversity member that helps wF1. ViT improves only NLL. Swin, CLIP and cns are dead.
+
+Next:
+- Kaggle k6: DINOv3 ConvNeXt-L (rev 0f8b496d), seeds 42–45.
+- Kaggle k7: Astra idea 3, dual-view Tiny (full + central 60% crop, shared backbone), seeds 42–47.
+- Dell: cnb final s42 fit started 22:05 (the first queue start was lost because its pgrep matched the tmux server command line; fixed).
+
+## 2026-11-30 23:20 — ConvNeXt-L (k6) and dual-view Tiny (k7)
+
+Paired vs the T4 base (replacement of D2-Tiny; HP6 .35):
+
+| arm | seeds | per-seed Δ blend | bag Δ | bag ΔNLL | P | gate |
+|---|---|---|---|---|---|---|
+| **cnl** DINOv3 ConvNeXt-L | 42–45 | +.0070 −.0000 +.0123 +.0072 | **+.0063** | −.0274 | **.92** | FAIL (s43 = −0.0000 only) |
+| cdv dual-view Tiny | 42–47 | +.0061 −.0030 +.0061 +.0045 +.0064 +.0038 | +.0014 | −.0124 | .64 | FAIL |
+
+Diversity, equal count:
+- cnl: (T+L)/2 vs (T+T')/2 = +.0035 (4/4).
+- cdv: +.0030 (4/6).
+
+Bags (seeds 42–45):
+
+| bag | wF1 |
+|---|---|
+| 4T | .8381 |
+| 4B | .8411 |
+| 4L | **.8444** |
+| 4D | .8402 |
+| T+B+L (12 models) | **.8456** (NLL .478) |
+| T+B+L+D | .8449 |
+
+**Actions:**
+- Kaggle k8: cnl seeds 46 and 47, to complete the gate. Pushed via X58's CLI because the HP and Dell Kaggle tokens expired at about 23:15.
+- Dell: the cnb queue stops after the s42 inference (STOP file). Then `final_cnl_20261130/queue.sh` runs ConvNeXt-L final fits s42 and s43 with the identical S-next-7 inference. Weights digest 77f63fee.
+
+## 2026-12-01 00:10 — S-next-8a submitted (user: "this evening you can submit as many submissions as you want")
+
+S-next-8a = 0.35·HP6_rgb + 0.65·(½·mean ConvNeXt-T finals s42–46 + ½·ConvNeXt-B final s42).
+- Built by Dell `final_cnb_20261130/s8combine.py 42`. The S-next-7 reproduction check passed.
+- File sha256 b56a6de6…; 361 labels changed vs S-next-7.
+- Submitted from X58's CLI at 23:10 UTC, because the HP and Dell tokens had expired.
+
+Public LB **0.8594** (S-next-7: 0.8559). The LB is not used for selection; the choice rested on the OOF diversity result. That makes 4 submissions on 2026-11-30 UTC.
+
+Dell is now running ConvNeXt-L final fits (s42, s43).
+
+### 2026-12-01 01:15 CET — ConvNeXt-L gate with 8 paired seeds (Kaggle k9)
+- k9 (T4x2, seeds 48/49, cnl + Tiny base) complete; merged into kaggle_out/out.
+- cnl replacement vs Tiny, 8 seeds: per-seed Δ +.0070 −.0000 +.0123 +.0072 +.0157 +.0130 +.0090 +.0123; bag +.0058; 50/50 bag +.0082; standalone +.0182; ΔNLL −.0315 (better on 8/8); bootstrap P 0.90.
+- Formal verdict: FAIL (s43 Δ is not strictly > 0). Not relabelled as a pass. The strong consistent direction is the reason S-next-9 (T+B+L) is pursued as a leaderboard probe, selected on the T+B+L OOF bag (.8467 vs 6T .8386), not on the gate.
+- Dell ConvNeXt-L final s42: fit finished 01:01, test inference running (ETA ~04:00).
+
+### 2026-12-01 03:45 CET — S-next-9 submitted (T+B+L)
+- Family-weight check (mix_weights.py, predeclared 1:1:1 vs 1:1:2): 1:1:1 @.35 .8466 (nested .8466, w=.35 all folds); 1:1:2 @.35 .8444, bootstrap P(1:1:2>1:1:1)=.07 → keep equal thirds. Rotation TTA (Astra idea 2) already present (8-view D4) → no test.
+- Dell ConvNeXt-L final s42 fit+selective-RGB inference done 03:27. S-next-9_B42_L42 = 0.35 HP6_rgb + 0.65·(T s42-46 + B s42 + L s42)/3; 233 labels changed vs S-next-8a; submission sha 8c0ff2d1….
+- Submitted via X58 at 02:40 UTC (1st of 2026-12-01 UTC). Public 0.8629 (S-next-8a 0.8594, S-next-7 0.8559). Selection was on OOF; LB direction agrees.
+- Queued: Dell L s43 (fit started 03:27), then B s43 (tmux dell-cnb43).
+
+### 2026-12-01 07:05 CET — S-next-9b (L s42+s43)
+- Dell L s43 final fit+inference done 06:50. S-next-9_B42_L42-43 (L third = mean of s42, s43); 189 labels changed vs S-next-8a; sha 122caa1a….
+- Submitted via X58 06:00 UTC (2nd of 12-01). Public 0.8635 vs S-next-9 0.8629 (noise-level, same direction as expected seed-variance reduction).
+- Dell now: B s43 final (fit from 06:50, inference to ~09:30) → S-next-9c with B 42+43, L 42+43.
+
+### 2026-12-01 09:05 CET — Astra 6.2 (high, user-requested) + S-next-9c
+- Astra high-effort top 5: (1) deployed-count seed replay; (2) RGB-order posterior temperature audit; (3) 288 px continuation of Large; (4) late checkpoint averaging; (5) log pooling HP6-D2.
+- (1) astra_cpu.py, 200 matched draws of T5+B2+L2: +2 B seeds median +.0005 (P>0 .59), +2 L +.0007 (.70) → flat.
+- (5) log pooling full bags .8469 vs arithmetic .8466, folds +.0041/−.0014/−.0023/−.0001; draws +.0002 (P .60) → dead.
+- (3)+(4) Kaggle k10 (kernel10/run.py, sha 0984986b…): per (seed 42-45, fold) one cnl run → l12, lep8, lswa(ep 8/10/12 avg), lc224, lc288 (3 ep continuation, LR×.25). CPU smoke with Tiny substitute passed (full-L CPU smoke OOM on HP's 15 GB, reaped). Scorer score_k10.py (predeclared gate in context T+B+L).
+- S-next-9c (B s42-43, L s42-43) submitted 08:00 UTC, 3rd of 12-01: public 0.8636 (9b 0.8635, 9 0.8629).
+- Dell queue now: L s44 final (queue3, tmux dell-cnl44).
+
+### 2026-12-01 10:55 CET — k10 results (Astra #3/#4 on ConvNeXt-L, 4 paired seeds)
+Context b (production: .35 HP6 + .65·(T8+B6+L)/3), variant vs same-run epoch-12 L:
+| variant | per-seed Δ | bag Δ | ΔNLL | P | gate |
+|---|---|---|---|---|---|
+| lep8 | −.0006 +.0013 +.0025 +.0008 | +.0014 | −.0128 | .81 | FAIL |
+| lswa (ep 8/10/12 avg) | +.0010 −.0002 +.0004 +.0011 | −.0001 | −.0026 | .44 | FAIL |
+| lc224 (+3 ep control) | +.0031 +.0040 +.0017 +.0006 | +.0005 | +.0026 | .67 | FAIL |
+| lc288 (+3 ep at 288) | +.0047 +.0031 +.0041 +.0011 | +.0016 | −.0030 | .92 | FAIL (bag < .003) |
+| mix288 (½ l12 + ½ lc288) | +.0028 +.0006 +.0029 +.0015 | +.0013 | −.0027 | .96 | FAIL (bag < .003) |
+Single-member context (a): mix288 passes (bag +.0041, 4/4 seeds, P .97), lc288 bag +.0056 but 2/4 seeds negative.
+Verdict: no promotion. 288 continuation is consistently positive but small in the production blend, and part of it is explained by the 224 continuation control. Not deployed (would cost ~4.5 h Dell per seed for ≈ +.0015).
+
+### 2026-12-01 11:00 CET — Astra #2: selective-RGB threshold audit (Dell rgb_policy_20261201/rgb_policy.py)
+- Motivation: test posterior has 2,502 images with max<.80, 1,109 of them non-identity argmax, left uncorrected by the .80 policy.
+- Replay of cached S-next-5 development batches (D2 s42 original vs soft posterior predictions, fold-fitted posterior, no fitting), .35 HP6 + .65 D2:
+  thr .80 (current): clean .8325, perm-mean .8254, mixture_A .8125 | thr .5: .8309 / .8252 / .8137 | always soft: .8309 / .8251 / .8144.
+- Lowering the threshold costs ~.0016 on clean images and gains ≤ .002 on mixture_A, nothing on pure permutations → no change. Temperature on the posterior not testable from the cache (soft predictions baked with T=1); not pursued given the flat threshold curve.
