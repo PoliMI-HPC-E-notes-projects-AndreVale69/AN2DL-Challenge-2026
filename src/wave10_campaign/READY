@@ -1,0 +1,12 @@
+{
+  "files": {
+    "analysis.py": "fec1467cf238995dd5317e7ee4a4fe0634da6958570a7be25ebd4c49b3016a27",
+    "contracts.py": "4f9b8ee6e7dd456a178b24fcb0e9c6eee8829ab8babe056ce9a2732f5a1a01f6",
+    "controller.py": "f3cedcb1bcb03e4486ffd12ef487c7f626a5657857445b5bd6443ed4da9a59ba",
+    "models.py": "6082bae8de8c5bfc6dea8e372b5c563b34a5638cb548c16b9641d661080417d9",
+    "test_campaign.py": "c927d35268fa3ec161bf9fe9a4ccd6ee0d176a6f9e911ebdaff08e85912335b3",
+    "worker.py": "b8e0de4714ae106346e678a9238fd68a9cb90c1cb52ed4554af485bd4ecf2382"
+  },
+  "status": "ready",
+  "verification": "14 CPU/synthetic tests, strict archive preflight, read-only A3 screen, pretrained CPU forward and final membership smoke"
+}

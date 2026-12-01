@@ -1,0 +1,15 @@
+{
+  "status": "ready",
+  "argv": [
+    "stage2.py"
+  ],
+  "verification": "CPU architecture, archive-alignment and paired-gate tests passed; XPU qualification pending",
+  "files": {
+    "core.py": "230c1374111d6b889f4f8e5daeec3350317a89bd7ec086d6a1bfac442b3539ca",
+    "model.py": "e96908bfb832205a1b95e7c0a1749853010a4e30fb721cba1d5b9128743f5bcc",
+    "worker.py": "c9c18a095f600af9456664a0dbc82819b3ead4201f9f9581f161e81aa02955d3",
+    "scoring.py": "60f056c79d6b84e08460cdc9a6a37fe3a049d0d99371d8856e0a94b5cc53aa70",
+    "stage2.py": "4d2545a5afbc6da356aafcb7078872ec927761fa14a19edcd3f76afb27e1f546",
+    "test_phase2.py": "ea3667bbc4b1b811998d4150831ad1034980691eec3d9a364be752ec169a4db3"
+  }
+}
