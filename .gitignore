@@ -284,3 +284,12 @@ __marimo__/
 # Local Kaggle credentials (never commit).
 .kaggle/
 kaggle.json
+
+# Telegram archive: credentials, sessions, keys, transient parts and local manifests.
+/.telegram-archive/
+telegram-api.json
+telegram-archive.key
+*.session
+*.session-journal
+*.session-wal
+*.session-shm

@@ -106,13 +106,13 @@ def gradients(net):
 def check_gradients(net):
     assert all(p.grad is None for p in net.parameters() if not p.requires_grad)
     assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in net.parameters() if p.requires_grad)
-def updates(net,inp,d,indices,views,opt,sched,micro):
+def updates(net,inp,d,indices,views,opt,sched,micro,*,label_smoothing=0.):
     labels=d.label.to_numpy();loss_sum=0.;exposures=0
     for start in range(0,len(indices),B):
         batch=indices[start:start+B];opt.zero_grad(set_to_none=True)
         for j in range(0,len(batch),micro):
             ii=batch[j:j+micro];z=inp(net,ii,views[start+j:start+j+len(ii)])
-            yy=torch.from_numpy(labels[ii]).long().to(DEVICE);loss=F.cross_entropy(net(z),yy,reduction="sum")
+            yy=torch.from_numpy(labels[ii]).long().to(DEVICE);loss=F.cross_entropy(net(z),yy,reduction="sum",label_smoothing=label_smoothing)
             assert torch.isfinite(loss);(loss/len(batch)).backward();loss_sum+=float(loss.detach());exposures+=len(ii)
         check_gradients(net);nn.utils.clip_grad_norm_([p for p in net.parameters() if p.requires_grad],1.,error_if_nonfinite=True)
         opt.step();sched.step()
