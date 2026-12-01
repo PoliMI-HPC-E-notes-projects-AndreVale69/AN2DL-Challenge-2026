@@ -18,6 +18,8 @@ One short section per step: the question, what we did, what we found, what we do
 | 5 | E04a: E03b with geometric augmentation (mirror, quarter turns, shift) | 0.677 ± 0.032 | 0.586 ± 0.026 | not submitted | the first change that moves the clean score (+ 0.165); the network stops learning its training images by heart (0.93 on them before, 0.73 now) |
 | 5 | **E04b: E04a with the looks of the test set in training** (kept) | 0.667 ± 0.004 | 0.644 ± 0.015 | **0.6574** (seed 42, 30/11; that network: clean 0.666, test-like 0.636) | the gap between the two scores closes (0.090 to 0.023); for this row the test-like score is not an independent judge; the class "disturbed" is all but lost, to tone and channel order together (follow-up of 30/11) |
 | 5, follow-up | E04b with one operation of its look left out: tone, blur with noise, saturation, channel order (four diagnostic variants, no new recipe) | 0.657 to 0.696 | 0.622 to 0.647 | not submitted | no single operation costs the class "disturbed": it comes back when tone or channel order is left out, at about 0.02 of the test-like score (counts for channel order only); the recipe stays E04b |
+| 6 | **E05a: the networks of E04b, every answer the mean over the eight symmetries of the image** (kept; nothing is trained) | 0.675 ± 0.011 | 0.660 ± 0.014 | not submitted yet | a small gain (clean + 0.009, undecided; test-like + 0.015, counts): the mean follows the majority of the views of each picture; what every view gets wrong stays wrong |
+| 6 | E05b: E05a with every view in the six channel orders (48 views) | 0.665 ± 0.016 | 0.657 ± 0.014 | not submitted | nothing gained over E05a: the loss on shuffled images disappears by construction, and five views in wrong colours cost every image about as much |
 
 Mean ± standard deviation of three seeds. *Clean*: normal validation images the network has never seen. *Test-like*: the same images with the look of random test images (step 3). The row of E01 was measured in step 3 on the 478 fair images of its own validation part; from E02 on every row is measured on the same 598 pictures of the frozen protocol, so only rows from E02 on can be compared with each other. The follow-up row of step 5 gives the range of the means of its four variants; each of them is in the table of that follow-up.
 
@@ -749,3 +751,141 @@ One number of his fits ours: his CNN trained with geometric augmentation only sc
 - The spread of E04a (0.646 to 0.710) comes with the stopping rule, which was kept on purpose; step 7 looks at it.
 - The share of the saturation change (25 %) rests on three twins of eight.
 - The shift wraps around the border: a star near the border can be cut in two. No effect was looked for.
+
+## Step 6: test-time augmentation, E05 (30/11)
+
+Notebook: [L06_test_time_augmentation.ipynb](L06_test_time_augmentation.ipynb). Nothing is trained. It ran in 29 minutes on the laptop's Intel GPU while another notebook was training on it, and logs every stage to `outputs/ladder/L06/run.log`:
+
+```bash
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 src/ladder/L06_test_time_augmentation.ipynb
+```
+
+**Question.** The network of step 5 was trained on all eight symmetries of every image, and still gives the same answer to all eight for only 61 of 100 pictures, with the same accuracy in every orientation. What is gained when it answers every view and the answers are averaged? And does the same work for the channel orders, which a third of the test images have shuffled?
+
+**Course link.** Slides 08, pp. 81–84: a CNN trained with augmentation "won't achieve perfect invariance"; classify the augmented views of a test image and aggregate the posterior vectors, for example by their average; useful where the predictions are unsure, costly, no class-specific transformation at test time. Lab of Lecture 7, "Image Augmentation and Image Retrieval": `tta_probabilities`.
+
+**Predictions** (Valeriia, 30/11, before any result of E05): the eight symmetries leave the accuracy where it is, 68 to 69 of 100 ("every view is equally accurate, so the mean is no more accurate than any of them"); the channel orders on top raise the test-like score and leave the clean one; the class "disturbed" comes back in part, 6 or more of its 37 pictures.
+
+### What we did
+
+The three networks of E04b (seeds 42, 43, 44) with the weights that step 5 saved, and the exam of the frozen protocol (598 scored images, 1,794 test-like copies, three checksums asserted). **Nothing is trained and no image is added:** only the way a network answers changes.
+
+| Experiment | How a network answers one image | Forward passes per image |
+|---|---|---|
+| E04b (step 5, the reference) | once, the image as it is | 1 |
+| **E05a** | the mean of its probabilities for the eight symmetries of the image (mirrored or not, 0 to 3 quarter turns) | 8 |
+| **E05b** | E05a, with every one of the eight views in each of the six channel orders | 48 |
+
+![One network asked eight times about one galaxy](figures/L06_one_picture.jpg)
+
+- **The views.** The eight symmetries are exactly the set that training drew from; they move pixels and change none; all of them are taken and nothing is drawn at random. The channel order is the one alteration of the test set that is exact and comes from a finite set. No shifts (a third family: its own experiment, not done) and no tone, saturation or blur (they change pixel values at random and can only remove information).
+- **What is averaged: the probabilities,** every view with the same weight (slides 08, p. 82; the lab). A vote throws away how sure each view is, and it ties: in the picture above four views say "merging" and four "in-between smooth"; the mean says 47 % against 45 %, and is right. A logit has no bound, so one view could outvote seven.
+- **Decided and written down before any result:** the views, the aggregation and the rule. E05a is kept if a difference counts in its favour on at least one score and none counts against it. The channel orders are kept if a difference counts in their favour on the test-like score and none against them on the clean one; if nothing counts, the variant with fewer views stays.
+- **Rule 7, clause (2), in this step.** Both sides of a comparison are the same three networks, so the luck of training is in both scores and drops out of their difference. The spread that matters is that of the three per-seed differences, and the three must agree in sign. The spread of the scores, which step 5 used, is printed next to it; the two readings agree on every verdict the rule uses.
+- **Checked:** the reloaded weights give the stored answers of step 5 for all nine networks (no answer differs on the scored images, the copies, the bright copies or the aliens), and on the test set the stored probabilities, bit for bit; the eight symmetries and the six channel orders are closed sets; E05a gives a mirrored and turned image the probabilities of the image itself, and E05b does the same for a shuffled one (measured on all 598 scored images); a copy whose only alteration is the channel order gets from E05b the answer of its original (0 of 969 differ).
+- **Comparison only:** E04a and E03b answer with the same views. They decide nothing.
+
+### Results
+
+![Scores](figures/L06_scores.png)
+
+| Way of answering | Forward passes | Clean | Test-like | Right of 100, clean | Right of 100, test-like |
+|---|---|---|---|---|---|
+| E04b, one answer | 1 | 0.667 ± 0.004 | 0.644 ± 0.015 | 68.5 | 66.2 |
+| **E05a, mean of 8 symmetries** | 8 | 0.675 ± 0.011 | **0.660 ± 0.014** | 69.6 | 67.9 |
+| E05b, mean of 8 symmetries × 6 channel orders | 48 | 0.665 ± 0.016 | 0.657 ± 0.014 | 68.5 | 67.5 |
+| diagnostic: mean of the 6 channel orders alone | 6 | 0.645 ± 0.007 | 0.640 ± 0.011 | 66.3 | 65.6 |
+
+Mean ± standard deviation of three seeds.
+
+![Paired comparisons](figures/L06_differences.png)
+
+| Comparison | What changes | Clean: difference (95 % interval; by seed) | Test-like: difference (95 % interval; by seed) | Verdict |
+|---|---|---|---|---|
+| E05a − E04b | the eight symmetries | + 0.009 (− 0.005 to + 0.022; − 0.001, + 0.010, + 0.017) | **+ 0.015 (+ 0.004 to + 0.027; + 0.012, + 0.020, + 0.014)** | clean: undecided; test-like: counts |
+| E05b − E05a | the six channel orders on top | − 0.010 (− 0.023 to + 0.003; − 0.017, − 0.004, − 0.008) | − 0.003 (− 0.011 to + 0.005; − 0.005, + 0.001, − 0.005) | both undecided |
+| E05b − E04b | both | − 0.001 (− 0.015 to + 0.012) | + 0.013 (+ 0.001 to + 0.024) | clean: undecided; test-like: counts with the spread of the three differences (0.008), undecided with the spread of the scores (0.015) |
+| the channel orders alone − E04b | diagnostic | **− 0.022 (− 0.031 to − 0.013)** | − 0.004 (− 0.011 to + 0.003) | clean: counts against them; test-like: undecided |
+
+**Which answers change** (of 100 images, mean of three seeds). With the eight symmetries, 11.6 answers change on normal pictures: 4.6 from wrong to right, 3.5 from right to wrong, 3.5 from one wrong class to another. On the test-like copies: 5.2 against 3.4.
+
+![Where the averaging helps](figures/L06_where_it_helps.png)
+
+| The eight views of a picture (three networks together) | Pictures of 100 | Answered right by one view | Answered right by the mean |
+|---|---|---|---|
+| all eight right | 50 | 100 % | 100 % |
+| a right majority (5 to 7 right) | 16 | 81 % | 99 % |
+| four right, four wrong | 3 | 55 % | 65 % |
+| a wrong majority (1 to 3 right) | 11 | 29 % | 8.5 % |
+| none right | 19 | 0 % | 0 % |
+
+By how sure the plain answer is: where its probability is below 0.4 (10 pictures of 100) the accuracy goes from 0.42 to 0.48; between 0.4 and 0.6 (28 pictures) from 0.49 to 0.50; above 0.6 (62 pictures) nothing moves.
+
+![The first pictures that the mean corrects, and that it spoils](figures/L06_corrected_spoiled.jpg)
+
+**The test-like copies, by what was done to them** (accuracy on the copies; in brackets the same pictures as they are, answered the same way):
+
+![By alteration](figures/L06_by_alteration.png)
+
+| Copies | E04b | E05a | E05b |
+|---|---|---|---|
+| left as they are (417) | 0.659 | 0.674 | 0.660 |
+| darker (265) | 0.712 (0.733) | 0.737 (0.743) | 0.721 (0.736) |
+| brighter only (122) | 0.658 (0.664) | 0.694 (0.697) | 0.678 (0.686) |
+| blur only (239) | 0.676 (0.681) | 0.689 (0.686) | 0.678 (0.686) |
+| channels only (323) | 0.648 (0.702) | 0.676 (0.711) | **0.695 (0.695)** |
+| two or three alterations (428) | 0.636 (0.677) | 0.642 (0.681) | 0.646 (0.670) |
+
+**What stays as it was.** The class "disturbed": of its 37 scored pictures E04b recognises 3, 1 and 1 (seeds 42, 43, 44), E05a 2, 1 and 3, E05b 1, 1 and 2. For 7, 2 and 8 of the 37 at least one of the eight views answers "disturbed"; for 1, 0 and 0, five or more views do. The 220 bright copies get the label of their original in 25.3 %, 24.5 % and 23.6 % of the cases.
+
+**How many views, and how they are aggregated** (clean, test-like). The four turns without the mirror: 0.675, 0.656. The image and its mirror: 0.670, 0.648. All eight: 0.675, 0.660. A majority vote over the eight: 0.673, 0.655, with a tie for 3.8 % of the pictures; the mean of the logits: 0.677, 0.659.
+
+![How many of the eight symmetries are needed](figures/L06_views_needed.png)
+
+**The same averaging for two earlier networks of the ladder** (comparison only; difference to their single answer, clean and test-like):
+
+![The same averaging for three networks](figures/L06_other_networks.png)
+
+| Network | Trained with | Its eight answers agree for | Mean of 8 symmetries | Mean of 6 channel orders |
+|---|---|---|---|---|
+| E03b | no augmentation | 21 % of the pictures | + 0.045 (undecided: − 0.002, + 0.061, + 0.077 by seed), + 0.036 (counts) | − 0.067, − 0.021 (both count) |
+| E04a | symmetries and shifts | 62 % | + 0.007, + 0.009 (both undecided) | − 0.099, − 0.043 (both count) |
+| E04b | symmetries, shifts and the looks of the test set | 61 % | + 0.009 (undecided), + 0.015 (counts) | − 0.022 (counts), − 0.004 (undecided) |
+
+**The test set** (seed 42; no label is used). The view "as it is" gives the uploaded file of E04b: 0 of 14,736 answers differ, and the probabilities are those that step 5 stored, bit for bit. With the eight symmetries 11.7 % of the test answers change. The plain network gives the same answer to all eight symmetries of a test image for 61.4 % of them (scored validation images: 60.8 %). The forward passes took 17 s, 131 s and 777 s for 1, 8 and 48 views per image, on a GPU shared with a training run.
+
+**Predictions against results.** The eight symmetries, "the same, 68 to 69 of 100": close on normal pictures (69.6, a difference that is undecided) and not on pictures in the look of the test set (+ 1.7 of 100, counts); the reason given does not hold, because the mean works picture by picture (point 2). The channel orders, "test-like up, clean unchanged": no, nothing measurable on either. "Disturbed" comes back in part: no, it stays at 2 of 37.
+
+### What the results mean
+
+1. **Averaging the eight symmetries gives a small gain:** one more right answer in 100 normal pictures (undecided), 1.7 more in 100 pictures in the look of the test set (counts; all three networks agree). *Why small:* most of the invariance was already learned in training (+ 0.165 in step 5). The averaging takes out only the part of an answer that depends on how the picture happens to lie.
+2. **It works picture by picture, not on the average.** Every view is equally accurate (0.685 as it is, 0.670 in the other seven), and the mean is still better: for each picture it follows the majority of its views. A picture that is right in six views of eight becomes right; one that is right in two of eight becomes wrong. More pictures have a right majority (16 of 100) than a wrong one (11 of 100).
+3. **It helps where the network is unsure, and nowhere else,** as the slides say (08, p. 84).
+4. **It cannot repair what every view gets wrong.** 19 pictures of 100 are wrong in all eight views. The class "disturbed" stays lost: the network gives it a probability of 0.12 on its pictures in whichever view, and the mean of eight weak signals is a weak signal. The bright copies are read no better.
+5. **The answer becomes invariant, not the network.** The plain network changes its answer for 103 of 598 pictures when they are mirrored and turned; E05a for none, because it is asked for all eight views every time.
+6. **A view is worth averaging only if it is as good as the others.** With the six channel orders in the mean, a copy with shuffled channels is answered exactly like its original, so that loss is gone by construction. But five of the six views show the galaxy in colours it does not have, where the network is right less often (0.672 against 0.696), and they pull down the answer for every picture, shuffled or not. The two effects cancel (test-like − 0.003); alone, the channel orders cost normal pictures − 0.022. What would help a shuffled image is to know its order and put it back.
+7. **Test-time augmentation presupposes augmentation in training, and does not replace it.** The network trained without augmentation gains most from the averaging (+ 0.045: its eight answers are eight rather independent opinions) and stays far below the network trained with it (0.557 against 0.677). Averaging over views a network never learned from makes it worse (the channel orders: − 0.099 for E04a, − 0.067 for E03b).
+8. **Four turns give most of what eight views give, and the way of aggregating hardly matters** (less than 0.005 between the mean of the probabilities, the vote and the mean of the logits). For a large network, where a pass is expensive, the four turns are where to start.
+9. **For the uploaded network the clean score does not move.** Seed 42: clean 0.6664 with one answer and 0.6659 with eight, test-like 0.636 and 0.648. A public score of the new file should lie between 0.657 and about 0.67.
+
+### Decision
+
+By the rule written before any result: **E05a is kept over E04b** (a difference counts in its favour on the test-like score, none counts against it), and **the channel orders are not kept** (nothing counts in their favour, so the variant with fewer views stays). From here on the network of the ladder writes its submission files with the mean of the eight symmetries. File: `outputs/ladder/L06/submission_E05a.csv`, 14,736 rows, format checked, the same weights as the uploaded file of E04b (88.3 % of its answers are the same); the file of E05b is written too. Three cautions: the gain is small and the clean score does not decide it; three ways of answering were compared on the pictures that score them; the leaderboard has not been asked. Later steps compare new networks on their plain answers (one pass) and measure the averaging again at the end: how much it gives belongs to a network.
+
+### Compared with the team's first analysis
+
+Read after our own result (`src/RESEARCH_LOG.md` on `andre/main`, entry E15). The teammate's CNN answers with the same eight views ("8-view dihedral TTA"), and his log has one line on it: "TTA vs no TTA and best vs last epoch: differences ≤ 0.02, within seed noise". Ours are + 0.009 and + 0.015: the same size. New here: the comparison on the same weights and the same pictures, which separates + 0.015 from zero on one of the two scores; why a mean of equally accurate views can be better (pictures by their number of right views); what the averaging cannot repair; the channel orders as views, with the reason they do not pay; and what the averaging gives a network that was trained without the symmetries.
+
+### What we do next
+
+| Step | The one thing that changes | What of step 6 it uses |
+|---|---|---|
+| leaderboard | Upload `submission_E05a.csv` | the same weights as the file that scored 0.6574: the difference is the averaging and nothing else |
+| 7 (E06) | A better CNN and recipe, one change at a time | new networks are compared on plain answers; the averaging is measured again on the kept network at the end of the step; four turns are enough if a pass gets expensive |
+| not planned | Put the channel order of a test image back (estimated from the colour of its objects, step 3) instead of averaging over all six | E05a still loses 0.035 on copies with shuffled channels, and averaging does not pay (point 6) |
+
+### Still open
+
+- The public score of E05a: the file is ready, the upload is Valeriia's. Still to upload as well: E04a, E03b, E01 (step 5).
+- Shifts as test-time views were not tried.
+- The follow-up of step 5 (30/11, evening) changed no recipe, so the networks measured here are still the networks of the ladder. If the looks of training change later, the averaging is measured again on the new networks (minutes, nothing to train).
