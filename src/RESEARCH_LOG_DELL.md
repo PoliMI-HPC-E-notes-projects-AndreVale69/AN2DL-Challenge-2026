@@ -830,3 +830,41 @@ No final fit or upload; executed results notebook SHA-256 292a699e8ee3011b466133
 }
 
 Full report: outputs/runs/dell/wave9_overnight_robustness_20261126/REPORT.md. No final training or inference.
+
+## Wave 11 — pretrained CNN diversity and foreground-aware two-view (2026-11-27/28)
+
+Strict folds 1–4 (2,104 rows / 2,097 families, manifest 2bca20c6…); fold 0 and test never read; no final fit, upload, commit or push. Logbook checked 23:05 (27/11 "Validation Split" advice; no architecture prescription). Protocol frozen before fitting (`protocol.json` + addenda 1–3, all timestamped before the results they govern). New backbones: timm DINOv3 ConvNeXt-T LVD-1689M @39c7bb32 (sha a7637753…, DINOv3 License — team must accept; satellite variant excluded) and ConvNeXt V2-T FCMAE→IN22k→IN1k @b1dd4623 (sha 6652fd90…, CC-BY-NC-4.0); both match Hub LFS hashes; existing direct_deps reused. XPU qualified (CPU/XPU cosine ≥ 0.9999999; 163/103 img/s; ≤683 MiB).
+Frozen (pooled OOF): DINOv3 linear 0.6851 vs EfficientNetV2-S 0.6641 (+0.021 [0.001, 0.041]) vs ConvNeXt-T IN1k 0.6035; ConvNeXt V2 failed the fold-4 gate (0.645/0.668) and was stopped. Stage-2 feature fusion +0.0017 n.s. Promoted DINOv3 last-stage fine-tuning (stage 3 + head, 15.7 M params, cached FP16 stage-2 activations, fixed 12 epochs, BF16, ~65 s/fold): full view **0.7686** [0.750, 0.787] (folds .723/.788/.782/.779), +0.034 [0.017, 0.052] vs Dell-perm 3-seed, +0.037 vs X58; class-6 F1 equals HP6, class-0 F1 0.38 (X58 0.24); error correlation with HP6 0.557 (X58 0.459).
+Foreground crop (image-only, training-fold min_side, audited on training rows; v0 rejected for absorbing field stars; an fg-extraction NaN bug caught by a pair-count check before any fit and quarantined): frozen fg improves smallest-quartile accuracy +0.079 [0.033, 0.125] (central zoom +0.052), but after fine-tuning fg − full on Q1 is −0.010 n.s. Two-view: frozen D − max(A,B) +0.001, fine-tuned D − A +0.0001 → fusion not supported; D ≈ centre-crop control; fixed probability average of the two fine-tuned views 0.7731 (+0.0045 n.s.). Attention fusion not run (gate unmet).
+Heterogeneous: neutral. No predefined blend gains ≥ +0.003 with CI excluding 0 vs B0 0.8244 / B1 0.8251 (best cells B1+.2 FT +0.0038 [−0.002, 0.010]; .5 HP6 + .5 FT-avg +0.0035 [−0.005, 0.011]); additive into B0 negative. In the same slot FT beats Dell-perm in 11/13 slots (50/50 with HP6 +0.0115 [0.002, 0.021]) without class-0 cost. Corruption: FT blur σ1.5 0.745 (Dell-perm 0.600, X58 0.420), permutation mean 0.693; blends never lose robustness. HP6-s43 anchor (HP Wave 7, verified) gives larger gains, but Dell-perm gains too — not candidate-specific.
+Decision: promote fine-tuned DINOv3 ConvNeXt-T (full view) as the Dell representation for team review; no deployment change justified. Abandon ConvNeXt V2, frozen heads as members, separate fg view / two-view fusion after fine-tuning, stage-2 fusion, fixed zoom. Process RSS 4.8–7.1 GB during fine-tuning (memmap pages) exceeded the 4 GiB target — reported. Full report: outputs/runs/dell/wave11_multiscale_foundation_20261127/REPORT.md.
+
+
+## Wave 12 — adaptation depth and ResGC4 integration (2026-11-28)
+
+Strict 2104/2097, original reference B=.824357, ResGC4 N0/N2 equal HP6 .828280/.828397 (nominal CI spans zero; original screen failures retained); D1 full .768630, fixed .5HP6/.25ResN2/.25D1 .830240, vs N2 gain .001843 <.003. All 1920 X58 transfer hashes verified, 12 checkpoints/memberships checked, earliest rerun w8_common.py source version missing. XPU render permission temporarily unavailable, restored externally; D2 qualification finite, 122/122 tensors updated, frozen prefix unchanged, peak 1085MiB, 15.30 img/s. D2 protocol frozen, controller pending launch. No final fit, test, upload, commit or push. Full report under outputs/runs/dell/wave12_adaptation_integration_20261128/REPORT.md.
+
+### Wave12 adaptation completion (2026-11-28)
+
+## D2 execution outcome
+
+Controller status: complete. Elapsed seconds: 1918.2.
+Registry: {"4": {"state": "complete", "started": 1795859345.3872716, "log": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/dell/wave12_adaptation_integration_20261128/logs/D2_fold4.log", "exit_code": 0, "seconds": 475.6518785953522}, "1": {"state": "complete", "started": 1795859822.932847, "log": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/dell/wave12_adaptation_integration_20261128/logs/D2_fold1.log", "exit_code": 0, "seconds": 481.98934984207153}, "2": {"state": "complete", "started": 1795860304.923292, "log": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/dell/wave12_adaptation_integration_20261128/logs/D2_fold2.log", "exit_code": 0, "seconds": 472.36794114112854}, "3": {"state": "complete", "started": 1795860777.2922986, "log": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/dell/wave12_adaptation_integration_20261128/logs/D2_fold3.log", "exit_code": 0, "seconds": 480.07912158966064}}.
+
+| Scope | Candidate | wF1 | macro | NLL | ECE |
+|---|---|---:|---:|---:|---:|
+| [1, 2, 3, 4] | D2 | 0.811118 | 0.793164 | 0.628781 | 0.069475 |
+| [1, 2, 3, 4] | D1 | 0.768630 | 0.746446 | 0.735241 | 0.075549 |
+| [1, 2, 3, 4] | B | 0.824357 | 0.808180 | 0.578684 | 0.053584 |
+| [1, 2, 3, 4] | D1_triple | 0.826647 | 0.813305 | 0.545338 | 0.022629 |
+| [1, 2, 3, 4] | D2_triple | 0.829471 | 0.816824 | 0.527718 | 0.012506 |
+| [1, 2, 3, 4] | D1_res_triple | 0.830240 | 0.817551 | 0.530026 | 0.022543 |
+| [1, 2, 3, 4] | D2_res_triple | 0.833365 | 0.819292 | 0.511483 | 0.018757 |
+
+Paired comparisons: {"D2_vs_D1": {"delta": 0.04248774745565953, "ci95": [0.027384734651394186, 0.05751723437066496], "reps": 2000, "seed": 20261128, "unit": "safety family, stratified by fold"}, "D2_triple_vs_B": {"delta": 0.005114534323204523, "ci95": [-0.000940558384035542, 0.011623688208255756], "reps": 2000, "seed": 20261128, "unit": "safety family, stratified by fold"}, "D2_triple_vs_D1_triple": {"delta": 0.00282472562660796, "ci95": [-0.002171160898769628, 0.0077614380813843436], "reps": 2000, "seed": 20261128, "unit": "safety family, stratified by fold"}, "D2_res_triple_vs_D1_res_triple": {"delta": 0.0031245400654921207, "ci95": [-0.0025098152360074925, 0.00860315739160546], "reps": 2000, "seed": 20261128, "unit": "safety family, stratified by fold"}}
+
+Corruption metrics: {"D2": {"mixed": 0.7546094354175216, "blur": 0.804474302071708, "perm_mean": 0.7391941842825785}, "D1": {"mixed": 0.7117694710159782, "blur": 0.7445968034664964, "perm_mean": 0.6930134708028601}, "D2_triple": {"mixed": 0.7869205395374816, "blur": 0.8192247936498755, "perm_mean": 0.7782564625748156}, "D1_triple": {"mixed": 0.7878460282681121, "blur": 0.8100284397178104, "perm_mean": 0.7769302681352819}, "B": {"mixed": 0.7756105408085694, "blur": 0.8000336441909955, "perm_mean": 0.7686512161065434}, "D2_res_triple": {"mixed": 0.7861219851501341, "blur": 0.8204164187079023, "perm_mean": 0.7795440949393965}, "D1_res_triple": {"mixed": 0.7866433598660866, "blur": 0.8128443318305953, "perm_mean": 0.7794222186782626}}
+
+Gate: {"robustness": true, "benefit_B": true, "benefit_slot": false, "macro": true, "class0_f1": true, "class0_recall": true, "fold_guard": true}; passed=False
+
+Conclusion: D2 does not establish a qualifying heterogeneous improvement; retain existing reference.
