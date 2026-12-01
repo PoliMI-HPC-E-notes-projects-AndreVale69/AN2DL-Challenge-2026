@@ -1,0 +1,70 @@
+{
+ "wave": "X58 Wave 8 - acquisition-invariant residual equivariant CNN",
+ "frozen_utc": "2026-11-27T22:08:00Z",
+ "frozen_before_outcomes": true,
+ "isolation": "Strict development folds 1-4 only (2104 images, 2097 safety groups, Wave4 strict manifest). Fold 0 locked, never loaded. No test images, no final fitting, no competition inference, no Kaggle. All learned weights randomly initialised. Only competition training data. Wave7 finals, X1-X4, S1-S3 and all earlier artifacts read-only.",
+ "hypotheses": {
+  "H_norm": "A blur-stable noise denominator removes the normalisation-inflation pathway (~58% of sigma=0.7 blur damage) without harming clean or class-0 performance.",
+  "H_arch": "A residual C4 group-equivariant CNN (orientation channels interact; anti-aliased equivariant downsampling) matches Shared C4 on clean data and/or gives errors more complementary to HP6.",
+  "H_drift": "The late-training class-0 -> class-7 decision drift seen in Wave7 low-dose also occurs in the original Shared C4 / N0 control."
+ },
+ "stageA": {
+  "normalisers": {
+   "N0": "original: (x-sky_c)/sigma_MAD_ring16_c; asinh(/3); 2x2 box",
+   "N1": "sigma_MAD*sqrt(k_hat), log k_hat=HGB(rho1,rho2,c), label-free, calibrated on the training folds of each evaluation fold only (imgform deployable fix, unchanged)",
+   "N2": "white-equivalent low-frequency sigma = 8*1.4826*median|adjacent 8x8 block-mean differences|/sqrt(2) in the 16-px ring",
+   "N3_rejected_a_priori": "per-channel robust intensity quantile scaling: equalises each channel's galaxy peak and therefore removes genuine galaxy colour; a common-scalar variant discards the per-channel SNR scaling the CNN relies on. Not evaluated."
+  },
+  "oracle": "Oracle (clean-counterpart) denominators appear only as labelled mechanistic diagnostics, never in deployable arms.",
+  "diagnostics": "label-free on all 2104 dev images: denominator ratio blurred/clean for sigma in {0.5,0.7,1.0,1.5}, sky-only blur, noise_8; colour-index shift of galaxy pixels; faint-annulus (outskirt) intensity ratio; per class (class 0 highlighted) and per acquisition mode (imgform train_modes.csv); gallery of class-0 images.",
+  "inference_only_screen": "Existing Wave4 Shared C4 seed-43 strict N0 checkpoints (OOF, folds 1-4) under N0/N1/N2 inference for identity, blur_0.7, blur_1.0, skyblur_0.7. Compatibility only; distinguished from matched retraining.",
+  "selection_rule_for_retraining": "Retrain with N2 iff (a) median |log(sigma_blur0.7/sigma_clean)| (all images x channels) <= 1/3 of the N0 value, and (b) <=1% of images hit the 0.5 denominator floor or give non-finite inputs. Otherwise retrain with N1 if N1 satisfies (a); otherwise no normalisation retraining (B and D cancelled, recorded as failure). N2 is preferred when both pass because N1 equals N0 on clean training images (k_hat~1), so a matched N1 retrain would almost duplicate the control; N1 is evaluated as a zero-cost inference-only arm on N0-trained checkpoints instead."
+ },
+ "stageB_architecture": {
+  "primary": "resgc4: LiftC4(3,16) + 4 residual stages (16,32,64,64 per orientation) of two GroupConvC4 3x3 + shared GroupBN + ReLU, GroupConv1x1C4 projection skips, anti-aliased equivariant downsampling (max3x3 s1 -> fixed [1,3,3,1]^2/64 blur s2 pad1) after every stage, mean over orientation and space, dropout 0.3, linear 10. 602,074 parameters.",
+  "ablation_optional": "resgc4_max: identical but ordinary 2x2 max pooling. Run only after A-D if time remains.",
+  "no_reflection": "C4 only. D4 not tested (training augmentation already includes flips, unchanged from the recipe; no reflection-invariance claim).",
+  "qualification": "qualification/equivariance.json (fp64 feature equivariance, output invariance, gradients, parameter count, round trip, deterministic inference, GPU throughput/memory)."
+ },
+ "stageC_factorial": {
+  "arms": {"A": "shared_c4/N0 (rerun with snapshots)", "B": "shared_c4/N*", "C": "resgc4/N0", "D": "resgc4/N*"},
+  "order": ["A", "C", "B", "D", "E=resgc4_max/N0 optional"],
+  "inference_only_arms": ["A_N1inf", "C_N1inf (N0-trained checkpoints evaluated with N1 normaliser; labelled inference-only)"],
+  "recipe": "Wave4 train_strict loop replicated exactly; seed 43; 80 epochs; fixed epoch-80 checkpoint; snapshots 20/40/60/80",
+  "reproduction_check": "A fold-4 rerun vs archived wave4 baseline_seed43_fold4: report max|dp|, argmax agreement, wF1 difference. If |dwF1|<=0.01 and argmax agreement>=0.95, archived wave4 baseline_seed43_fold{1,2,3} are accepted as matched controls for confirmation (same loop, membership, recipe, normaliser; benchmarked with this wave's code); else A is retrained on folds 1-3 before any confirmation."
+ },
+ "benchmark": ["identity", "blur_0.7", "blur_1.0", "blur_1.5", "skyblur_0.7", "galblur_0.7", "mixture_A", "noise_8", "gain_0.6", "gain_1.5", "grayscale", "perm_RBG", "perm_GRB", "perm_GBR", "perm_BRG", "perm_BGR", "rotation90", "rotation180", "rotation270"],
+ "benchmark_note": "Every corruption applied to raw 256px uint8, then the arm's own deployable normaliser (no oracle). Snapshot benchmark: identity, blur_0.7, skyblur_0.7, mixture_A.",
+ "screen_fold": 4,
+ "screen_gate_vs_A": {
+  "safety": {"clean_drop": 0.005, "macro_drop": 0.01, "class0_f1_drop": 0.05, "class0_recall_drop": 0.05, "other_class_f1_drop": 0.12, "other_class_min_support": 15, "nll_increase": 0.08, "ece_increase": 0.035, "hp6_equal_blend_drop": 0.005},
+  "benefit": {
+   "B_and_D_normalisation": "blur_0.7 wF1 gain >= 0.02 AND skyblur_0.7 wF1 gain >= 0.01",
+   "C_architecture": "clean wF1 gain >= 0 OR fixed 0.5 HP6 + 0.5 C minus 0.5 HP6 + 0.5 A >= +0.002",
+   "D": "normalisation benefit vs A (as B), plus safety vs A"
+  },
+  "hp6_blend": "fixed 0.5 HP6 (strict six_block seed42, Wave6 loader) + 0.5 candidate vs 0.5 HP6 + 0.5 A, clean fold 4 only"
+ },
+ "confirmation": {
+  "folds": [1, 2, 3],
+  "priority": ["C", "B", "D"],
+  "condition": "screen PASS and enough compute (no new training run started after 05:15 UTC)",
+  "gate": "same safety thresholds on pooled folds 1-3 (other_class_min_support 30) + no confirmation fold clean drop > 0.03 + the arm's benefit criterion pooled",
+  "control": "archived wave4 baseline_seed43 folds 1-3 if reproduction check passes, else retrained A"
+ },
+ "heterogeneous_evaluation": {
+  "references": {"HP6+X58_original_equal": 0.824357, "HP6_60_original_20_mild_20_exploratory": 0.825146},
+  "fixed_blends": ["0.5 HP6 + 0.5 cand", "0.5 HP6 + 0.25 original + 0.25 cand", "0.6 HP6 + 0.2 original + 0.2 cand", "0.6 HP6 + 0.2 cand + 0.2 mild"],
+  "promotion_target": "pooled 4-fold (2104) 0.5 HP6 + 0.5 cand >= 0.827357 (+0.003), or a fixed 3-member blend >= 0.828146 (+0.003 over 0.825146), with blend class-0 F1 not more than 0.03 below and macro F1 not more than 0.005 below the matching reference blend",
+  "clean_only": "HP6 corrupted probabilities are not available on X58; no ensemble is evaluated with mismatched clean/corrupted members."
+ },
+ "metrics": "weighted/macro F1, per-class F1/precision/recall/support, class-0 vs class-7 AUROC/AP, class-0/7 log-probability margins, prediction trajectories, NLL, ECE15, Brier, error correlation / rescue-harm vs HP6 and vs A, paired family (safety_guard) bootstrap 2000 reps seed 20261127 stratified by fold (Wave5 bootstrap, unchanged).",
+ "drift_criterion": "Drift reproduced in the A control iff >=3 true class-0 images predicted 0 at epoch 40 are predicted 7 at epoch 80, class-0 recall(80) < recall(40), and mean log(p0/p7) on true class 0 decreases 40->80 while AUROC0v7 does not fall by more than 0.02. Descriptive, one seed, 35 class-0 images.",
+ "stageD_conditional": {
+  "trigger": "B passes the fold-4 screen AND >=2.5 h of budget remain after the priority runs",
+  "design": "one arm: best passing architecture with N*, CE + 1.0 * KL(p_clean || p_pair), pair = identical foreground (feathered src_mask) with sky-only texture modification (sky blur sigma~U[0.5,1.0] or white re-noise, 50/50), same label, train folds only; colours untouched; foreground-mask audit for tidal features before training",
+  "otherwise": "documented as not run"
+ },
+ "budget": {"start_utc": "2026-11-27T22:00:00Z", "no_new_training_after_utc": "2026-11-28T05:15:00Z", "report_deadline_utc": "2026-11-28T06:30:00Z", "one_gpu_job_at_a_time": true, "thermal": "pause while GPU > 80 C, abort after 15 min; abort if free disk < 25 GiB"},
+ "stop_rule": "A failing hypothesis stops that direction; gates are not weakened; no threshold/head/class-bias tuning; no permutation or blur-augmentation sweeps."
+}
