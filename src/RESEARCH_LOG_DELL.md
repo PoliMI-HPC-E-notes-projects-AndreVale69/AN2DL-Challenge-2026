@@ -868,3 +868,14 @@ Corruption metrics: {"D2": {"mixed": 0.7546094354175216, "blur": 0.8044743020717
 Gate: {"robustness": true, "benefit_B": true, "benefit_slot": false, "macro": true, "class0_f1": true, "class0_recall": true, "fold_guard": true}; passed=False
 
 Conclusion: D2 does not establish a qualifying heterogeneous improvement; retain existing reference.
+
+## Final fits and HP6 XPU seeds (2026-12-01 / 12-03)
+
+- Log-polar ConvNeXt-Tiny finals s42-44 (`final_lp_20261201`, `s10lp.py`) became the LP member of the final blend 10c
+  = .35 HP6 + .65 (LP s42-44 + ConvNeXt-B s42-43 + ConvNeXt-L s42-44)/3: deployed strict OOF .8499, public 0.8688 (final choice).
+- Log-polar ConvNeXt-L finals s42-44 (`final_lpl_20261201`, `s10lpl.py`) fed S-next-11/11b/11c/12 (public .8652/.8665/.8670/.8685);
+  OOF gains (+.0023..+.0033, P .85-.88) never passed the predeclared gate, so LPL was not adopted.
+- Dell was off from 2026-12-02 05:00 until the night of 2026-12-03; the HP-side combiner reproduced the 10c sha in the meantime.
+- 2026-12-03: HP6 seed-bag arm on the XPU (`hp6_xpu_seeds/dell_hp6_seed.py`, seeds 45/46, ~87 s/epoch). The thermal governor
+  hit 90-91 C four times and stopped the run by design after fold 1 of each seed (limit never relaxed); the partial seeds were
+  not used. The HP-trained seeds 43/44 already showed the bag does not move 10c (d +.0008, P .65; see the HP log).
