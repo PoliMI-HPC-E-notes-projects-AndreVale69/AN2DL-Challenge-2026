@@ -31,7 +31,7 @@ def main():
     h = pd.read_csv(HP6).set_index("id")
     out, lines = {}, ["| arm | seeds | per-seed Δ blend(.35/.65) | per-seed Δ standalone | bag Δ blend | bag Δ 50/50 | bag Δ standalone | per-seed ΔNLL blend | bag ΔNLL | boot P>0 | c0 Δ | gate |", "|" + "---|" * 12]
     base_rows = []
-    for arm in ("asinh", "wd01", "ep24", "cns", "cnb", "cnl", "cdv"):
+    for arm in ("asinh", "wd01", "ep24", "cns", "cnb", "cnl", "cdv", "lp", "asym", "lpb"):
         seeds = [s for s in range(40, 50) if load(arm, s) is not None and load("base", s) is not None]
         if not seeds: continue
         B = {s: load("base", s) for s in seeds}; A = {s: load(arm, s) for s in seeds}
