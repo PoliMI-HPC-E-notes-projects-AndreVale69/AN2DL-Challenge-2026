@@ -1,0 +1,3 @@
+# Live instructor logbook review (2026-11-28)
+Source: https://docs.google.com/document/d/1cT5GYReh-sJcn__1TwDsN3SzjSfok1MXo9M94wS7K70/edit
+Retrieved native text via authorized Google Docs access. Latest substantive entry is 27/11 Validation Split: emphasizes class representation and representativeness of validation. 28/11 is still a placeholder. 26/11 Look at Your Data emphasizes examining images; 25/11 AI Assistants emphasizes understanding every implementation decision for the oral exam. No new explicit restriction on the requested controlled development-only experiment was identified. Historical Wave8 test prevalence statements are NOT used in Wave9 decisions. Record AI assistance transparently.

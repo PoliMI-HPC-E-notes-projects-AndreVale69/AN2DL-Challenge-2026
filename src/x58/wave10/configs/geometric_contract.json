@@ -1,0 +1,7 @@
+{
+ "scope":"Development-only, frozen before new geometric outcomes. Normalized-space transforms isolate geometry from the native-space photometric benchmark; report separately.",
+ "rotation":"16 equally spaced angles 0..337.5 degrees. Bilinear resampling align_corners=false, zero fill, within each quarter-turn coset apply exact torch.rot90 to its base angle. Verify quarter-turn invariance on real data before sharing exact-C4 probabilities. Reflection is horizontal flip.",
+ "translation":"Zero-filled shifts +/-2, +/-4, +/-8 normalized pixels on each axis; no wrap. Report individual and mean condition F1.",
+ "tta":"Ordinary, C4 arithmetic, D4 arithmetic, C8 arithmetic/geometric, C16 arithmetic, with fixed uniform weights. Geometric probabilities use normalized exp(mean(log(max(p,1e-12)))). Exact symmetries are not evaluated redundantly after numerical check. For all confirmed sets run on clean and the fixed corruption suite; all screened arms receive clean geometry diagnostics.",
+ "interpretation":"TTA is a fixed inference diagnostic, no learned weights and no retrospective promotion. A promoted training recipe can only receive a separate inference recommendation if all Wave10 absolute and reliability safeguards remain satisfied, +0.003 pooled HP6 slot gain relative to ordinary, no more than 0.015 blur/skyblur loss; otherwise ordinary remains canonical. No final competition inference."
+}

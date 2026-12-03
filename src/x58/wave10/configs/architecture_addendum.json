@@ -1,0 +1,11 @@
+{
+  "scope": "Implementation-detail addendum frozen before any advanced outcome; original protocol and Wave9 thresholds unchanged.",
+  "extra_arms": [
+    {"id":"aux","phase":3,"arch":"resgc4_aux","requires_any":["localglobal","asym","stagefusion","orientation"],"hypothesis":"conditional stage2 auxiliary morphology head using derived 0/6/7/other label, CE weight 0.15; separate objective intervention, not architecture-only"},
+    {"id":"stageconfig","phase":8,"arch":"resgc4_stageconfig","hypothesis":"redistribute later width at fixed approximate capacity"}
+  ],
+  "sizing": "Capacity matched by parameter formula, nearest proportional integer width before outcomes. Wide/narrow intentionally change capacity. Deep adds one non-downsampling residual block in stages 3 and 4. Multikernel splits output channels between 3x3 and 5x5 group filters. Dilation uses rate 2 in second convolution. Exact max/avg/blur/avgblur downsampling changes no trainable parameter.",
+  "group": "r^k s^b, product (k+(-1)^b l mod n,b xor c), inverse (-(-1)^b k,b). Exact for C4/D4 on even square lattice; bilinear resampling of 5x5 kernels for higher rotations is approximate and requires separate numerical qualification. Group BN shares channels over orientations.",
+  "wavelet": "aligned 2x2 Haar mean plus sqrt mean squared centered details (orientation energy). No independent directional wavelet invariance claim. Nearest replication preserves C4/D4. Residual energy branch and two-level branch conditional.",
+  "scope_limit": "No photometric training, external data, sample recovery, class weights, distillation or learned ensemble weights. The original 80-epoch fit recipe remains exact for factorial."
+}
