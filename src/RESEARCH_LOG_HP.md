@@ -2366,3 +2366,274 @@ Verdict: no promotion. 288 continuation is consistently positive but small in th
 - Replay of cached S-next-5 development batches (D2 s42 original vs soft posterior predictions, fold-fitted posterior, no fitting), .35 HP6 + .65 D2:
   thr .80 (current): clean .8325, perm-mean .8254, mixture_A .8125 | thr .5: .8309 / .8252 / .8137 | always soft: .8309 / .8251 / .8144.
 - Lowering the threshold costs ~.0016 on clean images and gains ≤ .002 on mixture_A, nothing on pure permutations → no change. Temperature on the posterior not testable from the cache (soft predictions baked with T=1); not pursued given the flat threshold curve.
+
+### 2026-12-01 13:40 CET — Astra 6.2 xhigh model review (user-requested)
+Package: outputs/runs/hp/astra_review_20261201 (BRIEF.md, oof_members.csv with HP6/T/B/L/D2/blend OOF probabilities, summary.txt, REVIEW.md = full review). Astra ran its own read-only analysis and inspected failure PNGs.
+Key findings (blend OOF .8466, 316/2104 errors):
+- Classes 0/6/7 = 197 of 316 errors. Oracle ceilings: 0<->7 60 err +.0304; 6<->7 49 err +.0231; 5<->7 27 err +.0126; 0<->3 23 err +.0124. Class 4 recall .71 (always runner-up when missed).
+- 223/316 errors defeat all four members; member-choice oracle rescues only 93. Truth ranks 2nd in 220 errors. A 4th equal-weight member cannot move 0<->7 much (even a perfect one rescues 5/60) → conditional/gated integration needed.
+- Image properties: asymmetry about the light centroid and centroid displacement are associated with errors (top within-class quartile 21% / 19% error vs 12% / 13% bottom); 7->0 errors are displaced (5.0 vs 2.1 px) and asymmetric (.19 vs .11); 0->3 errors are small, symmetric, red-cored. Brightness, size, blur, crowding and 256->224 resize loss show no monotonic effect.
+- Overconfidence: 50 errors at p>.95 (18 true 0, 11 true 6, 10 true 7). Per-member LOFO temperature scaling before blending −.0011 (dead); 3/4 router via ellipticity −.0005 (dead).
+- Fold 1 harder (.818): 20 tight/loose swaps vs 6 in fold 4.
+- Some labels look ambiguous (e.g. train_03958 labelled 0 looks like a smooth oval); no relabelling done or proposed.
+- Correction to the brief: HP6 is the DINOv2 ViT-B/14 six-adapted-block model.
+Ranked fixes: (1) finish log-polar Tiny (k11) with prod/triplet/pair scoring; (2) asymmetry-channel Tiny with 0/7 and 0/3 pair-gated integration; (3) corruption-consistent Tiny (later).
+Actions: k12 (kernel12/run.py, sha 0c89d44b…) = Tiny + zero-initialised asymmetry channel |Ls − R180 about centroid(Ls)| via a separate stem conv (LR 2e-4), seeds 42-47; CPU smoke passed; pushed 12:35 CET. Scorer score_arm.py <arm> (prod4 / trip / pairgate, predeclared).
+
+### 2026-12-01 13:55 CET — k11 log-polar ConvNeXt-T (Astra #1): strongest new signal
+- 6 paired seeds (42-47) vs Tiny 'base' (same T4 recipe, only the view differs). Standalone .8309 vs .8179 mean (+.013, 6/6).
+- Replacement gate (score_t4, .35 HP6 + .65 X vs Tiny): per-seed +.0133 −.0034 +.0157 +.0106 +.0169 +.0088; bag +.0115; 50/50 bag +.0135; ΔNLL −.0364 (6/6 better); P .98; class-0 F1 +.059 → formal FAIL only because s43 < 0.
+- Diversity (score_div): pair vs T+T' +.0110 (6/6), vs T+B +.0084 (6/6), core +.0032 (94%).
+- Production context (score_arm lp): 4th member (T+B+L+LP)/4 bag +.0037 P .96 (s43 −.0007); triplet-conditional −.0006 (dead); pair-gate +.0013.
+- LP replacing T in the production blend (LP+B+L)/3 @.35: .8529 (+.0063, P .99, folds +.0036/+.0136/+.0055/+.0022), nested HP6 weight .8512 (w .2-.3). Deployed-count replay (T5 B2 L3 + k LP seeds as 4th member): +.0033/+.0040/+.0041 for 1/2/3 LP seeds (P .96-1.0).
+- Next: k13 (sha e1c65eee…) = lp s48/49 to settle the gate + lpb (log-polar ConvNeXt-B) s42-45. k12 (asymmetry channel) running. Dell: s10lp.py (final_lp_20261201, copy of s7.py with the k11 log-polar resize and angle-shift/flip D4 hooks) queued for seeds 42-44 (queue5, tmux dell-lp); cnb s44 inference and L s45 deferred (STOP4).
+
+### 2026-12-01 14:10 CET — k12 asymmetry-channel Tiny (Astra xhigh fix #2): dead
+6 paired seeds. Standalone .8146 vs Tiny .8179. Replacement bag −.0056 (P .07); prod4 +.0012 (P .79, 6/6 seeds negative); triplet −.0081; pair-gate (top-2 {0,7}/{0,3}) −.0020 (0<->7 +4/−8). Diversity pair vs T+T' −.0015 (1/6). No promotion.
+Dell: log-polar Tiny final fit s42 running (s10lp.py, ~2 min/epoch; epoch 1 loss 1.34 OK).
+
+### 2026-12-01 14:55 CET — k13 + S-next-10a (log-polar Tiny final): public 0.8683
+- k13: lp s48/49 → LP vs T 8 paired seeds +.0133 −.0034 +.0157 +.0106 +.0169 +.0088 +.0093 +.0155; bag +.0120; P .98; NLL better 8/8; class-0 F1 +.071 → formal FAIL (s43 < 0), reported as such.
+- lpb (log-polar ConvNeXt-B) 4 seeds vs Tiny: bag +.0120 (s43 −.0025); vs cnb paired standalone +.0032 mean (2/4). Blends @.35: LP8+B+L .8538 (P 1.00, folds +.0053/+.0136/+.0075/+.0022, nested .8543); LP8+LPB4+L .8543; LPB+L .8549; T+B+L+LP+LPB .8514. Chosen: LP+B+L (simplest, full-seed evidence).
+- Dell s10lp final LP s42: fit 12:56-13:10 (12 ep), inference to 13:51. Sanity: test argmax agreement LP42 vs T43 .833 (OOF .866), L42 vs T43 .912 (OOF .901); lower agreement mainly on ordinary (.828) and ambiguous-RGB (.802) test images, not on the RGB-corrected ones (.858) → possible robustness caveat to test blur/noise/tone.
+- S-next-10a = .35 HP6_rgb + .65·(LP s42 + B s42-43 + L s42-44)/3 (s10combine.py, sha cb97daaf…), 316 labels changed vs S-next-9d. Submitted via X58 12:53 UTC (5th of 12-01): public 0.8683 (S-next-9d 0.8646).
+- Next: Dell LP s43/s44 finals (queue5); Kaggle k14 log-polar ConvNeXt-L.
+
+### 2026-12-01 14:52 CET — S-next-10b (LP s42+s43)
+- Dell queue5 LP final s43 done (fit 13:51–14:05, inference to 14:45); s44 fit started 14:45.
+- S-next-10b = 0.35·HP6_rgb + 0.65·(LP s42–43 + B s42–43 + L s42–44)/3; 91 labels changed vs 10a; sha c05e5616…
+- Public **0.8682** (10a 0.8683): extra LP seed is variance reduction only, as on OOF. Account submissions today: 8 (incl. 2 by teammates).
+- Kaggle k14 (log-polar ConvNeXt-L) still QUEUED ~1 h after push.
+
+### 2026-12-01 15:20 CET — Astra 6.2 xhigh review #2 (target public .90) + ladder branch check + k15
+- Brief/answer: outputs/runs/hp/astra_xhigh2_20261201/{BRIEF.md,REVIEW.md}; diagnostics diag_best.py (LP8+B6+L8 blend OOF .8538, 301 errors,
+  190 wrong in all 5 members; class F1 0 .500, 6 .802, 7 .766; 0<->7 55 errors, 6<->7 47).
+- Astra ceilings (computed on cached OOF): fixing all 0<->7 -> .8819, all 6<->7 -> .8760, both -> .9042; 4th equal member oracle ceiling .8744.
+  Irreducible share unidentified; scarcity curves show 6/7 still data-limited, class 0 is not.
+- Visual check (montage_err.py): many t0->p7 confident errors look like ordinary spirals and many t7->p0 show tidal tails -> label ambiguity likely large.
+- Ranked plan: (1) re-centred log-polar origin; (2) LP pair heads 0/7, 6/7 with predeclared switch rule (replay with current LP: 2 rescues/6 harms);
+  (3) hybrid log/linear radial grid; (4) consistency training only if a corruption replay shows >= .005 loss. Also: blinded human review of the
+  103 {0,6,7} errors + 100 controls (labels never changed); distillation only with inner cross-fitting.
+- valeriia/ladder: from-scratch CNN, public .657 (E04b) - not competitive; importable idea = paired 3-copy test-like validation replay.
+- k15 (kernel15/run.py sha 959c6afc): lpc (re-centred, cap 8 px; HP check median shift 1.3 px, 8.5% capped) and lph (hybrid radius), seeds 42-44,
+  CPU smoke passed; pushed 15:19 CET. k14 (LP-L) still QUEUED.
+
+### 2026-12-01 15:50 CET — pseudo-labelling allowed (instructor), k16 prepared; human-review app; S-next-10c built
+- Instructor answer relayed by the user (A. Archetti): pseudo-labelling the test set with our own models for self-training is allowed. This lifts
+  the mission's "no test-set training" for that use only. User asked about a space-specific model "only to understand images": not used
+  (rules forbid space-specific models + external data); suggested asking the instructors.
+- k16 (kernel16/run.py sha 7c3ca4b5): honest self-training probe. Per seed (42, 43) and fold f: teacher LP-T on folds != f -> arm lpt (OOF);
+  teacher labels 14,736 test images (channel order corrected by the frozen posterior, bundle7 test_rgb_order.csv sha 6bf43dae); student LP-T on
+  folds != f + test pseudo-labels with conf >= .90 (hard), 6 epochs -> arm lpst. CPU smoke passed. Push refused: Kaggle 2-GPU-session limit
+  (k14 RUNNING, k15 QUEUED); retry when a slot frees.
+- Human review set: human_review_20261201/ (build_set.py; 103 {0,6,7} errors + 102 class/fold-matched correct controls, opaque ids G001-G205,
+  key in private_key.csv outside the app; 75 reference images). Offline app built by Codex gpt-6.2-sol (high): app/, galaxy_review_app.zip.
+- Dell LP s44 done; S-next-10_LP42-43-44_B42-43_L42-43-44 built, not submitted (seed averaging = variance only; 10b .8682 vs 10a .8683).
+
+### 2026-12-01 15:57 CET — S-next-10c submitted (user: "submit the three-seed file, consider it extra")
+- LP s42-44 + B s42-43 + L s42-44; 121 labels changed vs 10a; sha 1b8b4df9. Public **0.8688** (new best; 10a .8683, 10b .8682: within noise). Account submissions today: 9.
+
+### 2026-12-01 16:30 CET — Astra 6.2 xhigh #3: semi-supervised plan (astra_xhigh3_semisup_20261201/{BRIEF,REVIEW}.md)
+- Leaderboard top at 16:10 CET: 0.8811 (ours 0.8688). Astra: closing the gap is plausible only as an upside case; working target +.003..+.008 public.
+- Deployed-seed-count OOF replay of the incumbent: .84986 (vs .85385 with large bags); score students against matched deployed counts.
+- kNN replays (Astra, cached features, no test nodes): frozen DINOv2 CLS k=20 mix .15 -> +.0002 (large bags) / +.0016 (deployed);
+  fold-4 fine-tuned HP6 features +.0022 (kNN standalone .838), Zhou propagation +.0009. Graph = small expected gain; next only with fold-specific HP6 features + real test nodes.
+- LP s42 OOF precision at conf >= .90: 1,473/1,597 overall; class 0 24/32, 6 119/137, 7 163/196 -> hard pseudo-labels weakest exactly on 0/7.
+- Ranking: (3) soft-label ensemble Noisy Student (16 real + 16 pseudo per batch, conf >= .80, T 1.5, lambda ramp to .5, per-class cap 3x, mild
+  gamma/blur noise) = best candidate (est. OOF -.003..+.009); (1) k16 hard; (4) co-training limited (peers disagree with LP on only 17 confident rows, right on 14).
+- k16 amended before push (sha 3bcf9f10): saves fold-teacher test probabilities (needed for Noisy Student teacher caches) and adds matched
+  supervised control 'lpsc' (same update count, real labels cycled). Smoke passed. Push still blocked by 2-session limit (k14 RUNNING, k15 QUEUED).
+
+### 2026-12-01 17:20 CET — k14 log-polar ConvNeXt-L (lpl) scored; Dell LPL finals started; k16 pushed
+- k14 (4 seeds 42-45 x 4 folds) complete. Standalone lpl bag .8455 (seeds .8303/.8459/.8355/.8416) vs cnl same seeds .8349/.8284/.8365/.8356; lp bag .8412.
+- Production context (score_lpl.py): L->LPL in .35 HP6 + .65(LP+B+L)/3: .8538 -> .8568 (+.0029, P .85; folds +.0021 -.0008 -.0001 +.0106);
+  per-seed +.0042 +.0019 +.0063 +.0016 (all > 0); deployed-count replay .8499 -> .8531 (+.0032). Formal gate FAIL (bag < .003, P < .9), disclosed.
+  B->LPL +.0010, adding LPL as 4th +.0010, LP->LPL -.0029 (log-polar Tiny must stay).
+- Dell: final_lpl_20261201/s10lpl.py (= s8cnl.py + s10lp log-polar hooks) queue6.sh (tmux dell-lpl) seeds 42-44, started 17:18
+  (~1 h fit + ~2.4 h inference each). Combiner s11combine.py LP B LPL.
+- k16 pushed 17:17 CET once k14 freed its slot.
+
+### 2026-12-01 17:30 CET — k16 v1 failed (no competition mount); test-images dataset; k16 v2 pushed
+- k16 v1 exited after 16 s: "missing test_00000.png". CPU debug kernel (kdbg) showed /kaggle/input contains only our datasets: the CLI push
+  does not attach competition_sources for this class competition.
+- Uploaded the 14,736 competition test PNGs (from X58 data/test, 1.9 GB zip) as PRIVATE dataset andrevale69/an2dl-test-images; k16 metadata
+  now lists it (competition_sources emptied). k16 v2 pushed 17:28 CET (QUEUED); k15 now RUNNING.
+
+### 2026-12-01 17:50 CET — literature scan (web) while Astra xhigh #4 (X58 jobs + error forensics) runs
+- Dataset appears Galaxy10-DECaLS-like (10 identical classes; Galaxy10 keeps images with > 55% volunteer agreement -> boundary classes overlap).
+- Reported Galaxy10 DECaLS results with ~16k training images: ~80-84% acc typical (GC-SWGAN semi-supervised 83.6%, pretrained ConvNeXt-nano 83.9%),
+  best transfer-learning reports ~89-89.5% acc (DenseNet121, ResNet101); Astroformer reports conflicting numbers (81.55% / 94.86%).
+  Per-class (GC-SWGAN, 90% labels): Disturbed F1 .54 (mostly confused with loose spiral), tight/loose spiral F1 .75/.76.
+  => our OOF class F1 (0 .50, 6 .80, 7 .77) with only ~2.1k-3k labels is at/above published levels; 0/6/7 confusions are a known dataset-wide limit.
+- Semi-supervised literature: FreeMatch/SoftMatch/SimMatch top in broad SSL benchmarks (mostly from-scratch / ViT-tiny; no evidence for pretrained ConvNeXt fine-tuning).
+  Soft-label training helps most at small sample size. Zoobot / astronomy foundation models: forbidden by the rules (space-specific).
+Sources: arxiv 2504.00500, 2304.05350, 2606.08826, 2102.08414 (GZ DECaLS), henrysky/Galaxy10, 2409.16071, Springer s41060-024-00713-8.
+
+### 2026-12-01 18:00 CET — Astra 6.2 xhigh #4 (error forensics + X58), astra_xhigh4_x58_analysis_20261201/REVIEW.md; X58 HP6 fold-teacher job
+- LPL blend: .85679 (295 errors), rescues 22 / harms 16, group-bootstrap 95% CI -.0029..+.0087 (84% positive); 0<->7 and 6<->7 errors 102 -> 108.
+- Error-risk image properties (BH-corrected, same sign in all 4 folds): class 0 higher in-mask brightness (adverse quartile 26/34 errors vs 14/34);
+  class 6 small half-light radius (18/53 vs 6/53); class 7 low blue outer light (31/81 vs 8/81). Loose->disturbed errors: centroid offset 5.3 px, axis ratio .56.
+- HP6 intervention: angular averaging of the outer annulus drops P(loose) .787 -> .305 on correct loose spirals (outer-arm structure is the cue).
+  Desaturation rule as inference fix: +.0004 only.
+- Overconfidence: conf >= .95 -> acc .963; class-7 predictions at conf >= .90: 130/151 correct.
+- 7 development galaxies have verified same-field copies in TEST (dev->test 04035->00753, 02893->01502, 00564->13619, 02334->13366,
+  01952->03484, 00471->10439, 00175->01385); none across dev folds. Relevant for honest pseudo-label/graph validation (censor/remove).
+- Pixel-morphology GBT member: standalone .610, blend -.0026 (dead). Proposed next: within-class group-DRO on the three adverse groups (LP-T, then LPL).
+- X58 now runs src/hp_x58_hp6_fold_test.py (ported HP code at ~/hp_port, tmux x58-hp6): fold-1..4 HP6 checkpoints -> dev + test (RGB-corrected)
+  4-rotation probabilities + CLS features (fold-honest teacher caches and graph features). GPU 100%, 55 C.
+
+### 2026-12-01 18:05 CET — k15 scored (score_k15.py): re-centred and hybrid-radius log-polar Tiny are DEAD
+- Standalone (s42/43/44): lp .8401/.8271/.8310; lpc .8244/.8169/.8224 (re-centring hurts ~-.01); lph .8257/.8269/.8218.
+- As LP member, incumbent context: lpc per-seed -.0019 -.0034 -.0052, bag -.0026 (P .11); lph +.0014 +.0027 -.0036, bag +.0012 (P .71).
+- New LP+B+LPL context: lpc +.0003 -.0023 -.0008, bag +.0007 (P .67); lph +.0002 +.0028 -.0002, bag +.0011 (P .75). Both FAIL; frame-centred
+  log-radius grid stays. (The off-centre association of loose->disturbed errors is not fixed by moving the polar origin.)
+
+### 2026-12-01 18:10 CET — k17 within-class group DRO (lpd) pushed
+- kernel17/run.py sha fe83a739: log-polar Tiny, seeds 42-44 paired with lp; pixel features computed in-kernel (sky border median/MAD,
+  central component mask, in-mask brightness, r50, outer (B-R)/(B+R)); quartiles from outer-training rows; epoch 1 CE, then per focus class
+  weights 2/3 + 1/3*n_c/|G| on the previous-epoch hardest subgroup.
+- Feature check vs Astra on the LPL-blend OOF errors (check_k17_groups.py): class 0 bright top quartile 23/34 errors vs 15/34; class 6 small r50 21/53 vs 5/53;
+  class 7 low blue 32/81 vs 8/81 -> reproduced.
+- Astra 6.2 medium code review: (1) DRO applied to any arm -> guarded with arm == "lpd" (fixed); (2) LR scheduler steps on GradScaler-skipped
+  steps -> kept, identical to the paired lp baseline. CPU smoke passed. Pushed 18:05 CET (k16 still QUEUED).
+
+### 2026-12-01 19:40 CET — kNN / label-propagation graph with real test nodes (fold 4): DEAD
+- X58 HP6 fold-4 job done: dev reproduction 525 rows max abs 2.4e-7 vs archived wave5 fold-4 probabilities; 14,736 test (RGB-corrected) features/probs.
+- graph_fold4_20261201/graph_fold4.py (predeclared Astra recipe: fold-4 HP6 encoder for all nodes, mutual 20-NN cosine, T .07, U-U x.25, Zhou .8 x50, mix .15;
+  7 dev->test copies removed). Fold-4 results:
+  old LP+B+L: no test nodes +.0009 (1 fix/1 harm), with test nodes +.0038 (3/1);
+  new LP+B+LPL: no test nodes -.0048 (1/4), with test nodes -.0093 (0/5). Graph-only accuracy .826 -> .806 with test nodes.
+  In the deployment context the graph harms; test nodes make the propagated labels worse. Not pursued further.
+
+### 2026-12-01 20:35 CET — k17 group DRO (lpd) on Astra's error-risk slices: FAIL
+
+Kaggle kernel17 (sha fe83a739), lpd seeds 42–44 vs paired lp seeds 42–44, strict OOF folds 1–4; scorer `outputs/runs/hp/kaggle_d2arms_20261130/score_k17.py`. Standalone lpd .8321/.8246/.8371 vs lp .8401/.8271/.8310. As LP member of the deployed context .35 HP6 + .65 (LP+B+LPL)/3: per-seed +.0024 +.0008 +.0034, 3-seed bag .8549→.8557 (Δ +.0008, P .73), folds +.0017 −.0005 +.0020 −.0001. In the old LP+B+L context Δ −.0006 (P .31). Per-class F1 (new context): class 0 .504→.494, class 6 .798→.806, class 7 .757→.761. Adverse slices ~125–129 rows per fold. Gate fails (bag Δ < .003, P < .9). Not promoted; LP stays plain.
+
+### 2026-12-01 20:40 CET — Astra consultation #5 (gpt-6.2-astra, high effort)
+
+Brief/review: `outputs/runs/hp/astra_high5_20261201/{BRIEF,REVIEW}.md`. Astra's opinion (not measured by us): realistic public target .87–.88, .8811 plausible upside, little evidence for .90 within 48h. Ranking: (1) after k16, one fold-honest ensemble soft-label LP-Tiny student (HP6+LP same-fold teachers, conf ≥.80, T 1.5, duplicate copies excluded), est. +.002–.004 deployed OOF, cap 3 Kaggle GPU-h; (2) no threshold calibration/stacking — Astra's label-free weighted-F1 adjustment flips sign with seed count (10c −.0008/−.0004; 11 +.0048/−.0025), equal L/LPL split only +.0018; (3) optional HP6 corruption-view inference replay on a 4GB GPU, est. 0 to +.002. Submission policy: submit S-next-11 but freeze final choice before seeing its score: 10c first choice, 10c + 11 if two final slots. Astra's replay of S-next-11: deployed OOF .84986→.85313, group-bootstrap P .879.
+
+### 2026-12-01 21:10 CET — S-next-11 submitted (public 0.8652); prior-shift check: no shift, EM correction dead
+
+S-next-11 = .35 HP6 + .65 (LP s42–44 + B s42–43 + LPL s42)/3 (Dell `final_lpl_20261201/S-next-11_LP42-43-44_B42-43_LPL42`, sha effccb52, 403 labels changed vs 10c). Public 0.8652 vs 10c 0.8688. Final choice had been frozen to 10c before the score (Astra #5 policy); no decision taken on this public score.
+Prior shift (`outputs/runs/hp/kaggle_d2arms_20261130/prior_shift.py`): dev prior vs BBSE test prior (OOF confusion-corrected) agree within ~.008 for every class (class 0 .063 vs .062). Saerens EM lowers class 0 to .048 only because the blend under-predicts class 0 (argmax share .045 vs prior .063): model bias, not label shift. EM applied per OOF fold: .8499→.8473 (−.0026, 24 labels). Not a candidate.
+Astra #6 (doubts: prior shift, OOF-vs-public proxy, deliverable freezing) aborted at Codex usage limit; to retry after 22:35.
+
+### 2026-12-01 21:15 CET — k16 pseudo-label self-training probe (log-polar Tiny, seeds 42–43): POSITIVE SCREEN, gate seeds pushed
+
+Kernel16 (sha 3bcf9f10), 1.47 h Kaggle. Per OOF fold f: teacher lpt (12 ep, folds≠f) → test probs (4-view TTA) → keep conf ≥.90 (10.2–10.7k of 14,736; class 0 only 177–306 kept of ~635–825 predicted) → student lpst on real + pseudo (6 ep) vs update-matched control lpsc on cycled real data (6 ep). Scorer `outputs/runs/hp/kaggle_d2arms_20261130/score_k16.py`.
+Standalone wF1: lp .8401/.8271, lpt .8290/.8234, lpsc .8217/.8197, lpst .8388/.8370. Student vs control standalone +.017/+.017.
+As LP member, context .35 HP6 + .65 (LP+B+LPL)/3: lpst vs lpsc per-seed +.0016 +.0046, bag2 .8539→.8574 (Δ +.0035, P .91), folds +.0055 −.0004 +.0083 +.0003; lpst vs production lp +.0025 +.0043, bag2 +.0022, P .86. Context 10c (LP+B+L): lpst vs lpsc +.0029 P .87; vs lp +.0029 P .95.
+Caveat: lpt (same recipe as lp, new run) vs lp in 10c context is itself +.0031 (P .95) → run-to-run noise at 2-seed bags is ~±.003; the matched control is the valid comparison. Only 2 seeds → gate not evaluable. Pushed kernel16b (sha 48cd3522, identical code, seeds 44–45). Next if confirmed: Astra #3/#5 soft-label ensemble-teacher variant (HP6 fold-honest X58 caches + lpt test probs, conf ≥.80, T 1.5).
+
+### 2026-12-01 21:40 CET — Astra consultation #6 (gpt-6.2-astra, high): OOF proxy, deliverable freeze, k16 re-scoring
+
+`outputs/runs/hp/astra_high6_20261201/{BRIEF,REVIEW}.md`. Astra's replays (not yet re-run by us): (a) ten submissions S-next-7…11 replayed on strict OOF with submitted seed counts: Spearman OOF vs public .879 overall, −.40 among 10a/10b/10c/11 → OOF ranks large changes, not close calls. Correction to our S-next-11 note: the shipped 1-seed-LPL blend replays at OOF .85203 (not .85313, which used 3 LPL seeds) vs 10c .84986. (b) k16 re-scored with deployed B2/L3 bags and fold-stratified safety-group bootstrap (2,000): student vs matched control +.00118 (P .67), vs production LP +.00154 (P .79) — much weaker than our big-bag row-bootstrap numbers (+.0035, P .91). k16b must be scored that way. (c) k16 did not mask the 7 dev→test copies; mask them in the next student. (d) Soft-label follow-up design: same-fold HP6 + lpt average, conf ≥.80, q ∝ p^(1/1.5), 16 real + 16 pseudo per update, soft CE weight ramp to .5 over epoch 1, class-0 accepted examples oversampled up to 2× toward outer-training share (lowering threshold costs: class-0 .70–.80 band 7/13 correct), cap 3 Kaggle GPU-h. (e) Freeze 10c now: manifest + CPU rebuild verifying sha 1b8b4df9; reserve one clean-kernel execution before 2026-12-08.
+- 21:40 CET: 10c CPU rebuild from per-seed probabilities on Dell (s10combine.py "42 43 44" "42 43" "42 43 44") reproduces submission.csv sha 1b8b4df9ee79bca1 and byte-identical probabilities.csv (backup /tmp/freeze10c/orig on Dell). Full manifest (code, env, weights/checkpoint hashes, splits) still to do.
+
+### 2026-12-01 22:35 CET — night plan (user: Dell off 2026-12-02 05:00; submissions unrestricted tonight) + k18 pushed
+
+- X58 HP6 fold-honest test caches complete for folds 1–4 (repro vs archived OOF max abs ≤ 3.6e-7).
+- bundle8 (`build_bundle8.py`, Kaggle dataset an2dl-d2arms-bundle8): teacher = equal mean of HP6 fold-f + k16 lpt seed-s fold-f test probs; HP6/lpt argmax agreement .78; conf ≥.80, 7 dev→test copies masked; kept 10.2–10.4k per (seed, fold), class 0 188–242. Soft q = normalize(p^(1/1.5)).
+- kernel18 (sha 020e0e9a, smoke OK on HP CPU): arm lpss, seeds 42–43; 16 real + 16 pseudo per update, CE + λ·softCE, λ 0→.5 over epoch 1, class-0 pseudo rows up-weighted toward outer-train share (cap 2×), updates matched to k16 student per (seed, fold). Compare vs k16 lpst / lpsc / lp with deployed bags (B2/L3) and fold-stratified group bootstrap.
+- Dell exports copied to HP `outputs/runs/hp/dell_export_20261201/`; `hp_combine.py` reproduces 10c (sha 1b8b4df9) and S-next-11 (effccb52) byte-exactly, so blends can be built without Dell.
+
+### 2026-12-02 00:17 CET — S-next-11b (LPL s42–43) public 0.8665
+
+Built on HP with `hp_combine.py "42 43 44" "42 43" "42 43" LPL` (sha 159ef2c4, 396 labels changed vs 10c). Public 0.8665 (11 with LPL s42: 0.8652; 10c: 0.8688). Final choice stays 10c. Process error: the first submit call failed on a Kaggle token refresh (no submission), and my diagnostic retry was submitted with the placeholder description "x" (ref 59226240) instead of the intended text; the CLI cannot edit descriptions — fix in the Kaggle UI if wanted.
+
+### 2026-12-02 05:30 CET — k16b + k18 scored strictly: pseudo-labelling adds nothing beyond seed count; S-next-11c / 12 submitted
+
+Scorers: `score_strict.py` (deployed B2/L3 or LPL3 bags, fold-stratified group bootstrap 2,000), `score_variants.py`, `score_variants2.py`.
+- k16+k16b hard student lpst, 4 paired seeds (42–45): vs matched control lpsc 10c ctx +.0029 P .89 (seeds +.0049 −.0001 −.0020 +.0035), LPL ctx +.0029 P .94 (one seed negative); vs production lp 10c ctx +.0007 P .66, LPL ctx +.0009 P .68. FAIL.
+- k18 soft ensemble-teacher student lpss (sha 020e0e9a), 2 seeds: standalone .8334/.8353 (hard lpst .8388/.8370); vs lpst −.0012 (10c ctx) / −.0007 (LPL ctx); vs lp +.0003 / +.0021. Not better than hard labels. DEAD.
+- Post-hoc blend variants looked large ((LP3+ST4)/2 in LPL ctx +.0068 P .99 vs 10c) but the seed-count control explains it: LPL ctx with LP7 plain seeds = .8563 vs (LP3+ST4)/2 .8566 (+.0003, P .58); LP3→LP7 is +.0032. Pseudo-labelling = more members, no new information. Interpretation: the plain-LP-vs-control gap (+.017 standalone) is mostly the control's 6-epoch undertraining.
+- Submissions (informative; final stays 10c): S-next-11c (LP3 + B2 + LPL3, sha 7b27a640, deployed OOF .8531) public 0.8670; S-next-12 (4 equal LP3, B2, L3, LPL3, sha 7aab07ae, OOF .8521) public 0.8685. Public spread of all 10c-family variants: .8652–.8688 → leaderboard noise ≈ the OOF deltas we are testing.
+
+### 2026-12-02 06:00 CET — k19 DINOv2 ViT-L/14 HP6-style probe pushed; partial 10c freeze manifest
+
+- User approved using Kaggle + HP + X58 for further score research (Dell off today).
+- kernel19 (sha c70653ed; v1 crashed: Kaggle auto-extracts dataset zips, fixed by locating dinov2/hub/backbones.py): official DINOv2 ViT-L/14 (dl.fbaipublicfiles.com, sha d5383ea8…, Apache-2.0, general-purpose LVD-142M) with the HP6 recipe transplanted (last 6 of 24 blocks, frozen final norm, CLS → LN → Dropout .1 → Linear; AdamW 3e-5/1e-3 wd .01; 20 ep; warmup 2 + cosine; C4 train/TTA; fp16 autocast instead of fp32). Arm vl6 seeds 42–44, strict folds 1–4; each fold model also predicts all 14,736 test images (RGB-corrected) → deployable 4-fold test ensemble without a final fit. Dataset bundle9 = weights + vendored dinov2 package (rev 7764ea0f). CPU smoke OK.
+- Sanity for fold-ensemble deployment: HP6 4-fold test ensemble (X58 caches) agrees with production HP6 on 91.9% of test argmaxes (single folds 88.9–89.5%).
+- Plan: score vl6 standalone vs HP6 OOF, then as (a) HP6 replacement and (b) extra member, strict deployed bags + group bootstrap; predeclared gate unchanged.
+- `outputs/runs/hp/freeze_10c_20261202/MANIFEST_partial.json`: hashes of 10c submission (1b8b4df9), 9 member test-probability files, combiners, RGB order; TODO list for Dell-side items (checkpoints, weights, env, final-fit population, clean notebook run before 2026-12-08).
+
+### 2026-12-02 08:10 CET — "more LP seeds" re-checked in the deployed 10c context (score_lp7.py, no new GPU)
+- Kaggle lpt (k16/k16b 12-ep teacher = plain LP recipe; standalone .823–.845, within lp seed spread .827–.840) as extra LP members.
+- 10c context (L third): LP3+lpt4 −.0008 (P .32); LP7 plain lp s42-48 +.0008 (P .76). The earlier +.0032 for LP3→LP7 holds only in the LPL context (LP3+lpt4 with LPL: +.0050 vs 10c, P .94, but fold 1 +.0002; vs 11c alone only ≈ +.0017).
+- Correction of my earlier claim: more LP seeds is not a measured lever for the deployed 10c blend. Not submitted; second Kaggle slot kept free (weekly GPU quota ≈ 2 h after k19).
+
+### 2026-12-02 09:55 CET — k19 result: DINOv2 ViT-L/14 HP6-style (vl6) does NOT help (score_k19.py, predeclared)
+- k19 COMPLETE, 3 seeds × 4 folds plus 12 test fold-npys. This used up the Kaggle GPU quota (30.21/30 h; refresh 2026-12-05 00:00 UTC).
+- Standalone: vl6 .802/.802/.804 (3-seed bag .8076) vs HP6 (ViT-B) .8161. Per class, vl6 is lower in most classes, including class 0 (.412 vs .428).
+- Against deployed 10c (.8499):
+  - (a) vl6 replaces HP6: −.0046, P .14.
+  - (b) .35 slot = (HP6+vl6)/2: −.0036, P .09.
+  - (c) (b) + LPL: −.0010, P .40.
+  - All fail the gate, with every per-seed Δ negative. Not submitted.
+- Interpretation (hypothesis, not tested): the HP6 recipe transplanted to ViT-L with fp16 / no accumulation is not better; the bigger backbone alone adds no information. Not worth porting to TPU as-is.
+
+### 2026-12-02 10:40 CET — Astra 6.2 high #7 (astra_high7_20261202/REVIEW.md) + TPU launch
+- Astra: keep 10c; start notebooks/report now. Public .88 is plausible upside; there is no measured route to .90.
+  - Exp. 1: HP6 at 252 px (18×18 grid), estimated gate pass 15%.
+  - Exp. 2: D4 (reflected) views for HP6, estimated 8%.
+  - Dropped: 0↔7 specialist (Astra's fold-4 test gave 0 fixes, 1 harm); stacking (needs nested OOF); LoRA/full tuning.
+- Exp. 2 running on X58 (src/hp_x58_hp6_d4.py in ~/hp_port; tmux x58-d4): wave5 fold checkpoints predict their held-out fold on the 4 rotations of the reflected image; C4 replay checked against archived probabilities.
+  - First launch stopped by the thermal governor (nvidia-smi not on PATH in tmux; fixed, 90 °C limit unchanged).
+  - A stray empty hp_port/.venv created by my uv call was removed.
+- Exp. 1 = Kaggle k20 (TPU v5e-8, sha 8f586dda): HP6 recipe on torch_xla bf16, arms hp224 (matched control) / hp252, seeds 42–44 × folds 1–4 = 24 jobs over 8 cores, OOF only.
+  - CPU smoke passed (252 positional interpolation OK). New dataset bundle10 = official ViT-B/14 weights (sha 0b8b82f8).
+  - Kaggle allows 1 TPU batch session, so the queued probe k20p was deleted.
+- Kaggle GPU quota: 0 h until 2026-12-05 00:00 UTC.
+- Exp. 2 result (score_d4.py; outputs/runs/hp/x58_hp6_d4_20261202):
+  - C4 replay vs archived wave5 max abs ≤ 3.6e-7.
+  - HP6 standalone: C4 .8161, reflected-C4 .8146, D4 .8179 (41 argmax changes).
+  - In 10c: .8499 → .8477 (d −.0022, P .14; folds −.0073 −.0029 −.0001 +.0014).
+  - Pilot STOP (Astra rule d < .003). Mirrored views help HP6 alone but not the blend.
+
+### 2026-12-02 15:05 CET — k20 still queued (TPU, more than 4 h); HP fallback pilot for exp. 1
+- Kaggle k20 has been QUEUED for TPU v5e-8 since about 10:40 CET (TPU 0/20 h used, GPU 0 h left).
+- Fallback: src/hp_252_pilot.py on the HP GTX 1050 (tmux hp252), arm hp252x.
+  - Production HP6 recipe in FP32, micro-batch 16 × accumulation 2, at 252 px; seed 42, folds 1–4; thermal governor with the 90 °C limit unchanged.
+  - Matched control = production HP6 seed 42 (224 px).
+  - About 214 s per epoch, so roughly 72 min per fold and about 5 h in total.
+- Decision rule (Astra): pilot d ≥ .003 in deployed 10c → seeds 43–44 (TPU k20 or Dell); otherwise stop.
+
+### 2026-12-02 19:55 CET — exp. 1 pilot (HP6 at 252 px, HP FP32, seed 42) = STOP
+- hp252x seed 42 standalone .8113 vs HP6 (224, same seed and recipe) .8161.
+- In deployed 10c: .8499 → .8480 (d −.0019, P .31; folds −.0049 +.0009 −.0061 +.0030). Below Astra's .003 pilot rule, so stopped.
+- Thermal: max 81 °C, 0 hard events (limit 90 °C unchanged).
+- Kaggle k20 (TPU, same experiment) never left the queue (about 10 h, 0 TPU hours used). Deleted so it cannot spend quota on a stopped idea.
+- Astra #7 experiments 1 and 2 are both negative. Combined with k16–k19: no measured lever left for the 10c blend. Final stays 10c (public 0.8688).
+- X58: the unattended wave10 controller (w10_controller.py since 2026-11-29, custom-CNN family views) still occupies the GPU. Stopping it was blocked by the permission classifier and is left for the user to decide.
+
+### 2026-12-03 01:00 CET — Dell back; HP6 seed bag (untested lever: the HP6 slot, weight .35, is a single seed-42 model)
+- Hypothesis: averaging more HP6 seeds reduces variance in the .35 slot. LP3→LP7 helped only in the LPL context; HP6 seed bagging has never been measured.
+- HP: src/hp_wave5_seed.py = exact production trainer (hp_wave5_train.py).
+  - Changes: seed argument (init, order and views 42 → s), output wave5/train_s{s}, and the HP thermal governor added (90 °C unchanged).
+  - Seeds 43–44, folds 1–4, tmux hp6seeds; 125 s per epoch, about 42 min per fold.
+- Dell: src/dell_hp6_seed.py (copy at ~/hp6dell) = same recipe on Intel Arc XPU, FP32, on-the-fly 224 px, math SDPA (the fused XPU SDPA fails).
+  - Seeds 45–46, tmux hp6dell; about 88 s per epoch.
+  - Thermal: the first run hit 90 °C and the governor paused it. Restarted with a soft pause at ≥ 85 °C (until ≤ 78 °C); the hard limit of 90 °C is unchanged.
+  - Each fold model also predicts the 14,736 test images (RGB-corrected, C4), so a fold-ensemble deployment needs no final fit.
+- Predeclared scorer: outputs/runs/hp/kaggle_d2arms_20261130/score_hp6bag.py.
+  - (A) mean of HP6 s42–44; (B) mean of all available seeds. Both replace the .35 slot.
+  - Gate: d ≥ .003, P ≥ .9, ≥ 3/4 folds ≥ 0.
+
+### 2026-12-03 06:30 CET — HP6 seed bag: STOP (gate fail)
+
+- New strict OOF HP6 seeds 43/44 (exact production trainer `src/hp_wave5_seed.py`, HP CUDA, folds 1-4). Standalone weighted F1: s42 .8161, s43 .8127, s44 .8022; bag s42-44 .8167.
+- Dell XPU seeds 45/46 (`src/dell_hp6_seed.py`) completed fold 1 only: the thermal governor hit 90-91 °C four times and aborted by design (THERMAL_STOP). Not used. The 90 °C limit was never relaxed.
+- Predeclared scorer `score_hp6bag.py`, (A) HP6 slot = mean s42-44 in 10c: .8499 -> .8507, d +.0008, P .65, folds +.0004 +.0004 -.0020 +.0047. GATE fail (needs d >= .003, P >= .9). (B) identical (no further complete seeds).
+- Single-seed swaps: s43 -.0008, s44 -.0057, so the 10c HP6 seed is not a lucky outlier, but bagging it does not move the blend.
+- Decision: no submission; the final choice stays 10c (public 0.8688).
+
+### 2026-12-03 09:40 CET — k21 (TPU v5e-8): logbook-hint arms for HP6, queued
+
+- Rationale: the instructor logbook hints of 30/11 (fine-tune the whole network, lower lr for deeper/older layers), 01/12 (automated augmentation, not too strong)
+  and 02/12 (noisy labels: "a crumb of doubt" ~ label smoothing) target exactly what HP6 does not do (6/12 blocks, flat block lr, C4 only, hard CE).
+- Arms, seeds 42-44, strict folds 1-4, plus test predictions per fold model: ctl (HP6 as k20 hp224), llrd (full FT, lr 3e-5*0.8^(11-i)),
+  llrdta (+ TrivialAugment without equalize/solarize, dropped after a pre-launch visual check), llrdtals (+ label smoothing .1).
+- Kernel `kaggle_d2arms_20261130/kernel21/run.py` sha 91d7457a; CPU smoke passed (4 arms, finite loss, test probs sum to 1).
+  Predeclared scorer `score_k21.py` (sha d213f83a): HP6 slot replaced (a) or averaged (b), standard gate vs deployed 10c.
+- X58 (GTX 1050 Ti 4 GB, busy with wave10) and HP (GTX 1050 4 GB) are too small/slow for full ViT-B fine-tuning; Kaggle GPU quota is 0 until 2026-12-05.
