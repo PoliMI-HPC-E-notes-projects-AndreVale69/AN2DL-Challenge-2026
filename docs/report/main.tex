@@ -27,14 +27,9 @@ by our detector about 30\% of the test images have permuted colour channels.
 \label{sec:preprocessing}
 % =========================================================
 
-\textbf{Clean population.} We removed:
-\begin{itemize}
-    \item 982 grey photometric copies of other images, whose labels are unreliable;
-    \item 332 images with a pasted cartoon overlay;
-    \item 29 borderline or blank images;
-    \item 6 near-duplicates with conflicting labels.
-\end{itemize}
-This leaves \textbf{2,979 clean images} (Fig.~\ref{fig:data}).
+\textbf{Clean population.} We removed 982 grey photometric copies of other images (unreliable labels), 332
+images with a pasted cartoon overlay, 29 borderline or blank images, and 6 near-duplicates with conflicting
+labels. This leaves \textbf{2,979 clean images} (Fig.~\ref{fig:data}).
 
 \textbf{Strict split.} Near-duplicates form \emph{safety groups} that never cross folds. Fold~0 of a
 group-stratified 5-fold split stayed sealed. Folds 1--4 (2,104 images) give one out-of-fold (OOF) prediction per
@@ -148,7 +143,7 @@ seeds.
 
 \begin{results}
     Correction on ConvNeXt only                 & --                                & 0.8519 \\
-    Correction on both families                 & +0.0185 (permuted copies)         & 0.8552 \\
+    Correction on both families (OOF on permuted copies) & +0.0185                  & 0.8552 \\
     $0.35\,$HP6 $+\,0.65\,$ConvNeXt-T bag of 5 seeds & 0.8367                       & 0.8559 \\
 \end{results}
 
@@ -172,13 +167,8 @@ vs.\ loose spiral) confusion. LP errs differently from the other members. The Ja
 \label{exp:e07}
 % ---------------------------------------------------------
 Single-member scores are LP $0.833\pm0.007$, B $0.830\pm0.001$, L $0.833\pm0.004$, LPL $0.837\pm0.008$ and ViT-L
-$0.821\pm0.004$; bagging adds 0.002--0.008. Starting from 10c we tried two changes:
-\begin{itemize}
-    \item adding a log-polar ConvNeXt-L (LPL);
-    \item enlarging the ViT slot with a second ViT-B bag, then replacing it with a DINOv2 ViT-L/14 bag (last 12 of
-          24 blocks fine-tuned).
-\end{itemize}
-No candidate passed the promotion rule: W6 vs.\ S-next-12 gives $\Delta=+0.0013$, 95\% CI $[-0.003,+0.006]$,
+$0.821\pm0.004$; bagging adds 0.002--0.008. Starting from 10c we tried (i) adding a log-polar ConvNeXt-L (LPL) and (ii) enlarging the ViT slot with a second
+ViT-B bag, then replacing it with a DINOv2 ViT-L/14 bag (last 12 of 24 blocks fine-tuned). No candidate passed the promotion rule: W6 vs.\ S-next-12 gives $\Delta=+0.0013$, 95\% CI $[-0.003,+0.006]$,
 $P=0.70$. We therefore submitted the best candidate of each line. The two differ on 2.2\% of the test labels.
 
 \begin{results}
@@ -187,8 +177,8 @@ $P=0.70$. We therefore submitted the best candidate of each line. The two differ
     \textbf{W6-ViTL14}: 13b, second ViT-B bag $\to$ ViT-L        & \textbf{0.8535} & \textbf{0.8700} \\
     13b, ViT-B bag $\to$ SigLIP2-B / MaxViT-T                    & $-$.0009 / $-$.0028$^*$ & .8700 / .8676 \\
 \end{results}
-\vspace{-2mm}
-{\footnotesize $^*$ change in OOF with respect to 13b.}
+\vspace{-3mm}
+{\footnotesize $^*$ change in OOF with respect to 13b.}\vspace{-2mm}
 
 \begin{figure}[h]
     \centering
@@ -205,15 +195,9 @@ $P=0.70$. We therefore submitted the best candidate of each line. The two differ
 \end{figure}
 \vspace{-4mm}
 
-\textbf{Comparison.} What helped, in order:
-\begin{itemize}
-    \item self-supervised backbones with deep fine-tuning (public 0.737 $\to$ 0.825);
-    \item averaging two families (+0.036 OOF over HP6, $P=1.00$);
-    \item the channel correction;
-    \item the log-polar view;
-    \item bags of 2--3 seeds.
-\end{itemize}
-After the first week, strict OOF tracks the leaderboard (Fig.~\ref{fig:lb}): $r=0.99$ over 10 submissions, with the
+\textbf{Comparison.} What helped, in order: self-supervised backbones with deep fine-tuning (public 0.737
+$\to$ 0.825), averaging two families (+0.036 OOF over HP6, $P=1.00$), the channel correction, the log-polar view,
+and bags of 2--3 seeds. After the first week, strict OOF tracks the leaderboard (Fig.~\ref{fig:lb}): $r=0.99$ over 10 submissions, with the
 public score $+0.015$ higher. The final fits see all 2,979 images (each OOF model about 1,580) and are bagged.
 Among the five final candidates, the two rankings are unrelated (Spearman 0.10): differences of $\leq0.004$ are
 within the public-split noise (standard error about 0.004).
