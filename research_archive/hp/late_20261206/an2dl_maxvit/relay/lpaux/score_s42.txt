@@ -1,0 +1,5 @@
+lpaux seeds [42] | folds [1, 2, 3, 4] | n 2104
+  seed 42 standalone: lpa 0.82575  lpc 0.83293 (d -0.00718)  deployed k11 0.84014
+[seed 42 MATCHED  LP slot lpa vs lpc] 0.85293 -> 0.85177  d -0.00116  P 0.152  folds -0.0061 +0.0018 -0.0024 +0.0018  fixed 2 broken 4  0<->7 57->57  6<->7 50->51  errors in 0/6/7 193->196, elsewhere 109->108
+[seed 42 DEPLOYED LP slot lpa vs 13b] 0.85196 -> 0.85177  d -0.00019  P 0.466  folds -0.0040 +0.0018 -0.0005 +0.0019  fixed 6 broken 6  0<->7 57->57  6<->7 49->51  errors in 0/6/7 194->196, elsewhere 110->108
+  seed 42 advance rule (matched d>0, >=3/4 folds): FAIL (2/4)

@@ -1,0 +1,14 @@
+{
+  "kind": "base",
+  "rep": "radial",
+  "classifier": "logreg",
+  "seed": 42,
+  "train_folds": [
+    1,
+    2,
+    3
+  ],
+  "outer_fold": 0,
+  "selection_evidence_sha256": "64ed8dfc816c5504e66982b64ba53fb9a3018ab4c5affff6cae529325d190146",
+  "protocol": "Choose architecture and head by development CV; refit fixed configuration using original CNN training folds, one outer evaluation, no TTA or test inference."
+}

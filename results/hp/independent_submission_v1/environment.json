@@ -1,0 +1,21 @@
+{
+  "python": "3.12.3",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce GTX 1050",
+  "git_commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+  "branch": "exp/hp-foundation-models",
+  "sources": {
+    "hp_independent_v1.py": "e6d6855e0341761755563dabcea44fc8c841bae81e6d37e0387cda4021e8ac0a",
+    "hp_independent_v1_validation.py": "310f79bc4ee96bf4c80e52ceba4345e0cbc9e06528e4bfa11f6b0941b449dd2f",
+    "dell_gate_hp_native_v2.py": "dbbdb9a7972bddf7bdf78448de356c23b04486c23280b250381b5304e20dd95f",
+    "dell_wave4_contract.py": "9e16ec6ba30435cb6c83cfed1c46451f6b072b6562c38dc1ffe759bf0a0120c3",
+    "hp_foundation.py": "04b8d7ad93fd4bc02dd1987daa5b509ca7d1d82d67ecf2daf6f64935f0477826",
+    "hp_wave2.py": "1565d53180d3440c033966dc1adc362d608081cbde33ad51f12ae485ed9a8f20",
+    "hp_wave2_train.py": "552b5e4defc558503d86ab6048143520e099988f3f0365144cb39302cc51044a",
+    "hp_wave3_train.py": "0dc193fad5c9de1a5a26ae089eca1afab0b4b697b46f58e96e65d8dbad414aa0"
+  },
+  "uv_lock_sha256": "d6e8b77f639499bbffc285d518880fa09b7c0e2d2703dfaa6c99093b44cae7cd",
+  "nvidia_smi": "name, driver_version, memory.total [MiB]\nNVIDIA GeForce GTX 1050, 580.178.04, 4096 MiB"
+}

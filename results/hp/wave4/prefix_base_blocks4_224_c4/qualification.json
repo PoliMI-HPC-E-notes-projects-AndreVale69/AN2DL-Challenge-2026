@@ -1,0 +1,23 @@
+{
+  "blocks": 4,
+  "prefix_boundary": 8,
+  "batch": 32,
+  "accum": 1,
+  "effective_batch": 32,
+  "trainable_parameters": 28365322,
+  "cls_max_abs": 0.0,
+  "patch_max_abs": 0.0,
+  "frozen_unchanged": true,
+  "all_trainable_changed": true,
+  "restore_exact": true,
+  "hardware": {
+    "cpu_max_rss_mib": 1496.859375,
+    "peak_allocated_mib": 2309.19775390625,
+    "peak_reserved_mib": 2478.0,
+    "temperature_c": 75,
+    "gpu_utilization_pct": 51,
+    "device_used_mib": 2639
+  },
+  "update_seconds": 2.75365984000382,
+  "failed_attempts": []
+}

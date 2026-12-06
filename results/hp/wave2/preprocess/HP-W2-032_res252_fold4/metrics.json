@@ -1,0 +1,255 @@
+{
+  "experiment": "HP-W2-032",
+  "backbone": "base",
+  "pooling": "radial",
+  "variant": "res252",
+  "fold": 4,
+  "seed": 42,
+  "trainable_blocks": 0,
+  "trainable_parameters": 23050,
+  "seconds": 1.2529467820004356,
+  "peak_vram_mib": null,
+  "cache": {
+    "model": "dinov2_vitb14",
+    "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+    "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "source": "https://github.com/facebookresearch/dinov2",
+    "license_code": "Apache-2.0",
+    "license_weights": "Apache-2.0",
+    "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+    "parameters": 86580480,
+    "variant": "res252",
+    "description": "raw RGB, full-image 252px bicubic resize; no photometric transformation",
+    "normalization": "ImageNet mean/std after uint8 RGB bicubic resize",
+    "resolution": 252,
+    "views": 1,
+    "ring_sizes": [
+      32,
+      88,
+      204
+    ],
+    "precision": "float32",
+    "batch": 16,
+    "sample_count": 2382,
+    "seconds": 194.34746185499898,
+    "images_per_second": 12.256398808939375,
+    "hardware": {
+      "cpu_max_rss_mib": 1707.31640625,
+      "peak_allocated_mib": 549.8154296875,
+      "peak_reserved_mib": 764.0,
+      "temperature_c": 75,
+      "gpu_utilization_pct": 0,
+      "device_used_mib": 917
+    },
+    "train_fold_clip_mean": [
+      0.0,
+      0.0
+    ],
+    "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+    "git_commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+    "script_sha256": "d2514ed36b45989497c522adbd8f6f300247d1cbfa30ffdfa70e91793b601c52",
+    "embedding_sha256": "961c72e1dc00d535e4fc5d3270f539f481ae3c8565c7896f8ff513df28924ca4"
+  },
+  "weighted_f1": 0.6538455514532867,
+  "macro_f1": 0.6243758750637726,
+  "accuracy": 0.6567164179104478,
+  "per_class": {
+    "0": {
+      "precision": 0.35294117647058826,
+      "recall": 0.3157894736842105,
+      "f1-score": 0.3333333333333333,
+      "support": 38.0
+    },
+    "1": {
+      "precision": 0.6666666666666666,
+      "recall": 0.5573770491803278,
+      "f1-score": 0.6071428571428571,
+      "support": 61.0
+    },
+    "2": {
+      "precision": 0.7757009345794392,
+      "recall": 0.9120879120879121,
+      "f1-score": 0.8383838383838383,
+      "support": 91.0
+    },
+    "3": {
+      "precision": 0.8382352941176471,
+      "recall": 0.8142857142857143,
+      "f1-score": 0.8260869565217391,
+      "support": 70.0
+    },
+    "4": {
+      "precision": 0.4444444444444444,
+      "recall": 0.4,
+      "f1-score": 0.42105263157894735,
+      "support": 10.0
+    },
+    "5": {
+      "precision": 0.5344827586206896,
+      "recall": 0.4626865671641791,
+      "f1-score": 0.496,
+      "support": 67.0
+    },
+    "6": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6349206349206349,
+      "f1-score": 0.6504065040650406,
+      "support": 63.0
+    },
+    "7": {
+      "precision": 0.4,
+      "recall": 0.45454545454545453,
+      "f1-score": 0.425531914893617,
+      "support": 88.0
+    },
+    "8": {
+      "precision": 0.8113207547169812,
+      "recall": 0.8431372549019608,
+      "f1-score": 0.8269230769230769,
+      "support": 51.0
+    },
+    "9": {
+      "precision": 0.8253968253968254,
+      "recall": 0.8125,
+      "f1-score": 0.8188976377952756,
+      "support": 64.0
+    },
+    "accuracy": 0.6567164179104478,
+    "macro avg": {
+      "precision": 0.6315855521679947,
+      "recall": 0.6207330060770394,
+      "f1-score": 0.6243758750637726,
+      "support": 603.0
+    },
+    "weighted avg": {
+      "precision": 0.6550600855646879,
+      "recall": 0.6567164179104478,
+      "f1-score": 0.6538455514532867,
+      "support": 603.0
+    }
+  },
+  "confusion": [
+    [
+      12,
+      3,
+      5,
+      2,
+      0,
+      0,
+      1,
+      13,
+      0,
+      2
+    ],
+    [
+      4,
+      34,
+      7,
+      2,
+      0,
+      3,
+      0,
+      8,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      83,
+      2,
+      0,
+      0,
+      3,
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      4,
+      2,
+      57,
+      1,
+      1,
+      0,
+      2,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      4,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      1,
+      1,
+      0,
+      31,
+      6,
+      24,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      6,
+      0,
+      1,
+      4,
+      40,
+      10,
+      2,
+      0
+    ],
+    [
+      12,
+      5,
+      2,
+      0,
+      1,
+      17,
+      10,
+      40,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      43,
+      6
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      0,
+      0,
+      6,
+      52
+    ]
+  ]
+}

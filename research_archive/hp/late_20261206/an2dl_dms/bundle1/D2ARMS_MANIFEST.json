@@ -1,0 +1,5 @@
+{
+ "hp_convnext.py": "9ae704bdc22cf5c1053381606b2b444d538c876cc4682695152b2f7ae0f35e0a",
+ "strict_development.csv": "2bca20c60ad9c00664dba534eef76db2a4842f93cbf7584c2b4cc20651f809e8",
+ "convnext_tiny.dinov3_lvd1689m.model.safetensors": "a7637753a2e85d709d1a5474e13382d39e7bc581a35868b477585c970f36847f"
+}

@@ -1,0 +1,8 @@
+{
+  "approved_manifest": "/home/andre/AN2DL-HP-foundation/outputs/runs/hp/wave3/readiness/approved_development_manifest.csv",
+  "sha256": "3a9d271ed7f8854a2aaf65cebb03e4312876452a99ccf74c5d3db7c9ca37bd48",
+  "rows": 2382,
+  "cpu_direct_vs_cached_max_probability_difference": 2.440655059832153e-06,
+  "prediction_agreement": 1.0,
+  "no_test_access": true
+}

@@ -1,0 +1,14 @@
+{
+  "training_seconds": 1591.6372975910017,
+  "final_training_loss": 0.016258125922251086,
+  "peak_allocated_mib": 1458.92822265625,
+  "peak_reserved_mib": 1722.0,
+  "peak_host_rss_mib": 9428.40234375,
+  "final_checkpoint_sha256": "a62cc857ea8e374d7666fe5cc448258de87324bbe404fe99c93fc0245cff5ab6",
+  "last_checkpoint_sha256": "f46f7227e8ac8cd49db20f34041adf2123bc35404cdbc56cda55c37b13eaa485",
+  "frozen_unchanged": true,
+  "restoration_exact": true,
+  "epochs": 20,
+  "training_count": 2985,
+  "trainable_parameters": 14186506
+}

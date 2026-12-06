@@ -1,0 +1,284 @@
+{
+  "experiment": "HP-W2-001",
+  "fold": 2,
+  "representation": "radial_views",
+  "aggregation": "single",
+  "trainable_parameters": 23050,
+  "seconds": 1.4345072300002357,
+  "cache": {
+    "model": "dinov2_vitb14",
+    "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+    "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "source": "https://github.com/facebookresearch/dinov2",
+    "license_code": "Apache-2.0",
+    "license_weights": "Apache-2.0",
+    "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+    "parameters": 86580480,
+    "kind": "base",
+    "ids_sha256": "52230580bb0a779e716050f100a6ca1849218d7205e45fbd35ca25dee2390fe2",
+    "script_sha256": "1565d53180d3440c033966dc1adc362d608081cbde33ad51f12ae485ed9a8f20",
+    "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+    "resolution": 224,
+    "views": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "precision": "float32",
+    "prefix_blocks": 11,
+    "preprocessing": "Wave 1 full RGB bicubic resize 224, ImageNet mean/std",
+    "sample_count": 2382,
+    "prefix_shape": [
+      2382,
+      4,
+      257,
+      768
+    ],
+    "prefix_bytes": 7522394240,
+    "prefix_sha256": "4ac7f5d7ad07718ce9cec9394040559b715b03773c4c97d11661e8de465f0f5e",
+    "compact_sha256": "059dad80130c4515a35a12bec96fe16fcecaf4f2de682e874a6708149207be9c",
+    "ids_csv_sha256": "3a9d271ed7f8854a2aaf65cebb03e4312876452a99ccf74c5d3db7c9ca37bd48",
+    "equivalence": {
+      "cls_max_abs": 0.0,
+      "radial_max_abs": 0.0
+    },
+    "qualification": {
+      "cls_max_abs": 0.0,
+      "patch_max_abs": 0.0,
+      "pool_max_abs": 0.0,
+      "ring_sizes": [
+        24,
+        72,
+        160
+      ],
+      "frozen_grad_none": true,
+      "trainable_grad_finite": true,
+      "trainable_grad_nonzero": 14
+    },
+    "seconds": 675.0595140000005,
+    "images_per_second": 14.11431111242733,
+    "hardware": {
+      "cpu_max_rss_mib": 8610.66796875,
+      "peak_allocated_mib": 512.603515625,
+      "peak_reserved_mib": 660.0,
+      "temperature_c": 67,
+      "gpu_utilization_pct": 0,
+      "device_used_mib": 823
+    },
+    "git_commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+    "torch": "2.14.1+cu126",
+    "device": "cuda",
+    "batch": 16
+  },
+  "weighted_f1": 0.6570037102148346,
+  "macro_f1": 0.6384921623922799,
+  "accuracy": 0.6633333333333333,
+  "per_class": {
+    "0": {
+      "precision": 0.28,
+      "recall": 0.2,
+      "f1-score": 0.23333333333333334,
+      "support": 35.0
+    },
+    "1": {
+      "precision": 0.6323529411764706,
+      "recall": 0.6825396825396826,
+      "f1-score": 0.6564885496183206,
+      "support": 63.0
+    },
+    "2": {
+      "precision": 0.8041237113402062,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.8342245989304813,
+      "support": 90.0
+    },
+    "3": {
+      "precision": 0.7536231884057971,
+      "recall": 0.7647058823529411,
+      "f1-score": 0.7591240875912408,
+      "support": 68.0
+    },
+    "4": {
+      "precision": 0.6,
+      "recall": 0.5454545454545454,
+      "f1-score": 0.5714285714285714,
+      "support": 11.0
+    },
+    "5": {
+      "precision": 0.6111111111111112,
+      "recall": 0.6875,
+      "f1-score": 0.6470588235294118,
+      "support": 64.0
+    },
+    "6": {
+      "precision": 0.6129032258064516,
+      "recall": 0.5507246376811594,
+      "f1-score": 0.5801526717557252,
+      "support": 69.0
+    },
+    "7": {
+      "precision": 0.4482758620689655,
+      "recall": 0.42391304347826086,
+      "f1-score": 0.43575418994413406,
+      "support": 92.0
+    },
+    "8": {
+      "precision": 0.8260869565217391,
+      "recall": 0.8260869565217391,
+      "f1-score": 0.8260869565217391,
+      "support": 46.0
+    },
+    "9": {
+      "precision": 0.828125,
+      "recall": 0.8548387096774194,
+      "f1-score": 0.8412698412698413,
+      "support": 62.0
+    },
+    "accuracy": 0.6633333333333333,
+    "macro avg": {
+      "precision": 0.6396601996430742,
+      "recall": 0.6402430124372415,
+      "f1-score": 0.6384921623922799,
+      "support": 600.0
+    },
+    "weighted avg": {
+      "precision": 0.6530705152140525,
+      "recall": 0.6633333333333333,
+      "f1-score": 0.6570037102148346,
+      "support": 600.0
+    }
+  },
+  "confusion": [
+    [
+      7,
+      8,
+      3,
+      3,
+      0,
+      3,
+      0,
+      8,
+      0,
+      3
+    ],
+    [
+      2,
+      43,
+      4,
+      2,
+      0,
+      3,
+      1,
+      6,
+      0,
+      2
+    ],
+    [
+      2,
+      3,
+      78,
+      2,
+      0,
+      1,
+      2,
+      1,
+      0,
+      1
+    ],
+    [
+      3,
+      2,
+      4,
+      52,
+      0,
+      4,
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      6,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      2,
+      0,
+      1,
+      0,
+      44,
+      4,
+      13,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      5,
+      2,
+      0,
+      5,
+      38,
+      17,
+      1,
+      1
+    ],
+    [
+      10,
+      10,
+      2,
+      1,
+      1,
+      9,
+      15,
+      39,
+      4,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      2,
+      1,
+      1,
+      1,
+      38,
+      2
+    ],
+    [
+      0,
+      0,
+      1,
+      3,
+      1,
+      2,
+      0,
+      0,
+      2,
+      53
+    ]
+  ],
+  "consistency": {
+    "n": 32,
+    "rotation_mean_abs_probability_delta": 0.06319005787372589,
+    "rotation_label_agreement": 0.6875,
+    "reflection_mean_abs_probability_delta": 0.02286367490887642,
+    "reflection_label_agreement": 0.90625,
+    "scope": "fixed development subset; rotation permutes complete C4 orbit; reflection actually re-extracted"
+  }
+}

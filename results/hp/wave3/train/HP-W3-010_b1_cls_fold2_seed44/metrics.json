@@ -1,0 +1,330 @@
+{
+  "weighted_f1": 0.770341108485031,
+  "macro_f1": 0.7717088636904775,
+  "accuracy": 0.775,
+  "per_class": {
+    "0": {
+      "precision": 0.5,
+      "recall": 0.37142857142857144,
+      "f1-score": 0.4262295081967213,
+      "support": 35.0
+    },
+    "1": {
+      "precision": 0.796875,
+      "recall": 0.8095238095238095,
+      "f1-score": 0.8031496062992126,
+      "support": 63.0
+    },
+    "2": {
+      "precision": 0.8924731182795699,
+      "recall": 0.9222222222222223,
+      "f1-score": 0.907103825136612,
+      "support": 90.0
+    },
+    "3": {
+      "precision": 0.7972972972972973,
+      "recall": 0.8676470588235294,
+      "f1-score": 0.8309859154929577,
+      "support": 68.0
+    },
+    "4": {
+      "precision": 0.8333333333333334,
+      "recall": 0.9090909090909091,
+      "f1-score": 0.8695652173913043,
+      "support": 11.0
+    },
+    "5": {
+      "precision": 0.7846153846153846,
+      "recall": 0.796875,
+      "f1-score": 0.7906976744186046,
+      "support": 64.0
+    },
+    "6": {
+      "precision": 0.7540983606557377,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.7076923076923077,
+      "support": 69.0
+    },
+    "7": {
+      "precision": 0.5494505494505495,
+      "recall": 0.5434782608695652,
+      "f1-score": 0.546448087431694,
+      "support": 92.0
+    },
+    "8": {
+      "precision": 0.8627450980392157,
+      "recall": 0.9565217391304348,
+      "f1-score": 0.9072164948453608,
+      "support": 46.0
+    },
+    "9": {
+      "precision": 0.9206349206349206,
+      "recall": 0.9354838709677419,
+      "f1-score": 0.928,
+      "support": 62.0
+    },
+    "accuracy": 0.775,
+    "macro avg": {
+      "precision": 0.7691523062306009,
+      "recall": 0.7778938108723451,
+      "f1-score": 0.7717088636904775,
+      "support": 600.0
+    },
+    "weighted avg": {
+      "precision": 0.7682864169454904,
+      "recall": 0.775,
+      "f1-score": 0.770341108485031,
+      "support": 600.0
+    }
+  },
+  "confusion": [
+    [
+      13,
+      5,
+      0,
+      6,
+      0,
+      0,
+      0,
+      10,
+      0,
+      1
+    ],
+    [
+      1,
+      51,
+      1,
+      3,
+      0,
+      1,
+      0,
+      4,
+      1,
+      1
+    ],
+    [
+      2,
+      1,
+      83,
+      1,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      3,
+      59,
+      1,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      51,
+      3,
+      9,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      3,
+      0,
+      3,
+      46,
+      13,
+      0,
+      0
+    ],
+    [
+      9,
+      6,
+      2,
+      1,
+      1,
+      5,
+      12,
+      50,
+      3,
+      3
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      44,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      2,
+      58
+    ]
+  ],
+  "nll": 0.730075478553772,
+  "ece15": 0.06930804173151653,
+  "brier": 0.32723134088961103,
+  "calibration_bins": [
+    {
+      "lo": 0.26666666666666666,
+      "hi": 0.3333333333333333,
+      "n": 4,
+      "accuracy": 0.5,
+      "confidence": 0.3172951340675354
+    },
+    {
+      "lo": 0.3333333333333333,
+      "hi": 0.4,
+      "n": 10,
+      "accuracy": 0.3,
+      "confidence": 0.37237244844436646
+    },
+    {
+      "lo": 0.4,
+      "hi": 0.4666666666666667,
+      "n": 24,
+      "accuracy": 0.375,
+      "confidence": 0.43207135796546936
+    },
+    {
+      "lo": 0.4666666666666667,
+      "hi": 0.5333333333333333,
+      "n": 31,
+      "accuracy": 0.4838709677419355,
+      "confidence": 0.5025142431259155
+    },
+    {
+      "lo": 0.5333333333333333,
+      "hi": 0.6,
+      "n": 36,
+      "accuracy": 0.4722222222222222,
+      "confidence": 0.5647713541984558
+    },
+    {
+      "lo": 0.6,
+      "hi": 0.6666666666666666,
+      "n": 39,
+      "accuracy": 0.5384615384615384,
+      "confidence": 0.6341063380241394
+    },
+    {
+      "lo": 0.6666666666666666,
+      "hi": 0.7333333333333333,
+      "n": 26,
+      "accuracy": 0.5384615384615384,
+      "confidence": 0.7045027017593384
+    },
+    {
+      "lo": 0.7333333333333333,
+      "hi": 0.8,
+      "n": 24,
+      "accuracy": 0.75,
+      "confidence": 0.7658465504646301
+    },
+    {
+      "lo": 0.8,
+      "hi": 0.8666666666666667,
+      "n": 36,
+      "accuracy": 0.8888888888888888,
+      "confidence": 0.8326594233512878
+    },
+    {
+      "lo": 0.8666666666666667,
+      "hi": 0.9333333333333333,
+      "n": 73,
+      "accuracy": 0.7808219178082192,
+      "confidence": 0.9070462584495544
+    },
+    {
+      "lo": 0.9333333333333333,
+      "hi": 1.0,
+      "n": 297,
+      "accuracy": 0.9326599326599326,
+      "confidence": 0.9837868213653564
+    }
+  ],
+  "experiment": "HP-W3-010",
+  "model": {
+    "model": "dinov2_vitb14",
+    "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+    "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "source": "https://github.com/facebookresearch/dinov2",
+    "license_code": "Apache-2.0",
+    "license_weights": "Apache-2.0",
+    "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+    "parameters": 86580480
+  },
+  "blocks": 1,
+  "pooling": "cls",
+  "fold": 2,
+  "seed": 44,
+  "epochs": 20,
+  "batch": 32,
+  "accum": 1,
+  "effective_batch": 32,
+  "backbone_lr": 3e-05,
+  "head_lr": 0.001,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "warmup_epochs": 2,
+  "precision": "float32",
+  "checkpoint_policy": "predetermined final epoch only; held-out fold evaluated once after training",
+  "train_count": 1782,
+  "val_count": 600,
+  "train_ids_sha256": "2fbd5b7328c30020579d2115cf11993188219d9f411dddc0ca4cd413de9e7b8d",
+  "validation_ids_sha256": "0a309db58bbab8fc6121894de22ea3c6e853000662703e49b4d54ed69f7929d0",
+  "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+  "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+  "prefix_sha256": "4ac7f5d7ad07718ce9cec9394040559b715b03773c4c97d11661e8de465f0f5e",
+  "preprocessing": "Wave 1 full RGB bicubic resize 224, ImageNet mean/std",
+  "training_views": "random C4",
+  "inference": "C4 probability",
+  "trainable_parameters": 7097098,
+  "git_commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+  "script_sha256": "0dc193fad5c9de1a5a26ae089eca1afab0b4b697b46f58e96e65d8dbad414aa0",
+  "epoch": 20,
+  "seconds": 459.01839610699244,
+  "inference_seconds": 13.979564288998517,
+  "peak_vram_mib": 970.47802734375,
+  "frozen_unchanged": true,
+  "checkpoint_sha256": "d6888560d8a7a02d4ed868645d2aedfd3db99dab3360e4e4070136d0829ca9d6"
+}

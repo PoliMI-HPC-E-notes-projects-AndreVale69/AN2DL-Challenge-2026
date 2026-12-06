@@ -1,0 +1,26 @@
+{
+  "adapter_sha256": "dbbdb9a7972bddf7bdf78448de356c23b04486c23280b250381b5304e20dd95f",
+  "reference_config_sha256": "fd2e94809eb1de4624da6a8f4074e0d9242ff5ee9d6aae56943e1a6860e5b005",
+  "preprocessing_exact": true,
+  "prefix_boundary": 10,
+  "cls_max_abs": 0.0,
+  "patch_max_abs": 0.0,
+  "cache_max_abs": 0.0,
+  "wave3_replay_rows": 8,
+  "wave3_replay_probability_max_abs": 6.604385371922206e-08,
+  "trainable_parameters": 14186506,
+  "frozen_unchanged": true,
+  "all_trainable_changed": true,
+  "restore_exact": true,
+  "batch": 32,
+  "hardware": {
+    "cpu_max_rss_mib": 1760.1484375,
+    "peak_allocated_mib": 1483.56689453125,
+    "peak_reserved_mib": 1620.0,
+    "temperature_c": 58,
+    "gpu_utilization_pct": 7,
+    "device_used_mib": 1781
+  },
+  "scope": "development only; fold0 never evaluated",
+  "decision": "Adapter algorithm matches reference; standalone runner adds monitoring, resumable checkpoints, exact verified development cache reuse, test logits and validator."
+}

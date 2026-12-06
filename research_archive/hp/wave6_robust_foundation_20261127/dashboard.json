@@ -1,0 +1,667 @@
+{
+  "state": "complete",
+  "best_complete_strict_clean": {
+    "experiment": "six_block",
+    "weighted_f1": 0.816130865353136
+  },
+  "recommended_new_candidate": null,
+  "final_authorization": false,
+  "decisions": {
+    "hp6_perm": {
+      "screen": {
+        "passed": false,
+        "criteria": {
+          "clean": false,
+          "macro": false,
+          "nll": true,
+          "ece": "True",
+          "class0_f1": true,
+          "class0_recall": true,
+          "minority": true,
+          "collapse": true,
+          "ensemble": false,
+          "permutation": true,
+          "mixed": false
+        },
+        "scope": "exploratory",
+        "type": "perm",
+        "delta": {
+          "clean": -0.0234768310694774,
+          "macro": -0.028286973467955057,
+          "nll": 0.014839410781860352,
+          "ece": 0.014695373432976888,
+          "brier": 0.025976948976542902,
+          "perm_mean": 0.04632773519407474,
+          "perm_worst": 0.053339312466506805,
+          "perm_pooled": 0.04603679586094345,
+          "mix": 0.008667043753647019,
+          "strong_blur": -0.006275247316370192,
+          "class0_f1": -0.07891080855793281,
+          "class0_recall": -0.05714285714285716,
+          "targeted_errors": 4
+        },
+        "paired_clean_ci95": [
+          -0.048092086298125225,
+          0.0015646243308271744
+        ],
+        "paired_mix_ci95": [
+          -0.018588521999262607,
+          0.03477460981550666
+        ],
+        "paired_perm_mean_ci95": [
+          0.024174335683669373,
+          0.06684997097566013
+        ]
+      }
+    },
+    "hp6_radial": {
+      "screen": {
+        "passed": false,
+        "criteria": {
+          "clean": false,
+          "macro": false,
+          "nll": false,
+          "ece": "False",
+          "class0_f1": true,
+          "class0_recall": true,
+          "minority": true,
+          "collapse": true,
+          "ensemble": false,
+          "mixed": false
+        },
+        "scope": "exploratory",
+        "type": "architecture",
+        "delta": {
+          "clean": -0.030078511400052577,
+          "macro": -0.036192264434947274,
+          "nll": 0.12064534425735474,
+          "ece": 0.028105914365677637,
+          "brier": 0.027666025400054584,
+          "perm_mean": -0.0005940298275374234,
+          "perm_worst": 0.00407524112821489,
+          "perm_pooled": -0.00036487541772234344,
+          "mix": -0.011030855720584598,
+          "strong_blur": -0.013337624505629364,
+          "class0_f1": -0.051940951339529806,
+          "class0_recall": -0.02857142857142858,
+          "targeted_errors": 6
+        },
+        "paired_clean_ci95": [
+          -0.0542837070425351,
+          -0.0064122896130596775
+        ],
+        "paired_mix_ci95": [
+          -0.03457936718492284,
+          0.01149571913055014
+        ],
+        "paired_perm_mean_ci95": [
+          -0.016150501662421754,
+          0.014494514387562142
+        ]
+      }
+    },
+    "hp8": {
+      "screen": {
+        "passed": false,
+        "criteria": {
+          "clean": false,
+          "macro": true,
+          "nll": true,
+          "ece": "True",
+          "class0_f1": true,
+          "class0_recall": true,
+          "minority": true,
+          "collapse": true,
+          "ensemble": true,
+          "mixed": true
+        },
+        "scope": "exploratory",
+        "type": "architecture",
+        "delta": {
+          "clean": 0.0010802338135081913,
+          "macro": 0.0032972959221418963,
+          "nll": -0.0011345744132995605,
+          "ece": 0.007639717147463879,
+          "brier": -0.002668250648367898,
+          "perm_mean": 0.018791511385020554,
+          "perm_worst": 0.014629672288464013,
+          "perm_pooled": 0.019156189909842913,
+          "mix": 0.02122864744286701,
+          "strong_blur": 0.0011449850585270038,
+          "class0_f1": -0.051940951339529806,
+          "class0_recall": -0.02857142857142858,
+          "targeted_errors": 3
+        },
+        "paired_clean_ci95": [
+          -0.022058261070932735,
+          0.025180956233115368
+        ],
+        "paired_mix_ci95": [
+          -0.00501436425674536,
+          0.0467367642635391
+        ],
+        "paired_perm_mean_ci95": [
+          0.0004428295635041631,
+          0.03577410280690304
+        ]
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "experiment": "hp6_perm",
+      "baseline": "six_block",
+      "folds": [
+        4
+      ],
+      "complete_oof": false,
+      "clean": 0.8104076068664998,
+      "macro": 0.7886990418102594,
+      "nll": 0.6441452503204346,
+      "ece": 0.09377664174352376,
+      "brier": 0.2851509596193215,
+      "perm_mean": 0.8075640059453256,
+      "perm_worst": 0.7920254348190584,
+      "perm_pooled": 0.8075861671304211,
+      "mix": 0.7792493457376258,
+      "strong_blur": 0.8158105485845893,
+      "class0_f1": 0.32786885245901637,
+      "class0_recall": 0.2857142857142857,
+      "targeted_errors": 28,
+      "clean_delta": -0.0234768310694774,
+      "mixed_delta": 0.008667043753647019,
+      "perm_delta": 0.04632773519407474,
+      "clean_ci95": [
+        -0.048092086298125225,
+        0.0015646243308271744
+      ],
+      "mix_ci95": [
+        -0.018588521999262607,
+        0.03477460981550666
+      ],
+      "gate": {
+        "passed": false,
+        "criteria": {
+          "clean": false,
+          "macro": false,
+          "nll": true,
+          "ece": "True",
+          "class0_f1": true,
+          "class0_recall": true,
+          "minority": true,
+          "collapse": true,
+          "ensemble": false,
+          "permutation": true,
+          "mixed": false
+        },
+        "scope": "exploratory",
+        "type": "perm",
+        "delta": {
+          "clean": -0.0234768310694774,
+          "macro": -0.028286973467955057,
+          "nll": 0.014839410781860352,
+          "ece": 0.014695373432976888,
+          "brier": 0.025976948976542902,
+          "perm_mean": 0.04632773519407474,
+          "perm_worst": 0.053339312466506805,
+          "perm_pooled": 0.04603679586094345,
+          "mix": 0.008667043753647019,
+          "strong_blur": -0.006275247316370192,
+          "class0_f1": -0.07891080855793281,
+          "class0_recall": -0.05714285714285716,
+          "targeted_errors": 4
+        },
+        "paired_clean_ci95": [
+          -0.048092086298125225,
+          0.0015646243308271744
+        ],
+        "paired_mix_ci95": [
+          -0.018588521999262607,
+          0.03477460981550666
+        ],
+        "paired_perm_mean_ci95": [
+          0.024174335683669373,
+          0.06684997097566013
+        ]
+      }
+    },
+    {
+      "experiment": "hp6_radial",
+      "baseline": "six_block",
+      "folds": [
+        4
+      ],
+      "complete_oof": false,
+      "clean": 0.8038059265359246,
+      "macro": 0.7807937508432672,
+      "nll": 0.749951183795929,
+      "ece": 0.10718718267622451,
+      "brier": 0.2868400360428332,
+      "perm_mean": 0.7606422409237135,
+      "perm_worst": 0.7427613634807665,
+      "perm_pooled": 0.7611844958517553,
+      "mix": 0.7595514462633942,
+      "strong_blur": 0.8087481713953302,
+      "class0_f1": 0.3548387096774194,
+      "class0_recall": 0.3142857142857143,
+      "targeted_errors": 30,
+      "clean_delta": -0.030078511400052577,
+      "mixed_delta": -0.011030855720584598,
+      "perm_delta": -0.0005940298275374234,
+      "clean_ci95": [
+        -0.0542837070425351,
+        -0.0064122896130596775
+      ],
+      "mix_ci95": [
+        -0.03457936718492284,
+        0.01149571913055014
+      ],
+      "gate": {
+        "passed": false,
+        "criteria": {
+          "clean": false,
+          "macro": false,
+          "nll": false,
+          "ece": "False",
+          "class0_f1": true,
+          "class0_recall": true,
+          "minority": true,
+          "collapse": true,
+          "ensemble": false,
+          "mixed": false
+        },
+        "scope": "exploratory",
+        "type": "architecture",
+        "delta": {
+          "clean": -0.030078511400052577,
+          "macro": -0.036192264434947274,
+          "nll": 0.12064534425735474,
+          "ece": 0.028105914365677637,
+          "brier": 0.027666025400054584,
+          "perm_mean": -0.0005940298275374234,
+          "perm_worst": 0.00407524112821489,
+          "perm_pooled": -0.00036487541772234344,
+          "mix": -0.011030855720584598,
+          "strong_blur": -0.013337624505629364,
+          "class0_f1": -0.051940951339529806,
+          "class0_recall": -0.02857142857142858,
+          "targeted_errors": 6
+        },
+        "paired_clean_ci95": [
+          -0.0542837070425351,
+          -0.0064122896130596775
+        ],
+        "paired_mix_ci95": [
+          -0.03457936718492284,
+          0.01149571913055014
+        ],
+        "paired_perm_mean_ci95": [
+          -0.016150501662421754,
+          0.014494514387562142
+        ]
+      }
+    },
+    {
+      "experiment": "hp8",
+      "baseline": "six_block",
+      "folds": [
+        4
+      ],
+      "complete_oof": false,
+      "clean": 0.8349646717494854,
+      "macro": 0.8202833112003564,
+      "nll": 0.6281712651252747,
+      "ece": 0.08672098545801075,
+      "brier": 0.2565057599944107,
+      "perm_mean": 0.7800277821362714,
+      "perm_worst": 0.7533157946410156,
+      "perm_pooled": 0.7807055611793206,
+      "mix": 0.7918109494268458,
+      "strong_blur": 0.8232307809594865,
+      "class0_f1": 0.3548387096774194,
+      "class0_recall": 0.3142857142857143,
+      "targeted_errors": 27,
+      "clean_delta": 0.0010802338135081913,
+      "mixed_delta": 0.02122864744286701,
+      "perm_delta": 0.018791511385020554,
+      "clean_ci95": [
+        -0.022058261070932735,
+        0.025180956233115368
+      ],
+      "mix_ci95": [
+        -0.00501436425674536,
+        0.0467367642635391
+      ],
+      "gate": {
+        "passed": false,
+        "criteria": {
+          "clean": false,
+          "macro": true,
+          "nll": true,
+          "ece": "True",
+          "class0_f1": true,
+          "class0_recall": true,
+          "minority": true,
+          "collapse": true,
+          "ensemble": true,
+          "mixed": true
+        },
+        "scope": "exploratory",
+        "type": "architecture",
+        "delta": {
+          "clean": 0.0010802338135081913,
+          "macro": 0.0032972959221418963,
+          "nll": -0.0011345744132995605,
+          "ece": 0.007639717147463879,
+          "brier": -0.002668250648367898,
+          "perm_mean": 0.018791511385020554,
+          "perm_worst": 0.014629672288464013,
+          "perm_pooled": 0.019156189909842913,
+          "mix": 0.02122864744286701,
+          "strong_blur": 0.0011449850585270038,
+          "class0_f1": -0.051940951339529806,
+          "class0_recall": -0.02857142857142858,
+          "targeted_errors": 3
+        },
+        "paired_clean_ci95": [
+          -0.022058261070932735,
+          0.025180956233115368
+        ],
+        "paired_mix_ci95": [
+          -0.00501436425674536,
+          0.0467367642635391
+        ],
+        "paired_perm_mean_ci95": [
+          0.0004428295635041631,
+          0.03577410280690304
+        ]
+      }
+    }
+  ],
+  "qualification": [
+    {
+      "experiment": "hp6_perm",
+      "spec": {
+        "blocks": 6,
+        "pooling": "cls",
+        "micro": 16,
+        "mode": "conventional",
+        "checkpointing": false
+      },
+      "qualified": true,
+      "optimizer_updates": 8,
+      "losses": [
+        2.581605076789856,
+        2.439059853553772,
+        2.6281622648239136,
+        2.3171361684799194,
+        2.40901517868042,
+        2.380668044090271,
+        2.5451680421829224,
+        2.4800760746002197
+      ],
+      "transformed_examples": [
+        13,
+        19,
+        17,
+        16,
+        12,
+        25,
+        15,
+        18
+      ],
+      "gradient_relative_l2": 7.915567805999867e-07,
+      "gradient_scope": "dropout off, same inputs/effective batch; microbatch partition numerical tolerance",
+      "estimated_fold_training_seconds": 3080.197069873975,
+      "seconds": 24.6415765589918,
+      "images_per_second": 10.388945666164556,
+      "hardware": {
+        "cpu_max_rss_mib": 2150.92578125,
+        "peak_allocated_mib": 2226.97265625,
+        "peak_reserved_mib": 2490.0,
+        "temperature_c": 61,
+        "gpu_utilization_pct": 97,
+        "device_used_mib": 2651,
+        "gpu_samples": 13,
+        "temperature_max_c": 64,
+        "gpu_utilization_mean_pct": 91.53846153846153,
+        "device_used_peak_mib": 2651
+      },
+      "trainable_parameters": 42544138,
+      "frozen_unchanged": true,
+      "restoration_exact": true,
+      "checkpoint_sha256": "2c09e22b69512095eb9e0d12dbd4ef3ee6b7cb23a863ed35ab186264663e0212",
+      "strict_manifest_sha256": "2bca20c60ad9c00664dba534eef76db2a4842f93cbf7584c2b4cc20651f809e8",
+      "pretrained": {
+        "model": "dinov2_vitb14",
+        "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+        "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+        "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "source": "https://github.com/facebookresearch/dinov2",
+        "license_code": "Apache-2.0",
+        "license_weights": "Apache-2.0",
+        "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+        "parameters": 86580480
+      },
+      "cache_direct_max_abs": 0.0,
+      "fold_replay_max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "experiment": "hp6_radial",
+      "spec": {
+        "blocks": 6,
+        "pooling": "cls_radial",
+        "micro": 16,
+        "mode": "conventional",
+        "checkpointing": false
+      },
+      "qualified": true,
+      "optimizer_updates": 8,
+      "losses": [
+        2.4340862035751343,
+        2.4482709169387817,
+        2.5064860582351685,
+        2.457642078399658,
+        2.254626512527466,
+        2.246072292327881,
+        2.2414456605911255,
+        2.109190583229065
+      ],
+      "transformed_examples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gradient_relative_l2": 7.530289583781002e-07,
+      "gradient_scope": "dropout off, same inputs/effective batch; microbatch partition numerical tolerance",
+      "estimated_fold_training_seconds": 2489.7773838747526,
+      "seconds": 19.91821907099802,
+      "images_per_second": 12.852554693142698,
+      "hardware": {
+        "cpu_max_rss_mib": 1822.40234375,
+        "peak_allocated_mib": 2226.646484375,
+        "peak_reserved_mib": 2486.0,
+        "temperature_c": 82,
+        "gpu_utilization_pct": 100,
+        "device_used_mib": 2645,
+        "gpu_samples": 10,
+        "temperature_max_c": 86,
+        "gpu_utilization_mean_pct": 81.2,
+        "device_used_peak_mib": 2645
+      },
+      "trainable_parameters": 42567178,
+      "frozen_unchanged": true,
+      "restoration_exact": true,
+      "checkpoint_sha256": "551945a9448709eb2ba0f21ecf43f9bbc64f4243d1a0e794bb4b36a7dd006cc5",
+      "strict_manifest_sha256": "2bca20c60ad9c00664dba534eef76db2a4842f93cbf7584c2b4cc20651f809e8",
+      "pretrained": {
+        "model": "dinov2_vitb14",
+        "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+        "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+        "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "source": "https://github.com/facebookresearch/dinov2",
+        "license_code": "Apache-2.0",
+        "license_weights": "Apache-2.0",
+        "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+        "parameters": 86580480
+      },
+      "cache_direct_max_abs": null,
+      "fold_replay_max_abs": []
+    },
+    {
+      "experiment": "hp8",
+      "spec": {
+        "blocks": 8,
+        "pooling": "cls",
+        "micro": 8,
+        "mode": "conventional",
+        "checkpointing": false
+      },
+      "qualified": true,
+      "optimizer_updates": 8,
+      "losses": [
+        2.59343945980072,
+        2.4037705063819885,
+        2.662762403488159,
+        2.3089232444763184,
+        2.4064443707466125,
+        2.3603880405426025,
+        2.4679534435272217,
+        2.3404223322868347
+      ],
+      "transformed_examples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gradient_relative_l2": 9.35316590205635e-07,
+      "gradient_scope": "dropout off, same inputs/effective batch; microbatch partition numerical tolerance",
+      "estimated_fold_training_seconds": 4001.199634374643,
+      "seconds": 32.009597074997146,
+      "images_per_second": 7.997601450596292,
+      "hardware": {
+        "cpu_max_rss_mib": 1883.83984375,
+        "peak_allocated_mib": 1918.087890625,
+        "peak_reserved_mib": 2138.0,
+        "temperature_c": 81,
+        "gpu_utilization_pct": 95,
+        "device_used_mib": 2299,
+        "gpu_samples": 16,
+        "temperature_max_c": 83,
+        "gpu_utilization_mean_pct": 90.5,
+        "device_used_peak_mib": 2299
+      },
+      "trainable_parameters": 56722954,
+      "frozen_unchanged": true,
+      "restoration_exact": true,
+      "checkpoint_sha256": "af62a3026ab4edf4593de1ebea10781fec4c52d9eec6b9fed3f1a168d17b375e",
+      "strict_manifest_sha256": "2bca20c60ad9c00664dba534eef76db2a4842f93cbf7584c2b4cc20651f809e8",
+      "pretrained": {
+        "model": "dinov2_vitb14",
+        "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+        "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+        "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "source": "https://github.com/facebookresearch/dinov2",
+        "license_code": "Apache-2.0",
+        "license_weights": "Apache-2.0",
+        "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+        "parameters": 86580480
+      },
+      "cache_direct_max_abs": null,
+      "fold_replay_max_abs": []
+    }
+  ],
+  "registry": {
+    "fit_hp6_perm_fold4": {
+      "state": "complete",
+      "at": "2026-11-27T08:00:21+0100",
+      "log": "logs/fit_hp6_perm_fold4_1795759675331282413.log"
+    },
+    "bench_six_block_hp6_perm_fold4": {
+      "state": "complete",
+      "at": "2026-11-27T08:39:00+0100",
+      "log": "logs/bench_six_block_hp6_perm_fold4_1795762821778613465.log"
+    },
+    "hp6_perm": {
+      "state": "screen_rejected",
+      "at": "2026-11-27T08:39:02+0100",
+      "screen": false
+    },
+    "hp4_perm": {
+      "state": "skipped_primary_not_confirmed",
+      "at": "2026-11-27T08:39:02+0100"
+    },
+    "qualify_hp6_radial": {
+      "state": "complete",
+      "at": "2026-11-27T08:39:39+0100",
+      "log": "logs/qualify_hp6_radial_1795765142581469761.log"
+    },
+    "fit_hp6_radial_fold4": {
+      "state": "complete",
+      "at": "2026-11-27T09:23:03+0100",
+      "log": "logs/fit_hp6_radial_fold4_1795765179051515728.log"
+    },
+    "bench_six_block_hp6_radial_fold4": {
+      "state": "complete",
+      "at": "2026-11-27T09:49:03+0100",
+      "log": "logs/bench_six_block_hp6_radial_fold4_1795767783842369458.log"
+    },
+    "hp6_radial": {
+      "state": "screen_rejected",
+      "at": "2026-11-27T09:49:05+0100",
+      "screen": false
+    },
+    "qualify_hp8": {
+      "state": "complete",
+      "at": "2026-11-27T09:50:05+0100",
+      "log": "logs/qualify_hp8_1795769345266266003.log"
+    },
+    "fit_hp8_fold4": {
+      "state": "complete",
+      "at": "2026-11-27T11:00:00+0100",
+      "log": "logs/fit_hp8_fold4_1795769405673761856.log"
+    },
+    "bench_six_block_hp8_fold4": {
+      "state": "complete",
+      "at": "2026-11-27T11:25:56+0100",
+      "log": "logs/bench_six_block_hp8_fold4_1795773601422118378.log"
+    },
+    "hp8": {
+      "state": "screen_rejected",
+      "at": "2026-11-27T11:25:59+0100",
+      "screen": false
+    },
+    "hybrid_hp6_lora": {
+      "state": "deferred",
+      "at": "2026-11-27T11:25:59+0100",
+      "reason": "prioritize primary and spatial confirmation; full-depth Q/V cost failed Wave5 budget; no additional speculative search"
+    },
+    "combined_radial_perm": {
+      "state": "deferred",
+      "at": "2026-11-27T11:25:59+0100",
+      "reason": "separate interventions first; require independent evidence and separate compute budget"
+    }
+  },
+  "ensemble_scope": "fixed development comparisons in each analysis.json; comprehensive integration owned by Dell; no competition blends",
+  "warnings": [
+    "Single seed HP; paired intervals conditional on fits and fold selection. No claim of equivalence from an interval including zero.",
+    "X58 permutation-only benchmark uses post-preprocessing permutation; native mixture and blur agree.",
+    "Team-reported public HP6 .8250 is context only. No new public selection.",
+    "Astra handoff not available as a completed verified handoff at initial audit; optional independent review not a dependency."
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "experiment": "HP-W2-004b",
+  "fold": 3,
+  "representation": "radial_views",
+  "aggregation": "max",
+  "trainable_parameters": 23050,
+  "seconds": 1.6675911380007165,
+  "cache": {
+    "model": "dinov2_vitb14",
+    "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+    "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "source": "https://github.com/facebookresearch/dinov2",
+    "license_code": "Apache-2.0",
+    "license_weights": "Apache-2.0",
+    "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+    "parameters": 86580480,
+    "kind": "base",
+    "ids_sha256": "52230580bb0a779e716050f100a6ca1849218d7205e45fbd35ca25dee2390fe2",
+    "script_sha256": "1565d53180d3440c033966dc1adc362d608081cbde33ad51f12ae485ed9a8f20",
+    "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+    "resolution": 224,
+    "views": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "precision": "float32",
+    "prefix_blocks": 11,
+    "preprocessing": "Wave 1 full RGB bicubic resize 224, ImageNet mean/std",
+    "sample_count": 2382,
+    "prefix_shape": [
+      2382,
+      4,
+      257,
+      768
+    ],
+    "prefix_bytes": 7522394240,
+    "prefix_sha256": "4ac7f5d7ad07718ce9cec9394040559b715b03773c4c97d11661e8de465f0f5e",
+    "compact_sha256": "059dad80130c4515a35a12bec96fe16fcecaf4f2de682e874a6708149207be9c",
+    "ids_csv_sha256": "3a9d271ed7f8854a2aaf65cebb03e4312876452a99ccf74c5d3db7c9ca37bd48",
+    "equivalence": {
+      "cls_max_abs": 0.0,
+      "radial_max_abs": 0.0
+    },
+    "qualification": {
+      "cls_max_abs": 0.0,
+      "patch_max_abs": 0.0,
+      "pool_max_abs": 0.0,
+      "ring_sizes": [
+        24,
+        72,
+        160
+      ],
+      "frozen_grad_none": true,
+      "trainable_grad_finite": true,
+      "trainable_grad_nonzero": 14
+    },
+    "seconds": 675.0595140000005,
+    "images_per_second": 14.11431111242733,
+    "hardware": {
+      "cpu_max_rss_mib": 8610.66796875,
+      "peak_allocated_mib": 512.603515625,
+      "peak_reserved_mib": 660.0,
+      "temperature_c": 67,
+      "gpu_utilization_pct": 0,
+      "device_used_mib": 823
+    },
+    "git_commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+    "torch": "2.14.1+cu126",
+    "device": "cuda",
+    "batch": 16
+  },
+  "weighted_f1": 0.7082169621787947,
+  "macro_f1": 0.6681003740863367,
+  "accuracy": 0.715008431703204,
+  "per_class": {
+    "0": {
+      "precision": 0.3333333333333333,
+      "recall": 0.2571428571428571,
+      "f1-score": 0.2903225806451613,
+      "support": 35.0
+    },
+    "1": {
+      "precision": 0.7428571428571429,
+      "recall": 0.8253968253968254,
+      "f1-score": 0.7819548872180451,
+      "support": 63.0
+    },
+    "2": {
+      "precision": 0.8602150537634409,
+      "recall": 0.9195402298850575,
+      "f1-score": 0.8888888888888888,
+      "support": 87.0
+    },
+    "3": {
+      "precision": 0.75,
+      "recall": 0.8382352941176471,
+      "f1-score": 0.7916666666666666,
+      "support": 68.0
+    },
+    "4": {
+      "precision": 0.5714285714285714,
+      "recall": 0.3076923076923077,
+      "f1-score": 0.4,
+      "support": 13.0
+    },
+    "5": {
+      "precision": 0.6290322580645161,
+      "recall": 0.5735294117647058,
+      "f1-score": 0.6,
+      "support": 68.0
+    },
+    "6": {
+      "precision": 0.6666666666666666,
+      "recall": 0.5423728813559322,
+      "f1-score": 0.5981308411214953,
+      "support": 59.0
+    },
+    "7": {
+      "precision": 0.48936170212765956,
+      "recall": 0.5348837209302325,
+      "f1-score": 0.5111111111111111,
+      "support": 86.0
+    },
+    "8": {
+      "precision": 0.86,
+      "recall": 0.9148936170212766,
+      "f1-score": 0.8865979381443299,
+      "support": 47.0
+    },
+    "9": {
+      "precision": 0.9393939393939394,
+      "recall": 0.9253731343283582,
+      "f1-score": 0.9323308270676691,
+      "support": 67.0
+    },
+    "accuracy": 0.715008431703204,
+    "macro avg": {
+      "precision": 0.684228866763527,
+      "recall": 0.66390602796352,
+      "f1-score": 0.6681003740863367,
+      "support": 593.0
+    },
+    "weighted avg": {
+      "precision": 0.7070589797247059,
+      "recall": 0.715008431703204,
+      "f1-score": 0.7082169621787947,
+      "support": 593.0
+    }
+  },
+  "confusion": [
+    [
+      9,
+      4,
+      3,
+      4,
+      2,
+      2,
+      1,
+      9,
+      0,
+      1
+    ],
+    [
+      2,
+      52,
+      0,
+      2,
+      0,
+      2,
+      0,
+      4,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      80,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0
+    ],
+    [
+      3,
+      2,
+      1,
+      57,
+      1,
+      0,
+      0,
+      4,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      7,
+      4,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      3,
+      1,
+      2,
+      2,
+      0,
+      39,
+      5,
+      14,
+      2,
+      0
+    ],
+    [
+      1,
+      0,
+      3,
+      3,
+      0,
+      6,
+      32,
+      13,
+      1,
+      0
+    ],
+    [
+      6,
+      8,
+      4,
+      1,
+      0,
+      13,
+      8,
+      46,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      43,
+      2
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      62
+    ]
+  ],
+  "consistency": {
+    "n": 32,
+    "rotation_mean_abs_probability_delta": 0.0,
+    "rotation_label_agreement": 1.0,
+    "reflection_mean_abs_probability_delta": 0.02966032363474369,
+    "reflection_label_agreement": 0.78125,
+    "scope": "fixed development subset; rotation permutes complete C4 orbit; reflection actually re-extracted"
+  }
+}

@@ -1,0 +1,40 @@
+{
+ "submission": "S-next-10c",
+ "public": 0.8688,
+ "formula": ".35*HP6_rgb + .65*(mean LP s42-44 + mean ConvNeXt-B s42-43 + mean ConvNeXt-L s42-44)/3, argmax",
+ "submission_csv": {
+  "path": "../dell_export_20261201/outputs/runs/dell/wave11_foundation_optimization_20261128/final_lp_20261201/S-next-10_LP42-43-44_B42-43_L42-43-44/submission.csv",
+  "sha256": "1b8b4df9ee79bca1d2b79e166b5d24ef6d0752552a8aabeaf8497fef5b829a88"
+ },
+ "member_test_probabilities": {
+  "outputs/runs/dell/wave11_foundation_optimization_20261128/final_cnb_20261130/d2_s42_probabilities.csv": "eab7e4aed63608b0d5ff051b2681b71c600151e7d5bbd5cd4bf0849e6c2185c7",
+  "outputs/runs/dell/wave11_foundation_optimization_20261128/final_cnb_20261130/d2_s43_probabilities.csv": "252d25e1879817987e69cabab105bb1dd7680c4a313c5fb41ad6f4af83cef883",
+  "outputs/runs/dell/wave11_foundation_optimization_20261128/final_cnl_20261130/d2_s42_probabilities.csv": "1cd06febe38f6d8664f42cea1ae3f98392dbc05489b30278ebc550a87195d68d",
+  "outputs/runs/dell/wave11_foundation_optimization_20261128/final_cnl_20261130/d2_s43_probabilities.csv": "d9a694d27ea5d9bc11f2959b2fb2c2ee56a6c593f5157e06f2ce53db55290904",
+  "outputs/runs/dell/wave11_foundation_optimization_20261128/final_cnl_20261130/d2_s44_probabilities.csv": "c81dbcea2feaa34bfbaf9da3afcbf3dab1e6002fe0b37e9e69ad3b06955df94c",
+  "outputs/runs/dell/wave11_foundation_optimization_20261128/final_lp_20261201/d2_s42_probabilities.csv": "b8353f43a90aa549249f7eec6f4981ff1f5430e4150d8b52a436e36d84288c1b",
+  "outputs/runs/dell/wave11_foundation_optimization_20261128/final_lp_20261201/d2_s43_probabilities.csv": "869cbe303c94718a8af75403633dadcec35d71d3e031f237806938129ace9450",
+  "outputs/runs/dell/wave11_foundation_optimization_20261128/final_lp_20261201/d2_s44_probabilities.csv": "a9224754d3fcc64169c73b923b4a287b315eaaeb3111f14124444aabd4ed19bb",
+  "outputs/runs/dell/wave11_foundation_optimization_20261128/final_s_next7_20261130/hp6_rgb_probabilities.csv": "d80fb81a5e3e2f594b8ad82d52a43112b188c503a6ef003733967695f96c910a"
+ },
+ "combiners": {
+  "outputs/runs/dell/wave11_foundation_optimization_20261128/final_lp_20261201/s10combine.py": "f3b252e501ec6dd2cfb80fb90372981d2546a9d20834c77073646dbc24a2fb59",
+  "outputs/runs/dell/wave11_foundation_optimization_20261128/final_lp_20261201/s10lp.py": "5e9da6c013e8d05ccb9bceb3b690a8a3846e0d4fce343073ea7dc21873ea4fb4",
+  "hp_combine.py": "a0df59375615c5a2d8c7fae2d352f8a71ab9895bdf756f1480e1a760e5907649"
+ },
+ "rgb_order": {
+  "path": "outputs/runs/hp/kaggle_d2arms_20261130/bundle7/test_rgb_order.csv",
+  "sha256": "6bf43daeb04856193baf51250825011b460c339e31458242093e663946b1ab07"
+ },
+ "verification": [
+  "2026-12-01 21:40 CET Dell s10combine rebuild: byte-identical submission + probabilities",
+  "2026-12-02 HP hp_combine.py rebuild: sha 1b8b4df9 reproduced"
+ ],
+ "todo_when_dell_back": [
+  "Dell final checkpoint hashes + training configs for LP s42-44 (final_lp_20261201/training_s*), ConvNeXt-B s42-43, ConvNeXt-L s42-44",
+  "DINOv3 ConvNeXt-T/B/L weight hashes and timm revisions; uv lock + XPU backend versions",
+  "HP6 production checkpoint + selective RGB inference provenance (final_s_next7_20261130)",
+  "approved final-fit population manifest (2,979 rows) and exclusion lists",
+  "clean-kernel notebook execution before 2026-12-08"
+ ]
+}

@@ -1,0 +1,442 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 2.0205309204736275,
+    "seconds": 23.0861372449981,
+    "images_per_second": 77.05923174243637,
+    "hardware": {
+      "cpu_max_rss_mib": 2851.19140625,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 78,
+      "gpu_utilization_pct": 99,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 79,
+      "gpu_utilization_mean_pct": 91.83333333333333,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      1.5267857142857144e-05,
+      0.0005089285714285714
+    ]
+  },
+  {
+    "epoch": 2,
+    "train_loss": 1.2560551135710212,
+    "seconds": 22.872246442002506,
+    "images_per_second": 77.77985448482451,
+    "hardware": {
+      "cpu_max_rss_mib": 3914.796875,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 79,
+      "gpu_utilization_pct": 100,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 80,
+      "gpu_utilization_mean_pct": 98.75,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      3e-05,
+      0.001
+    ]
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.9810348358497384,
+    "seconds": 22.84955809800158,
+    "images_per_second": 77.85708556681413,
+    "hardware": {
+      "cpu_max_rss_mib": 4662.9921875,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 79,
+      "gpu_utilization_pct": 99,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 81,
+      "gpu_utilization_mean_pct": 91.25,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      2.977211629518312e-05,
+      0.000992403876506104
+    ]
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.8034924919381444,
+    "seconds": 22.87924495900006,
+    "images_per_second": 77.7560624569558,
+    "hardware": {
+      "cpu_max_rss_mib": 5209.625,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 78,
+      "gpu_utilization_pct": 99,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 80,
+      "gpu_utilization_mean_pct": 91.41666666666667,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      2.9095389311788626e-05,
+      0.0009698463103929542
+    ]
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.7038679455290221,
+    "seconds": 22.88532331299939,
+    "images_per_second": 77.73541040556273,
+    "hardware": {
+      "cpu_max_rss_mib": 5571.9921875,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 79,
+      "gpu_utilization_pct": 100,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 80,
+      "gpu_utilization_mean_pct": 91.33333333333333,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      2.7990381056766583e-05,
+      0.0009330127018922195
+    ]
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.6402741277264772,
+    "seconds": 22.88190874299835,
+    "images_per_second": 77.74701053050731,
+    "hardware": {
+      "cpu_max_rss_mib": 5856.7578125,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 79,
+      "gpu_utilization_pct": 100,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 81,
+      "gpu_utilization_mean_pct": 91.33333333333333,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      2.649066664678467e-05,
+      0.000883022221559489
+    ]
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.571738353802154,
+    "seconds": 22.91488172299796,
+    "images_per_second": 77.63513778971637,
+    "hardware": {
+      "cpu_max_rss_mib": 6077.953125,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 79,
+      "gpu_utilization_pct": 100,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 80,
+      "gpu_utilization_mean_pct": 91.33333333333333,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      2.464181414529809e-05,
+      0.0008213938048432696
+    ]
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.48361787533344613,
+    "seconds": 22.907717625999794,
+    "images_per_second": 77.65941719051361,
+    "hardware": {
+      "cpu_max_rss_mib": 6242.5234375,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 80,
+      "gpu_utilization_pct": 99,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 80,
+      "gpu_utilization_mean_pct": 91.33333333333333,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      2.25e-05,
+      0.00075
+    ]
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.42625333754918493,
+    "seconds": 22.89685802200256,
+    "images_per_second": 77.69624977761069,
+    "hardware": {
+      "cpu_max_rss_mib": 6387.46875,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 79,
+      "gpu_utilization_pct": 100,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 80,
+      "gpu_utilization_mean_pct": 91.41666666666667,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      2.0130302149885033e-05,
+      0.0006710100716628344
+    ]
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.3676370407102348,
+    "seconds": 22.923608656001306,
+    "images_per_second": 77.60558237999169,
+    "hardware": {
+      "cpu_max_rss_mib": 6475.0390625,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 80,
+      "gpu_utilization_pct": 100,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 81,
+      "gpu_utilization_mean_pct": 91.16666666666667,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      1.760472266500396e-05,
+      0.0005868240888334653
+    ]
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.32922761208425416,
+    "seconds": 22.93498881099731,
+    "images_per_second": 77.56707512091616,
+    "hardware": {
+      "cpu_max_rss_mib": 6540.29296875,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 80,
+      "gpu_utilization_pct": 100,
+      "device_used_mib": 1331,
+      "gpu_samples": 12,
+      "temperature_max_c": 82,
+      "gpu_utilization_mean_pct": 91.33333333333333,
+      "device_used_peak_mib": 1331
+    },
+    "lrs": [
+      1.5e-05,
+      0.0005
+    ]
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.2682643681178273,
+    "seconds": 22.91118520999953,
+    "images_per_second": 77.64766351867121,
+    "hardware": {
+      "cpu_max_rss_mib": 6601.5625,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 80,
+      "gpu_utilization_pct": 97,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 83,
+      "gpu_utilization_mean_pct": 91.41666666666667,
+      "device_used_peak_mib": 1331
+    },
+    "lrs": [
+      1.2395277334996045e-05,
+      0.00041317591116653486
+    ]
+  },
+  {
+    "epoch": 13,
+    "train_loss": 0.22892255619578714,
+    "seconds": 22.930205814001965,
+    "images_per_second": 77.58325478760779,
+    "hardware": {
+      "cpu_max_rss_mib": 6640.0703125,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 80,
+      "gpu_utilization_pct": 99,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 81,
+      "gpu_utilization_mean_pct": 91.41666666666667,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      9.86969785011497e-06,
+      0.0003289899283371657
+    ]
+  },
+  {
+    "epoch": 14,
+    "train_loss": 0.20398352365938716,
+    "seconds": 22.903961173000425,
+    "images_per_second": 77.67215402448007,
+    "hardware": {
+      "cpu_max_rss_mib": 6674.4453125,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 81,
+      "gpu_utilization_pct": 99,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 81,
+      "gpu_utilization_mean_pct": 91.41666666666667,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      7.500000000000004e-06,
+      0.0002500000000000001
+    ]
+  },
+  {
+    "epoch": 15,
+    "train_loss": 0.1700496150912563,
+    "seconds": 22.904947728999105,
+    "images_per_second": 77.66880854950278,
+    "hardware": {
+      "cpu_max_rss_mib": 6703.3125,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 81,
+      "gpu_utilization_pct": 99,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 81,
+      "gpu_utilization_mean_pct": 91.75,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      5.3581858547019095e-06,
+      0.0001786061951567303
+    ]
+  },
+  {
+    "epoch": 16,
+    "train_loss": 0.15132034407900316,
+    "seconds": 22.912652134000382,
+    "images_per_second": 77.64269232543879,
+    "hardware": {
+      "cpu_max_rss_mib": 6725.65234375,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 80,
+      "gpu_utilization_pct": 100,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 82,
+      "gpu_utilization_mean_pct": 91.25,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      3.5093333532153316e-06,
+      0.00011697777844051105
+    ]
+  },
+  {
+    "epoch": 17,
+    "train_loss": 0.1335143484112384,
+    "seconds": 22.881908037998073,
+    "images_per_second": 77.74701292592223,
+    "hardware": {
+      "cpu_max_rss_mib": 6738.90234375,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 80,
+      "gpu_utilization_pct": 100,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 82,
+      "gpu_utilization_mean_pct": 91.33333333333333,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      2.0096189432334194e-06,
+      6.698729810778065e-05
+    ]
+  },
+  {
+    "epoch": 18,
+    "train_loss": 0.12664878418634554,
+    "seconds": 22.93889893999949,
+    "images_per_second": 77.55385315804698,
+    "hardware": {
+      "cpu_max_rss_mib": 6747.36328125,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 81,
+      "gpu_utilization_pct": 100,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 81,
+      "gpu_utilization_mean_pct": 91.25,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      9.046106882113753e-07,
+      3.0153689607045842e-05
+    ]
+  },
+  {
+    "epoch": 19,
+    "train_loss": 0.12511958862838615,
+    "seconds": 22.893926050997834,
+    "images_per_second": 77.70620015270217,
+    "hardware": {
+      "cpu_max_rss_mib": 6751.80078125,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 81,
+      "gpu_utilization_pct": 100,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 81,
+      "gpu_utilization_mean_pct": 91.33333333333333,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      2.278837048168797e-07,
+      7.59612349389599e-06
+    ]
+  },
+  {
+    "epoch": 20,
+    "train_loss": 0.11826500000077195,
+    "seconds": 22.910151437001332,
+    "images_per_second": 77.65116720820987,
+    "hardware": {
+      "cpu_max_rss_mib": 6758.6171875,
+      "peak_allocated_mib": 970.47802734375,
+      "peak_reserved_mib": 1130.0,
+      "temperature_c": 82,
+      "gpu_utilization_pct": 99,
+      "device_used_mib": 1289,
+      "gpu_samples": 12,
+      "temperature_max_c": 82,
+      "gpu_utilization_mean_pct": 91.75,
+      "device_used_peak_mib": 1289
+    },
+    "lrs": [
+      0.0,
+      0.0
+    ]
+  }
+]

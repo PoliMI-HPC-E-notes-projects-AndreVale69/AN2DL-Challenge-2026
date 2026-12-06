@@ -34,6 +34,10 @@ This branch preserves source rather than rewriting training loops or moving pinn
 
 [Browse the experiment outputs](results/x58/README.md) — metrics, histories, configurations and aggregate analyses. [Research log](src/RESEARCH_LOG_X58.md).
 
+## Research results — HP
+
+[Browse the experiment outputs](results/hp/README.md) — metrics, histories, configurations and aggregate analyses. [Research log](src/RESEARCH_LOG_HP.md).
+
 
 <h2>Contents</h2>
 

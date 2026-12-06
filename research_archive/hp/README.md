@@ -1,0 +1,3 @@
+# HP research evidence — 2026-11-27
+
+The branch already preserves the Wave 5 and Wave 6 source implementations and final HP6 training script. This archive adds completed measured aggregate results, decisions, and original reproduction instructions. Reports normalize local root paths where needed. Private datasets, memberships, model weights, prediction matrices and competition submissions remain in their original local locations. The inventory records original and archived SHA-256 digests. Final fit and inference require the original authorization records; this archive does not grant new authorization.

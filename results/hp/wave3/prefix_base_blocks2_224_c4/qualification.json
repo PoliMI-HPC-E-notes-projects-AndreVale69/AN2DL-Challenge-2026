@@ -1,0 +1,16 @@
+{
+  "cls_max_abs": 0.0,
+  "patch_max_abs": 0.0,
+  "batch": 32,
+  "trainable_blocks": 2,
+  "frozen_unchanged": true,
+  "all_trainable_changed": true,
+  "hardware": {
+    "cpu_max_rss_mib": 1463.26953125,
+    "peak_allocated_mib": 1440.72314453125,
+    "peak_reserved_mib": 1574.0,
+    "temperature_c": 70,
+    "gpu_utilization_pct": 5,
+    "device_used_mib": 1735
+  }
+}

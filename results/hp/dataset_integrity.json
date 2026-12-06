@@ -1,0 +1,13 @@
+{
+  "train": {
+    "count": 4328,
+    "ordered_content_digest": "d9f0e24490370f41bec1b34e3d8b04e758a1a4c57624740f25e4bd2dd9702895"
+  },
+  "test": {
+    "count": 14736,
+    "ordered_content_digest": "fe7c9d48f7690839b0fc3a186d89863bfd762cf85b314c9d935aa65f93743483"
+  },
+  "crc_mismatches": [],
+  "archive_png_count": 19064,
+  "train_csv_sha256": "e83f0024e6f34f50e623b195301723e3686e42bb3f49b104525085ef0fdde5d7"
+}

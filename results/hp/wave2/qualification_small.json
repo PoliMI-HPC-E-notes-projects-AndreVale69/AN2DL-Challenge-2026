@@ -1,0 +1,86 @@
+{
+  "backbone": {
+    "model": "dinov2_vits14",
+    "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth",
+    "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "source": "https://github.com/facebookresearch/dinov2",
+    "license_code": "Apache-2.0",
+    "license_weights": "Apache-2.0",
+    "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+    "parameters": 22056576
+  },
+  "trainable_parameters": 1786762,
+  "precision": "float32",
+  "records": [
+    {
+      "batch": 8,
+      "steps": 4,
+      "loss": [
+        2.674283266067505,
+        1.6767487525939941,
+        1.255074143409729,
+        1.1547577381134033
+      ],
+      "images_per_second": 33.99649495707051,
+      "seconds": 0.9412735060013802,
+      "hardware": {
+        "cpu_max_rss_mib": 1439.1328125,
+        "peak_allocated_mib": 220.1025390625,
+        "peak_reserved_mib": 334.0,
+        "temperature_c": 67,
+        "gpu_utilization_pct": 100,
+        "device_used_mib": 1175
+      },
+      "changed_tensors": 16,
+      "frozen_unchanged": true,
+      "restoration_exact": true
+    },
+    {
+      "batch": 16,
+      "steps": 4,
+      "loss": [
+        2.4650566577911377,
+        1.875223159790039,
+        1.6977399587631226,
+        1.5676600933074951
+      ],
+      "images_per_second": 87.32984758241606,
+      "seconds": 0.7328536780005379,
+      "hardware": {
+        "cpu_max_rss_mib": 1439.1328125,
+        "peak_allocated_mib": 285.65576171875,
+        "peak_reserved_mib": 334.0,
+        "temperature_c": 68,
+        "gpu_utilization_pct": 100,
+        "device_used_mib": 1175
+      },
+      "changed_tensors": 16,
+      "frozen_unchanged": true,
+      "restoration_exact": true
+    },
+    {
+      "batch": 32,
+      "steps": 4,
+      "loss": [
+        2.4985506534576416,
+        2.2023768424987793,
+        2.1139583587646484,
+        1.940428376197815
+      ],
+      "images_per_second": 100.69387884444376,
+      "seconds": 1.2711795539999002,
+      "hardware": {
+        "cpu_max_rss_mib": 1448.3515625,
+        "peak_allocated_mib": 417.22265625,
+        "peak_reserved_mib": 488.0,
+        "temperature_c": 67,
+        "gpu_utilization_pct": 57,
+        "device_used_mib": 1329
+      },
+      "changed_tensors": 16,
+      "frozen_unchanged": true,
+      "restoration_exact": true
+    }
+  ]
+}

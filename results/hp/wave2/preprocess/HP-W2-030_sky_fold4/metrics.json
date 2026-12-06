@@ -1,0 +1,255 @@
+{
+  "experiment": "HP-W2-030",
+  "backbone": "base",
+  "pooling": "radial",
+  "variant": "sky",
+  "fold": 4,
+  "seed": 42,
+  "trainable_blocks": 0,
+  "trainable_parameters": 23050,
+  "seconds": 1.2141176820005057,
+  "peak_vram_mib": null,
+  "cache": {
+    "model": "dinov2_vitb14",
+    "checkpoint_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_pretrain.pth",
+    "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "source": "https://github.com/facebookresearch/dinov2",
+    "license_code": "Apache-2.0",
+    "license_weights": "Apache-2.0",
+    "pretraining": "DINOv2 self-supervised teacher-student distillation, LVD-142M general-purpose",
+    "parameters": 86580480,
+    "variant": "sky",
+    "description": "per-channel 16px border median subtraction; divide by common median of RGB sky levels (floor 1); clip(0.15+0.20*z,0,1), round to uint8",
+    "normalization": "ImageNet mean/std after uint8 RGB bicubic resize",
+    "resolution": 224,
+    "views": 1,
+    "ring_sizes": [
+      24,
+      72,
+      160
+    ],
+    "precision": "float32",
+    "batch": 16,
+    "sample_count": 2382,
+    "seconds": 176.47055352200005,
+    "images_per_second": 13.498002655174101,
+    "hardware": {
+      "cpu_max_rss_mib": 1262.8515625,
+      "peak_allocated_mib": 504.478515625,
+      "peak_reserved_mib": 590.0,
+      "temperature_c": 72,
+      "gpu_utilization_pct": 0,
+      "device_used_mib": 743
+    },
+    "train_fold_clip_mean": [
+      0.042036036862535424,
+      0.011003573958918838
+    ],
+    "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+    "git_commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+    "script_sha256": "d2514ed36b45989497c522adbd8f6f300247d1cbfa30ffdfa70e91793b601c52",
+    "embedding_sha256": "134e4593481d526c19937999f5082b1c6a9faf5a7c5fbc8ba33d276d71b6cbb0"
+  },
+  "weighted_f1": 0.6392141950509724,
+  "macro_f1": 0.6152773439950286,
+  "accuracy": 0.6401326699834162,
+  "per_class": {
+    "0": {
+      "precision": 0.16666666666666666,
+      "recall": 0.18421052631578946,
+      "f1-score": 0.175,
+      "support": 38.0
+    },
+    "1": {
+      "precision": 0.6956521739130435,
+      "recall": 0.5245901639344263,
+      "f1-score": 0.5981308411214953,
+      "support": 61.0
+    },
+    "2": {
+      "precision": 0.7407407407407407,
+      "recall": 0.8791208791208791,
+      "f1-score": 0.8040201005025126,
+      "support": 91.0
+    },
+    "3": {
+      "precision": 0.7671232876712328,
+      "recall": 0.8,
+      "f1-score": 0.7832167832167832,
+      "support": 70.0
+    },
+    "4": {
+      "precision": 0.625,
+      "recall": 0.5,
+      "f1-score": 0.5555555555555556,
+      "support": 10.0
+    },
+    "5": {
+      "precision": 0.5084745762711864,
+      "recall": 0.44776119402985076,
+      "f1-score": 0.47619047619047616,
+      "support": 67.0
+    },
+    "6": {
+      "precision": 0.6101694915254238,
+      "recall": 0.5714285714285714,
+      "f1-score": 0.5901639344262295,
+      "support": 63.0
+    },
+    "7": {
+      "precision": 0.46938775510204084,
+      "recall": 0.5227272727272727,
+      "f1-score": 0.4946236559139785,
+      "support": 88.0
+    },
+    "8": {
+      "precision": 0.9111111111111111,
+      "recall": 0.803921568627451,
+      "f1-score": 0.8541666666666666,
+      "support": 51.0
+    },
+    "9": {
+      "precision": 0.8153846153846154,
+      "recall": 0.828125,
+      "f1-score": 0.8217054263565892,
+      "support": 64.0
+    },
+    "accuracy": 0.6401326699834162,
+    "macro avg": {
+      "precision": 0.6309710418386062,
+      "recall": 0.606188517618424,
+      "f1-score": 0.6152773439950286,
+      "support": 603.0
+    },
+    "weighted avg": {
+      "precision": 0.644427914698102,
+      "recall": 0.6401326699834162,
+      "f1-score": 0.6392141950509724,
+      "support": 603.0
+    }
+  },
+  "confusion": [
+    [
+      7,
+      6,
+      3,
+      5,
+      1,
+      2,
+      0,
+      11,
+      0,
+      3
+    ],
+    [
+      8,
+      32,
+      10,
+      1,
+      0,
+      1,
+      1,
+      7,
+      1,
+      0
+    ],
+    [
+      2,
+      1,
+      80,
+      4,
+      0,
+      0,
+      3,
+      1,
+      0,
+      0
+    ],
+    [
+      3,
+      1,
+      5,
+      56,
+      0,
+      1,
+      0,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      5,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      5,
+      2,
+      2,
+      0,
+      0,
+      30,
+      9,
+      19,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      7,
+      1,
+      0,
+      8,
+      36,
+      9,
+      0,
+      0
+    ],
+    [
+      14,
+      3,
+      0,
+      1,
+      0,
+      15,
+      9,
+      46,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      41,
+      8
+    ],
+    [
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      3,
+      53
+    ]
+  ]
+}
