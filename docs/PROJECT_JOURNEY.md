@@ -55,6 +55,10 @@ models. The deliverables are a predictions CSV on Kaggle, a 3-page report and a 
 | 8 | Linguine | thin, flat, seen edge-on |
 | 9 | Lasagna | edge-on with a bump (bulge) in the middle |
 
+![Two example images per class](journey/img/classes.png)
+
+*Figure 1. Two clean training images for each class. Classes 6 and 7 (tight vs loose spiral) and class 0 (disturbed) are the hardest to tell apart.*
+
 ---
 
 ## 2. How we organised the work
@@ -99,6 +103,10 @@ parameters that fit easily on the 4 GB GTX 1050 Ti.
   20.0° and 33.7° for ideal spirals of 10°, 20° and 35°.
 * Corruption-robust training: training with blur, noise and channel permutations, and "dual" models that average an
   original and a robust network.
+
+![The eight D4 views of one galaxy](journey/img/d4_views.png)
+
+*Figure 2. The 8 D4 views (4 rotations, with and without mirror) of one galaxy. The C4 networks of X58 build this symmetry into the architecture; every final model uses these views for training and averages them at test time.*
 
 **What was reached.**
 
@@ -218,6 +226,10 @@ choice. The HP6 member notebook (01) was re-run on HP, and its retrained weights
 | 0.35 / 0.65 weights, seed bags, promotion gate | HP/Dell statistics |
 | Kaggle submissions, final ensembles, report figures | X58 |
 
+![Final pipeline diagram](journey/img/pipeline.png)
+
+*Figure 3. The final solution: the channel-order correction, two families of pretrained members, and a fixed 35/65 mix. ViT-L belongs only to W6-ViTL14 and LPL only to S-next-12.*
+
 ---
 
 ## 3. Phase 1 (24–25 Nov): detective work on the data
@@ -229,6 +241,10 @@ two separate modes. One mode is 996 "grey" images that are **photometric copies 
 galaxy, about twice as bright (gain ≈ 2.04), with extra noise and clipping. They exist only in classes 2, 3, 5 and 6,
 and their labels are **systematically swapped** with respect to their clean originals: 2↔3 and 5↔6 in every one of the
 735 verified pairs. They look like a deliberate label-noise trap. Only ~2.75% of a test sample looked grey.
+
+![Clean originals and their grey copies](journey/img/grey_copies.png)
+
+*Figure 4. Top: clean originals. Bottom: their grey copies as given in the training set, with the label each one carries. The copy is the same galaxy, brighter and noisier, but labelled with the "neighbouring" class.*
 
 **Cartoon overlays (332 images).** Some images have an opaque pasted cartoon (an alien face) covering 13–36% of the
 frame, usually over the galaxy centre. We located them with masked template matching (normalised cross-correlation).
@@ -321,6 +337,10 @@ free" by showing every clean training image in all 6 orders. It is right 96.9% o
 decides to correct. On test it confidently flags **4,522 of 14,736 images**; for those, the models average their
 predictions over the likely orders.
 
+![One galaxy in the six channel orders](journey/img/channel_orders.png)
+
+*Figure 5. One galaxy shown in all 6 channel orders. A model trained on correct colours sees a permuted image as a different kind of object.*
+
 | Submission | What changed | Public LB |
 |---|---|---|
 | S-next-3 | HP6 + full ConvNeXt-T | 0.8413 |
@@ -367,7 +387,13 @@ T+B+L in the ConvNeXt slot: OOF 0.8466, public 0.8629 → 0.8646 with more seeds
 **log-polar image** the galaxy's rotation becomes a sideways shift and spiral arms become straight slanted lines whose
 slope relates to how tightly they wind. The idea had failed on X58's small from-scratch CNN (Phase 3); this time the
 view was fed to a strong pretrained network. Feeding the same ConvNeXt-T this view (a 224×224 grid, radius 1.5–128 px on a
-log scale) gave:
+log scale).
+
+![Log-polar views of a tight and a loose spiral](journey/img/logpolar.png)
+
+*Figure 6. The exact log-polar input of the LP/LPL members (same grid as the training code). Rotating the galaxy by 90° only shifts its log-polar picture sideways by a quarter of the width, which is why rotations are easy for this view.*
+
+This view gave:
 
 * alone: +0.013 over the normal ConvNeXt-T, on 6 of 6 seeds;
 * errors that differ from the other members (the error-set overlap is 0.46–0.47 with the ViTs vs 0.74 between B and L).
@@ -421,6 +447,10 @@ The last wave tested new members in the ViT slot of 13b, and new ConvNeXt varian
 | Dense morphology supervision (DMS) replacing LP | +0.0019 / +0.0006 | 0.8691 / 0.8685 |
 | LP with an auxiliary loss on classes 0/6/7 | −0.0002 | 0.8693 |
 
+![Public score along the development path](report/figures/fig_development_path.png)
+
+*Figure 7. Public score of the main milestones, from the first baselines to the two final submissions (same figure as in the report).*
+
 **Final selection (team decision, 6 Dec).** No candidate passed our promotion gate against the others, so we chose
 two different, well-founded files:
 
@@ -450,6 +480,10 @@ They agree on 97.8% of test images (329 differ).
 3. **Predict the test set** with TTA; for the 4,522 channel-permuted images, average over the detected channel orders.
 4. **Average probabilities**: 0.35 for the ViT slot, 0.65 for the ConvNeXt slot; take the most probable class.
 
+![Members alone vs final ensembles](journey/img/members_vs_finals.png)
+
+*Figure 8. No single member reaches the ensembles: mixing different families adds about +0.01 over the best member.*
+
 Common training settings: AdamW with linear warm-up and cosine decay, cross-entropy loss, a fixed number of epochs
 (no picking the best epoch on validation), random rotation/flip views.
 
@@ -462,6 +496,10 @@ Common training settings: AdamW with linear warm-up and cosine decay, cross-entr
 2. **Validation must resemble the test and must be group-safe.** Clean-only validation was optimistic by 0.05–0.08.
    With the strict protocol, OOF and public agree well: correlation 0.99 over 10 submissions, the public score always
    ~0.015 higher (final models see all 2,979 images instead of ~1,580 per fold model, and are seed-bagged).
+   ![Strict OOF vs public score](report/figures/fig_oof_vs_public.png)
+
+   *Figure 9. Each dot is a submission: strict OOF (x) against public score (y). They line up (Pearson 0.993), with the public about 0.015 higher.*
+
 3. **Pretrained self-supervised backbones dominate** small from-scratch models on 3k images (0.74 → 0.82+).
 4. **Diversity beats size.** Averaging different families (ViT + ConvNeXt, plain + log-polar view) helps more than a
    bigger single network: +0.036 over HP6 alone.
