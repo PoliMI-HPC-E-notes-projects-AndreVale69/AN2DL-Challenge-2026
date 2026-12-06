@@ -19,6 +19,7 @@ Both CSV files are in `submissions/`, and `07_final_ensembles.ipynb` rebuilds th
 | `05_member_convnext_l` | DINOv3 ConvNeXt-L (L) | Dell (Intel Arc XPU) |
 | `06_member_convnext_l_logpolar` | DINOv3 ConvNeXt-L on log-polar input (LPL) | Dell (Intel Arc XPU) |
 | `07_final_ensembles` | member and ensemble OOF scores, bootstrap comparisons, rebuild of both submissions, agreement with the retrained members | X58 (CPU) |
+| `08_report_benchmarks` | analyses and figures of the report: OOF vs public LB, weight sweep, leave-one-out, seed bagging, per-class F1, error overlap, calibration, bootstrap; writes `docs/report/figures/` | X58 (CPU) |
 
 ## What each member notebook does
 
