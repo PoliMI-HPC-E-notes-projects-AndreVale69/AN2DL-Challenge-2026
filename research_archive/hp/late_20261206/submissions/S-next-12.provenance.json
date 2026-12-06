@@ -1,0 +1,28 @@
+{
+  "submission": "S-next-12.csv",
+  "public_score_reported": 0.8685,
+  "formula": "0.35 HP6 + 0.65 (LP3 + B2 + L3 + LPL3)/4",
+  "deployed_oof": 0.8521,
+  "reference_oof_10c": 0.8499,
+  "paired_gain": 0.0023,
+  "bootstrap_probability": 0.88,
+  "formal_gate": "FAIL",
+  "labels_changed_vs_10c": 194,
+  "status": "informative; not formal promotion",
+  "sha256": "7aab07ae2de0fe0b9c9fbf068f278298f5183e7e051b38ecc0541b9f0f442c23",
+  "rows": 14736,
+  "class_counts": {
+    "0": 668,
+    "1": 1546,
+    "2": 2238,
+    "3": 1716,
+    "4": 298,
+    "5": 1658,
+    "6": 1496,
+    "7": 2386,
+    "8": 1202,
+    "9": 1528
+  },
+  "original_path": "outputs/runs/hp/dell_export_20261201/hp_submissions/S-next-12_4eq_LP3_B2_L3_LPL3/submission.csv",
+  "evidence": "src/RESEARCH_LOG_HP.md"
+}
