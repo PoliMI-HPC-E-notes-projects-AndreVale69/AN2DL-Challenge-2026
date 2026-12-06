@@ -16,6 +16,13 @@
 # images, strict split, frozen test channel orders, DINOv2 code and weights). It **executes seed 42** (4 fold
 # models: training, OOF scoring and test inference). The submitted bag also contains seeds 43 and 44 (same code);
 # the 3-seed analysis is in `07_final_ensembles.ipynb`.
+#
+# **Where the outputs below come from.** The Kaggle CLI can download a kernel's output files and log, but not its
+# executed notebook. The saved version of this notebook was therefore executed on X58 with
+# `VITL_KAGGLE_LOG` and `KWORK` pointing to the downloaded log and output files of the Kaggle run
+# (`andrevale69/an2dl-final-vitl`, 2026-12-06, 1.69 h on 2 × T4). Section 2 prints the recorded log of that run
+# instead of re-training, and sections 3–4 are computed here from its output files. On Kaggle, without
+# these variables, the notebook trains as described.
 
 # %% [markdown]
 # ## 1. Training/inference worker
@@ -192,15 +199,23 @@ if __name__ == "__main__":
 # ## 2. Run (seed 42, folds 1–4 on the two T4 GPUs)
 
 # %%
-import os, subprocess, sys, time
+import json, os, subprocess, sys, time
 os.environ.setdefault("VITL_SEEDS", "42")
-t0 = time.time()
-proc = subprocess.Popen([sys.executable, "-u", "vitl_worker.py"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-for line in proc.stdout:
-    if "Warning" in line or "warn(" in line: continue
-    print(line, end="", flush=True)
-assert proc.wait() == 0, "worker failed"
-print(f"total wall time {(time.time() - t0) / 3600:.2f} h")
+LOG = os.environ.get("VITL_KAGGLE_LOG")
+if LOG:  # off Kaggle: show the stdout recorded by the Kaggle run of this cell, do not re-train
+    print(f"[recorded log of the Kaggle run: {os.path.basename(LOG)}]\n")
+    for line in "".join(r["data"] for r in json.load(open(LOG)) if r["stream_name"] == "stdout").splitlines(keepends=True):
+        if "Warning" in line or "warn(" in line: continue
+        print(line, end="")
+        if line.startswith("total wall time"): break
+else:
+    t0 = time.time()
+    proc = subprocess.Popen([sys.executable, "-u", "vitl_worker.py"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    for line in proc.stdout:
+        if "Warning" in line or "warn(" in line: continue
+        print(line, end="", flush=True)
+    assert proc.wait() == 0, "worker failed"
+    print(f"total wall time {(time.time() - t0) / 3600:.2f} h")
 
 # %% [markdown]
 # ## 3. Local performance: strict out-of-fold weighted F1 (seed 42)
@@ -212,7 +227,7 @@ print(f"total wall time {(time.time() - t0) / 3600:.2f} h")
 import json
 import numpy as np, pandas as pd
 from sklearn.metrics import classification_report, f1_score
-OUT = "/kaggle/working/out"; PC = [f"p{i}" for i in range(10)]
+W = os.environ.get("KWORK", "/kaggle/working"); OUT = W + "/out"; PC = [f"p{i}" for i in range(10)]
 seed = int(os.environ["VITL_SEEDS"].split(",")[0])
 c4 = pd.concat([pd.read_csv(f"{OUT}/vitl_s{seed}/fold{f}.csv") for f in (1, 2, 3, 4)]).set_index("id").sort_index()
 m4 = pd.concat([pd.read_csv(f"{OUT}/vitl_s{seed}/fold{f}_mirror.csv") for f in (1, 2, 3, 4)]).set_index("id").loc[c4.index]
@@ -233,5 +248,5 @@ print(classification_report(y, P["D4 = (C4 + mirror)/2"].argmax(1), digits=3))
 ids = pd.read_csv(f"{OUT}/test_ids.csv").id
 T = np.mean([(lambda z: (z["c4"] + z["mirror"]) / 2)(np.load(f"{OUT}/vitl_s{seed}/test_fold{f}.npz")) for f in (1, 2, 3, 4)], 0)
 assert T.shape == (14736, 10) and np.allclose(T.sum(1), 1, atol=1e-3)
-pd.DataFrame(T, columns=PC).assign(id=ids)[["id", *PC]].to_csv(f"/kaggle/working/vitl_s{seed}_test_d4.csv", index=False)
+pd.DataFrame(T, columns=PC).assign(id=ids)[["id", *PC]].to_csv(f"{W}/vitl_s{seed}_test_d4.csv", index=False)
 print("test D4 fold-ensemble:", T.shape, " predicted class counts:", np.bincount(T.argmax(1), minlength=10).tolist())
