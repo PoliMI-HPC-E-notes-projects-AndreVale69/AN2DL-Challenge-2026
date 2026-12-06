@@ -1,0 +1,23 @@
+import numpy as np, pandas as pd
+d = pd.read_csv("train_noise.csv")
+m = pd.read_csv("/home/andre/AN2DL-X58/outputs/manifests/data_manifest_v1.csv")
+d = d.merge(m[["id", "label", "fold", "grey", "overlay_decision", "blank", "ncc"]], on="id")
+d["acf1"] = d[[f"acf{c}_{l}" for c in "RGB" for l in ("01", "10")]].mean(1)
+d["acf2"] = d[[f"acf{c}_{l}" for c in "RGB" for l in ("02", "20")]].mean(1)
+d["acf3"] = d[[f"acf{c}_{l}" for c in "RGB" for l in ("03", "30")]].mean(1)
+d["aniso"] = d[[f"acf{c}_01" for c in "RGB"]].mean(1) - d[[f"acf{c}_10" for c in "RGB"]].mean(1)
+clean = d[(~d.grey) & (d.overlay_decision == "clean") & (~d.blank)]
+print("n clean", len(clean))
+for col in ["acf1", "acf2", "acf3", "aniso", "fine_mid", "noise_G", "r50", "r90"]:
+    q = clean[col].quantile([.01, .05, .25, .5, .75, .95, .99]).round(3).tolist()
+    print(f"{col:9s}", q)
+print("\nhistogram acf1 (clean):")
+h, e = np.histogram(clean.acf1.dropna(), bins=30)
+for hh, ee in zip(h, e): print(f"{ee:6.3f} {'#' * (hh // 8)} {hh}")
+print("\nchannel acf1 medians", {c: round(clean[[f'acf{c}_01', f'acf{c}_10']].mean(1).median(), 3) for c in "RGB"})
+print("\nspearman with acf1:")
+print(clean[["acf1", "acf2", "fine_mid", "r50", "r90", "area", "noise_G", "sky", "flux", "cen_off"]].corr("spearman")["acf1"].round(3))
+print("\nby class median acf1 / r50 / r90:")
+print(clean.groupby("label")[["acf1", "acf2", "r50", "r90", "noise_G"]].median().round(3))
+print("\ngrey vs clean median acf1", d[d.grey].acf1.median(), clean.acf1.median())
+d.to_csv("train_noise_joined.csv", index=False)
