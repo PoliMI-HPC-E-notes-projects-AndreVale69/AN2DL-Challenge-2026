@@ -17,197 +17,178 @@
 \label{sec:dataset}
 % =========================================================
 
-Ten-class galaxy morphology classification from $256\times256$ RGB images: 4,328 labelled training images and
-14,736 test images, scored by the support-weighted F1. Classes are imbalanced, from 83 images (class~4, Penne,
-1.9\%) to 744 (class~2, Gnocchi, 17.2\%). The training archive contains systematic corruptions
-(Section~\ref{sec:preprocessing}), and according to our detector about 30\% of the test images have their colour
-channels permuted.
+Ten-class galaxy morphology classification from $256\times256$ RGB images: 4,328 labelled training and 14,736
+test images, scored by support-weighted F1. Classes are imbalanced, from 83 images (class~4, 1.9\%) to 744
+(class~2, 17.2\%). The training archive contains systematic corruptions (Section~\ref{sec:preprocessing}), and
+by our detector about 30\% of the test images have permuted colour channels.
 
 % =========================================================
 \section{Pre-processing}
 \label{sec:preprocessing}
 % =========================================================
 
-\textbf{Clean population.} Our corruption analysis found 982 grey photometric copies of other training images
-(brighter, noisier sky, unreliable labels), 332 images with a pasted cartoon overlay, 28 borderline or doubly
-flagged images, one blank image, and 6 near-duplicates with conflicting labels. All of them were removed, leaving
-\textbf{2,979 clean images} (Fig.~\ref{fig:data}). No test image is discarded.
+\textbf{Clean population.} We removed:
+\begin{itemize}
+    \item 982 grey photometric copies of other images, whose labels are unreliable;
+    \item 332 images with a pasted cartoon overlay;
+    \item 29 borderline or blank images;
+    \item 6 near-duplicates with conflicting labels.
+\end{itemize}
+This leaves \textbf{2,979 clean images} (Fig.~\ref{fig:data}).
 
-\textbf{Strict validation split.} Near-duplicate images are linked into \emph{safety groups}, which never cross
-folds. Fold~0 of a group-stratified 5-fold split was sealed for the whole project. Folds 1--4 (2,104 images,
-after also removing images related to fold~0) form the development set: every recipe is trained on 3 folds and
-predicts the 4th, giving one out-of-fold (OOF) prediction per image. Final models are trained on all 2,979 images.
+\textbf{Strict split.} Near-duplicates form \emph{safety groups} that never cross folds. Fold~0 of a
+group-stratified 5-fold split stayed sealed. Folds 1--4 (2,104 images) give one out-of-fold (OOF) prediction per
+image: each fold is predicted by a model trained on the other three. Final models use all 2,979 images.
 
-\textbf{Channel-order correction.} A multinomial logistic regression on 27 colour statistics (border and centre
-channel quantiles, gradient covariances) recognises the 6 channel orders. Its training data comes for free:
-each clean image shown in all 6 orders. It reaches 0.969 cross-validated accuracy, and 0.990 on the images it
-would correct. Test images with a confident non-RGB order (maximum posterior $\geq 0.8$; 4,522 images) are predicted
-by averaging the model outputs over the detector posterior. All other images are used as given. Inputs are
-resized to $224\times224$ (bicubic). Galaxies have no preferred orientation, so we train with a random dihedral
-(D4) view and average 8 views at test time (C4, 4 views, for the ViT-B).
+\textbf{Channel-order correction.} A logistic regression on 27 colour statistics recognises the 6 channel orders.
+It is trained on every clean image shown in all 6 orders, and reaches 0.969 cross-validated accuracy (0.990 on the
+images it would correct). For the 4,522 test images with a confident non-RGB order (posterior $\geq0.8$), model
+outputs are averaged over the order posterior.
+
+\textbf{Inputs.} Images are resized to $224\times224$ (bicubic). Training uses a random dihedral (D4) view, and
+testing averages 8 views (4 rotations, C4, for the ViT-B).
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=\linewidth]{figures/fig_data_examples.pdf}
-    \vspace{-6mm}
+    \includegraphics[width=.92\linewidth]{figures/fig_data_examples.pdf}
+    \vspace{-7mm}
     \caption{Training-set categories and the test-time channel correction.}
     \label{fig:data}
 \end{figure}
-\vspace{-4mm}
+\vspace{-5mm}
 
 % =========================================================
 \section{Experiments Log}
 \label{sec:log}
 % =========================================================
 
-Our two final submissions are probability-averaging ensembles~\cite{lakshminarayanan2017ensembles} of
-fine-tuned general-purpose backbones. Both give weight 0.35 to a ViT slot and 0.65 to a ConvNeXt slot:
+The final submissions are probability-averaging ensembles~\cite{lakshminarayanan2017ensembles} of fine-tuned
+general-purpose backbones, with weight 0.35 on a ViT slot and 0.65 on a ConvNeXt slot:
 \textbf{S-next-12} $=0.35\,\text{HP6}+0.65\,\text{mean}(\text{LP},\text{B},\text{L},\text{LPL})$ and
-\textbf{W6-ViTL14} $=0.35\,\text{mean}(\text{HP6},\text{ViT-L})+0.65\,\text{mean}(\text{LP},\text{B},\text{L})$
-(members in E04--E08).
+\textbf{W6-ViTL14} $=0.35\,\text{mean}(\text{HP6},\text{ViT-L})+0.65\,\text{mean}(\text{LP},\text{B},\text{L})$.
 
 \begin{center}
 \small
 \begin{tabularx}{\linewidth}{@{}lX@{}}
     \toprule
-    \textbf{Item} & \textbf{Setting} \\
-    \midrule
-    Data split        & strict group 4-fold development OOF (2,104 images; fold 0 sealed); final fits on all 2,979 clean images \\
-    Metric            & weighted F1 (higher is better); Offline = strict OOF, except $^\dagger$ clean validation fold
-                        (first week) and $^\ddagger$ earlier 4-fold development protocol (2,985 images). Comparisons: paired
-                        bootstrap over safety groups (2,000 resamples); a change is promoted only if
-                        $\Delta\geq+0.003$ and $P(\Delta>0)\geq0.9$ \\
-    Repetitions       & seeds 42--44 where stated: mean $\pm$ std over seeds; a \emph{bag} averages the seeds' probabilities \\
-    Training defaults & AdamW, linear warm-up and cosine decay, cross-entropy, fixed number of epochs (no
-                        checkpoint selection on validation), random D4 view, test-time augmentation (TTA) \\
-    Compute           & GTX 1050 / 1050 Ti (4 GB), Intel Arc GPU (XPU, bf16), Kaggle $2\times$T4 for ViT-L \\
+    Split \& metric & weighted F1. Offline = strict OOF (2,104 images), except $^\dagger$ clean validation fold (first week)
+                      and $^\ddagger$ earlier 4-fold development OOF. Group bootstrap (2,000 resamples); a change is
+                      promoted only if $\Delta\geq+0.003$ and $P(\Delta>0)\geq0.9$ \\
+    Repetitions     & seeds 42--44: mean $\pm$ std; a \emph{bag} averages the seeds' probabilities \\
+    Training        & AdamW, warm-up + cosine decay, cross-entropy, fixed epochs (no checkpoint selection), D4 views, TTA \\
+    Compute         & GTX 1050 / 1050 Ti (4\,GB), Intel Arc GPU (bf16), Kaggle $2\times$T4 (ViT-L) \\
     \bottomrule
 \end{tabularx}
 \end{center}
 
 % ---------------------------------------------------------
-\subsection{E01: Hand-crafted features}
+\subsection{E01: Baselines without pretraining}
 \label{exp:e01}
 % ---------------------------------------------------------
-As a reference we used 172 interpretable features derived from the class descriptions (shape, concentration,
-colour, symmetry, edge-on profile), classified with gradient-boosted trees using balanced class weights.
+We started with gradient-boosted trees on 172 features derived from the class descriptions (shape,
+concentration, colour, symmetry), then a 5-block CNN trained from scratch on clean images. The CNN scored 0.745 on
+the clean validation fold but 0.666 on the leaderboard, and only 0.55--0.58 on \emph{all} validation images.
+Validating on clean images alone was optimistic. This motivated the strict protocol and the channel correction.
 
 \begin{results}
-    HistGradientBoosting, 172 features (4-fold development CV) & 0.598 $\pm$ 0.011 & -- \\
-    HistGradientBoosting, balanced, clean training images      & 0.620$^\dagger$    & 0.5741 \\
+    Gradient boosting, 172 features, balanced     & 0.620$^\dagger$             & 0.5741 \\
+    CNN, 80 epochs, single seeds                  & 0.736 $\pm$ 0.013$^\dagger$ & -- \\
+    CNN, 80 epochs, 3-seed ensemble, D4 TTA       & 0.745$^\dagger$             & 0.6661 \\
 \end{results}
 
 % ---------------------------------------------------------
-\subsection{E02: Small CNN from scratch}
+\subsection{E02: Transfer learning vs.\ built-in rotation invariance}
 \label{exp:e02}
 % ---------------------------------------------------------
-A 5-block CNN trained on clean images was clearly undertrained after 30 epochs. With 80 epochs and a cosine
-schedule it reached 0.745 on the clean validation fold, but only 0.666 on the leaderboard. On \emph{all}
-validation images the same models scored 0.55--0.58. Validating only on clean images was therefore optimistic.
-This motivated the corruption analysis of the test set, the strict protocol, and the channel-order correction.
+We compared ImageNet EfficientNetV2-S~\cite{tan2021efficientnetv2} (last stage fine-tuned) with a from-scratch
+CNN whose filters are shared over the four $90^\circ$ rotations (Shared-C4, cf.~\cite{cohen2016group}). Offline
+and public scores now agreed within 0.011. A later 200-epoch from-scratch CNN reached only 0.797 on the public
+leaderboard.
 
 \begin{results}
-    CNN, 30 epochs                              & 0.590$^\dagger$                 & -- \\
-    CNN, 80 epochs cosine, single seeds         & 0.736 $\pm$ 0.013$^\dagger$     & -- \\
-    CNN, 80 epochs cosine, 3-seed ensemble, D4 TTA & 0.745$^\dagger$             & 0.6661 \\
+    EfficientNetV2-S, last stage, 3 seeds, D4 TTA & 0.7185$^\ddagger$ & 0.7074 \\
+    Shared-C4 CNN, 584k parameters                & 0.7367$^\ddagger$ & 0.7365 \\
 \end{results}
 
 % ---------------------------------------------------------
-\subsection{E03: Transfer learning vs.\ built-in rotation invariance}
+\subsection{E03: Partial fine-tuning of DINOv2 ViT-B/14}
 \label{exp:e03}
 % ---------------------------------------------------------
-We compared ImageNet transfer (EfficientNetV2-S~\cite{tan2021efficientnetv2}, last stage fine-tuned) with a
-from-scratch CNN whose filters are shared over the four $90^\circ$ rotations (Shared-C4, in the spirit of
-group-equivariant CNNs~\cite{cohen2016group}). Under the 4-fold protocol, offline and public scores now agreed
-within 0.011. Even a much longer from-scratch run (200 epochs, tested later) stayed far below the pretrained
-backbones of E04.
+Self-supervised DINOv2 features~\cite{oquab2024dinov2} transferred far better. Fine-tuning more final blocks
+(1, 2, 4, then 6 of 12; CLS token, linear head, 20 epochs, C4 TTA) helped at every step, which gave \textbf{HP6}.
 
 \begin{results}
-    EfficientNetV2-S, last stage, 3 seeds, D4 TTA     & 0.7185$^\ddagger$ & 0.7074 \\
-    Shared-C4 CNN (584k parameters), 80 epochs        & 0.7367$^\ddagger$ & 0.7365 \\
-    CNN from scratch, 200 epochs, 8-view TTA          & --                & 0.7974 \\
+    DINOv2 ViT-B/14, last 2 blocks         & 0.7856$^\ddagger$ & 0.7846 \\
+    DINOv2 ViT-B/14, last 6 blocks (HP6)   & 0.8161            & 0.8250 \\
 \end{results}
 
 % ---------------------------------------------------------
-\subsection{E04: Partial fine-tuning of DINOv2 ViT-B/14}
+\subsection{E04: A convolutional family and probability averaging}
 \label{exp:e04}
 % ---------------------------------------------------------
-Self-supervised DINOv2 features~\cite{oquab2024dinov2} transferred much better. Fine-tuning more of the final
-transformer blocks (1, 2, 4, then 6 of 12; CLS token, linear head, 20 epochs, C4 TTA) improved the score at every
-step. The 6-block model, \textbf{HP6}, became our strongest single ViT.
+A DINOv3 ConvNeXt-T~\cite{simeoni2025dinov3,liu2022convnext} is about as accurate as HP6 but makes different
+errors. Averaging the two families gave the largest jump of the project. Fine-tuning the whole ConvNeXt with
+layer-wise learning rates ($2\cdot10^{-5}$ / $5\cdot10^{-5}$ / $10^{-3}$ for stages 0--2 / stage 3 / head,
+12 epochs) helped further. Geometric averaging did not help (0.8407).
 
 \begin{results}
-    DINOv2 ViT-B/14, last 2 blocks, C4 TTA   & 0.7856$^\ddagger$ & 0.7846 \\
-    DINOv2 ViT-B/14, last 6 blocks (HP6)     & 0.8161            & 0.8250 \\
+    DINOv3 ConvNeXt-T, last two stages     & 0.8111 & 0.8198 \\
+    HP6 + ConvNeXt-T, equal weights        & 0.8267 & 0.8372 \\
+    HP6 + fully fine-tuned ConvNeXt-T      & --     & 0.8413 \\
 \end{results}
 
 % ---------------------------------------------------------
-\subsection{E05: A convolutional family and probability averaging}
+\subsection{E05: Channel-order correction and seed bags}
 \label{exp:e05}
 % ---------------------------------------------------------
-A DINOv3 ConvNeXt-T~\cite{simeoni2025dinov3,liu2022convnext} is about as accurate as HP6 but makes different
-errors. Averaging the two families' probabilities gave the largest single jump of the project. Fine-tuning the
-whole ConvNeXt with layer-wise learning rates (stem to stage 2: $2\cdot10^{-5}$, stage 3: $5\cdot10^{-5}$,
-head: $10^{-3}$; 12 epochs) improved it further. Normalised geometric averaging did not help.
+The selective correction of Section~\ref{sec:preprocessing} improved the score once it was applied to both
+families. Swapping the suspected grey-copy labels at test time made it worse (0.8383 / 0.8312), so we dropped
+that idea. Nested OOF selection put the ViT weight at 0.30--0.35. We fixed it at 0.35 and bagged 5 ConvNeXt-T
+seeds.
 
 \begin{results}
-    DINOv3 ConvNeXt-T, last two stages             & 0.8111 & 0.8198 \\
-    HP6 + ConvNeXt-T, equal weights                & 0.8267 & 0.8372 \\
-    HP6 + fully fine-tuned ConvNeXt-T (arithmetic / geometric) & -- & 0.8413 / 0.8407 \\
+    Correction on ConvNeXt only                 & --                                & 0.8519 \\
+    Correction on both families                 & +0.0185 (permuted copies)         & 0.8552 \\
+    $0.35\,$HP6 $+\,0.65\,$ConvNeXt-T bag of 5 seeds & 0.8367                       & 0.8559 \\
 \end{results}
 
 % ---------------------------------------------------------
-\subsection{E06: Channel-order correction and seed bags}
+\subsection{E06: Larger ConvNeXts and a log-polar view}
 \label{exp:e06}
 % ---------------------------------------------------------
-Applying the selective correction of Section~\ref{sec:preprocessing} to both families improved the score.
-Simply swapping the suspected grey-copy labels on the test set made it worse (0.8383 and 0.8312, vs.\ 0.8413),
-so we dropped that hypothesis. A nested OOF choice gave the ViT slot a weight of 0.30--0.35. We fixed it at 0.35
-and averaged 5 ConvNeXt-T seeds.
+Adding ConvNeXt-B (B) and ConvNeXt-L (L) bags helped. We then replaced ConvNeXt-T with \textbf{LP}: the same
+network applied to a $224\times224$ log-polar resampling (radius 1.5--128\,px, cf.~\cite{esteves2018polar}).
+In this view a rotation becomes a circular shift and spiral arms become slanted lines, aimed at the 6/7 (tight
+vs.\ loose spiral) confusion. LP errs differently from the other members. The Jaccard overlap of the error sets is
+0.46--0.47 between LP and the ViTs, against 0.74 between B and L.
 
 \begin{results}
-    Correction on ConvNeXt only (S-next-6)                 & --                              & 0.8519 \\
-    Correction on both families (S-next-6b)                & +0.0185 on permuted copies      & 0.8552 \\
-    $0.35\,$HP6 $+\,0.65\,$ConvNeXt-T bag of 5 seeds (S-next-7) & 0.8367                     & 0.8559 \\
+    $0.35\,$HP6 $+\,0.65\,$mean(T, B, L)   & 0.8466 & 0.8646 \\
+    T replaced by log-polar LP (10c)        & 0.8499 & 0.8688 \\
 \end{results}
 
 % ---------------------------------------------------------
-\subsection{E07: Larger ConvNeXts and a log-polar view}
+\subsection{E07: Final candidates}
 \label{exp:e07}
 % ---------------------------------------------------------
-Adding ConvNeXt-B (B) and ConvNeXt-L (L) bags to the ConvNeXt slot helped. We then replaced the plain ConvNeXt-T
-with \textbf{LP}: the same network applied to a $224\times224$ log-polar resampling of the image (radius
-1.5--128\,px, log-spaced), similar in spirit to polar transformer networks~\cite{esteves2018polar}. In this view
-a rotation becomes a circular shift and spiral arms become slanted lines, which targets the 6/7 (tight vs.\ loose
-spiral) confusion. LP is not the best model alone, but it errs differently. The Jaccard overlap of the error sets
-is 0.46--0.47 between LP and the ViTs, against 0.74 between B and L.
-
-\begin{results}
-    $0.35\,$HP6 $+\,0.65\,$mean(T, B, L) (S-next-9d) & 0.8466 & 0.8646 \\
-    T replaced by log-polar LP (10c)                 & 0.8499 & 0.8688 \\
-\end{results}
-
-% ---------------------------------------------------------
-\subsection{E08: Final candidates}
-\label{exp:e08}
-% ---------------------------------------------------------
-The single-member scores are: LP $0.833\pm0.007$, B $0.830\pm0.001$, L $0.833\pm0.004$, LPL $0.837\pm0.008$,
-ViT-L $0.821\pm0.004$; seed bagging adds 0.002--0.008. We tested two changes to 10c:
+Single-member scores are LP $0.833\pm0.007$, B $0.830\pm0.001$, L $0.833\pm0.004$, LPL $0.837\pm0.008$ and ViT-L
+$0.821\pm0.004$; bagging adds 0.002--0.008. Starting from 10c we tried two changes:
 \begin{itemize}
-    \item adding a log-polar ConvNeXt-L (LPL) to the ConvNeXt slot;
-    \item strengthening the ViT slot with a second ViT-B bag, then replacing it with a DINOv2 ViT-L/14 bag (last 12
-          of 24 blocks fine-tuned, 3 seeds $\times$ 4 fold models).
+    \item adding a log-polar ConvNeXt-L (LPL);
+    \item enlarging the ViT slot with a second ViT-B bag, then replacing it with a DINOv2 ViT-L/14 bag (last 12 of
+          24 blocks fine-tuned).
 \end{itemize}
-Other backbones in the ViT slot were worse offline. No candidate passed the promotion rule: W6-ViTL14 vs.\
-S-next-12 gives $\Delta=+0.0013$, 95\% CI $[-0.0034,+0.0060]$, $P=0.70$. We therefore selected the best candidate
-of each line as our two final submissions. They differ on 329 test labels (2.2\%).
+No candidate passed the promotion rule: W6 vs.\ S-next-12 gives $\Delta=+0.0013$, 95\% CI $[-0.003,+0.006]$,
+$P=0.70$. We therefore submitted the best candidate of each line. The two differ on 2.2\% of the test labels.
 
 \begin{results}
-    \textbf{S-next-12}: 10c + LPL                            & \textbf{0.8521} & \textbf{0.8685} \\
-    13b: 10c, ViT slot = mean(HP6, second ViT-B bag)         & 0.8520 & 0.8698 \\
-    \textbf{W6-ViTL14}: 13b, second ViT-B bag $\to$ ViT-L bag & \textbf{0.8535} & \textbf{0.8700} \\
-    13b, ViT-B bag $\to$ SigLIP2-B/16 / MaxViT-T             & $-$0.0009 / $-$0.0028 vs.\ 13b & 0.8700 / 0.8676 \\
+    \textbf{S-next-12}: 10c + LPL                                & \textbf{0.8521} & \textbf{0.8685} \\
+    13b: 10c, ViT slot = mean(HP6, second ViT-B bag)             & 0.8520 & 0.8698 \\
+    \textbf{W6-ViTL14}: 13b, second ViT-B bag $\to$ ViT-L        & \textbf{0.8535} & \textbf{0.8700} \\
+    13b, ViT-B bag $\to$ SigLIP2-B / MaxViT-T                    & $-$.0009 / $-$.0028$^*$ & .8700 / .8676 \\
 \end{results}
+\vspace{-2mm}
+{\footnotesize $^*$ change in OOF with respect to 13b.}
 
 \begin{figure}[h]
     \centering
@@ -217,33 +198,31 @@ of each line as our two final submissions. They differ on 329 test labels (2.2\%
     \begin{minipage}[t]{0.395\linewidth}
         \includegraphics[width=\linewidth]{figures/fig_oof_vs_public.pdf}
     \end{minipage}
-    \vspace{-3mm}
-    \caption{Left: public score of all 50 team submissions. Right: strict OOF vs.\ public score for the 10 submissions
-    with a strict OOF score (squares: OOF recorded at submission time).}
+    \vspace{-4mm}
+    \caption{Left: public score of all 50 team submissions. Right: strict OOF vs.\ public score (10 submissions;
+    squares: OOF recorded at submission time).}
     \label{fig:lb}
 \end{figure}
-\vspace{-3mm}
+\vspace{-4mm}
 
-\textbf{Comparison.} What helped most, in order:
+\textbf{Comparison.} What helped, in order:
 \begin{itemize}
-    \item self-supervised pretrained backbones with deep fine-tuning (public 0.737 $\to$ 0.825 from E03 to HP6);
-    \item averaging two architecture families (+0.036 over HP6, $P=1.00$);
-    \item the channel-order correction;
-    \item the geometrically different log-polar view;
-    \item seed bags of 2--3 seeds.
+    \item self-supervised backbones with deep fine-tuning (public 0.737 $\to$ 0.825);
+    \item averaging two families (+0.036 OOF over HP6, $P=1.00$);
+    \item the channel correction;
+    \item the log-polar view;
+    \item bags of 2--3 seeds.
 \end{itemize}
-After the first week, strict OOF and leaderboard agree closely (Fig.~\ref{fig:lb}): Pearson $r=0.99$ over 10
-submissions, with the public score \emph{higher} by $+0.015$ on average, because the final fits see all 2,979
-images (each OOF model about 1,580) and are seed-bagged. Among the five final candidates, however, the two
-rankings are unrelated (Spearman 0.10): the differences ($\leq0.004$) are within the noise of the public split
-(standard error about 0.004).
+After the first week, strict OOF tracks the leaderboard (Fig.~\ref{fig:lb}): $r=0.99$ over 10 submissions, with the
+public score $+0.015$ higher. The final fits see all 2,979 images (each OOF model about 1,580) and are bagged.
+Among the five final candidates, the two rankings are unrelated (Spearman 0.10): differences of $\leq0.004$ are
+within the public-split noise (standard error about 0.004).
 
-\textbf{Limitations.} A post-hoc weight sweep shows that on OOF, HP6 adds nothing measurable to the four
-ConvNeXt bags of S-next-12: the ConvNeXt bag alone scores 0.002 higher, which is not significant. In W6 the ViT
-slot helps (+0.005). Re-tuning the weight by nested selection scores lower than the fixed 0.35, so we kept 0.35.
-Class~0 (disturbed galaxies) remains the weak point: F1 0.49, with 24\% of class 0 predicted as class 7. Of the 304
-OOF errors of S-next-12, 172 are wrong for all six members, which suggests ambiguous or noisy labels. The
-corrected labels of the grey copies, which could have added training data, were never verified and were not used.
+\textbf{Limitations.} A post-hoc sweep shows that HP6 adds nothing measurable to the four ConvNeXt bags of
+S-next-12: the ConvNeXt bag alone scores $+0.002$, which is not significant. In W6, the ViT slot does help
+($+0.005$). Nested re-selection of the weight scores below the fixed 0.35, so we kept 0.35. Class~0 remains weak
+(F1 0.49; 24\% of it predicted as class~7). 172 of the 304 OOF errors are shared by all six members, which
+suggests ambiguous or noisy labels. Training on the grey copies with corrected labels remains untested.
 
 \mainbodyend % Marks the end of the page-limited main body. Do not remove.
 
