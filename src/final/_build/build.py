@@ -102,7 +102,7 @@ def build_convnext():
 
 
 def build_simple():
-    for src, name in (("hp6_member.py", "01_member_hp6_dinov2_vitb.ipynb"),):
+    for src, name in (("data_prep.py", "00_data_preparation.ipynb"), ("hp6_member.py", "01_member_hp6_dinov2_vitb.ipynb"), ("vitl_member.py", "02_member_vitl14_kaggle.ipynb"), ("ensemble.py", "07_final_ensembles.ipynb")):
         write(name, render((HERE / src).read_text(), {}))
 
 
