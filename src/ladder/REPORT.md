@@ -30,8 +30,10 @@ One short section per step: the question, what we did, what we found, what we do
 | 7 | **E06f: E06e trained for 200 epochs instead of 100** (kept; the learning rate and the weight decay confirmed and the budget chosen by cross-validation; added 3/12) | 0.782 ± 0.014 | **0.778 ± 0.011** | not submitted (its file answers with the mean of eight, next row) | + 0.038 and + 0.042 over E06e, both count; 78.9 and 78.4 right answers of 100; the network had not finished learning at 100 epochs; it now fits its own images at 0.89 and the gap to new ones grows to 0.11; "disturbed" 10, 8, 10 of 37 |
 | 7 | **E06f, every answer the mean over the eight symmetries** (the file of the step since 3/12; nothing is trained) | 0.795 ± 0.003 | 0.787 ± 0.002 | **0.7974** (seed 42, 3/12; that network with the mean of eight: clean 0.797, test-like 0.785) | 80.0 and 79.3 right answers of 100; the averaging also evens out the seeds; on the leaderboard + 0.054 over the file of E06d |
 | 7 | E06-256: E06e on the images at 256 px instead of 128 px (**two of three runs**; the third postponed on 2/12 by a rule written before the second run ended) | 0.725, 0.735 (their 128 px twins: 0.735, 0.745) | 0.717, 0.724 (their twins: 0.730, 0.735) | not submitted | not kept: both runs lie about 0.01 below their 128 px twins on both scores, at five times the time per epoch; no verdict by the rule of three seeds; the ladder stays at 128 px |
+| 9 | E08: a ConvNeXt-Tiny pretrained on ImageNet-1k, frozen, at 224 px, with a new linear head (backbone, input size and head chosen by 4-fold cross-validation on folds 1 to 4; added 3/12) | 0.617 ± 0.010 | 0.598 ± 0.005 | not submitted (not kept: no file is written) | not kept: worse than E06f by 0.165 and 0.180, both count; 62.2 and 60.4 right answers of 100; the borrowed filters are worth far more than random ones (0.58 against 0.23 for a linear layer on their features) and have never seen a galaxy; 7,690 weights are trained; the starting point of step 10 |
+| 9 | E08, every answer the mean over the eight symmetries (nothing is trained) | 0.639 ± 0.007 | 0.614 ± 0.001 | not submitted | + 0.022 and + 0.017 over one answer per image; worse than E06f with the same averaging by 0.156 and 0.173 |
 
-Mean ± standard deviation of three seeds. *Clean*: normal validation images the network has never seen. *Test-like*: the same images with the look of random test images (step 3). The row of E01 was measured in step 3 on the 478 fair images of its own validation part; from E02 on every row is measured on the same 598 pictures of the frozen protocol, so only rows from E02 on can be compared with each other. The follow-up row of step 5 gives the range of the means of its four variants; each of them is in the table of that follow-up. The rows of step 7 are one answer per image, except the two with the mean of eight; its last five rows were added on 2/12 and 3/12, after the notebooks of the two nights (weight decay and dropout rate; the input size; the learning rate, the budget of epochs and the size of the network). The row of E06-256 gives the two runs that exist, one by one, not a mean of three.
+Mean ± standard deviation of three seeds. *Clean*: normal validation images the network has never seen. *Test-like*: the same images with the look of random test images (step 3). The row of E01 was measured in step 3 on the 478 fair images of its own validation part; from E02 on every row is measured on the same 598 pictures of the frozen protocol, so only rows from E02 on can be compared with each other. The follow-up row of step 5 gives the range of the means of its four variants; each of them is in the table of that follow-up. The rows of step 7 are one answer per image, except the two with the mean of eight; its last five rows were added on 2/12 and 3/12, after the notebooks of the two nights (weight decay and dropout rate; the input size; the learning rate, the budget of epochs and the size of the network). The row of E06-256 gives the two runs that exist, one by one, not a mean of three. The two rows of step 9 were added on 3/12; they are compared with E06f.
 
 ## Step 1: look at the data (26/11)
 
@@ -1241,3 +1243,132 @@ Notebook: [L07e_size_and_confirmation.ipynb](L07e_size_and_confirmation.ipynb). 
 ### Planned, not run
 
 - **L07f**, [L07f_pooling_with_batch_norm.ipynb](L07f_pooling_with_batch_norm.ipynb): E06g, the kept network with global average pooling instead of flattening. Proposed by Valeriia on 2/12 after the lesson on E06c; written and checked without the GPU; **planned, not run** (her word of 2/12: not yet).
+
+## Step 9: transfer learning, E08 (3/12)
+
+Notebook: [L09_transfer_learning.ipynb](L09_transfer_learning.ipynb). One run on 3/12 from 13:59 to 16:13: 2 h 14 min on the laptop's Intel GPU, half an hour of it standby pauses of the laptop. `check_nb.py`: 45 cells, 25 code cells, 0 not executed, 0 error outputs. Log: `outputs/ladder/L09/run.log`. The notebook needs two things that are not in the team's lock file, both installed or downloaded on 3/12 after Valeriia's yes to a question that named every file, its source and its size: the package `torchvision` 0.29.1 (in our own environment only; `uv.lock` and `pyproject.toml` are unchanged) and three ImageNet-1k weight files from `download.pytorch.org` (in `outputs/ladder/pretrained/`, outside Git).
+
+**Question.** Every network of the ladder learned its filters from our 2,399 training images. What do filters give that were learned elsewhere: a general-purpose pretrained network, kept exactly as it is, with a new last layer for our ten classes?
+
+**Course link.** Slides 08, pp. 107–130 (transfer learning and fine-tuning; p. 123: train the new output layer first, unfreeze afterwards). Lab of Lecture 7, "Transfer Learning and Fine-Tuning": EfficientNet-B0, frozen, with a dropout and a linear layer on top. Rule 3 of the competition forbids external data and allows pretrained weights of general-purpose models; ImageNet weights are the second.
+
+**Predictions.** Written in the plan before any run (`steps/S09_working_plan.md` in our notes): E08 most likely below E06f on both scores, between 0.60 and 0.75 on the clean one; a larger distance between the clean and the test-like score than for E06f; random weights far below pretrained ones; the last stage of the backbone not clearly better than the stage before it; a small gap between own and new images; no expectation for the backbone or for the input size. Valeriia's prediction: offered on 3/12, none made.
+
+### What we did
+
+- **Three words.** A *pretrained backbone* is a network whose weights were learned before, on another task: here ImageNet-1k, 1.28 million everyday photographs in 1,000 classes. Its convolution layers turn a picture into a short list of numbers, the *features*; its own last layer (features → 1,000 classes) is thrown away. *Frozen:* no weight of the backbone changes (no gradient is computed for it, and it runs in evaluation mode). The *head* is the new last part and the only thing that is trained: a linear layer from the features to our ten classes.
+- **Features are computed once.** A frozen backbone gives the same features for the same picture every time. So each training image went through each backbone once, in 16 augmented views (the augmentation of E04b at full size), the features were stored, and every head was trained on stored numbers, in seconds, on the CPU.
+- **Six candidates ("eyes"):** ResNet-18, EfficientNet-B0 (the backbone of the lab) and ConvNeXt-Tiny from `torchvision`, each at 224 px and at 128 px. The whole picture is resized (the published recipe cuts out the centre; the outer part of a galaxy image belongs to the galaxy) and scaled with the ImageNet mean and standard deviation.
+- **The search, on folds 1 to 4 with fold 0 closed,** by the rule of step 7: a candidate replaces the current value only if its mean over the four folds is higher and it is the better one in at least three of them. For every eye: the learning rate (0.0003, 0.001, 0.003, 0.01) with the weight decay (0, 0.1, 1.0), then the dropout rate (0, 0.1, 0.5), then a hidden layer of 256 units against none; start: the lab's recipe (0.001, no weight decay, dropout 0.1). Then the eye, each with its own head; start: EfficientNet-B0 at 224 px. Scored on the held-out images in three random looks each (our own generator of looks; the protocol's copies exist for fold 0 only). 90 candidates, 360 heads.
+- **E08 is the one eye and head the search ends with:** three seeds, each trained on all 2,399 training images for 100 epochs (AdamW, a cosine learning rate, the weights of the last epoch) and scored once on fold 0 under the frozen protocol, against the stored answers of E06f.
+- **The rules, written before any result and applied by the notebook:** E08 becomes the network of the ladder only if a difference counts in its favour on the test-like score and none counts against it on the clean score; otherwise E06f stays and no file is written; whatever E08 scores, it is the starting point of step 10; the diagnostics decide nothing.
+- **Checked:** each weight file loads with every key matched, carries the hash of its name and has the published number of weights; no weight of a backbone asks for a gradient, and the fingerprint of every tensor of every backbone is the same at the end of the notebook as after loading; an image gets the same features alone, in a batch and twice; the stored answers of E06f give its recorded scores; the augmentation is the code of the earlier notebooks, unchanged; the three checksums of the protocol are asserted at the start and unchanged at the end.
+
+### Results
+
+**The search** (weighted F1, mean of the four folds):
+
+![Every eye with its own head](figures/L09_search_eyes.png)
+
+| Eye | Its head: learning rate, weight decay, dropout | Held-out, three looks | Held-out, as they are | Own training images | Against the start |
+|---|---|---|---|---|---|
+| ResNet-18, 224 px | linear: 0.01, 0, 0.1 | 0.484 | 0.507 | 0.564 | − 0.064, better in 0 of 4 |
+| ResNet-18, 128 px | hidden layer of 256: 0.003, 0, 0 | 0.457 | 0.472 | 0.571 | − 0.091, 0 of 4 |
+| EfficientNet-B0, 224 px (the start) | linear: 0.01, 0.1, 0 | 0.548 | 0.565 | 0.702 | – |
+| EfficientNet-B0, 128 px | linear: 0.01, 0, 0.1 | 0.518 | 0.524 | 0.653 | − 0.030, 0 of 4 |
+| **ConvNeXt-Tiny, 224 px** | **linear: 0.01, 0, 0** | **0.602 ± 0.010** | 0.615 | 0.723 | **+ 0.054, 4 of 4: chosen** |
+| ConvNeXt-Tiny, 128 px | hidden layer of 256: 0.01, 0, 0 | 0.553 | 0.564 | 0.669 | + 0.005, 3 of 4: passes, with the lower mean |
+
+For comparison: the recipe of E06f scored 0.758 on the same folds, images as they are (notebook L07d).
+
+**E08 on fold 0:** the frozen ConvNeXt-Tiny at 224 px (27,820,128 weights, none changed) with a linear head (7,690 weights, the only ones trained).
+
+![Scores](figures/L09_scores.png)
+
+| | Clean | Test-like | Right of 100, clean | Right of 100, test-like | Own training images |
+|---|---|---|---|---|---|
+| E06f (the reference) | 0.782 ± 0.014 | 0.778 ± 0.011 | 78.9 | 78.4 | 0.891 |
+| **E08** | 0.617 ± 0.010 | 0.598 ± 0.005 | 62.2 | 60.4 | 0.720 |
+| E08 − E06f (95 % interval) | **− 0.165 (− 0.203 to − 0.130): worse** | **− 0.180 (− 0.213 to − 0.147): worse** | | | |
+| E06f, mean of eight | 0.795 ± 0.003 | 0.787 ± 0.002 | 80.0 | 79.3 | |
+| E08, mean of eight | 0.639 ± 0.007 | 0.614 ± 0.001 | 64.5 | 62.1 | |
+| E08 − E06f, mean of eight | − 0.156 (− 0.193 to − 0.120): worse | − 0.173 (− 0.206 to − 0.140): worse | | | |
+
+Mean ± standard deviation of three seeds (E08 by seed: clean 0.606, 0.619, 0.625; test-like 0.594, 0.603, 0.596). Three more readings of the same answers; none of them decides anything:
+
+- **"Disturbed":** 11, 11 and 10 of its 37 images recognised (E06f: 10, 8, 10); F1 0.360 against 0.315, + 0.045 (− 0.088 to + 0.181): undecided.
+- **Class by class** (F1 on the clean images, E08 against E06f): in-between smooth 0.58 against 0.90, merging 0.55 against 0.82, cigar smooth 0.47 against 0.73, barred spiral 0.61 against 0.81, round smooth 0.71 against 0.88, loose spiral 0.51 against 0.68, tight spiral 0.55 against 0.68: worse in all seven. Undecided: edge-on without bulge 0.80 against 0.86, edge-on with bulge 0.85 against 0.91, and "disturbed".
+
+![Class by class](figures/L09_classes.png)
+
+- **The test-like copies by what was done to them** (right answers of 100, E08 against E06f): nothing changed 63.7 against 76.8; tone changed 59.1 against 79.2; blur and noise 60.4 against 77.4; channels in another order 57.1 against 76.8.
+
+**Two diagnostics** (a linear layer on the standardised features of the training images as they are, by the four folds of the search, one fixed recipe; fold 0 not used):
+
+![Readable by depth](figures/L09_depth.png)
+
+| Features of ConvNeXt-Tiny at 224 px | Numbers per image | Held-out weighted F1 |
+|---|---|---|
+| random weights, the last features | 768 | 0.227 ± 0.020 |
+| pretrained, after the first layer (patches) | 96 | 0.205 ± 0.015 |
+| pretrained, after stage 1 | 96 | 0.317 ± 0.012 |
+| pretrained, after stage 2 | 192 | 0.408 ± 0.004 |
+| pretrained, after stage 3 | 384 | 0.556 ± 0.032 |
+| pretrained, after stage 4 | 768 | 0.581 ± 0.006 |
+
+A random guess gives 0.12.
+
+**Predictions against results.** Held: below E06f on both scores; a larger distance between the clean and the test-like score (0.019 against 0.004); random weights far below pretrained ones and above a guess; the last stage not clearly better than the one before it. Not held: the gap between own and new images is not small (0.104; E06f: 0.109). The clean score came out at the very bottom of the expected range.
+
+### What the results mean
+
+1. **A frozen pretrained backbone with a new head is far below our own CNN.** Of 100 new images it answers 62 right, E06f 79; of 100 copies in the look of the test set 60 against 78. Both differences are more than ten times the spread of the seeds.
+2. **The borrowed filters are worth a lot all the same.** The same architecture with random weights gives 0.23 where the pretrained one gives 0.58: what ImageNet taught the filters carries over to galaxies. It is not enough because these filters have never seen a galaxy, and our small CNN (64 times fewer weights) spent 200 epochs on nothing else. In the picture below nothing was trained on our images yet: the two edge-on classes already sit apart, the other classes lie on top of each other.
+
+![The training images as the frozen backbones describe them](figures/L09_features.jpg)
+
+3. **The frozen eye fails where classes differ by degree.** It tells an edge-on galaxy from the rest nearly as well as E06f (undecided on the clean images, a little worse on the copies), and mixes in-between smooth with round smooth (17 of 68 in-between smooth galaxies are called round, seed 42) and the three spiral classes with each other: how round, how tightly wound.
+4. **The features set the limit, not the head.** The head reaches only 0.72 on the very images it was trained on; the largest learning rate, no weight decay and no dropout won; a hidden layer added nothing. Larger learning rates and three times the epochs, checked after the run (next section), make the head fit its own images better and leave the held-out score where it was.
+5. **The backbone that is better on ImageNet is better on galaxies** (published accuracy 69.8, 77.7, 82.5 of 100; our held-out score 0.484, 0.548, 0.602), **and 224 px beats 128 px for all three** (+ 0.027 to + 0.049), unlike for our own CNN in step 7.
+6. **Frozen features move with the colours.** E08 loses most on copies with a changed tone or with the channels in another order, and its two scores lie 0.019 apart. Our own CNN learned from the augmentation, with all its weights, to look past these changes; here only the head could adapt.
+7. **The mean over the eight symmetries gives a little more than it gave E06f** (+ 0.022 and + 0.017 against + 0.013 and + 0.009). A likely reason, not tested: ImageNet photographs have an up and a down, and nothing told the frozen filters that a galaxy has none.
+8. **Our classes become readable in the third of the four stages** (+ 0.15, the largest step); the last stage adds 0.025. The two stages hold 90 % of the weights of the backbone. So fine-tuning has to reach at least these two, not only the last one.
+
+### What did not go as hoped
+
+- **E08 lies at the bottom of the expected range,** 0.17 below E06f.
+- **The chosen learning rate of the head is the largest of its grid, for five of the six eyes,** and the score was still rising towards it. Checked after the results on the same four folds from the stored features (`tools/scratch_step9/edge_check.py` in our notes; fold 0 not read; a diagnostic that decides nothing). Held-out score in three looks, in brackets the head on its own training images:
+
+| Learning rate of the head | 100 epochs | 300 epochs |
+|---|---|---|
+| 0.01 (chosen) | 0.602 (0.723) | 0.600 (0.755) |
+| 0.03 | 0.599 (0.743) | 0.594 (0.769) |
+| 0.1 | 0.586 (0.750) | 0.583 (0.770) |
+| 0.3 | 0.579 (0.744) | not run |
+
+  Nothing lies beyond the edge: the grid ended where the answer was.
+- **What the bank of 16 stored views costs** against a fresh view in every epoch (the lab's way) is not measured: that check of the plan was not run.
+- **Several things change at once between E06f and E08:** the filters, the architecture, the input size and its scaling, the head. Step 9 is one idea, not one changed line; only the diagnostic with random weights separates the pretraining from the architecture.
+- **The search is scored on looks from our own generator,** not on the protocol's copies; and it took 47 minutes (12 of them a standby pause), not the "seconds" a single head costs: there are 360 heads.
+- **The laptop went to standby three times during the run** and ran on its battery for part of it; the run survived, half an hour was lost.
+
+### Decision
+
+By the rules written before the run, **E08 is not kept:** it is worse on both scores. **The network of the ladder stays E06f;** the chain of kept networks is unchanged (E04b → E06a → E06d → E06e → E06f), no submission file is written, and the best file of the ladder is still that of E06f (public 0.7974). By rule 3, E08 is the starting point of step 10: its backbone, its input size and its trained heads. Its probabilities on the scored images and on the copies are stored for the ensemble of step 12 (`outputs/ladder/L09/probabilities_E08.npz`).
+
+### Compared with the team's work
+
+Read after our own result (`src/RESEARCH_LOG_DELL.md` on `andre/research/galaxy-morphology-classification`, the lines on frozen features only). Andrea started his pretrained line the same way: frozen encoders at 224 px, the whole picture resized, one view without augmentation, a linear or small head on standardised features. His frozen ConvNeXt-Tiny with a linear head scored 0.580 on one fold (the best epoch chosen on that fold); our fixed linear probe on the same architecture gives 0.577 ± 0.011 on four folds, and our head trained with augmentation 0.615. Different weights (`timm` against `torchvision`), different subsets and folds: the same size is all the comparison says. His frozen EfficientNetV2-S (0.607 over four folds) and frozen DINOv2 ViT-B/14 (0.663) are not among our candidates. He moved on to fine-tuning, as step 10 does. New here: three backbones at two input sizes chosen by one rule; the comparison with a CNN trained from scratch under one protocol with intervals; random against pretrained weights; and where in the backbone our classes appear.
+
+### What we do next
+
+| Step | The one thing that changes | What of step 9 it uses |
+|---|---|---|
+| 10 (E09) | Fine-tuning: the network of E08 with every weight trainable, a small learning rate chosen on folds 1 to 4 | ConvNeXt-Tiny at 224 px; the head of E08 of the same seed as the start (slide 123: head first, then unfreeze); the finding that stages 3 and 4 matter |
+| 12 | An ensemble of E06f with the network of step 10 | the stored probabilities; equal weights fixed in advance |
+
+### Still open
+
+- Valeriia's three questions on the step (what a pretrained network is and what we take from it; what "frozen" means and why the features can be stored; what the result shows and what step 10 changes) are not answered yet, and she made no prediction.
+- The check of the stored bank against a fresh view per epoch was not run.
+- The notebook of this step is not in Git: this section and its five figures were committed on 6/12, `L09_transfer_learning.ipynb` was not, so the link at the top of the section opens only where the file is (Valeriia's laptop).
