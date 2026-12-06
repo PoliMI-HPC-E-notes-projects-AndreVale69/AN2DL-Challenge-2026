@@ -101,5 +101,11 @@ def build_convnext():
         write(name, render(src, values))
 
 
+def build_simple():
+    for src, name in (("hp6_member.py", "01_member_hp6_dinov2_vitb.ipynb"),):
+        write(name, render((HERE / src).read_text(), {}))
+
+
 if __name__ == "__main__":
     build_convnext()
+    build_simple()
