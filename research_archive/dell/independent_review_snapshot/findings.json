@@ -1,0 +1,391 @@
+{
+  "review": {
+    "date": "2026-11-25",
+    "reviewer": "Claude (independent AI review)",
+    "scope": [
+      "AN2DL-Challenge-2026",
+      "AN2DL-Challenge-2026-dell-modern-cnn-hybrid (exp/dell-modern-cnn-hybrid @ 8974d68, untracked research files)"
+    ],
+    "constraints_respected": [
+      "CPU only, nice 19, 2 threads",
+      "no test images or fold-0 outcomes read",
+      "no repository files modified",
+      "no process interrupted",
+      "no commits, pushes or submissions"
+    ],
+    "running_process_assessment": {
+      "process": "src/dell_submit_v1_native.py train --scope final (seeds 42/43/44) then D4 test inference",
+      "stop_recommended": false,
+      "reason": "training/inference matches validated research recipe; provenance chain and validator verified"
+    },
+    "highest_value_next_action": "Use HP(2 seeds)70%/Dell30% as the team's main candidate; keep Dell-only as an independent entry; commit and document the pinned adapter code."
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "medium",
+      "category": "data-integrity",
+      "title": "Duplicate grouping misses 76 clean-grey links; 59 cross folds",
+      "locations": [
+        {
+          "file": "src/01_dataset_reading.ipynb",
+          "cells": [
+            29,
+            31
+          ]
+        },
+        {
+          "file": "outputs/manifests/data_manifest_v1.csv",
+          "column": "group"
+        }
+      ],
+      "description": "76 grey images sit in groups without a clean member (48 singletons, 28 in grey-only groups) although a clean image of the same galaxy exists in another group; 59 pairs are in different folds, 26 involve fold 0.",
+      "evidence": "Independent D4-max asinh 32x32 similarity: known duplicates >=0.971 (p01 0.978), cross-group p99.99 0.940; all 76 pairs >=0.9805 are clean<->grey with the 2<->3/5<->6 swap; visual contact sheet confirms identity; zero clean<->clean cross-group pairs.",
+      "reproduced": true,
+      "test": "tests/t02_cross_fold_duplicates.py",
+      "impact": "None on clean-only training/OOF, the 721 corrections or the current submission (verified). Affects analyses using grey images with split folds (historical VAL-ALL, T0 all-image models).",
+      "correction": "If grey images are used again, merge grey-only groups to their best clean match above the known-duplicate p01 and version a new split; leave v1 unchanged.",
+      "regression_test": "assert cross_group_pairs_above_known_p01 == 0 on the new grouping",
+      "fix_before_submission": false
+    },
+    {
+      "id": "F02",
+      "severity": "medium",
+      "category": "statistics",
+      "title": "Fold-4 HP+X58+Dell 0.8078 (+0.025) is selection-contaminated",
+      "locations": [
+        {
+          "file": "outputs/runs/dell/wave4/final_gate/x58_native_fold4/src/x58/train.py",
+          "line": 93
+        },
+        {
+          "file": "src/RESEARCH_LOG_DELL.md",
+          "lines": [
+            181,
+            187
+          ]
+        },
+        {
+          "file": "outputs/runs/dell/wave4/final_gate/candidate_selection_provisional.md"
+        }
+      ],
+      "description": "Fold 4 was the default screening fold for the X58 architecture search (--inner default 4), the HP two-block screen and the Dell promotion gates; it is also HP's easiest fold (0.7824 vs 0.7728 pooled).",
+      "evidence": "Source default and per-fold artifacts; X58 per-fold 0.698/0.760/0.737; bootstrap lower bound 0.001.",
+      "reproduced": true,
+      "test": null,
+      "impact": "The +0.025 gain is likely optimistic; the size of the optimism cannot be quantified without fold 3.",
+      "correction": "Treat as a screen only; decide only on complete four-fold OOF with nested selection.",
+      "regression_test": "Collector refuses ensemble claims whose members lack any of folds 1-4.",
+      "fix_before_submission": "only if an X58-containing candidate is chosen"
+    },
+    {
+      "id": "F03",
+      "severity": "medium",
+      "category": "candidate-choice",
+      "title": "Running candidate is Dell-only, the weakest complete deep member",
+      "locations": [
+        {
+          "file": "outputs/runs/dell/independent_submission_v1/candidate.md"
+        },
+        {
+          "file": "outputs/runs/dell/independent_submission_v1/final_training_authorization.json",
+          "key": "weights"
+        }
+      ],
+      "description": "Dev OOF: Dell 0.7185 vs HP 0.7728 vs HP70/Dell30 0.7809 (same protocol); ordering stable under alternative class priors.",
+      "evidence": "tests/t05_statistics.py sections a, e",
+      "reproduced": true,
+      "test": "tests/t05_statistics.py",
+      "impact": "Several points lower expected public F1 if used as the team's main entry; fine as an individual entry.",
+      "correction": "State the purpose explicitly; prepare HP70/Dell30 as the main candidate.",
+      "regression_test": null,
+      "fix_before_submission": "decision required"
+    },
+    {
+      "id": "F04",
+      "severity": "medium",
+      "category": "reproducibility",
+      "title": "Final-pipeline code untracked and in dense one-line style",
+      "locations": [
+        {
+          "file": "src/dell_submit_v1_native.py"
+        },
+        {
+          "file": "src/dell_submit_v1_cache.py"
+        },
+        {
+          "file": "src/dell_wave4_contract.py"
+        },
+        {
+          "file": "src/final_inference.py"
+        },
+        {
+          "file": "src/submission_validation.py"
+        }
+      ],
+      "description": "58 untracked paths in the worktree; 103 lines over 300 characters; longest line in dell_submit_v1_native.py 828 characters. Course requires commented, reproducible notebooks and oral defence.",
+      "evidence": "git status --short; awk line-length count",
+      "reproduced": true,
+      "test": null,
+      "impact": "Loss risk and explainability risk; no score impact (script SHA-256 values are pinned in the approvals).",
+      "correction": "With authorisation, commit the pinned versions; refactor into a commented notebook that reproduces the pinned probabilities.",
+      "regression_test": "Notebook cell recomputing script_sha256 from final_training_authorization.json",
+      "fix_before_submission": "before report/ZIP, not before CSV"
+    },
+    {
+      "id": "F05",
+      "severity": "low",
+      "category": "data-integrity",
+      "title": "Six duplicate groups have clean members with conflicting labels",
+      "locations": [
+        {
+          "file": "outputs/manifests/data_manifest_v1.csv",
+          "groups": [
+            125,
+            279,
+            466,
+            787,
+            875,
+            1059
+          ]
+        }
+      ],
+      "description": "9 groups have more than one clean member (24 images); 6 have conflicting labels (2/0, 7/9, 8/9, 9/9/8, 2/6, 8/9/8/8). Most likely false-positive links among similar edge-on galaxies (conservative); otherwise about 0.4% label noise in the final training set.",
+      "evidence": "tests/t01_data_integrity.py and listing in REVIEW.md",
+      "reproduced": true,
+      "test": "tests/t01_data_integrity.py",
+      "impact": "Negligible.",
+      "correction": "One-minute visual review of the 9 groups.",
+      "regression_test": null,
+      "fix_before_submission": false
+    },
+    {
+      "id": "F06",
+      "severity": "low",
+      "category": "efficiency",
+      "title": "HP adapter rebuilds an identical 9.4 GB C4 prefix cache per seed",
+      "locations": [
+        {
+          "file": "src/dell_gate_hp_native_v2.py",
+          "lines": [
+            51,
+            57
+          ]
+        }
+      ],
+      "description": "Cache shape (2985,4,257,768) float32 written per seed output directory (~28 GB for 3 seeds), repeating identical frozen forward passes; never deleted.",
+      "evidence": "Computed from code; not executed (HP hardware).",
+      "reproduced": false,
+      "test": null,
+      "impact": "Disk and time only.",
+      "correction": "Share one cache keyed by frozen_digest + manifest hash, as the Dell adapter does.",
+      "regression_test": "Assert equal frozen_digest across seeds and equal sha256(prefix.npy) for two seeds before switching.",
+      "fix_before_submission": false
+    },
+    {
+      "id": "F07",
+      "severity": "low",
+      "category": "train-inference-consistency",
+      "title": "HP adapter default batch 16x2 accumulation vs research batch 32x1",
+      "locations": [
+        {
+          "file": "src/dell_gate_hp_native_v2.py",
+          "lines": [
+            18,
+            44
+          ]
+        }
+      ],
+      "description": "Equivalent in expectation (no BatchNorm, per-sample LayerNorm, same normalisation) but not bit-identical (dropout RNG stream, summation order).",
+      "evidence": "Research HP-W3-010 configs record batch 32, accum 1.",
+      "reproduced": true,
+      "test": null,
+      "impact": "Negligible on F1.",
+      "correction": "Pass --batch 32 if memory allows.",
+      "regression_test": null,
+      "fix_before_submission": false
+    },
+    {
+      "id": "F08",
+      "severity": "low",
+      "category": "efficiency",
+      "title": "Dell checkpoints store full frozen backbone + optimizer every epoch",
+      "locations": [
+        {
+          "file": "src/dell_submit_v1_native.py",
+          "line": 58
+        }
+      ],
+      "description": "202.8 MB per save, 12 saves per seed (~7.3 GB writes per 3-seed run).",
+      "evidence": "File sizes in seed_42/",
+      "reproduced": true,
+      "test": null,
+      "impact": "I/O only.",
+      "correction": "Save trainable parameters and head only; rebuild from the hash-pinned pretrained weights.",
+      "regression_test": "benchmark-mode D4 probabilities on 64 development images, atol 1e-6",
+      "fix_before_submission": false
+    },
+    {
+      "id": "F09",
+      "severity": "informational",
+      "category": "methodology",
+      "title": "Final fit uses about 1.7x more optimizer steps than validated folds",
+      "locations": [
+        {
+          "file": "src/dell_submit_v1_native.py",
+          "lines": [
+            48,
+            56
+          ]
+        }
+      ],
+      "description": "Epoch-based schedule: 2244 vs about 1340 updates; standard practice, not validated at this size. Same for HP (20 epochs) and X58 (80 epochs).",
+      "evidence": "history.csv loss trajectory comparable (0.0075 vs ~0.01 at epoch 12).",
+      "reproduced": true,
+      "test": null,
+      "impact": "Unknown, probably small.",
+      "correction": "State as an assumption in the report.",
+      "regression_test": null,
+      "fix_before_submission": false
+    },
+    {
+      "id": "F10",
+      "severity": "informational",
+      "category": "submission-validation",
+      "title": "Validator checks class-column names, not class semantics",
+      "locations": [
+        {
+          "file": "src/dell_wave4_contract.py",
+          "line": 99
+        }
+      ],
+      "description": "A member exporting p0..p9 in a different internal order would pass; all three current adapters map p{i} to softmax column i of integer-label heads, so no current path is affected.",
+      "evidence": "Code reading; Dell benchmark replay vs OOF max delta 2.8e-7.",
+      "reproduced": true,
+      "test": "tests/t04_submission_pipeline.py",
+      "impact": "None currently.",
+      "correction": "Keep per-member development replay against OOF as the semantic check.",
+      "regression_test": null,
+      "fix_before_submission": false
+    },
+    {
+      "id": "F11",
+      "severity": "informational",
+      "category": "hygiene",
+      "title": "Review directory tmp/ is not git-ignored",
+      "locations": [
+        {
+          "file": ".gitignore"
+        }
+      ],
+      "description": "Delete or ignore tmp/claude-independent-review before staging.",
+      "evidence": "git check-ignore returned no match for tmp/",
+      "reproduced": true,
+      "test": null,
+      "impact": "None.",
+      "correction": "Ignore or delete.",
+      "regression_test": null,
+      "fix_before_submission": false
+    }
+  ],
+  "verified_correct": [
+    "manifest/split/official labels agree; groups never span folds (as defined); clean 2985/603/2382",
+    "final_train.csv == conservative clean set; prefix and seed train IDs identical",
+    "Dell final adapter == validated research recipe (preprocessing, frozen modules, eval-mode BN/drop-path, optimizer groups, LR schedule, BF16 training, FP32 inference, fixed epoch 12, D4 prob mean, equal seed mean)",
+    "HP and X58 native adapters match their research sources (static comparison)",
+    "D4/C4 view group properties; orbit-averaged probability invariance; Shared C4 and group C4 invariance; C4CNN equivariance",
+    "submission validator and central merger reject 22 malformed/partial/tampered inputs; weighted sum exact",
+    "weighted/macro F1, paired group bootstrap, ECE-15, NLL reproduced",
+    "historical notebook-08 test inference ordering and preprocessing consistent"
+  ],
+  "scientific_assessment": {
+    "supported": [
+      "last-stage adaptation > frozen",
+      "D4 TTA for EfficientNet",
+      "adapted DINOv2-B strongest single member",
+      "HP70/Dell30 > HP (nested selection 4/4 folds, positive every fold; magnitude uncertain)",
+      "conservative clean training policy (expected effect of grey policy <= ~0.005 either way)"
+    ],
+    "promising_inconclusive": [
+      "HP+X58(+Dell) three-family ensemble",
+      "HP two-block",
+      "physical third member",
+      "additional Dell seeds"
+    ],
+    "unsupported_or_overstated": [
+      "fold-4 +0.025 three-family gain",
+      "grey copies never cross folds",
+      "development OOF approximates public score"
+    ],
+    "generalization_gap": {
+      "software_bug_found": false,
+      "label_shift_range_hp2": [
+        0.7515,
+        0.7872
+      ],
+      "label_shift_range_dell": [
+        0.688,
+        0.729
+      ],
+      "unexplained_remainder_estimate": "about 0.04-0.06"
+    }
+  },
+  "research_recommendations": [
+    {
+      "rank": 1,
+      "title": "Per-member temperature scaling before fusion (nested on existing OOF)",
+      "cost": "CPU minutes",
+      "status": "proposed"
+    },
+    {
+      "rank": 2,
+      "title": "Nested weighted-F1 class-bias correction (class 0 recall 0.27)",
+      "cost": "CPU minutes",
+      "status": "proposed"
+    },
+    {
+      "rank": 3,
+      "title": "Complete X58 fold 3 and HP seed 44; nested evaluation of predeclared three-family grid",
+      "cost": "already planned",
+      "status": "proposed"
+    },
+    {
+      "rank": 4,
+      "title": "Distil out-of-fold HP ensemble soft targets into X58 Shared C4",
+      "cost": "moderate GPU",
+      "status": "proposed"
+    },
+    {
+      "rank": 5,
+      "title": "Grey-specialist routing only after instructor clarification of grey label convention",
+      "cost": "low",
+      "status": "proposed"
+    }
+  ],
+  "errata": [
+    {
+      "finding": "F01",
+      "field": "root cause",
+      "correction": "Refuted noise-in-verifier hypothesis; all misses were top-10 retrieval failures (T06). Exhaustive retrieval: 80 missed clean-grey links (62 cross-fold); 71 overlay-only false-positive v1 groups.",
+      "evidence": "DUPLICATE_DETECTION_REVIEW.md"
+    },
+    {
+      "finding": "F05",
+      "field": "interpretation",
+      "correction": "Groups 125, 279, 875 are genuine duplicates with conflicting labels; 466, 787, 1059 are false-positive links.",
+      "evidence": "artifacts/t07_clean_clean_group_verdicts.csv"
+    },
+    {
+      "finding": "scientific_assessment.supported[3]",
+      "field": "HP70/Dell30",
+      "correction": "Zero optimism only within the 22-arm grid; 75-arm family meta-LOFO optimism 0.0072 (LOFO 0.7756 vs hindsight 0.7828); meta-level CV is not nested cross-fitting; 4/4 positive folds sign-test p=0.0625. Reasonable low-risk choice, not a demonstrated improvement.",
+      "evidence": "STATISTICAL_CLARIFICATION.md, artifacts/t08_output.json"
+    },
+    {
+      "finding": "scientific_assessment.supported[4]",
+      "field": "grey policy effect",
+      "correction": "0.004/0.005 was a heuristic; empirical convention swing about 0.027 (0.021-0.036) weighted F1; loose proven worst case about 4x grey fraction.",
+      "evidence": "STATISTICAL_CLARIFICATION.md"
+    }
+  ]
+}

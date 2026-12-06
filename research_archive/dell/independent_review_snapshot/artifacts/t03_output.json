@@ -1,0 +1,22 @@
+{
+ "view_source_matches_copy": true,
+ "A_distinct_views": true,
+ "A_identity": true,
+ "A_closed_under_composition": true,
+ "A_c4_subgroup_closed": true,
+ "A_hp_replay_same_set": true,
+ "B_d4_prob_invariance_maxdiff": 1.4901161193847656e-08,
+ "B_c4_prob_rotation_invariance_maxdiff": 7.450580596923828e-09,
+ "B_c4_prob_reflection_diff (expected >0)": 0.009560838341712952,
+ "B_single_view_rotation_diff (expected >0)": 0.01657656580209732,
+ "B_logit_vs_prob_averaging_diff (expected >0)": 0.00011079758405685425,
+ "C_shared_c4_params": 584170,
+ "C_shared_eval_rot90_maxdiff": 7.450580596923828e-09,
+ "C_shared_eval_flip_diff (not invariant by design)": 1.8253922462463379e-06,
+ "C_shared_trainmode_BN_rot90_maxdiff": 1.4901161193847656e-07,
+ "D_c4cnn_eval_rot90_logit_maxdiff": 2.9802322387695312e-08,
+ "D_c4cnn_eval_flip_diff (not invariant by design)": 4.135444760322571e-05,
+ "D_c4cnn_feature_equivariance_maxdiff": 6.258487701416016e-07,
+ "D_c4cnn_even_66_rot_diff": 3.8251280784606934e-05,
+ "D_c4cnn_62px_rot_diff (62->31 odd after 1 pool)": 4.8138201236724854e-05
+}

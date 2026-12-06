@@ -1,0 +1,16 @@
+{
+ "known_dup_min": 0.9710963368415833,
+ "known_dup_p01": 0.9778023362159729,
+ "known_dup_p05": 0.9861915111541748,
+ "known_dup_median": 0.9954010248184204,
+ "cross_group_max": 0.9978570938110352,
+ "cross_group_p9999": 0.9399609565734863,
+ "cross_group_p999": 0.9154151678085327,
+ "n_cross_pairs": 9357637,
+ "load_seconds": 19.75782381799945,
+ "total_seconds": 22.797752434998984,
+ "cross_group_pairs_above_known_p01": 76,
+ "cross_fold_pairs_above_known_p01": 59,
+ "cross_fold_clean_clean_above_known_p01": 0,
+ "cross_fold_clean_clean_dev_vs_fold0_above_p01": 0
+}

@@ -1,0 +1,144 @@
+{
+ "n_files": 50,
+ "total_lines": 3633,
+ "total_chars": 318447,
+ "lines_gt_120": 695,
+ "max_line": 1883,
+ "comment_lines": 64,
+ "files_training": 15,
+ "files_saving_ckpt": 13,
+ "files_reading_images": 16,
+ "files_with_f1": 21,
+ "files_with_d4": 8,
+ "helper_names_defined_in_3plus_files": {
+  "sm": [
+   "dell_gate_audit.py",
+   "dell_gate_audit_complete.py",
+   "dell_wave2_grey_pairs.py"
+  ],
+  "main": [
+   "dell_gate_audit.py",
+   "dell_gate_audit_complete.py",
+   "dell_gate_complete.py",
+   "dell_gate_efficientnet.py",
+   "dell_gate_hp_native.py",
+   "dell_gate_hp_native_v2.py",
+   "dell_gate_outer_evaluation.py",
+   "dell_gate_verify.py",
+   "dell_gate_x58_native.py",
+   "dell_gate_x58_native_v2.py",
+   "dell_hp_fusion_screen.py",
+   "dell_manifest_audit.py",
+   "dell_submit_v1_native.py",
+   "dell_wave2_compare.py",
+   "dell_wave2_corruption_ablation.py",
+   "dell_wave2_corruption_followup.py",
+   "dell_wave2_ensemble.py",
+   "dell_wave2_finetune.py",
+   "dell_wave2_fusion.py",
+   "dell_wave2_fusion_mlp.py",
+   "dell_wave2_grey_pairs.py",
+   "dell_wave3_descriptor_audit.py",
+   "dell_wave3_fixed_pooling.py",
+   "dell_wave3_hp_final.py",
+   "dell_wave3_hp_reconstruct.py",
+   "dell_wave3_hp_source_reconstruct.py",
+   "dell_wave3_promote.py",
+   "dell_wave3_rotation.py",
+   "dell_wave3_rotation_diagnostics.py",
+   "dell_wave3_screen_analysis.py",
+   "dell_wave3_seed_train.py",
+   "dell_wave3_train.py",
+   "dell_wave4_contract.py",
+   "dell_wave4_diagnostics.py",
+   "dell_wave4_efficientnet.py",
+   "dell_wave4_hp_native.py",
+   "dell_wave4_integrate.py",
+   "dell_wave4_outer_evaluation.py",
+   "dell_wave4_physical.py",
+   "dell_wave4_prepare.py",
+   "dell_wave4_x58_oof.py",
+   "final_inference.py",
+   "submission_validation.py"
+  ],
+  "device_sync": [
+   "dell_gate_efficientnet.py",
+   "dell_submit_v1_native.py",
+   "dell_wave4_efficientnet.py"
+  ],
+  "load_image": [
+   "dell_gate_efficientnet.py",
+   "dell_submit_v1_native.py",
+   "dell_wave4_efficientnet.py"
+  ],
+  "configure": [
+   "dell_gate_efficientnet.py",
+   "dell_submit_v1_native.py",
+   "dell_wave4_efficientnet.py"
+  ],
+  "fit": [
+   "dell_gate_efficientnet.py",
+   "dell_submit_v1_native.py",
+   "dell_wave2_grey_pairs.py",
+   "dell_wave4_efficientnet.py"
+  ],
+  "checkpoint_paths": [
+   "dell_gate_efficientnet.py",
+   "dell_submit_v1_native.py",
+   "dell_wave4_efficientnet.py"
+  ],
+  "predict": [
+   "dell_gate_efficientnet.py",
+   "dell_submit_v1_native.py",
+   "dell_wave4_efficientnet.py",
+   "dell_wave4_physical.py"
+  ],
+  "image": [
+   "dell_gate_hp_native.py",
+   "dell_gate_hp_native_v2.py",
+   "dell_wave4_hp_native.py"
+  ],
+  "sync": [
+   "dell_gate_x58_native.py",
+   "dell_gate_x58_native_v2.py",
+   "dell_modern_cnn_direct.py",
+   "dell_wave2_finetune.py"
+  ],
+  "sha": [
+   "dell_hp_fusion_screen.py",
+   "dell_manifest_audit.py",
+   "dell_modern_cnn_direct.py",
+   "dell_wave2_ensemble.py",
+   "dell_wave2_fusion.py",
+   "dell_wave2_fusion_mlp.py",
+   "dell_wave2_grey_pairs.py",
+   "dell_wave3_ensemble.py",
+   "dell_wave4_contract.py"
+  ],
+  "scores": [
+   "dell_hp_fusion_screen.py",
+   "dell_wave2_fusion.py",
+   "dell_wave2_fusion_mlp.py"
+  ],
+  "run": [
+   "dell_modern_cnn_direct.py",
+   "dell_wave3_promote.py",
+   "dell_wave3_seed_train.py",
+   "dell_wave3_train.py"
+  ]
+ },
+ "most_imported_modules": {
+  "dell_wave4_contract": 21,
+  "dell_wave3_ensemble": 12,
+  "dell_wave2_finetune": 9,
+  "dell_gate_smoke_contract": 7,
+  "dell_wave3_rotation": 5,
+  "dell_wave4_integrate": 4,
+  "dell_modern_cnn_direct": 4,
+  "submission_validation": 3,
+  "galaxy_features": 2,
+  "dell_gate_audit_complete": 1,
+  "dell_gate_audit": 1,
+  "dell_wave4_physical": 1
+ }
+}

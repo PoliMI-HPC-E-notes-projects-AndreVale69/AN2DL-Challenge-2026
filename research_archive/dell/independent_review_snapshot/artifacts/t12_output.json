@@ -1,0 +1,111 @@
+{
+ "report_status": "READY_FOR_MANUAL_SUBMISSION",
+ "report_no_upload": true,
+ "report_outer_evaluation": false,
+ "report_hashes_checked": 27,
+ "report_hash_mismatches": [],
+ "approval_chain_ok": true,
+ "script_pins": {
+  "dell_submit_v1_native.py": true,
+  "dell_submit_v1_cache.py": true,
+  "dell_gate_efficientnet.py": true,
+  "dell_wave2_finetune.py": true,
+  "dell_wave3_seed_train.py": true,
+  "dell_wave4_contract.py": true,
+  "final_inference.py": true,
+  "submission_validation.py": true
+ },
+ "test_approval_script_pins_equal_training": true,
+ "pretrained_hash_ok": true,
+ "training": [
+  {
+   "seed": 42,
+   "epoch": 12,
+   "frozen_unchanged": true,
+   "ckpt_ok": true,
+   "cfg_approval_ok": true,
+   "cfg_manifest_ok": true,
+   "history_epochs": 12,
+   "final_loss": 0.0075,
+   "lr_final": 0.1,
+   "prefix_cache": "ad51b3278f58",
+   "precision": "bf16",
+   "device": "xpu",
+   "batch": 16,
+   "script_sha_at_train": true
+  },
+  {
+   "seed": 43,
+   "epoch": 12,
+   "frozen_unchanged": true,
+   "ckpt_ok": true,
+   "cfg_approval_ok": true,
+   "cfg_manifest_ok": true,
+   "history_epochs": 12,
+   "final_loss": 0.0092,
+   "lr_final": 0.1,
+   "prefix_cache": "ad51b3278f58",
+   "precision": "bf16",
+   "device": "xpu",
+   "batch": 16,
+   "script_sha_at_train": true
+  },
+  {
+   "seed": 44,
+   "epoch": 12,
+   "frozen_unchanged": true,
+   "ckpt_ok": true,
+   "cfg_approval_ok": true,
+   "cfg_manifest_ok": true,
+   "history_epochs": 12,
+   "final_loss": 0.0093,
+   "lr_final": 0.1,
+   "prefix_cache": "ad51b3278f58",
+   "precision": "bf16",
+   "device": "xpu",
+   "batch": 16,
+   "script_sha_at_train": true
+  }
+ ],
+ "shared_prefix_cache": true,
+ "manifest_v1_ok": true,
+ "final_train_equals_clean_v1": true,
+ "final_train_rows": 2985,
+ "submission": {
+  "columns_ok": true,
+  "rows": 14736,
+  "ids_in_template_order": true,
+  "unique_ids": true,
+  "integer_labels": true,
+  "labels_in_0_9": true,
+  "template_sha_ok": true
+ },
+ "probabilities": {
+  "class_columns_ok": true,
+  "finite": true,
+  "nonnegative": true,
+  "max_row_sum_error": 3.0305019249610154e-07,
+  "ids_in_template_order": true,
+  "argmax_equals_submission": true,
+  "pred_column_equals_argmax": true,
+  "merged_equals_dell_member_maxabs": 0.0,
+  "per_seed_shape": [
+   3,
+   14736,
+   10
+  ],
+  "per_seed_seeds": [
+   42,
+   43,
+   44
+  ],
+  "per_seed_mean_vs_merged_maxabs": 3.485099792088775e-07,
+  "per_seed_ids_template_order": true
+ },
+ "validator_report": {
+  "valid": true,
+  "rows": 14736,
+  "sha_ok": true,
+  "uploaded": false
+ }
+}
