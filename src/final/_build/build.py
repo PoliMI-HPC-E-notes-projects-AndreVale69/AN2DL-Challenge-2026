@@ -38,6 +38,8 @@ def write(name, source):
     nb.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
     nb.metadata["language_info"] = {"name": "python"}
     nb.cells = cells(source)
+    for i, cell in enumerate(nb.cells):  # deterministic ids: rebuilding does not churn the files
+        cell.id = f"cell-{i:02d}"
     nbformat.validate(nb)
     nbformat.write(nb, OUT / name)
     print("wrote", OUT / name, len(nb.cells), "cells")
