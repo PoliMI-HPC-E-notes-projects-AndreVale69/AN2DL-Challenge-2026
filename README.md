@@ -1,3 +1,33 @@
+# AN2DL Challenge 2026/27 — Al Dente Layers
+
+Private team repository for the Politecnico di Milano Artificial Neural Networks and Deep Learning challenge: classify 256×256 RGB galaxy morphology images into ten classes using weighted F1. Official dataset: 4,328 labelled training and 14,736 test images. Our conservative v1 selection contains 2,985 clean images; development uses 2,382 in folds 1–4, original duplicate groups retained.
+
+## Research snapshot — 25 November 2026
+
+| Model | Complete development OOF F1 | Actual public Kaggle F1 |
+|---|---:|---:|
+| Classical HGB | — | 0.5741 |
+| Original CNN ensemble | — | 0.6661 |
+| EfficientNetV2-S (Dell) | 0.718537 | 0.7074 |
+| Shared C4 CNN (X58) | 0.736651 | — |
+| Two-block DINOv2 (HP) | 0.785618 | 0.7846 |
+| HP70/Dell30 | 0.796385 | 0.7933 |
+| HP60/X58 20/Dell20 | 0.802023 | — |
+| HP50/X58 50 | 0.804026 | — |
+
+Public scores verified from the authorized team submissions list. OOF estimates are exploratory and not competition scores. Historical HGB/CNN validation used a different fold-0 protocol. Fold 0 remains locked during current development; the approved final fits include it, without scoring it.
+
+## Navigate
+
+- [Research index and registry](docs/research/INDEX.md): chronology, all model families, negative results and current status.
+- [Artifact restoration](docs/reproducibility/ARTIFACTS.md) and [environment inventory](docs/reproducibility/ENVIRONMENTS.md): pinned source hashes, checkpoint references, off-Git storage and backend profiles.
+- [Verification suites](tests/independent_review/README.md): original 26 tests and 14 Wave5 checks; restore private golden fixtures.
+- [Academic checklist](docs/academic/REPORT_CHECKLIST.md): report, oral study, contributions and AI-use inventory.
+- [Official challenge](CHALLENGE.md), [agent instructions](AGENTS.md), [course reference](knowledge/README.md).
+- `src/`: original notebooks, historical research modules and validated submission adapters, retained at their original paths. `docs/`: consolidated documentation. `tests/`: verification. `data/`, `outputs/`, `tmp/` and local environments are ignored.
+
+This branch preserves source rather than rewriting training loops or moving pinned files. Restore private authorized artifacts and exact configs before reproducing runs; no raw competition data, predictions, checkpoints or credentials are distributed through Git. Use the setup below and the model-specific reproduction entry points in the artifact guide. The vision dependency lock and self-contained final training notebooks remain open reproducibility tasks. HP Wave4 and X58 independent seed43 are ongoing and their incomplete results are excluded.
+
 <h1>AN2DL Challenge 2026/2027 — Al Dente Layers</h1>
 
 <h2>Contents</h2>

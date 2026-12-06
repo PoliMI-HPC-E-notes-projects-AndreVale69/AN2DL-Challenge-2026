@@ -1,0 +1,45 @@
+{
+  "status": "PREDECLARED_FOR_COMPLETE_NEW_ARTIFACTS",
+  "reference": "strongest complete verified HP fixed-schedule individual or HP seed ensemble; choose highest OOF weighted F1, prefer lower cost if within .002; exploratory",
+  "weights": {
+    "hp_x58_equal": {
+      "hp": 0.5,
+      "x58": 0.5
+    },
+    "hp_x58_70": {
+      "hp": 0.7,
+      "x58": 0.3
+    },
+    "hp_dell_equal": {
+      "hp": 0.5,
+      "dell": 0.5
+    },
+    "hp_dell_70": {
+      "hp": 0.7,
+      "dell": 0.3
+    },
+    "hp_x58_dell_equal": {
+      "hp": 0.3333333333333333,
+      "x58": 0.3333333333333333,
+      "dell": 0.3333333333333333
+    },
+    "hp_x58_dell_60": {
+      "hp": 0.6,
+      "x58": 0.2,
+      "dell": 0.2
+    },
+    "hp_x58_dell_physical_equal": {
+      "hp": 0.25,
+      "x58": 0.25,
+      "dell": 0.25,
+      "physical": 0.25
+    },
+    "hp_x58_dell_physical_70": {
+      "hp": 0.7,
+      "x58": 0.1,
+      "dell": 0.1,
+      "physical": 0.1
+    }
+  },
+  "selection": "at most three frozen outer candidates including HP reference; favor simpler model within .002 weighted F1; no further weight search; review per-class, macro, uncertainty, cost; no outer access until approved"
+}

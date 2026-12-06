@@ -1,0 +1,140 @@
+[
+  {
+    "origin": "dell",
+    "path": "final_training_authorization.json",
+    "bytes": 2825,
+    "sha256": "c8cbd7a3e261cb7cc714c548cf1780b4f80a595ff34d7a24f2f969fc6729f490"
+  },
+  {
+    "origin": "dell",
+    "path": "test_inference_authorization.json",
+    "bytes": 2778,
+    "sha256": "86b39db58d689353859537964ef78073cff9f6b9a8eb265357b5bc64aeebefa5"
+  },
+  {
+    "origin": "dell",
+    "path": "completion_report.json",
+    "bytes": 8140,
+    "sha256": "4351713660ddff9026309e2b90788be7c1a45977ce634301a5d5798d1126648e"
+  },
+  {
+    "origin": "dell",
+    "path": "submission_validation.json",
+    "bytes": 232,
+    "sha256": "a015febd4889082ae6e7b4d9a1de0ed1739220ba69f165efd7ec54875b014b4e"
+  },
+  {
+    "origin": "dell",
+    "path": "final_train.csv",
+    "bytes": 61693,
+    "sha256": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9"
+  },
+  {
+    "origin": "dell",
+    "path": "seed_42/config.json",
+    "bytes": 1452,
+    "sha256": "af13dbaffe2a9bf4e3d3d1df369048cdda738138a3a539bccc04a17d1a53abc1"
+  },
+  {
+    "origin": "dell",
+    "path": "seed_43/config.json",
+    "bytes": 1452,
+    "sha256": "9e8cd6303e2037bd6a72d3f226baf2003a9319d8ce8db914850711780ed288e6"
+  },
+  {
+    "origin": "dell",
+    "path": "seed_44/config.json",
+    "bytes": 1452,
+    "sha256": "8f77d83847b377714c26dcac51b98992369f2bec7340c5cdf935615b2c616e6c"
+  },
+  {
+    "origin": "dell",
+    "path": "test_dell/provenance.json",
+    "bytes": 1623,
+    "sha256": "ad0563f4f573ab99d05691ff2e96bd03ee78145d0c494784a89fe20023bc969c"
+  },
+  {
+    "origin": "hp",
+    "path": "final_training_authorization.json",
+    "bytes": 4091,
+    "sha256": "a39ecc52feb050aaca81165f44da8f8953048ae14762aaa52556e9f3def0e654"
+  },
+  {
+    "origin": "hp",
+    "path": "test_inference_authorization.json",
+    "bytes": 4342,
+    "sha256": "b147f554d24631a087c460087ee37413605f17734633ff6211af95bebc6a992d"
+  },
+  {
+    "origin": "hp",
+    "path": "completion_report.json",
+    "bytes": 6012,
+    "sha256": "f03bff3a3607b801a75f9a5401d571138292a7cc8ef802d2d96f92c8fa52125d"
+  },
+  {
+    "origin": "hp",
+    "path": "submission_validation.json",
+    "bytes": 232,
+    "sha256": "f692370353b2df286293f2869c4b174ba2a3bcbd89cc3e202ebb36d8779ac8a4"
+  },
+  {
+    "origin": "hp",
+    "path": "final_train.csv",
+    "bytes": 61693,
+    "sha256": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9"
+  },
+  {
+    "origin": "hp",
+    "path": "training/config.json",
+    "bytes": 2688,
+    "sha256": "68e503fdffc24339317f53438b4f35ff83a3e612a0697a20e1bfd636c06773a7"
+  },
+  {
+    "origin": "hp",
+    "path": "inference/provenance.json",
+    "bytes": 1435,
+    "sha256": "18a4dac488c5b1fb15516aa34f22c624290f429a901596b9d2e3014e0a516549"
+  },
+  {
+    "origin": "hp",
+    "path": "transfer_manifest.json",
+    "bytes": 1534,
+    "sha256": "7ba6f2c08f83a0b6b8b62b01a03529d2ea08070d6470eb068ae60cbeb7706cde"
+  },
+  {
+    "origin": "ensemble",
+    "path": "provenance.json",
+    "bytes": 2511,
+    "sha256": "ba5fa521d4235e6bcc7743a84711db328fed7f78dadf9915f7539f5e0e257b30"
+  },
+  {
+    "origin": "x58",
+    "path": "seed_42/config.json",
+    "bytes": 3052,
+    "sha256": "cdef4c55c732f8c56bda90e23dd47c5d1dceca4c81f27cc4c7d6e0c703340f93"
+  },
+  {
+    "origin": "x58",
+    "path": "seed_42/training_complete.json",
+    "bytes": 550,
+    "sha256": "c5af3a4cf6b57188f2fb40fbbe0f4a1070a3f5bc6be679f2313996e0f3ef8781"
+  },
+  {
+    "origin": "x58",
+    "path": "validated_candidate/seed42/provenance.json",
+    "bytes": 2231,
+    "sha256": "7ac54e766df576bf448920c2d6d50a5979412adc3018670e110d529f9928b93b"
+  },
+  {
+    "origin": "x58",
+    "path": "validated_candidate/seed42/submission_validation.json",
+    "bytes": 363,
+    "sha256": "8c0b6e4c7211344986aaddea88058a00765f52486c06568a5130c29660f8a582"
+  },
+  {
+    "origin": "x58",
+    "path": "transfer_receipts/seed42.json",
+    "bytes": 1513,
+    "sha256": "53c4dee583bf813415c80ec9ca021fbb06e4665370811c8a9cea3d308fe02690"
+  }
+]
