@@ -1,0 +1,36 @@
+{
+ "tag": "W6-DMS-bag-s42-44_lpbag",
+ "mode": "lpbag",
+ "run_dirs": [
+  "/home/andre/an2dl_dms/out/dms_s42",
+  "/home/andre/an2dl_dms/out/dms_s43",
+  "/home/andre/an2dl_dms/out/dms_s44"
+ ],
+ "n": 14736,
+ "changed_vs_13b": 161,
+ "new_model_alone_agree_13b": 0.8530130293159609,
+ "class_counts": [
+  638,
+  1555,
+  2240,
+  1730,
+  302,
+  1650,
+  1474,
+  2397,
+  1216,
+  1534
+ ],
+ "class_counts_13b": [
+  633,
+  1552,
+  2247,
+  1725,
+  299,
+  1640,
+  1491,
+  2395,
+  1213,
+  1541
+ ]
+}
