@@ -1,0 +1,59 @@
+{
+ "done": {
+  "vitl_s42": [
+   "fold1.csv",
+   "fold1.json",
+   "fold1_mirror.csv",
+   "fold2.csv",
+   "fold2.json",
+   "fold2_mirror.csv",
+   "fold3.csv",
+   "fold3.json",
+   "fold3_mirror.csv",
+   "fold4.csv",
+   "fold4.json",
+   "fold4_mirror.csv",
+   "test_fold1.npz",
+   "test_fold2.npz",
+   "test_fold3.npz",
+   "test_fold4.npz"
+  ],
+  "vitl_s43": [
+   "fold1.csv",
+   "fold1.json",
+   "fold1_mirror.csv",
+   "fold2.csv",
+   "fold2.json",
+   "fold2_mirror.csv",
+   "fold3.csv",
+   "fold3.json",
+   "fold3_mirror.csv",
+   "fold4.csv",
+   "fold4.json",
+   "fold4_mirror.csv",
+   "test_fold1.npz",
+   "test_fold2.npz",
+   "test_fold3.npz",
+   "test_fold4.npz"
+  ],
+  "vitl_s44": [
+   "fold1.csv",
+   "fold1.json",
+   "fold1_mirror.csv",
+   "fold2.csv",
+   "fold2.json",
+   "fold2_mirror.csv",
+   "fold3.csv",
+   "fold3.json",
+   "fold3_mirror.csv",
+   "fold4.csv",
+   "fold4.json",
+   "fold4_mirror.csv",
+   "test_fold1.npz",
+   "test_fold2.npz",
+   "test_fold3.npz",
+   "test_fold4.npz"
+  ]
+ },
+ "seconds": 15794.538407325745
+}

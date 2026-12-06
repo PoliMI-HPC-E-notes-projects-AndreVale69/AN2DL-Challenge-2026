@@ -1,0 +1,21 @@
+13b grouped OOF weighted F1 0.85195875, errors 304, all five wrong 186, unanimous wrong 144.
+True-class support and errors [(133, 77), (222, 18), (304, 17), (242, 15), (38, 9), (238, 33), (211, 44), (324, 73), (171, 5), (221, 13)]
+Confusion matrix
+[[ 56   4  10  16   2   8   0  32   2   3]
+ [  3 204   4   0   0   4   0   5   2   0]
+ [  1   2 287   0   0   4   8   2   0   0]
+ [  7   0   0 227   2   0   4   2   0   0]
+ [  1   0   0   4  29   0   0   0   2   2]
+ [  2   4   2   3   0 205   6  14   2   0]
+ [  0   0   9   4   0   3 167  27   1   0]
+ [ 25   8   1   1   0  10  22 251   5   1]
+ [  1   0   0   0   0   0   0   2 166   2]
+ [  0   0   1   1   0   5   0   1   5 208]]
+Wrong images mathematically reachable with perfect new member at 10% share: 26
+Among original errors, true label ranks [  0 210  58  18  12   3   3   0   0   0]
+swint: standalone 0.77997, base errors recovered 55, all-five-wrong recovered 19, fixed/broken 4/7, blended delta -0.00151, fold deltas [np.float64(-0.00199), np.float64(-0.00228), np.float64(-0.00399), np.float64(0.00208)], bootstrap 95% [-0.00469  0.00132]
+clipb32: standalone 0.77587, base errors recovered 59, all-five-wrong recovered 17, fixed/broken 7/9, blended delta -0.00108, fold deltas [np.float64(0.0019), np.float64(-0.00626), np.float64(-0.00593), np.float64(0.00585)], bootstrap 95% [-0.00506  0.00253]
+vits: standalone 0.82509, base errors recovered 41, all-five-wrong recovered 8, fixed/broken 5/5, blended delta -0.00002, fold deltas [np.float64(0.00182), np.float64(-0.00031), np.float64(-0.00579), np.float64(0.00403)], bootstrap 95% [-0.00302  0.00285]
+lpl: standalone 0.84173, base errors recovered 56, all-five-wrong recovered 8, fixed/broken 7/8, blended delta -0.00041, fold deltas [np.float64(-0.00375), np.float64(0.0034), np.float64(-0.00026), np.float64(-0.00135)], bootstrap 95% [-0.00385  0.00306]
+oracle at 10% addition corrected validation errors 26 weighted F1 0.86454192
+oracle replacing ctl at 17.5% corrected validation errors 63 weighted F1 0.88289484

@@ -1,0 +1,54 @@
+{
+ "signed_examples": [
+  [
+   10,
+   1,
+   9.86
+  ],
+  [
+   15,
+   1,
+   14.34
+  ],
+  [
+   20,
+   1,
+   18.42
+  ],
+  [
+   30,
+   1,
+   25.5
+  ],
+  [
+   40,
+   1,
+   30.69
+  ]
+ ],
+ "T1_median_err_deg": {
+  "10": 0.14,
+  "15": 0.65,
+  "20": 1.67,
+  "30": 4.73,
+  "40": 9.48
+ },
+ "T1_pass": true,
+ "T3_blur_median_err": 1.53,
+ "T3_offset_median_err": 2.8,
+ "T3_pass": 1.0,
+ "T4_flip_rate": 1.0,
+ "T4_abs_pitch_change_median": 0.0,
+ "T4_pass": 1.0,
+ "T2_spiral_median_evidence": 0.007708856835961342,
+ "T2_negative_max_ratio": {
+  "smooth_disc": 0.007,
+  "inclined_q.5": 0.01,
+  "edge_on_q.25": 0.017,
+  "elliptical_n4": 0.033,
+  "bar_disc": 0.03,
+  "ring_disc": 0.007
+ },
+ "T2_pass": true,
+ "ALL_PASS": true
+}

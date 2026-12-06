@@ -1,0 +1,12 @@
+13b top 1/2/3 rank counts: [1800  210   58] below top 3: 36
+Odds needed to overtake 13b, conditional on ranked 2nd or 3rd. Quartiles: [ 1.944  3.824 15.534]
+Correctable by perfect relative evidence <2x, <5x, <10x: [71, 152, 184]
+Gap interval 0 0.1 n 75 correct 41 rank 2 21 rank 3 7 below top3 6
+Gap interval 0.1 0.25 n 105 correct 50 rank 2 35 rank 3 12 below top3 8
+Gap interval 0.25 0.5 n 196 correct 125 rank 2 52 rank 3 9 below top3 10
+Gap interval 0.5 1.01 n 1728 correct 1584 rank 2 102 rank 3 30 below top3 12
+H5, 13b times three-family memory weighted F1 0.834028, delta -0.017931 changed 111 fixed 28 broken 66 fixed from rank 2/3 [25, 3]
+Fold deltas [-0.021272 -0.02642  -0.011557 -0.013494] 95% paired bootstrap [-0.027283 -0.008891] positive fraction 0.0005
+Memory alone restricted to 13b top 3 (diagnostic) weighted F1 0.819080, delta -0.032878 changed 157 fixed 32 broken 103 fixed from rank 2/3 [29, 3]
+Fold deltas [-0.030836 -0.052113 -0.027756 -0.020735] 95% paired bootstrap [-0.043806 -0.021935] positive fraction 0.0
+Potentially correctable by top-3 reranking, by original confusion: {'(0, 7)': 24, '(7, 0)': 32, '(6, 7)': 21, '(7, 6)': 23}
