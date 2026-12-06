@@ -1,0 +1,26 @@
+{
+  "authorization": "User 2026-12-01: autonomous research, submissions allowed (max 10/day); log-polar Tiny final fit",
+  "batch": 32,
+  "epochs": 12,
+  "family_sha256": "dbf6b01957d4bac1b980cd27189fbbc1058307ed554e6b16a5f598703bc03db1",
+  "membership_sha256": "dd19cf10197e9d7600c27748cfa5eb024f59ad69145597526c3a27f35856d797",
+  "protocol_sha": "287cd6f88610da871368dde629bdefc247a2f21fae45787850fc98ae3eb94399",
+  "runner_sha": "0fef0ac2425991aadcc2515b4921b168eacd9387374061ebef63cbfd6e955b43",
+  "seed": 43,
+  "sources": {
+    "core.py": "230c1374111d6b889f4f8e5daeec3350317a89bd7ec086d6a1bfac442b3539ca",
+    "ensemble.py": "ef7d819cfd0ad66dea27861da5fc42117fcdd68b7bac8ea05798c2a9fa515bb7",
+    "final_recipe.py": "196652b3657a3fbd5818b50ac88aceefff058bb4ea9068cf8d739c0c2d5dfddf",
+    "model.py": "e96908bfb832205a1b95e7c0a1749853010a4e30fb721cba1d5b9128743f5bcc",
+    "robust.py": "27b3323fec361e12ea010742ebe27cd8a34a23928f8b57cb5ac9d9463af1da72",
+    "worker.py": "c9c18a095f600af9456664a0dbc82819b3ead4201f9f9581f161e81aa02955d3"
+  },
+  "template_sha256": "417de953194f8497793abf5952baac3ed0ac832570979b41af6a3a026a65a73d",
+  "torch": "2.14.1+xpu",
+  "train_n": 2979,
+  "variant": {
+    "depth": 4
+  },
+  "view": "logpolar_k11",
+  "weights_sha256": "a7637753a2e85d709d1a5474e13382d39e7bc581a35868b477585c970f36847f"
+}
