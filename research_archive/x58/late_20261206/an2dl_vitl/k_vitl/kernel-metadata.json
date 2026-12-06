@@ -1,0 +1,4 @@
+{"id": "andrevale69/an2dl-vitl", "title": "an2dl-vitl", "code_file": "an2dl-vitl.py", "language": "python", "kernel_type": "script", "is_private": true,
+ "enable_gpu": true, "enable_tpu": false, "enable_internet": false, "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": ["andrevale69/an2dl-d2arms-bundle", "andrevale69/an2dl-d2arms-bundle7", "andrevale69/an2dl-hp-dev-images", "andrevale69/an2dl-test-images", "andrevale69/an2dl-d2arms-bundle9", "andrevale69/an2dl-d2arms-bundle10", "andrevale69/an2dl-dinov2-vitl14"],
+ "competition_sources": [], "kernel_sources": []}
