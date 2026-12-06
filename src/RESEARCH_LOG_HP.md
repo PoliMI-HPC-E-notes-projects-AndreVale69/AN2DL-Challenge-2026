@@ -2637,3 +2637,27 @@ Scorers: `score_strict.py` (deployed B2/L3 or LPL3 bags, fold-stratified group b
 - Kernel `kaggle_d2arms_20261130/kernel21/run.py` sha 91d7457a; CPU smoke passed (4 arms, finite loss, test probs sum to 1).
   Predeclared scorer `score_k21.py` (sha d213f83a): HP6 slot replaced (a) or averaged (b), standard gate vs deployed 10c.
 - X58 (GTX 1050 Ti 4 GB, busy with wave10) and HP (GTX 1050 4 GB) are too small/slow for full ViT-B fine-tuning; Kaggle GPU quota is 0 until 2026-12-05.
+
+### 2026-12-04 22:50 CET → 2026-12-05 — Weight-editing experiment (user idea): DEAD, nothing promoted
+
+Folder `outputs/runs/hp/weight_edit_20261204/` (scripts `weight_edit.py`, `probe2.py`, `stack.py`, `w2_weightspace.py`, `score_w2.py`, `build_test.py`, `errors.py`; results `results_*.json`).
+Protocol: strict OOF folds 1–4 (fold 0 sealed), reference = deployed S-next-13b structure (OOF .85196; 10c rebuild .8498566 exact), nested fit on 3 folds / score on the 4th, paired group bootstrap P.
+- Exact final-layer edits (per-model temperature T and class bias; softmax(log p/T + δ) ≡ W/T, b/T+δ): bias only −.0010 (P .28); T+bias +.0015 (P .80, folds +.0075 +.0002 −.0040 +.0020); T only −.0006; shared wF1-optimised bias −.0026; blend decision bias −.0036. Same decision bias fitted and scored in-sample shows +.0062 → illusion from fitting known errors.
+  Submitted as probe S-next-14 (T+bias fitted on folds 1–4 applied to the 13b member test probs; 141 labels changed): public **0.8694** vs 13b 0.8698 (neutral).
+- Members are overconfident: fitted T ≈ 2.1–2.2 (HP6, ctl), 1.7 (LP), 1.5 (CNB, CNL), stable across folds.
+- Nested multinomial stacker over 5 member log-probs: best +.0020 (P .70), folds inconsistent; equal weights remain near-optimal at n = 2,104.
+- HP6 weight space (folds 1–4, seeds 43/44 fold models; on-the-fly frozen prefix reproduces stored view logits exactly): uniform seed soup standalone .8136 (s43 .8127, s44 .8022, 2× prob-ensemble .8122) but in the 13b blend −.0024 vs single seed (P .15) and −.0023 vs prob-ensemble; WiSE-FT α .5/.7/.85 standalone −.06/−.015/−.001 and no blend gain; nested α 0/−.001/−.002.
+- Error anatomy (13b OOF): losses concentrated in classes 0/7/6 (0→7 32, 6→7 27, 7→0 25, 7→6 22; class 0 recall .42); 144 of 304 errors are unanimous across all 5 families (shared ceiling, consistent with known Galaxy-Zoo label ambiguity); oracle-any-member accuracy .912 vs .856.
+Decision: no candidate passes the gate; 13b stays best. Do not use public Galaxy10-fine-tuned checkpoints (external data, possible test overlap).
+
+### 2026-12-05 08:00–09:10 CET — Gap diagnosis: why the public score plateaus at ~0.870 (label-free test audit + HP6 blur probe)
+
+Folder `outputs/runs/hp/blur_probe_20261205/` (`blur_probe.py`, `score_probe.py`, `score_all.txt`, `diag/*.py`, X58 inputs copied to `diag/x58/`, leaderboard snapshot `diag/public_leaderboard_20261205T0714Z.csv`). Inference only; strict folds 1–4; fold 0 untouched; no test labels exist, test used descriptively.
+- Leaderboard 07:14 UTC: rank 55/173 at 0.8698. #1 0.8915 (142 submissions); #4–6 0.882–0.883 with ≤27 submissions; 20th 0.8773; median 0.8624. Public flat at 0.8682–0.8698 since 1 Dec.
+- Logbook re-read (05/12 TTA, 04/12 report, 03/12 seeds, 02/12 noisy labels, 01/12 automated augmentation + regularisation): no new requirement.
+- Test corruption audit (X58 khat, sky median, Dell RGB posterior): the corruptions co-occur. Blurred test images (khat > 1.6, 3,507) are flagged as permuted far less often (18.8% vs 36.5% of sharp ones) and the detector is unsure on 29.9% of them (vs 12.5%). A detector-independent colour-order estimator (galaxy-core|sky channel ordering; unpermuted train .667, flagged test .061; blur σ .8 moves it only to .653) gives **≈816 test images (5.5%) channel-permuted but not corrected**, ≈500 of them blurred.
+- Predicted class mix, blurred minus sharp test images, size-matched by area quintile: class 3 +6.4 pts, 5 −3.8, 6 −3.0, 1 −1.8 (TV 9.1; khat > 2.2: TV 12.4). Same for every member (HP6, ctl, LP, CNB, CNL: TV 8.7–10.1) and also among images with certain RGB order (p_id ≥ .95: TV 10.0). Dark sky (< 30): TV ≈ 2 (negligible).
+- HP6 blur probe (s43 fold models re-predict their own held-out fold, C4 TTA; identity reproduces stored logits exactly; blur strength matched to test noise ACF: khat 1.6–2.2 ≈ σ .5–.6, khat > 2.2 ≈ σ .8–.9 + fresh noise). n = 2,104: wF1 0.8127 → σ .5 0.8133 / σ .8 0.8060 / σ 1.2 0.7998; class-mix TV 0.5 / 0.9 / 1.8 pts, class 3 never increases; losses are 6→7 swaps (class-6 recall .74 → .66 at σ 1.2). **The test class-3 drift is not reproduced → selection effect of the blurred subgroup, not a model error.** Estimated test cost of blur for HP6 ≈ 0.001.
+- k21 natural experiment (same DINOv2 ViT-B, 3 seeds × 4 folds): llrdta (full FT + LLRD + TrivialAugment) standalone bag 0.8258 vs ctl 0.8167 (+0.009); in the 13b blend replace +0.0002 (P .57), add to HP slot +0.0010 (P .83). Same blurred-test drift as ctl (TV 9.2 vs 10.1).
+- 13b OOF: 186 of 304 errors are made by all five member bags (6→7 23, 0→7 22, 0→3 13, 7→6 13, 7→0 11, 0→2 10); 69 of them at blend confidence ≥ .9.
+- Verdict: no hidden bug. Remaining measurable hole = RGB detector on blurred images (≈5.5% of test; scaled from the first RGB fix's +0.014 on 4,522 images ≈ +0.002–0.003). Blur, dark sky, prior shift, grey swap, test↔train copies (7) are not levers. Further gains need structurally new members (bigger/high-res ViT with full FT + auto-augment; real Noisy-Student SSL), not tuning.
