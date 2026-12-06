@@ -1,0 +1,36 @@
+{
+ "tag": "W6-ViTL14-D4-s42-44_ctl",
+ "mode": "ctl",
+ "run_dirs": [
+  "/home/andre/an2dl_vitl_eval/vitl_s42",
+  "/home/andre/an2dl_vitl_eval/vitl_s43",
+  "/home/andre/an2dl_vitl_eval/vitl_s44"
+ ],
+ "n": 14736,
+ "changed_vs_13b": 141,
+ "new_model_alone_agree_13b": 0.9235884907709012,
+ "class_counts": [
+  631,
+  1547,
+  2248,
+  1727,
+  298,
+  1651,
+  1486,
+  2388,
+  1218,
+  1542
+ ],
+ "class_counts_13b": [
+  633,
+  1552,
+  2247,
+  1725,
+  299,
+  1640,
+  1491,
+  2395,
+  1213,
+  1541
+ ]
+}

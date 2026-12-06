@@ -1,0 +1,42 @@
+{
+  "source_manifest_sha256": "a47fad00ea007457ca7ded6193ed5fe1355bf4aca5611df3a961555b30c5ddef",
+  "source_sha256": "552b5e4defc558503d86ab6048143520e099988f3f0365144cb39302cc51044a",
+  "pooling_source_sha256": "1565d53180d3440c033966dc1adc362d608081cbde33ad51f12ae485ed9a8f20",
+  "oof_sha256": "3337e5680a2386ec6b563d7c4db575b034faf3140504c0bf7ce579310c89407f",
+  "fold_sources": {
+    "1": {
+      "config.json": "23d2f04400fc71076bca3f7be2cd0d1ba860548c9a39f03469b2387922f261cf",
+      "metrics.json": "0557c52bbb13d9e13a4f16d6f87b95771d96ba504f1a36c8a374a28248b1a207",
+      "history.json": "8f54426b6acf79e38ab4479bdf28f0511e16bc30efa2ae713560846bce383f74",
+      "predictions.csv": "49d29edb33b94b9cb79508ede8f6a834e5c00fa3f0a9652bbf617f30c49a2bc7",
+      "best.pt": "426549b47beff894c25163e7424671642880b30ee6e6bf8795aca0f975dedbe3",
+      "last.pt": "d8280182f16258042be6b8e24d56163a1627c0c5ee388e30ec5680bbe8273a39"
+    },
+    "2": {
+      "config.json": "c8d803359b75a9ba84e525cd7f76c664c3b9b3381b1bb7ff9dbf01177821fd3c",
+      "metrics.json": "28555aaed7a67e45b7e51478ba01f5603287a50dacb9303579ceb29e5a191426",
+      "history.json": "5dab2ebc6f178d65df681e570b822592447a1d4438595115aac35c884b890e28",
+      "predictions.csv": "99000050b8700385d2fbe9f9d064f5183773f56b5afe2e7639ca7052cd166cfa",
+      "best.pt": "f4cc7660daa7d9672bc69e47b094ddaf4a32c3c01a31a7d56f14171000184fab",
+      "last.pt": "f3661ed0af9fa8308cead4fb6141aea40b8b92b6fb3c1bdccd7591a478fa9c82"
+    },
+    "3": {
+      "config.json": "b2672e73061245477ea273e9b9ac6a83a27b45466e75f438ed7922876a4f25aa",
+      "metrics.json": "25181ce954b5b3c5472a255c1298211fbb1b813918f88ae1e19b20f666e9ac94",
+      "history.json": "5d81957e94d68a9828e92cba7524054c8bac6a0fabcf2232d1196b15a0c3d36f",
+      "predictions.csv": "5d88e51f9709288ff9d348426cbecb1761ef78035c495cc9012bdec302eba3e1",
+      "best.pt": "e980f4d3c11e84d972d171a217e864e215e6785c11c6c1e0196c2f3d7eec90f4",
+      "last.pt": "c388796f777e13f00c819586a34290570d4b72039ac4fa7e03bfea2e05fa2d2f"
+    },
+    "4": {
+      "config.json": "42bd8a1aafae16630a5840e641555f2808b44985297af6b529822a3d6d098a23",
+      "metrics.json": "9d9d7cb87a8bcc61e352be63ba77f10e7034aa664f2c03705db32a148fdf7990",
+      "history.json": "bc562c20a1d7578882a8e8373d67aa83905af46e335cbbc5bc6d5fb5257e6d62",
+      "predictions.csv": "358c9fe05dea58adf4f8acf3d0c0a13d9d06d1fc9f601be0b18877b7d95c895b",
+      "best.pt": "2c3a249581e42f1f6c3af27083fb54254bff89cc7e11473644f83feac9dc8548",
+      "last.pt": "4eaad1331d6d52c4403dc446e3cb0be979e9e85a3531901a4c4af86c7e2f538b"
+    }
+  },
+  "warning": "HP tuned probabilities use best checkpoint selected on each evaluation fold. All scores involving that member are selection-biased exploratory development results. Fixed-last-epoch probabilities not transferred; request them from HP before confirmatory use.",
+  "seconds": 6.490777947001334
+}

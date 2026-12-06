@@ -1,0 +1,8 @@
+{
+  "n": 40,
+  "seed": 42,
+  "selection": "four per class folds1-3 only",
+  "seconds": 16.758855210999172,
+  "source_features_sha": "580e9ee1a796344f99622dcd88d1c61a6a444d11ab84336a8b9e8922216a1e50",
+  "interpretation": "Canonical original-image descriptors remain valid object-level measurements under exact D4. Discrete implementation may differ; do not assume numerical invariance. No brightness/noise transforms in hybrid experiments."
+}

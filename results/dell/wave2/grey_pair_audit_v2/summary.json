@@ -1,0 +1,47 @@
+{
+  "candidates": 721,
+  "accepted": 721,
+  "rejected": 0,
+  "by_fold": {
+    "1": {
+      "sum": 179,
+      "count": 179
+    },
+    "2": {
+      "sum": 183,
+      "count": 183
+    },
+    "3": {
+      "sum": 181,
+      "count": 181
+    },
+    "4": {
+      "sum": 178,
+      "count": 178
+    }
+  },
+  "seconds": 7.181753476001177,
+  "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+  "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+  "input_candidate_sha256": "5bd62b46303e732b9e1785d37af340a226c66dafc67369967d6cabb43a865a69",
+  "correction_sha256": "34120ad241f6f008acbf76f4607fb373861cb6520c1f963289cbc2d8da9a97b1",
+  "thresholds": {
+    "smoothed_clipped_corr_min": 0.985,
+    "raw_clipped_rmse_max": 12,
+    "gain_range": [
+      1.45,
+      2.7
+    ],
+    "gain_channel_spread_max": 0.35,
+    "offset_range": [
+      -15,
+      22
+    ],
+    "noise_std_range": [
+      3,
+      12
+    ],
+    "identity_best_d4_tolerance": 1e-05
+  },
+  "limitations": "Probabilistic direct evidence; thresholds derived from previous development research, not independently validated. No outer images opened. Labels unchanged in original files."
+}

@@ -197,3 +197,685 @@ Wave 5 completion: DEVELOPMENT_COMPLETE; 9 fold4 screening arms; promoted []; le
 Prepared integration command encountered pool-name shadowing (HP audit), retained original source unchanged; versioned dell_wave6_audit_complete.py and dell_wave6_integrate.py fixed it and ran unchanged predefined comparison plan. All 2382 development IDs/2370 groups, four fixed HP/X58 folds verified. HP two-block 0.785618 weighted/0.770535 macro, HP1block 3seed .774161/.761225, Dell .718537/.697095, X58 .736651/.706786. Best HP/X58 50:50 .804026/.788091, nominal group CI delta [.008812,.027939], 98 rescued/46 harmed. HP/X58/Dell 60/20/20 .802023/.783075, NLL .592467/ECE .014702. HP/Dell 70/30 .796385. No weight search, no new test access or upload. HP still running independent final inference. Teacher HP-W3-011 b2 CLS fold4 epoch20 seed42 verified train IDs exactly 1779 folds1–3 and disjoint 603 eval IDs/groups. Pinned DINO source+weights transferred privately; fused XPU SDPA failed; math backend CPU replay max logit delta 4.27e-5, extraction running locally. Opus proposal adapted to cheaper C4 tempered probability targets (not logit average), T4 alpha .7, Dell hard CE no smoothing, matched 12 epochs. Five CPU tests pass. See wave6/experimental_protocol.md and environment.json.
 
 Wave6 KD completion: {'status': 'DEVELOPMENT_COMPLETE', 'promoted': False, 'no_fold0': True, 'no_test': True, 'no_submission': True, 'fold4_comparison_sha256': 'd14f8f3d0b862174d97b6c0ed2fed03fcc9f38d048324dee5a7ad787eb12efab'}; baseline weighted 0.7459782138018145; KD weighted 0.7528922754492996. No new submission.
+
+## Wave 7 — 2026-11-26: competition release and morphology augmentation
+Astra 6.2 independent Codex review job 0ad86418 examined (exit0); exact historical CLI version not established. Existing 0.7933 public HP2/Dell fallback unchanged. Prepared HP2/X58seed42 50/50 and HP2/X58seed42/Dell 60/20/20 using validated member probabilities only, exact 14736 ID order, native checkpoint and source verification, arithmetic replay max0; submissions f165953e60fd983c712cca58ac9ec2cc2c0a8c2a42884624513702c4cf0166cc and 128b233d350656ae8b4f4158d17dfe129c96ff8759a1c71fe355cd515c427886, no upload. HP4 development 2382/2370, four native final checkpoints and C4 per-view replay max2.39e-7; replicated weighted F1 HP4 .803721, HP4/Dell .803448, HP4/X58 .809445, three families .808319, HP4/HP2 .805652. Nominal group CI of all four blend deltas crosses zero; triple NLL .573662 ECE .011222. Fold1–3 pooled HP4 .799076, HP4/X58 .806159, triple .805322. KD Wave6 results notebook executed, original no-promotion unchanged. HP4 V2 still training; X58 seed43 fold1 training; one-shot guarded scripts prepared, no polling. New rotation protocol fixed before results: matched identity/D4/continuous, seed42, folds1–3 train, fold4 eval, 8-view finite bank rotated raw RGB pixels prior to prefix, no new eval augmentation, fixed12 epochs, CE, matched exposure. Job b3caf829 launched; results pending. See wave7/augmentation_protocol.md and hp4_development. No fold0 or test pixel reads, no new weights search, commits, or push. Existing research snapshot branch untouched.
+
+Wave 7 measured augmentation completion: {"promoted": false, "standalone_gate": false, "ensemble_gate": false, "standalone_delta": -0.02381005654758872, "ensemble_delta": -0.0032013334898781665, "rule": "against matched finite D4: +.010 standalone and macro nondecrease, ensemble decline <=.002; or +.005 ensemble and macro nondecrease; must also not underperform identity on corresponding metric; nominal screening"}
+               name  weighted_f1  macro_f1  accuracy      nll    brier    ece15  high_confidence_wrong_ge_09     delta    ci_low   ci_high  rescued  harmed
+                 d4     0.749985  0.725479  0.756219 0.803687 0.371717 0.088759                           26  0.000000  0.000000  0.000000        0       0
+         continuous     0.726175  0.698530  0.733002 0.794503 0.379342 0.074291                           23 -0.023810 -0.045377 -0.001981       13      27
+           identity     0.752330  0.729137  0.759536 0.925015 0.385738 0.118224                           36  0.002345 -0.019307  0.023530       22      20
+        ensemble_d4     0.819902  0.807390  0.824212 0.530326 0.258053 0.027563                           14  0.000000  0.000000  0.000000        0       0
+ensemble_continuous     0.816701  0.798209  0.820896 0.533127 0.259290 0.028635                           14 -0.003201 -0.010996  0.004491        2       4
+  ensemble_identity     0.815060  0.802896  0.819237 0.540518 0.260418 0.031426                           14 -0.004842 -0.011585  0.001617        1       4
+     ensemble_dell3     0.816273  0.804003  0.820896 0.539287 0.260510 0.028952                           12 -0.003629 -0.011383  0.004199        2       4
+No final fit or upload; executed results notebook SHA-256 292a699e8ee3011b46613312923160599a1f3b6e91c0082ba40a20294a717ebd.
+
+
+## Wave 9 — overnight strict robustness (2026-11-26)
+
+{
+  "pooled_results": [
+    {
+      "comparison": "primary_oof",
+      "arm": "none",
+      "seed": 42,
+      "clean": 0.700700510906378,
+      "macro": 0.6822686215144963,
+      "mixed": 0.6157729326176484,
+      "ece": 0.12124163198734958,
+      "scope": "complete strict OOF"
+    },
+    {
+      "comparison": "primary_oof",
+      "arm": "perm",
+      "seed": 42,
+      "clean": 0.7285668264189329,
+      "macro": 0.7137044255421243,
+      "mixed": 0.7000626669330571,
+      "ece": 0.06936447550633475,
+      "scope": "complete strict OOF"
+    },
+    {
+      "comparison": "seed43_oof",
+      "arm": "none",
+      "seed": 43,
+      "clean": 0.702968539615214,
+      "macro": 0.6843900976629897,
+      "mixed": 0.6080918044408231,
+      "ece": 0.11848583455448661,
+      "scope": "complete strict OOF"
+    },
+    {
+      "comparison": "seed43_oof",
+      "arm": "perm",
+      "seed": 43,
+      "clean": 0.7214626625996627,
+      "macro": 0.7035512192245688,
+      "mixed": 0.6955457461446128,
+      "ece": 0.0694888260905342,
+      "scope": "complete strict OOF"
+    },
+    {
+      "comparison": "seed44_oof",
+      "arm": "none",
+      "seed": 44,
+      "clean": 0.7069206150221473,
+      "macro": 0.6907173364635709,
+      "mixed": 0.61807269173167,
+      "ece": 0.11291279257412706,
+      "scope": "complete strict OOF"
+    },
+    {
+      "comparison": "seed44_oof",
+      "arm": "perm",
+      "seed": 44,
+      "clean": 0.7255786298169006,
+      "macro": 0.7070060446679819,
+      "mixed": 0.6860479662379725,
+      "ece": 0.07209777328180263,
+      "scope": "complete strict OOF"
+    }
+  ],
+  "best_fold_results_scope": "single fold, not pooled or leaderboard; not model selection",
+  "elapsed_seconds": 8451.70017170906,
+  "counts": {
+    "complete": 28,
+    "failed": 0,
+    "skipped": 9,
+    "running": 0
+  },
+  "completed_training_runs": 27,
+  "training_seconds": 5025.547021635008,
+  "best_clean": {
+    "run": "perm_fold2_seed42",
+    "arm": "perm",
+    "seed": 42,
+    "fold": 2,
+    "clean": 0.7440222540329108,
+    "macro": 0.7425180999054981,
+    "mixed": 0.7046204802883304,
+    "perm_mean": 0.7118601438955425,
+    "perm_pooled": 0.7121684266327457,
+    "blur": 0.5802144481023832,
+    "nll": 0.869777582966455,
+    "ece": 0.0724331595126049,
+    "brier": 0.3769540886692939,
+    "seconds": 176.5825961499795,
+    "peak_xpu_mib": 501.58544921875,
+    "updates": 1188,
+    "exposure": 18876,
+    "checkpoint": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/dell/wave9_overnight_robustness_20261126/runs/perm_fold2_seed42/final.pt"
+  },
+  "best_mixed": {
+    "run": "perm_fold4_seed42",
+    "arm": "perm",
+    "seed": 42,
+    "fold": 4,
+    "clean": 0.7320214887551831,
+    "macro": 0.7144716738014589,
+    "mixed": 0.7240837592339132,
+    "perm_mean": 0.7271954033780071,
+    "perm_pooled": 0.7275127900981854,
+    "blur": 0.600376475830074,
+    "nll": 0.7707641472923844,
+    "ece": 0.06970147961611996,
+    "brier": 0.36819175661107056,
+    "seconds": 186.7216631770134,
+    "peak_xpu_mib": 501.58544921875,
+    "updates": 1188,
+    "exposure": 18948,
+    "checkpoint": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/dell/wave9_overnight_robustness_20261126/runs/perm_fold4_seed42/final.pt"
+  },
+  "best_macro": {
+    "run": "perm_fold2_seed42",
+    "arm": "perm",
+    "seed": 42,
+    "fold": 2,
+    "clean": 0.7440222540329108,
+    "macro": 0.7425180999054981,
+    "mixed": 0.7046204802883304,
+    "perm_mean": 0.7118601438955425,
+    "perm_pooled": 0.7121684266327457,
+    "blur": 0.5802144481023832,
+    "nll": 0.869777582966455,
+    "ece": 0.0724331595126049,
+    "brier": 0.3769540886692939,
+    "seconds": 176.5825961499795,
+    "peak_xpu_mib": 501.58544921875,
+    "updates": 1188,
+    "exposure": 18876,
+    "checkpoint": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/dell/wave9_overnight_robustness_20261126/runs/perm_fold2_seed42/final.pt"
+  },
+  "decisions": [
+    {
+      "comparison": "balanced_screen",
+      "passed": false,
+      "folds": [
+        4
+      ],
+      "seed": 42,
+      "clean": 0.0015059273250735972,
+      "macro": -0.0038871301439964423,
+      "mixed": -0.008176323653355744,
+      "clean_ci": [
+        -0.019057216517016817,
+        0.021865360142235654
+      ],
+      "mixed_ci": [
+        -0.028372780378375363,
+        0.011411822893546045
+      ],
+      "minority_classes": [
+        0,
+        1,
+        5,
+        8
+      ],
+      "recall_delta": [
+        -0.057142857142857134,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.03703703703703709,
+        -0.0535714285714286,
+        0.04878048780487809,
+        0.022222222222222254,
+        0.017857142857142794
+      ],
+      "per_fold": [
+        {
+          "fold": 4,
+          "baseline_clean": 0.7320214887551831,
+          "candidate_clean": 0.7335274160802567,
+          "mixed_delta": -0.008176323653355744
+        }
+      ]
+    },
+    {
+      "comparison": "js_matched_screen",
+      "passed": false,
+      "folds": [
+        4
+      ],
+      "seed": 42,
+      "clean": -0.0008070509371809198,
+      "macro": -0.007969608427668695,
+      "mixed": 0.003068020530417437,
+      "clean_ci": [
+        -0.009254146524440173,
+        0.00765314047770381
+      ],
+      "mixed_ci": [
+        -0.0055249124436156875,
+        0.01179315944048601
+      ],
+      "minority_classes": [
+        0,
+        1,
+        5,
+        8
+      ],
+      "recall_delta": [
+        0.0,
+        0.019607843137254832,
+        0.0,
+        0.0,
+        -0.125,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "per_fold": [
+        {
+          "fold": 4,
+          "baseline_clean": 0.7210562933707622,
+          "candidate_clean": 0.7202492424335812,
+          "mixed_delta": 0.003068020530417437
+        }
+      ]
+    },
+    {
+      "comparison": "js_vs_perm_screen",
+      "passed": false,
+      "folds": [
+        4
+      ],
+      "seed": 42,
+      "clean": -0.011772246321601898,
+      "macro": -0.01608084248440722,
+      "mixed": -0.023214699809239847,
+      "clean_ci": [
+        -0.03624848666431322,
+        0.010882099117113457
+      ],
+      "mixed_ci": [
+        -0.04575844737372939,
+        -0.0018670786936779242
+      ],
+      "minority_classes": [
+        0,
+        1,
+        5,
+        8
+      ],
+      "recall_delta": [
+        -0.14285714285714285,
+        0.0980392156862745,
+        0.0,
+        0.016393442622950727,
+        0.0,
+        -0.03703703703703698,
+        -0.0714285714285714,
+        0.0,
+        0.0,
+        0.0535714285714286
+      ],
+      "per_fold": [
+        {
+          "fold": 4,
+          "baseline_clean": 0.7320214887551831,
+          "candidate_clean": 0.7202492424335812,
+          "mixed_delta": -0.023214699809239847
+        }
+      ]
+    },
+    {
+      "comparison": "primary_oof",
+      "passed": true,
+      "folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "seed": 42,
+      "clean": 0.027866315512554918,
+      "macro": 0.03143580402762802,
+      "mixed": 0.08428973431540865,
+      "clean_ci": [
+        0.014017455560037579,
+        0.042103655927775444
+      ],
+      "mixed_ci": [
+        0.06665207914861951,
+        0.10121873137760923
+      ],
+      "minority_classes": [
+        0,
+        4,
+        6,
+        8,
+        9
+      ],
+      "recall_delta": [
+        -0.007518796992481203,
+        -0.0045045045045044585,
+        0.02631578947368418,
+        0.02066115702479332,
+        0.07894736842105265,
+        0.025210084033613467,
+        0.04739336492890989,
+        0.0771604938271605,
+        0.029239766081871288,
+        -0.018099547511312264
+      ],
+      "per_fold": [
+        {
+          "fold": 1,
+          "baseline_clean": 0.6886275681728208,
+          "candidate_clean": 0.7053134960710095,
+          "mixed_delta": 0.07737274527185645
+        },
+        {
+          "fold": 2,
+          "baseline_clean": 0.7072892518567033,
+          "candidate_clean": 0.7440222540329108,
+          "mixed_delta": 0.08891053390496817
+        },
+        {
+          "fold": 3,
+          "baseline_clean": 0.7002369758022373,
+          "candidate_clean": 0.7310058121773111,
+          "mixed_delta": 0.05228898245629354
+        },
+        {
+          "fold": 4,
+          "baseline_clean": 0.7048907275233113,
+          "candidate_clean": 0.7320214887551831,
+          "mixed_delta": 0.11714496532209451
+        }
+      ]
+    },
+    {
+      "comparison": "primary_screen",
+      "passed": true,
+      "folds": [
+        4
+      ],
+      "seed": 42,
+      "clean": 0.02713076123187186,
+      "macro": 0.0260351402917548,
+      "mixed": 0.11714496532209451,
+      "clean_ci": [
+        -0.0003369092734960221,
+        0.054297715325489576
+      ],
+      "mixed_ci": [
+        0.07831308895795874,
+        0.15507172379093426
+      ],
+      "minority_classes": [
+        0,
+        1,
+        5,
+        8
+      ],
+      "recall_delta": [
+        0.0,
+        0.019607843137254832,
+        0.012987012987012991,
+        0.016393442622950838,
+        0.0,
+        0.01851851851851849,
+        0.0892857142857143,
+        0.08536585365853655,
+        0.022222222222222143,
+        -0.0535714285714286
+      ],
+      "per_fold": [
+        {
+          "fold": 4,
+          "baseline_clean": 0.7048907275233113,
+          "candidate_clean": 0.7320214887551831,
+          "mixed_delta": 0.11714496532209451
+        }
+      ]
+    },
+    {
+      "comparison": "seed43_oof",
+      "passed": true,
+      "folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "seed": 43,
+      "clean": 0.018494122984448746,
+      "macro": 0.01916112156157901,
+      "mixed": 0.08745394170378973,
+      "clean_ci": [
+        0.005626425669540544,
+        0.03148608060346734
+      ],
+      "mixed_ci": [
+        0.0704795625582042,
+        0.10502637707558911
+      ],
+      "minority_classes": [
+        0,
+        4,
+        6,
+        8,
+        9
+      ],
+      "recall_delta": [
+        -0.045112781954887216,
+        -0.0045045045045045695,
+        0.02631578947368418,
+        0.02892561983471076,
+        0.05263157894736836,
+        0.050420168067226934,
+        0.033175355450236976,
+        0.021604938271604923,
+        0.029239766081871288,
+        0.004524886877828038
+      ],
+      "per_fold": [
+        {
+          "fold": 1,
+          "baseline_clean": 0.6784122162696838,
+          "candidate_clean": 0.7284317188191943,
+          "mixed_delta": 0.10064291749494758
+        },
+        {
+          "fold": 2,
+          "baseline_clean": 0.7080124939139479,
+          "candidate_clean": 0.7087764691365872,
+          "mixed_delta": 0.07321848195188074
+        },
+        {
+          "fold": 3,
+          "baseline_clean": 0.7222604661111006,
+          "candidate_clean": 0.7256513881292745,
+          "mixed_delta": 0.0829747024466515
+        },
+        {
+          "fold": 4,
+          "baseline_clean": 0.7006536836059456,
+          "candidate_clean": 0.7156020286669071,
+          "mixed_delta": 0.09162487011155995
+        }
+      ]
+    },
+    {
+      "comparison": "seed43_screen",
+      "passed": true,
+      "folds": [
+        4
+      ],
+      "seed": 43,
+      "clean": 0.014948345060961543,
+      "macro": 0.006047597262204496,
+      "mixed": 0.09162487011155995,
+      "clean_ci": [
+        -0.011254730645280275,
+        0.04137889916519063
+      ],
+      "mixed_ci": [
+        0.05239279745295748,
+        0.12780606659625085
+      ],
+      "minority_classes": [
+        0,
+        1,
+        5,
+        8
+      ],
+      "recall_delta": [
+        -0.08571428571428572,
+        -0.05882352941176472,
+        0.0,
+        0.049180327868852514,
+        0.0,
+        -0.03703703703703698,
+        0.1071428571428571,
+        0.09756097560975607,
+        0.0444444444444444,
+        0.0
+      ],
+      "per_fold": [
+        {
+          "fold": 4,
+          "baseline_clean": 0.7006536836059456,
+          "candidate_clean": 0.7156020286669071,
+          "mixed_delta": 0.09162487011155995
+        }
+      ]
+    },
+    {
+      "comparison": "seed44_oof",
+      "passed": true,
+      "folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "seed": 44,
+      "clean": 0.018658014794753264,
+      "macro": 0.016288708204410973,
+      "mixed": 0.06797527450630247,
+      "clean_ci": [
+        0.005217991290656474,
+        0.03273147987438729
+      ],
+      "mixed_ci": [
+        0.050976493968968244,
+        0.08487673824562754
+      ],
+      "minority_classes": [
+        0,
+        4,
+        6,
+        8,
+        9
+      ],
+      "recall_delta": [
+        0.03759398496240601,
+        -0.05855855855855863,
+        0.042763157894736836,
+        0.05371900826446285,
+        0.02631578947368418,
+        0.03361344537815125,
+        0.023696682464455,
+        0.015432098765432167,
+        -0.005847953216374213,
+        0.009049773755656076
+      ],
+      "per_fold": [
+        {
+          "fold": 1,
+          "baseline_clean": 0.6772528875163949,
+          "candidate_clean": 0.702077408997426,
+          "mixed_delta": 0.03689079546006957
+        },
+        {
+          "fold": 2,
+          "baseline_clean": 0.7180501622051036,
+          "candidate_clean": 0.7432299983006673,
+          "mixed_delta": 0.06637109623365511
+        },
+        {
+          "fold": 3,
+          "baseline_clean": 0.7181649363015102,
+          "candidate_clean": 0.7272584778410763,
+          "mixed_delta": 0.07759061569007608
+        },
+        {
+          "fold": 4,
+          "baseline_clean": 0.7119278822373813,
+          "candidate_clean": 0.7252553047449888,
+          "mixed_delta": 0.08727148786395889
+        }
+      ]
+    },
+    {
+      "comparison": "seed44_screen",
+      "passed": true,
+      "folds": [
+        4
+      ],
+      "seed": 44,
+      "clean": 0.013327422507607434,
+      "macro": 0.014221098050455905,
+      "mixed": 0.08727148786395889,
+      "clean_ci": [
+        -0.011762052332513259,
+        0.03938339265672674
+      ],
+      "mixed_ci": [
+        0.05004297893245014,
+        0.12534566003135358
+      ],
+      "minority_classes": [
+        0,
+        1,
+        5,
+        8
+      ],
+      "recall_delta": [
+        -0.02857142857142858,
+        0.0,
+        0.012987012987012991,
+        0.0491803278688524,
+        0.125,
+        0.01851851851851849,
+        0.017857142857142905,
+        0.024390243902438935,
+        0.022222222222222254,
+        0.0
+      ],
+      "per_fold": [
+        {
+          "fold": 4,
+          "baseline_clean": 0.7119278822373813,
+          "candidate_clean": 0.7252553047449888,
+          "mixed_delta": 0.08727148786395889
+        }
+      ]
+    }
+  ],
+  "recommendation": "Propose strict identity EfficientNet with p=.5 uniform nonidentity RGB permutations for team review",
+  "protected_mismatches": [],
+  "remaining_dependencies": [
+    "complete compatible HP/X58 OOF unavailable; do not claim pooled ensemble",
+    "corrupted ensembles deferred unless same corruption and view semantics are supplied by each member; never combine clean and corrupted predictions"
+  ]
+}
+
+Full report: outputs/runs/dell/wave9_overnight_robustness_20261126/REPORT.md. No final training or inference.
+
+## Wave 11 — pretrained CNN diversity and foreground-aware two-view (2026-11-27/28)
+
+Strict folds 1–4 (2,104 rows / 2,097 families, manifest 2bca20c6…); fold 0 and test never read; no final fit, upload, commit or push. Logbook checked 23:05 (27/11 "Validation Split" advice; no architecture prescription). Protocol frozen before fitting (`protocol.json` + addenda 1–3, all timestamped before the results they govern). New backbones: timm DINOv3 ConvNeXt-T LVD-1689M @39c7bb32 (sha a7637753…, DINOv3 License — team must accept; satellite variant excluded) and ConvNeXt V2-T FCMAE→IN22k→IN1k @b1dd4623 (sha 6652fd90…, CC-BY-NC-4.0); both match Hub LFS hashes; existing direct_deps reused. XPU qualified (CPU/XPU cosine ≥ 0.9999999; 163/103 img/s; ≤683 MiB).
+Frozen (pooled OOF): DINOv3 linear 0.6851 vs EfficientNetV2-S 0.6641 (+0.021 [0.001, 0.041]) vs ConvNeXt-T IN1k 0.6035; ConvNeXt V2 failed the fold-4 gate (0.645/0.668) and was stopped. Stage-2 feature fusion +0.0017 n.s. Promoted DINOv3 last-stage fine-tuning (stage 3 + head, 15.7 M params, cached FP16 stage-2 activations, fixed 12 epochs, BF16, ~65 s/fold): full view **0.7686** [0.750, 0.787] (folds .723/.788/.782/.779), +0.034 [0.017, 0.052] vs Dell-perm 3-seed, +0.037 vs X58; class-6 F1 equals HP6, class-0 F1 0.38 (X58 0.24); error correlation with HP6 0.557 (X58 0.459).
+Foreground crop (image-only, training-fold min_side, audited on training rows; v0 rejected for absorbing field stars; an fg-extraction NaN bug caught by a pair-count check before any fit and quarantined): frozen fg improves smallest-quartile accuracy +0.079 [0.033, 0.125] (central zoom +0.052), but after fine-tuning fg − full on Q1 is −0.010 n.s. Two-view: frozen D − max(A,B) +0.001, fine-tuned D − A +0.0001 → fusion not supported; D ≈ centre-crop control; fixed probability average of the two fine-tuned views 0.7731 (+0.0045 n.s.). Attention fusion not run (gate unmet).
+Heterogeneous: neutral. No predefined blend gains ≥ +0.003 with CI excluding 0 vs B0 0.8244 / B1 0.8251 (best cells B1+.2 FT +0.0038 [−0.002, 0.010]; .5 HP6 + .5 FT-avg +0.0035 [−0.005, 0.011]); additive into B0 negative. In the same slot FT beats Dell-perm in 11/13 slots (50/50 with HP6 +0.0115 [0.002, 0.021]) without class-0 cost. Corruption: FT blur σ1.5 0.745 (Dell-perm 0.600, X58 0.420), permutation mean 0.693; blends never lose robustness. HP6-s43 anchor (HP Wave 7, verified) gives larger gains, but Dell-perm gains too — not candidate-specific.
+Decision: promote fine-tuned DINOv3 ConvNeXt-T (full view) as the Dell representation for team review; no deployment change justified. Abandon ConvNeXt V2, frozen heads as members, separate fg view / two-view fusion after fine-tuning, stage-2 fusion, fixed zoom. Process RSS 4.8–7.1 GB during fine-tuning (memmap pages) exceeded the 4 GiB target — reported. Full report: outputs/runs/dell/wave11_multiscale_foundation_20261127/REPORT.md.
+
+
+## Wave 12 — adaptation depth and ResGC4 integration (2026-11-28)
+
+Strict 2104/2097, original reference B=.824357, ResGC4 N0/N2 equal HP6 .828280/.828397 (nominal CI spans zero; original screen failures retained); D1 full .768630, fixed .5HP6/.25ResN2/.25D1 .830240, vs N2 gain .001843 <.003. All 1920 X58 transfer hashes verified, 12 checkpoints/memberships checked, earliest rerun w8_common.py source version missing. XPU render permission temporarily unavailable, restored externally; D2 qualification finite, 122/122 tensors updated, frozen prefix unchanged, peak 1085MiB, 15.30 img/s. D2 protocol frozen, controller pending launch. No final fit, test, upload, commit or push. Full report under outputs/runs/dell/wave12_adaptation_integration_20261128/REPORT.md.
+
+### Wave12 adaptation completion (2026-11-28)
+
+## D2 execution outcome
+
+Controller status: complete. Elapsed seconds: 1918.2.
+Registry: {"4": {"state": "complete", "started": 1795859345.3872716, "log": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/dell/wave12_adaptation_integration_20261128/logs/D2_fold4.log", "exit_code": 0, "seconds": 475.6518785953522}, "1": {"state": "complete", "started": 1795859822.932847, "log": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/dell/wave12_adaptation_integration_20261128/logs/D2_fold1.log", "exit_code": 0, "seconds": 481.98934984207153}, "2": {"state": "complete", "started": 1795860304.923292, "log": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/dell/wave12_adaptation_integration_20261128/logs/D2_fold2.log", "exit_code": 0, "seconds": 472.36794114112854}, "3": {"state": "complete", "started": 1795860777.2922986, "log": "/home/andre/university/HPC-E-PoliMI-university-notes/artificial-neural-networks-and-deep-learning/AN2DL-Challenge-2026/outputs/runs/dell/wave12_adaptation_integration_20261128/logs/D2_fold3.log", "exit_code": 0, "seconds": 480.07912158966064}}.
+
+| Scope | Candidate | wF1 | macro | NLL | ECE |
+|---|---|---:|---:|---:|---:|
+| [1, 2, 3, 4] | D2 | 0.811118 | 0.793164 | 0.628781 | 0.069475 |
+| [1, 2, 3, 4] | D1 | 0.768630 | 0.746446 | 0.735241 | 0.075549 |
+| [1, 2, 3, 4] | B | 0.824357 | 0.808180 | 0.578684 | 0.053584 |
+| [1, 2, 3, 4] | D1_triple | 0.826647 | 0.813305 | 0.545338 | 0.022629 |
+| [1, 2, 3, 4] | D2_triple | 0.829471 | 0.816824 | 0.527718 | 0.012506 |
+| [1, 2, 3, 4] | D1_res_triple | 0.830240 | 0.817551 | 0.530026 | 0.022543 |
+| [1, 2, 3, 4] | D2_res_triple | 0.833365 | 0.819292 | 0.511483 | 0.018757 |
+
+Paired comparisons: {"D2_vs_D1": {"delta": 0.04248774745565953, "ci95": [0.027384734651394186, 0.05751723437066496], "reps": 2000, "seed": 20261128, "unit": "safety family, stratified by fold"}, "D2_triple_vs_B": {"delta": 0.005114534323204523, "ci95": [-0.000940558384035542, 0.011623688208255756], "reps": 2000, "seed": 20261128, "unit": "safety family, stratified by fold"}, "D2_triple_vs_D1_triple": {"delta": 0.00282472562660796, "ci95": [-0.002171160898769628, 0.0077614380813843436], "reps": 2000, "seed": 20261128, "unit": "safety family, stratified by fold"}, "D2_res_triple_vs_D1_res_triple": {"delta": 0.0031245400654921207, "ci95": [-0.0025098152360074925, 0.00860315739160546], "reps": 2000, "seed": 20261128, "unit": "safety family, stratified by fold"}}
+
+Corruption metrics: {"D2": {"mixed": 0.7546094354175216, "blur": 0.804474302071708, "perm_mean": 0.7391941842825785}, "D1": {"mixed": 0.7117694710159782, "blur": 0.7445968034664964, "perm_mean": 0.6930134708028601}, "D2_triple": {"mixed": 0.7869205395374816, "blur": 0.8192247936498755, "perm_mean": 0.7782564625748156}, "D1_triple": {"mixed": 0.7878460282681121, "blur": 0.8100284397178104, "perm_mean": 0.7769302681352819}, "B": {"mixed": 0.7756105408085694, "blur": 0.8000336441909955, "perm_mean": 0.7686512161065434}, "D2_res_triple": {"mixed": 0.7861219851501341, "blur": 0.8204164187079023, "perm_mean": 0.7795440949393965}, "D1_res_triple": {"mixed": 0.7866433598660866, "blur": 0.8128443318305953, "perm_mean": 0.7794222186782626}}
+
+Gate: {"robustness": true, "benefit_B": true, "benefit_slot": false, "macro": true, "class0_f1": true, "class0_recall": true, "fold_guard": true}; passed=False
+
+Conclusion: D2 does not establish a qualifying heterogeneous improvement; retain existing reference.
+
+## Final fits and HP6 XPU seeds (2026-12-01 / 12-03)
+
+- Log-polar ConvNeXt-Tiny finals s42-44 (`final_lp_20261201`, `s10lp.py`) became the LP member of the final blend 10c
+  = .35 HP6 + .65 (LP s42-44 + ConvNeXt-B s42-43 + ConvNeXt-L s42-44)/3: deployed strict OOF .8499, public 0.8688 (final choice).
+- Log-polar ConvNeXt-L finals s42-44 (`final_lpl_20261201`, `s10lpl.py`) fed S-next-11/11b/11c/12 (public .8652/.8665/.8670/.8685);
+  OOF gains (+.0023..+.0033, P .85-.88) never passed the predeclared gate, so LPL was not adopted.
+- Dell was off from 2026-12-02 05:00 until the night of 2026-12-03; the HP-side combiner reproduced the 10c sha in the meantime.
+- 2026-12-03: HP6 seed-bag arm on the XPU (`hp6_xpu_seeds/dell_hp6_seed.py`, seeds 45/46, ~87 s/epoch). The thermal governor
+  hit 90-91 C four times and stopped the run by design after fold 1 of each seed (limit never relaxed); the partial seeds were
+  not used. The HP-trained seeds 43/44 already showed the bag does not move 10c (d +.0008, P .65; see the HP log).

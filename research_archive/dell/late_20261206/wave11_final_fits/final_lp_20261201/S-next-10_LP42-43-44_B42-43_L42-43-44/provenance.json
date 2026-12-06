@@ -1,0 +1,44 @@
+{
+  "changed_vs_snext9d": 298,
+  "class_counts": [
+    660,
+    1548,
+    2234,
+    1729,
+    301,
+    1652,
+    1497,
+    2378,
+    1208,
+    1529
+  ],
+  "class_counts_snext9d": [
+    674,
+    1535,
+    2236,
+    1738,
+    308,
+    1634,
+    1477,
+    2390,
+    1212,
+    1532
+  ],
+  "members": [
+    "HP6_rgb",
+    "mean log-polar ConvNeXt-T s[42, 43, 44]",
+    "mean ConvNeXt-B s[42, 43]",
+    "mean ConvNeXt-L s[42, 43, 44]"
+  ],
+  "probabilities_sha256": "86b4f292b0ac68a4c169838727857c4151bdf4040416c67cf7aee04a1b7ad687",
+  "rows": 14736,
+  "sha256": "1b8b4df9ee79bca1d2b79e166b5d24ef6d0752552a8aabeaf8497fef5b829a88",
+  "uploaded": false,
+  "valid": true,
+  "weights": [
+    0.35,
+    0.21666666666666667,
+    0.21666666666666667,
+    0.21666666666666667
+  ]
+}

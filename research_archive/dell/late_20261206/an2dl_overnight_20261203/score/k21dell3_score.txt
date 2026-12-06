@@ -1,0 +1,29 @@
+ARM ctl vs deployed HP6 | dir /home/andre/an2dl_overnight_20261203/k21dell/out
+deployed reference 0.8498566 | complete seeds [42, 43, 44]
+  standalone ctl s42 0.8176 (HP6 0.8161)
+  standalone ctl s43 0.8157 (HP6 0.8161)
+  standalone ctl s44 0.8079 (HP6 0.8161)
+
+[seed s42 (a) replace] folds [1,2,3,4] | n 2104
+  blend 0.84986 -> 0.85382 d +0.00396 P 0.92 | folds +0.0077 +0.0056 -0.0009 +0.0024 | fixed 21 broken 13 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.6)), 'R': (np.float64(0.414), np.float64(0.429))}, 6: {'P': (np.float64(0.811), np.float64(0.803)), 'R': (np.float64(0.791), np.float64(0.791))}, 7: {'P': (np.float64(0.749), np.float64(0.747)), 'R': (np.float64(0.775), np.float64(0.784))}}
+
+[seed s42 (b) (HP6+X)/2] folds [1,2,3,4] | n 2104
+  blend 0.84986 -> 0.85365 d +0.00379 P 0.96 | folds +0.0038 +0.0073 -0.0032 +0.0071 | fixed 16 broken 8 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.579)), 'R': (np.float64(0.414), np.float64(0.414))}, 6: {'P': (np.float64(0.811), np.float64(0.804)), 'R': (np.float64(0.791), np.float64(0.796))}, 7: {'P': (np.float64(0.749), np.float64(0.748)), 'R': (np.float64(0.775), np.float64(0.778))}}
+
+[seed s43 (a) replace] folds [1,2,3,4] | n 2104
+  blend 0.84986 -> 0.84693 d -0.00292 P 0.22 | folds -0.0036 +0.0004 -0.0045 -0.0047 | fixed 24 broken 31 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.562)), 'R': (np.float64(0.414), np.float64(0.406))}, 6: {'P': (np.float64(0.811), np.float64(0.795)), 'R': (np.float64(0.791), np.float64(0.791))}, 7: {'P': (np.float64(0.749), np.float64(0.718)), 'R': (np.float64(0.775), np.float64(0.762))}}
+
+[seed s43 (b) (HP6+X)/2] folds [1,2,3,4] | n 2104
+  blend 0.84986 -> 0.85154 d +0.00168 P 0.76 | folds +0.0007 -0.0022 -0.0001 +0.0085 | fixed 13 broken 10 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.579)), 'R': (np.float64(0.414), np.float64(0.414))}, 6: {'P': (np.float64(0.811), np.float64(0.808)), 'R': (np.float64(0.791), np.float64(0.796))}, 7: {'P': (np.float64(0.749), np.float64(0.736)), 'R': (np.float64(0.775), np.float64(0.775))}}
+
+[seed s44 (a) replace] folds [1,2,3,4] | n 2104
+  blend 0.84986 -> 0.84837 d -0.00149 P 0.34 | folds +0.0026 -0.0013 -0.0103 +0.0034 | fixed 21 broken 25 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.589)), 'R': (np.float64(0.414), np.float64(0.421))}, 6: {'P': (np.float64(0.811), np.float64(0.81)), 'R': (np.float64(0.791), np.float64(0.787))}, 7: {'P': (np.float64(0.749), np.float64(0.728)), 'R': (np.float64(0.775), np.float64(0.778))}}
+
+[seed s44 (b) (HP6+X)/2] folds [1,2,3,4] | n 2104
+  blend 0.84986 -> 0.85242 d +0.00256 P 0.85 | folds +0.0060 -0.0071 +0.0043 +0.0072 | fixed 15 broken 10 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.573)), 'R': (np.float64(0.414), np.float64(0.414))}, 6: {'P': (np.float64(0.811), np.float64(0.811)), 'R': (np.float64(0.791), np.float64(0.791))}, 7: {'P': (np.float64(0.749), np.float64(0.746)), 'R': (np.float64(0.775), np.float64(0.781))}}
+
+[BAG ctl s42-43-44 (a) replace] folds [1,2,3,4] | n 2104
+  blend 0.84986 -> 0.85356 d +0.00371 P 0.90 | folds +0.0029 +0.0078 -0.0015 +0.0052 | fixed 22 broken 15 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.583)), 'R': (np.float64(0.414), np.float64(0.421))}, 6: {'P': (np.float64(0.811), np.float64(0.805)), 'R': (np.float64(0.791), np.float64(0.801))}, 7: {'P': (np.float64(0.749), np.float64(0.732)), 'R': (np.float64(0.775), np.float64(0.769))}}
+
+[BAG ctl s42-43-44 (b) (HP6+X)/2] folds [1,2,3,4] | n 2104
+  blend 0.84986 -> 0.85379 d +0.00393 P 0.97 | folds +0.0024 +0.0040 +0.0023 +0.0072 | fixed 14 broken 6 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.579)), 'R': (np.float64(0.414), np.float64(0.414))}, 6: {'P': (np.float64(0.811), np.float64(0.81)), 'R': (np.float64(0.791), np.float64(0.806))}, 7: {'P': (np.float64(0.749), np.float64(0.745)), 'R': (np.float64(0.775), np.float64(0.775))}}

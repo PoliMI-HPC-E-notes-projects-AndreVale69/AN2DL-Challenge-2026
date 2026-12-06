@@ -1,0 +1,31 @@
+contrast,cls,delta,lo,hi
+DELL-HP3,0 disturbed,-0.071,-0.147,0.013
+DELL-HP3,1 merging,-0.037,-0.082,0.007
+DELL-HP3,2 round smooth,-0.023,-0.046,0.002
+DELL-HP3,3 in-between smooth,-0.07,-0.105,-0.031
+DELL-HP3,4 cigar,-0.143,-0.282,-0.009
+DELL-HP3,5 barred spiral,-0.109,-0.153,-0.069
+DELL-HP3,6 unbarred tight,-0.045,-0.094,-0.002
+DELL-HP3,7 unbarred loose,-0.052,-0.095,-0.01
+DELL-HP3,8 edge-on no bulge,-0.045,-0.077,-0.013
+DELL-HP3,9 edge-on bulge,-0.048,-0.076,-0.023
+X58-HP3,0 disturbed,-0.115,-0.219,-0.016
+X58-HP3,1 merging,-0.032,-0.079,0.017
+X58-HP3,2 round smooth,0.0,-0.024,0.024
+X58-HP3,3 in-between smooth,0.003,-0.028,0.03
+X58-HP3,4 cigar,-0.146,-0.305,-0.01
+X58-HP3,5 barred spiral,-0.045,-0.084,-0.001
+X58-HP3,6 unbarred tight,0.002,-0.048,0.052
+X58-HP3,7 unbarred loose,-0.005,-0.047,0.038
+X58-HP3,8 edge-on no bulge,-0.107,-0.153,-0.065
+X58-HP3,9 edge-on bulge,-0.101,-0.136,-0.067
+DELL-X58,0 disturbed,0.044,-0.047,0.144
+DELL-X58,1 merging,-0.005,-0.049,0.041
+DELL-X58,2 round smooth,-0.023,-0.047,0.0
+DELL-X58,3 in-between smooth,-0.073,-0.109,-0.035
+DELL-X58,4 cigar,0.003,-0.153,0.165
+DELL-X58,5 barred spiral,-0.064,-0.115,-0.018
+DELL-X58,6 unbarred tight,-0.047,-0.101,0.002
+DELL-X58,7 unbarred loose,-0.047,-0.093,-0.003
+DELL-X58,8 edge-on no bulge,0.062,0.018,0.11
+DELL-X58,9 edge-on bulge,0.053,0.018,0.091

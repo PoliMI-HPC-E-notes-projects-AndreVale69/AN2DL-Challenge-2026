@@ -1,0 +1,33 @@
+{
+  "changed_vs_snext7": 390,
+  "changed_vs_snext8a": 238,
+  "class_counts": [
+    674,
+    1535,
+    2236,
+    1738,
+    308,
+    1634,
+    1477,
+    2390,
+    1212,
+    1532
+  ],
+  "members": [
+    "HP6_rgb",
+    "mean ConvNeXt-T s42-46",
+    "mean ConvNeXt-B s[42, 43]",
+    "mean ConvNeXt-L s[42, 43, 44]"
+  ],
+  "probabilities_sha256": "03839f4a67176940bb58b6a7601108a9b65458d8f1f3418205bb42202f01659b",
+  "rows": 14736,
+  "sha256": "3029ffbbe4ab15c75457b677b9756e37439926f6af89b47109f78180e4cc53da",
+  "uploaded": false,
+  "valid": true,
+  "weights": [
+    0.35,
+    0.21666666666666667,
+    0.21666666666666667,
+    0.21666666666666667
+  ]
+}

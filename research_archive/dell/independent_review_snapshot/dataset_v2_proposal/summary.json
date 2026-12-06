@@ -1,0 +1,149 @@
+{
+ "v1_direct_edges": 1470,
+ "v1_edge_classes": {
+  "confirmed_duplicate": 1249,
+  "overlay_template_false_positive": 208,
+  "weak_clean_clean_false_positive": 13
+ },
+ "v1_multi_member_groups": 751,
+ "v1_conflicting_groups": 731,
+ "v1_conflicting_by_kind": {
+  "contains_grey": 658,
+  "overlay_only": 68,
+  "nongrey_no_overlay": 5
+ },
+ "v1_groups_by_kind": {
+  "contains_grey": 672,
+  "overlay_only": 71,
+  "nongrey_no_overlay": 8
+ },
+ "multi_clean_groups": [
+  {
+   "group_v1": 125,
+   "labels": "2/0",
+   "label_conflict": true,
+   "genuine_duplicate": true
+  },
+  {
+   "group_v1": 279,
+   "labels": "7/9",
+   "label_conflict": true,
+   "genuine_duplicate": true
+  },
+  {
+   "group_v1": 337,
+   "labels": "9/9",
+   "label_conflict": false,
+   "genuine_duplicate": false
+  },
+  {
+   "group_v1": 466,
+   "labels": "8/9",
+   "label_conflict": true,
+   "genuine_duplicate": false
+  },
+  {
+   "group_v1": 692,
+   "labels": "9/9/9/9/9",
+   "label_conflict": false,
+   "genuine_duplicate": false
+  },
+  {
+   "group_v1": 787,
+   "labels": "9/9/8",
+   "label_conflict": true,
+   "genuine_duplicate": false
+  },
+  {
+   "group_v1": 875,
+   "labels": "2/6",
+   "label_conflict": true,
+   "genuine_duplicate": true
+  },
+  {
+   "group_v1": 1059,
+   "labels": "8/9/8/8",
+   "label_conflict": true,
+   "genuine_duplicate": false
+  },
+  {
+   "group_v1": 1488,
+   "labels": "8/8",
+   "label_conflict": false,
+   "genuine_duplicate": false
+  }
+ ],
+ "multi_clean_summary": {
+  "total": 9,
+  "genuine_conflicting": 3,
+  "fp_conflicting": 3,
+  "fp_consistent": 3,
+  "genuine_consistent": 0
+ },
+ "greys": 996,
+ "greys_with_nongrey_partner": 996,
+ "greys_with_conservative_clean_partner": 993,
+ "greys_only_overlay_or_uncertain_partner": 3,
+ "greys_with_multiple_clean_partners": 1,
+ "grey_relation": {
+  "swap": 995,
+  "other": 1
+ },
+ "greys_cross_fold": 62,
+ "greys_source_in_fold0_but_grey_in_dev": 9,
+ "greys_in_fold0_with_dev_source": 15,
+ "accepted_721_agree_with_v2_source": 721,
+ "dup_clusters_v2_multi": 724,
+ "split_groups_v2_multi": 724,
+ "split_groups_v2_spanning_v1_folds": 50,
+ "dataset_wide_fold_changes": {
+  "v1": 4266,
+  "follow_clean_source": 62
+ },
+ "dataset_wide_changed_by_fold": {
+  "0": {
+   "0": 0,
+   "1": 1,
+   "2": 0,
+   "3": 7,
+   "4": 1
+  },
+  "1": {
+   "0": 3,
+   "1": 0,
+   "2": 2,
+   "3": 3,
+   "4": 4
+  },
+  "2": {
+   "0": 8,
+   "1": 5,
+   "2": 0,
+   "3": 2,
+   "4": 2
+  },
+  "3": {
+   "0": 2,
+   "1": 3,
+   "2": 1,
+   "3": 0,
+   "4": 0
+  },
+  "4": {
+   "0": 2,
+   "1": 8,
+   "2": 4,
+   "3": 4,
+   "4": 0
+  }
+ },
+ "clean_images_changing_fold": 0,
+ "dev_only_excluded_greys": 62,
+ "split_groups_v2_spanning_folds_after_v2": 0,
+ "sha256": {
+  "v1_direct_edges_classified.csv": "0234a376ac030b2ba703bdf2cfa0042bd1b01dd4221dad71f3097ae0991a2ef4",
+  "grey_pairs_v2.csv": "23ea2d3e9549af751260a1dfe8c64c544b84330f74f88328198bfaf529bf43ae",
+  "proposed_groups_and_folds_v2.csv": "33bb67b77eb9d11ba6d46bccaa734aa86f395a7709b3837559587f3aa73d448d",
+  "multi_clean_groups_reconciliation.csv": "bb43a651774829556a92efe2cd9420649bca9ef4591d9f085e9942eddcd01e7e"
+ }
+}

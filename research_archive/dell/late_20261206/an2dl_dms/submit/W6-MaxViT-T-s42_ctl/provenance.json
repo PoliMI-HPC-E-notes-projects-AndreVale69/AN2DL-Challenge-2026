@@ -1,0 +1,34 @@
+{
+ "tag": "W6-MaxViT-T-s42_ctl",
+ "mode": "ctl",
+ "run_dirs": [
+  "/home/andre/an2dl_mxv_eval/mxv_s42"
+ ],
+ "n": 14736,
+ "changed_vs_13b": 213,
+ "new_model_alone_agree_13b": 0.8369299674267101,
+ "class_counts": [
+  634,
+  1554,
+  2249,
+  1719,
+  300,
+  1641,
+  1492,
+  2403,
+  1208,
+  1536
+ ],
+ "class_counts_13b": [
+  633,
+  1552,
+  2247,
+  1725,
+  299,
+  1640,
+  1491,
+  2395,
+  1213,
+  1541
+ ]
+}

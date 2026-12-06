@@ -1,0 +1,42 @@
+{
+  "base": {
+    "seed": 42,
+    "fold": 4,
+    "epochs": 12,
+    "steps_per_epoch": 112,
+    "batch": 16,
+    "optimizer": "AdamW lr .001 wd .01 cosine with 2-epoch warmup",
+    "sampler": "uniform group then uniform instance, replacement, fixed update budget",
+    "synthetic": "native RGB fitted per-channel gains offsets and Gaussian noise; train pairs only",
+    "manifest_sha256": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+    "split_sha256": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "grey_manifest_sha256": "34120ad241f6f008acbf76f4607fb373861cb6520c1f963289cbc2d8da9a97b1",
+    "clean_cache_sha256": "d919db2eb693ae6c054263a986484490f7bbcdcdf82c0d0a0e481f26f4986b40",
+    "extra_cache_sha256": "6838b3344da2e067964c6d07e4d0c210d7d6b00d6b3bc969a6df2f4a1a154b74",
+    "git_commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+    "script_sha256": "40e54773afe28413153f7239d7d7ab43da97741eaa2bdcaab44e77c17d8b7464",
+    "python": "3.12.16",
+    "torch": "2.14.1+xpu",
+    "class_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "clean_train": 1779,
+    "clean_val": 603,
+    "extra_train": 543,
+    "grey_val": 178
+  },
+  "synthetic_validation_seed": 43,
+  "photometric_source": "training-fold verified pairs only",
+  "synthetic_val_sha256": "5dbe41fa80062e43859256d9234e4248e95ff65d6fbb1d918fee6b355624fbff",
+  "fixed_update_budget": "12*ceil(1779/16)",
+  "script_sha256": "9b97db3a86783a1ee4e8c8b040dde3bf86495984d30bc684a6243473e3fc052a"
+}

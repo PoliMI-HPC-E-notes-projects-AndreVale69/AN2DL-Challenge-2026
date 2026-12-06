@@ -1,0 +1,22 @@
+deployed reference (all folds) 0.8498566
+
+[A lpr vs deployed LP s42 (k11 T4)] seeds evaluated: 1 (s42) | folds [1, 2, 3, 4] | n 2104
+  standalone wF1 0.8401 -> 0.8231
+  blend 0.84986 -> 0.85014 d +0.00029 P 0.57 | folds +0.0000 +0.0032 +0.0001 -0.0020 | fixed 5 broken 5 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.588)), 'R': (np.float64(0.414), np.float64(0.429))}, 6: {'P': (np.float64(0.811), np.float64(0.81)), 'R': (np.float64(0.791), np.float64(0.787))}, 7: {'P': (np.float64(0.749), np.float64(0.747)), 'R': (np.float64(0.775), np.float64(0.775))}} | compact6: n 53 err 23->23 | large6: n 55 err 4->4
+  tight<->loose (6<->7) errors 47 -> 47 | disturbed<->loose (0<->7) 56 -> 56
+  standalone compact6: n 53 errors 23 -> 25 | blend errors 23 -> 23
+  standalone large6: n 55 errors 7 -> 10 | blend errors 4 -> 4
+
+[B lpr vs lpx (Dell matched control)] seeds evaluated: 1 (s42) | folds [1, 2, 3, 4] | n 2104
+  standalone wF1 0.8348 -> 0.8231
+  blend 0.84872 -> 0.85014 d +0.00142 P 0.80 | folds +0.0019 +0.0059 -0.0021 -0.0002 | fixed 7 broken 4 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.583), np.float64(0.588)), 'R': (np.float64(0.421), np.float64(0.429))}, 6: {'P': (np.float64(0.802), np.float64(0.81)), 'R': (np.float64(0.787), np.float64(0.787))}, 7: {'P': (np.float64(0.742), np.float64(0.747)), 'R': (np.float64(0.772), np.float64(0.775))}} | compact6: n 53 err 23->23 | large6: n 55 err 5->4
+  tight<->loose (6<->7) errors 50 -> 47 | disturbed<->loose (0<->7) 56 -> 56
+  standalone compact6: n 53 errors 21 -> 25 | blend errors 23 -> 23
+  standalone large6: n 55 errors 8 -> 10 | blend errors 5 -> 4
+
+[C lpx (Dell) vs deployed LP s42 (k11 T4)] seeds evaluated: 1 (s42) | folds [1, 2, 3, 4] | n 2104
+  standalone wF1 0.8401 -> 0.8348
+  blend 0.84986 -> 0.84872 d -0.00114 P 0.22 | folds -0.0018 -0.0027 +0.0022 -0.0018 | fixed 3 broken 6 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.583)), 'R': (np.float64(0.414), np.float64(0.421))}, 6: {'P': (np.float64(0.811), np.float64(0.802)), 'R': (np.float64(0.791), np.float64(0.787))}, 7: {'P': (np.float64(0.749), np.float64(0.742)), 'R': (np.float64(0.775), np.float64(0.772))}} | compact6: n 53 err 23->23 | large6: n 55 err 4->5
+  tight<->loose (6<->7) errors 47 -> 50 | disturbed<->loose (0<->7) 56 -> 56
+  standalone compact6: n 53 errors 23 -> 21 | blend errors 23 -> 23
+  standalone large6: n 55 errors 7 -> 8 | blend errors 4 -> 5

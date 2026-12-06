@@ -38,6 +38,10 @@ This branch preserves source rather than rewriting training loops or moving pinn
 
 [Browse the experiment outputs](results/hp/README.md) — metrics, histories, configurations and aggregate analyses. [Research log](src/RESEARCH_LOG_HP.md).
 
+## Research results — DELL
+
+[Browse the experiment outputs](results/dell/README.md) — metrics, histories, configurations and aggregate analyses. [Research log](src/RESEARCH_LOG_DELL.md).
+
 
 <h2>Contents</h2>
 

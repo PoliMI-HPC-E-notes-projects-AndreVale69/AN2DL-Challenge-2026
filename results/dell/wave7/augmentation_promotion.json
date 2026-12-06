@@ -1,0 +1,8 @@
+{
+  "promoted": false,
+  "standalone_gate": false,
+  "ensemble_gate": false,
+  "standalone_delta": -0.02381005654758872,
+  "ensemble_delta": -0.0032013334898781665,
+  "rule": "against matched finite D4: +.010 standalone and macro nondecrease, ensemble decline <=.002; or +.005 ensemble and macro nondecrease; must also not underperform identity on corresponding metric; nominal screening"
+}

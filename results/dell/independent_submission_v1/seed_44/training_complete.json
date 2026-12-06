@@ -1,0 +1,12 @@
+{
+  "seed": 44,
+  "epoch": 12,
+  "seconds": 337.89871976200084,
+  "history_sha256": "48b9051e0356c12f15a08158da78d61b5f5ff2976afd98ba5774d3302c1cc00c",
+  "checkpoint_sha256": "719651295a96e51b270e29bf9be972dc01b14a63126615322f28ca7e11d9065b",
+  "config_sha256": "8f77d83847b377714c26dcac51b98992369f2bec7340c5cdf935615b2c616e6c",
+  "train_ids_sha256": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9",
+  "frozen_unchanged": true,
+  "prefix_cache_sha256": "ad51b3278f58a1aabbe0f1feb2c3df7f14b62c3e092d703a2d6a84a92385c3fb",
+  "peak_allocated_mib": 502.125
+}

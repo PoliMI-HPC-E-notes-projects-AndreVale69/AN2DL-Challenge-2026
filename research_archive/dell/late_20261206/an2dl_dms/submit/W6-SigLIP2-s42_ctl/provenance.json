@@ -1,0 +1,34 @@
+{
+ "tag": "W6-SigLIP2-s42_ctl",
+ "mode": "ctl",
+ "run_dirs": [
+  "/home/andre/an2dl_siglip/out/sig_s42"
+ ],
+ "n": 14736,
+ "changed_vs_13b": 231,
+ "new_model_alone_agree_13b": 0.8529451682953312,
+ "class_counts": [
+  624,
+  1558,
+  2251,
+  1717,
+  298,
+  1642,
+  1478,
+  2423,
+  1210,
+  1535
+ ],
+ "class_counts_13b": [
+  633,
+  1552,
+  2247,
+  1725,
+  299,
+  1640,
+  1491,
+  2395,
+  1213,
+  1541
+ ]
+}

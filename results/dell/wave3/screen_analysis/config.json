@@ -1,0 +1,6 @@
+{
+  "scope": "fold4 exploratory screen, fixed schedules, real grey diagnostic labels not ground truth",
+  "nboot": 1000,
+  "seconds": 49.36602493399914,
+  "partial": false
+}

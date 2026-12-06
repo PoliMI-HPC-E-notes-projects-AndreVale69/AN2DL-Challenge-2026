@@ -1,0 +1,6 @@
+{
+  "promoted": false,
+  "clean_weighted_gain": 0.0069140616474850924,
+  "macro_gain": 0.004074478294255113,
+  "rule": "predeclared >=0.01 clean weighted F1 gain and nondecreasing explicit ten-class macro F1; exploratory screen"
+}

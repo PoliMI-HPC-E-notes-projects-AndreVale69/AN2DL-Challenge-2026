@@ -1,0 +1,72 @@
+{
+ "created": "2026-11-25T19:08:23+0100",
+ "seconds": 30.142135534999397,
+ "python": "3.12.16",
+ "torch": "2.14.1+xpu",
+ "numpy": "2.5.5",
+ "pandas": "3.1.1",
+ "fixture_ids": {
+  "fold4_clean_first8": [
+   "train_00003",
+   "train_00005",
+   "train_00007",
+   "train_00008",
+   "train_00010",
+   "train_00014",
+   "train_00017",
+   "train_00038"
+  ]
+ },
+ "cross_checks": {
+  "efficientnet_research_eq_inference_loader": 0.0,
+  "dinov2_research_eq_final_adapter": 0.0,
+  "efficientnet_tail_prefix_eq_full_maxabs": 0.0,
+  "x58_ckpt_cpu_vs_recorded_ordinary_maxabs": 5.380867004189938e-07,
+  "dell_ckpt_cpu_vs_recorded_seed_mean_oof_maxabs": 1.669966389616917e-07,
+  "dell_final_eq_research_12": true,
+  "hp_adapter_eq_research": true,
+  "hp_c4_prob_aggregate_eq_hp2_oof_fold4_maxabs": 2.975463864185457e-08,
+  "fusion_eq_recorded_hp_dell_70_maxabs": 1.1102230246251565e-16,
+  "synthetic_submission_valid": true
+ },
+ "research_sources": {
+  "src/dell_modern_cnn_direct.py": "cead3ef0a2f9d1f8f172634426a8691b585e9ca4c67805b80b508c4cfa26f8bb",
+  "src/dell_submit_v1_native.py": "9a3bff140a5d3d8f6875f114ab9df08a52d6c08271770e57486774a97263d542",
+  "outputs/runs/dell/wave4/final_gate/hp_seed43_complete/src/hp_foundation.py": "04b8d7ad93fd4bc02dd1987daa5b509ca7d1d82d67ecf2daf6f64935f0477826",
+  "src/dell_gate_hp_native_v2.py": "dbbdb9a7972bddf7bdf78448de356c23b04486c23280b250381b5304e20dd95f",
+  "outputs/runs/dell/wave4/final_gate/x58_native_fold4/src/galaxy_features.py": "8d2b18670b3257f2b2e240806538794b8a86eeef39d22df258a294e0c3db6a73",
+  "outputs/runs/dell/wave4/final_gate/x58_native_fold4/src/x58/wave2/predict_release.py": "ce3e816b373949e129f847044f2d19afd1ea9f908e97b6ad8d556659e4c8ee59",
+  "src/dell_wave3_rotation.py": "dd7b11dceb1c485c5e3512e2d46738b3cf04c2ed06f07edef19be0b8e30ddda8",
+  "outputs/runs/dell/wave4/final_gate/x58_native_fold4/src/x58/train.py": "dc1922a65a5f499c8c78b27652bd607c70c728bba95421688daab1a08b2d127f",
+  "outputs/runs/dell/wave4/final_gate/x58_native_fold4/src/x58/architectures/symmetry.py": "0aa3bc9d7b77d922f73b76d5c95166ada34b6bebd5a60e7e375b5c7e922f4670",
+  "outputs/runs/dell/wave4/final_gate/x58_native_fold4/src/x58/models.py": "df64efc25d1032090e7b06c84a2ac58ab0fbc560614c56a5dfc7e0202ec8ca66",
+  "src/dell_wave2_finetune.py": "e39e6badad1f662c4c4dfdded289d0901b083d542b60ad5c4beec1d1e0171175",
+  "outputs/runs/dell/wave4/final_gate/hp_seed43_complete/src/hp_wave3_train.py": "0dc193fad5c9de1a5a26ae089eca1afab0b4b697b46f58e96e65d8dbad414aa0",
+  "src/dell_wave3_ensemble.py": "b269be4f8774074cbce493a522476f1f97420e8e09ecc3c32eb2f66aab76ad49",
+  "src/dell_wave4_integrate.py": "10abeb8909c08f787bdcd9a9503eb4a4f2a6ac7c28935cf162394e51338df0de",
+  "outputs/runs/hp/received_wave3_inference_20261125/src/hp_wave3.py": "67b2e600b1a2b0283eea3f4181c12726ca3473e0510daaa446225c994cc26884",
+  "src/dell_wave4_contract.py": "9e16ec6ba30435cb6c83cfed1c46451f6b072b6562c38dc1ffe759bf0a0120c3",
+  "src/submission_validation.py": "310f79bc4ee96bf4c80e52ceba4345e0cbc9e06528e4bfa11f6b0941b449dd2f"
+ },
+ "fixtures": {
+  "aggregation.npz": "829b8b6debc4c5884f1a2a01e024e2029706e07bb9d38a6d6b3cbbe9f69089bc",
+  "architecture_efficientnet.npz": "5eef554d61d9b1eab05ba7fc9fd1b13e9f6af3ac10ac6c2d8ce540c5f67d3f13",
+  "architectures_x58.npz": "182da126bde9405f5c1ad0ac38e19d84082d5a2ae6c307594d1290c46ddb0581",
+  "bootstrap.csv": "cb6ed2906a34085ee704020a8ed9201d83019942f46d33caffe9fca7a2aa3524",
+  "bootstrap_run/bootstrap.csv": "cb6ed2906a34085ee704020a8ed9201d83019942f46d33caffe9fca7a2aa3524",
+  "bootstrap_run/complementarity.csv": "9d5c77e057c1b586de76e42499194cf47c5ec2d564b71e3a5d0d594bb60f4536",
+  "bootstrap_run/dell_oof.csv": "992e7099f34ac13536b9766966018946ad470217614f4b55047cb66fd7d8fa97",
+  "bootstrap_run/fold_metrics.csv": "8289c065dfca48e124c13cd2e6efc93134ef71605d2f5294bf37121f0e8d0adb",
+  "bootstrap_run/hp2_oof.csv": "9f94fa8f2b19550d328dc3ea28f5e7c6de723bd47a87d8d616995d94eb272f46",
+  "bootstrap_run/metrics.json": "574ad5a75475eab9292d2de97e57d2626739ca993034a17ffe6eda441ce3322f",
+  "bootstrap_run/mix_oof.csv": "2d4f1f7020af12b9ed6240b3fb8008b006294c804127f270b695e66382e96a69",
+  "bootstrap_run/summary.csv": "fe9b7a532cd0d99c06ed7c23840df618e79a59f83dfb3f50d9dd6c4192f42ef1",
+  "checkpoints.npz": "3f11c73bb4c11b3b378cce7777ebec62ada04d56f6b0239f5bd4a9433d8cc9dc",
+  "metrics.json": "33c27376c9a2c2508b4426d8db7958d955e73308a43d4d536063fe6a52200d30",
+  "preprocessing.npz": "950b97d95646bbad749ad1d0b812190a6cdb3b5e43809b9d9e02cc4706085f5d",
+  "probabilities_synthetic.csv": "b516a8dd75658bf4959031553e6ec0069177eb5ba4a13f3a93b0e385672bcf36",
+  "schedules.npz": "cb3772783f4c69c6bbaedfd72fec0bc56d1f949734ebac8fb5d898feba82db84",
+  "submission_synthetic.csv": "d5120bde76a583dc803eb0d837f006982970f22a6805e343bcdd3d359678ec7d",
+  "symmetry.npz": "937fccd0d1e04a14bd529a43e8aa6410ea6cda68f034180872e1d7a0ab94e323"
+ }
+}

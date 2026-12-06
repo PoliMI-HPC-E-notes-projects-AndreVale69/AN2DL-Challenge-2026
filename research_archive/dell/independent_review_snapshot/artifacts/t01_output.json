@@ -1,0 +1,90 @@
+{
+ "manifest_sha_ok": true,
+ "split_sha_ok": true,
+ "n_rows": 4328,
+ "labels_manifest_eq_split": true,
+ "labels_manifest_eq_official": true,
+ "fold_manifest_eq_split": true,
+ "group_manifest_eq_split": true,
+ "grey_manifest_eq_split": true,
+ "max_folds_per_group": 1,
+ "group_size_split_consistent": true,
+ "clean_total": 2985,
+ "clean_fold0": 603,
+ "clean_dev": 2382,
+ "clean_dev_groups": 2370,
+ "clean_groups_with_multiple_clean": 9,
+ "clean_groups_with_conflicting_labels": 6,
+ "overlay_decisions": {
+  "clean": 3968,
+  "corrupted": 332,
+  "uncertain": 28
+ },
+ "grey_total": 996,
+ "blank_ids": [
+  "train_03848"
+ ],
+ "grey_singletons": 50,
+ "grey_singletons_by_fold": {
+  "0": 9,
+  "1": 13,
+  "2": 7,
+  "3": 13,
+  "4": 8
+ },
+ "final_train_sha": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9",
+ "final_train_equals_clean": true,
+ "prefix_ids_equal_final_train": true,
+ "seed42_train_ids_equal_final_train": true,
+ "seed43_train_ids_equal_final_train": true,
+ "corrections_accepted": 721,
+ "corrections_fold0": 0,
+ "corrections_grey_fold_eq_clean_fold": true,
+ "corrections_grey_group_eq_clean_group": true,
+ "corrections_grey_is_grey": true,
+ "corrections_clean_is_clean": true,
+ "corrections_label_map": {
+  "2->3": 192,
+  "3->2": 217,
+  "5->6": 145,
+  "6->5": 167
+ },
+ "class_prior": {
+  "all_4328": {
+   "0": 0.0492,
+   "1": 0.0797,
+   "2": 0.1719,
+   "3": 0.1583,
+   "4": 0.0192,
+   "5": 0.1349,
+   "6": 0.1305,
+   "7": 0.1102,
+   "8": 0.0638,
+   "9": 0.0823
+  },
+  "non_grey_non_blank": {
+   "0": 0.0639,
+   "1": 0.1036,
+   "2": 0.1456,
+   "3": 0.115,
+   "4": 0.0249,
+   "5": 0.1144,
+   "6": 0.1,
+   "7": 0.1432,
+   "8": 0.0826,
+   "9": 0.1069
+  },
+  "clean_2985": {
+   "0": 0.0603,
+   "1": 0.1039,
+   "2": 0.1497,
+   "3": 0.1139,
+   "4": 0.0188,
+   "5": 0.1156,
+   "6": 0.1035,
+   "7": 0.1484,
+   "8": 0.0801,
+   "9": 0.1059
+  }
+ }
+}

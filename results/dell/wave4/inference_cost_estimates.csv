@@ -1,0 +1,6 @@
+model,method,estimated_seconds,peak_device_mib,measurement
+HP C4 adapted single seed,received four raw reflected views time on HP (proxy for original four views),4061.4996260237463,603.74267578125,historical raw inference proxy; not new Dell benchmark
+HP D4 single seed,twice raw C4 proxy,8122.9992520474925,603.74267578125,extrapolation
+Dell three-seed D4,64 actual raw development images shared prefix,2510.372254162693,396.5810546875,Dell replay benchmark
+X58 Shared C4 ordinary,received 603 image ordinary inference with four internal views,59.99520639176463,,received X58 timing; no new hardware benchmark
+Independent physical,64 raw development images CPU descriptor extraction,529.2121163295133,,Dell replay benchmark

@@ -1,0 +1,20 @@
+{
+ "frozen_before_evaluation": true,
+ "conditions_common": ["identity", "perm_RBG", "perm_GRB", "perm_GBR", "perm_BRG", "perm_BGR", "blur_1.5", "mixture_A"],
+ "conditions_hp_x58_only": ["blur_0.7"],
+ "view_policy_note": "Robustness tables use each model's C4 identity condition (Dell identity_c4, HP C4, X58 ordinary) so clean and corrupted views share one policy; Dell's D4 clean is used only in Stage B.",
+ "complete_oof_candidates": "primary matrix A-F and HP4 controls A4-F4 from primary_ensemble_matrix.json (same weights), plus DN/EN Dell-none controls",
+ "fold4_exploratory_x58_robust": {
+  "description": "Fold 4 only (525 rows). Exploratory; NOT complete OOF evidence. X58O = original Shared C4 seed 43 fold 4; X58P/X58PB/X58M = perm / perm+blur / perm+mild-blur seed 43 fold 4.",
+  "G0": {"HP6": 1.0},
+  "G1": {"HP6": 0.5, "X58O": 0.5},
+  "G2": {"HP6": 0.5, "X58M": 0.5},
+  "G3": {"HP6": 0.5, "X58O": 0.4, "X58M": 0.1},
+  "G4": {"HP6": 0.5, "X58O": 0.25, "X58M": 0.25},
+  "G5": {"HP6": 0.5, "X58O": 0.4, "X58P": 0.1},
+  "G6": {"HP6": 0.5, "X58P": 0.5},
+  "G7": {"HP6": 0.5, "X58PB": 0.5},
+  "G8": {"HP6": 0.5, "X58O": 0.25, "DELLP": 0.25}
+ },
+ "bootstrap": {"unit": "source family", "reps": 2000, "seed": 20261127}
+}

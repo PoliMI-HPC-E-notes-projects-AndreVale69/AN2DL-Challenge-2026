@@ -1,0 +1,50 @@
+{
+ "reproduced_original_grouping_exactly": true,
+ "seconds_original_pipeline": 64.83207301199946,
+ "n_missed": 76,
+ "missed_retrieved": 0,
+ "missed_not_retrieved": 76,
+ "missed_band_gt_0p6": 76,
+ "missed_band_quantiles": {
+  "0.0": 0.709,
+  "0.25": 0.816,
+  "0.5": 0.851,
+  "0.75": 0.875,
+  "1.0": 0.918
+ },
+ "missed_min_rank_quantiles": {
+  "0.0": 10.0,
+  "0.25": 22.5,
+  "0.5": 39.5,
+  "0.75": 66.5,
+  "1.0": 270.0
+ },
+ "missed_coarse_quantiles": {
+  "0.0": 0.9048,
+  "0.5": 0.9455,
+  "1.0": 0.9761
+ },
+ "detected_band_quantiles": {
+  "0.0": 0.606,
+  "0.01": 0.73,
+  "0.05": 0.779,
+  "0.5": 0.87
+ },
+ "detected_min_rank_max": 148,
+ "missed_band_3_8_quantiles": {
+  "0.0": 0.513,
+  "0.25": 0.648,
+  "0.5": 0.731,
+  "1.0": 0.847
+ },
+ "missed_band_2_6_quantiles": {
+  "0.0": 0.658,
+  "0.25": 0.771,
+  "0.5": 0.825,
+  "1.0": 0.907
+ },
+ "failure_mode": {
+  "not_retrieved_top10": 76
+ },
+ "seconds_total": 72.89468091900198
+}

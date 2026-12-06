@@ -1,0 +1,2 @@
+arm,train_count,train_groups,trainable,seconds,single_f1,single_macro,c4_f1,d4_f1,synthetic_f1,grey_diagnostic_f1,ensemble_view,ensemble_fold4_f1,hp_error_corr,hp_errors_rescued,dell_errors_rescued_by_hp
+011,1779,1771,15061938,225.0173400059939,0.7127013887851502,0.6769663880155544,0.7405232022796023,0.7407668366690936,,,d4,0.7717506322837482,0.46814061589184813,63,59

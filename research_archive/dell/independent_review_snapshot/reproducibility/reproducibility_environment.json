@@ -1,0 +1,57 @@
+{
+ "python_requires": ">=3.12,<3.13",
+ "uv_lock_pins": {
+  "intel-sycl-rt": "2026.1.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pillow": "13.0.0",
+  "scikit-learn": "1.9.1",
+  "scipy": "1.18.1",
+  "torch": "2.14.1+xpu"
+ },
+ "dell_direct_deps": {
+  "huggingface_hub": "2.4.0.dist",
+  "safetensors": "0.8.0.dist",
+  "torchvision": "0.29.1+xpu.dist",
+  "timm": "1.0.31.dist"
+ },
+ "train_image_dir_fingerprint": "6c12408e55262cbec3b4da538ae0bd242b46356072f41c6deafbe87acfa007f9",
+ "n_train_images": 4328,
+ "counts": {
+  "ALL|inference": 4,
+  "ALL|training": 5,
+  "C1_dell_effnetv2s_3seed_D4_final|inference": 25,
+  "C1_dell_effnetv2s_3seed_D4_final|science": 20,
+  "C1_dell_effnetv2s_3seed_D4_final|training": 19,
+  "C2_hp_dinov2b_1block_cls_C4|inference": 2,
+  "C2_hp_dinov2b_1block_cls_C4|science": 15,
+  "C2_hp_dinov2b_1block_cls_C4|training": 11,
+  "C3_hp70_dell30_ensemble|inference": 1,
+  "C3_hp70_dell30_ensemble|science": 6,
+  "C4_x58_shared_c4|inference": 1,
+  "C4_x58_shared_c4|science": 7,
+  "C4_x58_shared_c4|training": 11,
+  "C5_physical_logistic|inference": 2,
+  "C5_physical_logistic|science": 1,
+  "C5_physical_logistic|training": 1,
+  "H_historical_public|science": 4
+ },
+ "missing": [],
+ "external": [
+  {
+   "candidate": "C2_hp_dinov2b_1block_cls_C4",
+   "path": "<HP machine>/dinov2_vitb14 (sha256 0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73, revision 7764ea0f\u2026)",
+   "note": "NOT on the Dell: HP inference not reproducible here"
+  },
+  {
+   "candidate": "C4_x58_shared_c4",
+   "path": "<X58 machine>/fold3 run",
+   "note": "MISSING: X58 fold 3 not available"
+  }
+ ],
+ "total_bytes_by_role": {
+  "inference": 701656920.0,
+  "science": 3224228749.0,
+  "training": 390073800.0
+ }
+}

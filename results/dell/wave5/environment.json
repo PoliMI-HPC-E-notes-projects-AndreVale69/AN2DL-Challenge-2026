@@ -1,0 +1,33 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 15:28:01) [GCC 15.2.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "pillow": "13.0.0",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.14.1+xpu",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "targeted_direct_dependencies": [
+      "huggingface_hub-2.4.0.dist-info",
+      "safetensors-0.8.0.dist-info",
+      "torchvision-0.29.1+xpu.dist-info",
+      "timm-1.0.31.dist-info"
+    ]
+  },
+  "lock_sha256": "d6e8b77f639499bbffc285d518880fa09b7c0e2d2703dfaa6c99093b44cae7cd",
+  "git_revision": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+  "device": "Intel Arc XPU",
+  "precision": "BF16 training, FP32 frozen prefixes and inference",
+  "source_hashes": {
+    "src/dell_wave5_cache.py": "35a2cc061a12198c387eae98961b2b19cc0de86382dcc91f95048c7db363b092",
+    "src/dell_wave5_notebook.py": "1c8ffab718b9e561c32b7a45872c04a602df4067af37eda27a1e21090d56a5af",
+    "src/dell_wave5_objective_tests.py": "1d57212aa817d0df3e782e761555a6fa9145a9a2dc5b0e6d42c01b8bfb8fe593",
+    "src/dell_wave5_pair_pixel_audit.py": "35cc75b751a000f1738d06b1e52107d6a9adee5f1ceca990721bfa0f77494ab0",
+    "src/dell_wave5_pairs.py": "a0ae28513d8083ffd0675610bca03dd8f9a2d6475cfbfd455f3f46da98b2134a",
+    "src/dell_wave5_pipeline.py": "bfa1fcef071d132938eae88d804542be7aea0021089a8b684f403c329fb6f03d",
+    "src/dell_wave5_train.py": "92b67102040bb23c086fca44fcb025d38af68c9b5029c63507c13b3d6626b2c5"
+  }
+}

@@ -1,0 +1,33 @@
+{
+ "frozen_before_evaluation": true,
+ "description": "Wave 10 predefined fixed-weight probability-averaging matrix. Component keys refer to registry model_id. No weight search. Reference for paired comparisons: A (HP6 standalone) and the matched HP4 control.",
+ "components": {"HP6": "HP6", "HP4": "HP4", "HP4R": "HP4_CLS_RADIAL", "X58": "X58_C4_S43", "DELLP": "DELL_PERM_3SEED", "DELLN": "DELL_NONE_3SEED"},
+ "primary": {
+  "A":  {"HP6": 1.0},
+  "B":  {"HP6": 0.5, "X58": 0.5},
+  "C":  {"HP6": 0.7, "X58": 0.3},
+  "D":  {"HP6": 0.7, "DELLP": 0.3},
+  "E":  {"HP6": 0.5, "X58": 0.25, "DELLP": 0.25},
+  "F":  {"HP6": 0.6, "X58": 0.2, "DELLP": 0.2}
+ },
+ "hp4_controls": {
+  "A4": {"HP4": 1.0},
+  "B4": {"HP4": 0.5, "X58": 0.5},
+  "C4": {"HP4": 0.7, "X58": 0.3},
+  "D4": {"HP4": 0.7, "DELLP": 0.3},
+  "E4": {"HP4": 0.5, "X58": 0.25, "DELLP": 0.25},
+  "F4": {"HP4": 0.6, "X58": 0.2, "DELLP": 0.2}
+ },
+ "secondary_predefined": {
+  "R1": {"HP6": 0.5, "HP4R": 0.5},
+  "R2": {"HP6": 0.7, "HP4R": 0.3},
+  "R3": {"HP6": 0.5, "HP4R": 0.25, "X58": 0.25},
+  "H1": {"HP6": 0.5, "HP4": 0.5},
+  "DN": {"HP6": 0.7, "DELLN": 0.3},
+  "EN": {"HP6": 0.5, "X58": 0.25, "DELLN": 0.25}
+ },
+ "secondary_rationale": "R*: does HP4 CLS+radial add to HP6 (R3 mirrors the current public-best structure with HP4R in place of one X58 share). H1: same-family DINOv2 diversity control for R1. DN/EN: Dell no-permutation controls isolating whether the permutation recipe (not just Dell architecture) drives any ensemble gain.",
+ "paired_comparisons": [["B","A"],["C","A"],["D","A"],["E","A"],["F","A"],["E","C"],["E","B"],["D","DN"],["E","EN"],["R1","A"],["R2","A"],["R3","A"],["R1","H1"],["R3","C"],["B4","A4"],["C4","A4"],["D4","A4"],["E4","A4"],["F4","A4"],["A","A4"],["B","B4"],["E","E4"]],
+ "bootstrap": {"unit": "source family (manifest 'group', 2097 families)", "reps": 2000, "seed": 20261127, "interval": "percentile 95%"},
+ "multiplicity_note": "22 paired comparisons; intervals are per-comparison and not multiplicity-corrected. A comparison is called 'supported' only if its 95% CI excludes zero AND the gain is non-negative on at least 3 of 4 folds."
+}

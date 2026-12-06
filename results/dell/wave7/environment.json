@@ -1,0 +1,37 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 15:28:01) [GCC 15.2.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "packages": {
+    "torch": "2.14.1+xpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pillow": "13.0.0",
+    "torchvision": "0.29.1+xpu",
+    "timm": "1.0.31",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "2.4.0",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0"
+  },
+  "uv_lock_sha256": "d6e8b77f639499bbffc285d518880fa09b7c0e2d2703dfaa6c99093b44cae7cd",
+  "manifest": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9",
+  "split": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+  "source_hashes": {
+    "src/dell_wave7_release.py": "0dd07cdd07d52893f7a8165b4a07af8f617d069a058e3ab1cde57c3064a80765",
+    "src/dell_wave7_analysis.py": "bd5e6577c1da099191bb1867504e37caee766c4ed757cb12ce69b70bd6d1009b",
+    "src/dell_wave7_rotation.py": "4081004671323be6442beda6ee17fd8e54a8656d90a3322314d7cf7fa30b7beb",
+    "src/dell_wave7_notebook.py": "8551829c2adcdec3936fb170e4aec3ab5134450512a98e2345631600e6dee111",
+    "src/dell_wave7_hp4_fold_audit.py": "f3e3a3846dd539009dbfdf2b7028e25dfdca3b60bd457dd7796a07251ce39e3e",
+    "src/dell_wave7_x58_seed43.py": "1ff1d136882865654ace57a05d3132579e04d99d51099c9c45d361e2715a8f8f",
+    "src/dell_wave7_hp4_release.py": "9f2ac5379c5b498728f2f2e0bc3f6ad00b6c3e9db803a87e92b4be5f5de74e3d"
+  },
+  "protected_release_count": 44,
+  "protected_wave6_count": 110,
+  "astra_review": {
+    "job": "0ad86418",
+    "model": "Astra 6.2 (user-reported)",
+    "tool": "Codex CLI; historical exact CLI version not verified"
+  },
+  "no_environment_changes": true
+}

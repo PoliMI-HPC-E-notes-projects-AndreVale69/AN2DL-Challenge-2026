@@ -1,0 +1,11 @@
+{
+  "weighted_f1": 0.7084422694682754,
+  "macro_f1": 0.6856048979739537,
+  "accuracy": 0.7132661628883291,
+  "mean_abs_delta": 0.0017337442889372382,
+  "max_abs_delta": 0.11936670652693782,
+  "agreement": 0.9916036943744753,
+  "seconds": 30.561310590001085,
+  "cache_sha256": "059dad80130c4515a35a12bec96fe16fcecaf4f2de682e874a6708149207be9c",
+  "method": "independent train-fold standard scaler + L2 logistic C1 on all 4 views, average held-out probabilities; not guaranteed original HP exact solver/config"
+}

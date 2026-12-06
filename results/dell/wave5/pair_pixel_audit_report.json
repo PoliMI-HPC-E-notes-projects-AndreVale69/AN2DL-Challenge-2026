@@ -1,0 +1,16 @@
+{
+  "rows": 735,
+  "new_rows": 14,
+  "all_pass": true,
+  "seconds": 13.292403177001688,
+  "geometry_min": 0.9710960388183594,
+  "band_min": 0.6061425805091858,
+  "affine_r2_min": 0.684514045715332,
+  "max_score_deltas": {
+    "geometry_delta": 4.220344543837129e-07,
+    "band_delta": 5.421791077209193e-07,
+    "r2_delta": 0.0
+  },
+  "best_d4_agreement": 735,
+  "audit_sha256": "bd86710f28c33ec8717e1644f19d2f7b49a06578b68a9b65d389236e4a9c630e"
+}

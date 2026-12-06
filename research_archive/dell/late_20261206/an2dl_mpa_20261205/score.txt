@@ -1,0 +1,9 @@
+MPA pilot | folds [1, 2, 3, 4] | n 2104 | standalone ctl 0.8176 mpa 0.8148 (d -0.0028)
+[(b) 13b slot (HP6+X)/2] mpa vs ctl
+  blend 0.85365 -> 0.85030 d -0.00335 P 0.05 | folds -0.0033 -0.0110 +0.0069 -0.0056 | fixed 7 broken 14 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.585)), 'R': (np.float64(0.414), np.float64(0.414))}, 6: {'P': (np.float64(0.804), np.float64(0.806)), 'R': (np.float64(0.796), np.float64(0.787))}, 7: {'P': (np.float64(0.748), np.float64(0.751)), 'R': (np.float64(0.778), np.float64(0.781))}}
+  confusions ctl->mpa: 0<->7 58 -> 56 | 6<->7 49 -> 49
+
+[(a) replace HP6] mpa vs ctl
+  blend 0.85382 -> 0.84528 d -0.00854 P 0.01 | folds -0.0088 -0.0077 -0.0105 -0.0062 | fixed 14 broken 32 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.6), np.float64(0.536)), 'R': (np.float64(0.429), np.float64(0.391))}, 6: {'P': (np.float64(0.803), np.float64(0.789)), 'R': (np.float64(0.791), np.float64(0.782))}, 7: {'P': (np.float64(0.747), np.float64(0.732)), 'R': (np.float64(0.784), np.float64(0.765))}}
+  confusions ctl->mpa: 0<->7 53 -> 61 | 6<->7 51 -> 55
+

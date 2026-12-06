@@ -1,0 +1,9 @@
+vitc seeds [42, 43, 44] | folds [1, 2, 3, 4] | n 2104
+  seed 42: standalone vitc 0.82362  Dell ctl 0.81765  (d +0.00597) | matched blend d +0.00039
+  seed 43: standalone vitc 0.81567  Dell ctl 0.81572  (d -0.00005) | matched blend d +0.00374
+  seed 44: standalone vitc 0.81765  Dell ctl 0.80787  (d +0.00978) | matched blend d +0.00199
+  bag standalone vitc 0.82424  Dell ctl 0.82234  deployed TPU ctl 0.81665
+[1 MATCHED  ctl-slot: cand vs Dell ctl same seeds] 0.85379 -> 0.85298  d -0.00081  P 0.363  folds -0.0023 -0.0048 +0.0057 -0.0019  fixed 9 broken 11  0<->7 58->57  6<->7 49->52
+[2 DEPLOYED ctl-slot: cand vs 13b (TPU ctl s42-44)] 0.85196 -> 0.85298  d +0.00102  P 0.714  folds -0.0022 -0.0072 +0.0094 +0.0040  fixed 10 broken 8  0<->7 57->57  6<->7 49->52
+  complementarity: 13b errors 304, cand right alone on 46, of which all-five-wrong 11 (of 186)
+  seed-advance rule (matched d>0 and >=3/4 folds positive): FAIL (1/4 folds positive)

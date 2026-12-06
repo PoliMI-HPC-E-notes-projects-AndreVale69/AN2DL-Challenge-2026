@@ -1,0 +1,23 @@
+{
+  "status": "ready",
+  "argv": [
+    "controller.py"
+  ],
+  "verification": "Nine CPU/synthetic tests passed, including exact continuation from interrupted epoch; XPU qualification pending",
+  "files": {
+    "README.md": "e26e175b69b5f099ab813df86bdcae277ac332f6612a23ba779ed285be7709af",
+    "controller.py": "4884172ea24cbc3b53f1d672f051387d3d4675de67a5703623a3884db4472524",
+    "core.py": "230c1374111d6b889f4f8e5daeec3350317a89bd7ec086d6a1bfac442b3539ca",
+    "diagnostics.py": "f41f1c35efaf32b02d05e77d1e5558b6ffc3525645ca54675448d98ecafaf47d",
+    "ensemble.py": "ef7d819cfd0ad66dea27861da5fc42117fcdd68b7bac8ea05798c2a9fa515bb7",
+    "final_recipe.py": "196652b3657a3fbd5818b50ac88aceefff058bb4ea9068cf8d739c0c2d5dfddf",
+    "model.py": "e96908bfb832205a1b95e7c0a1749853010a4e30fb721cba1d5b9128743f5bcc",
+    "robust.py": "27b3323fec361e12ea010742ebe27cd8a34a23928f8b57cb5ac9d9463af1da72",
+    "scoring.py": "60f056c79d6b84e08460cdc9a6a37fe3a049d0d99371d8856e0a94b5cc53aa70",
+    "spatial.py": "73411f6974ac85a2cd3275a91c3d0f7c8cb7d621763914353bbeee23f66c6d57",
+    "stage2.py": "4d2545a5afbc6da356aafcb7078872ec927761fa14a19edcd3f76afb27e1f546",
+    "test_campaign.py": "343fe0c55d2800a309af469a151a9170968f5e55272e07dcb08da504338d4e07",
+    "test_phase2.py": "ea3667bbc4b1b811998d4150831ad1034980691eec3d9a364be752ec169a4db3",
+    "worker.py": "c9c18a095f600af9456664a0dbc82819b3ead4201f9f9581f161e81aa02955d3"
+  }
+}

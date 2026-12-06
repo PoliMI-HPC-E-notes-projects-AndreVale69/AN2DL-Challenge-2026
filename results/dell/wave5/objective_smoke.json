@@ -1,0 +1,50 @@
+[
+  {
+    "kind": "supervised",
+    "clean_ce": 2.314453125,
+    "raw_aux": 2.291966438293457,
+    "weighted_aux": 0.687589931488037,
+    "detached": true,
+    "finite_gradient": true,
+    "updated": true,
+    "frozen_and_bn_unchanged": true,
+    "train_pairs": 8,
+    "eval_ids_disjoint": true
+  },
+  {
+    "kind": "embedding",
+    "clean_ce": 2.314453125,
+    "raw_aux": 0.06472037732601166,
+    "weighted_aux": 0.019416113197803498,
+    "detached": true,
+    "finite_gradient": true,
+    "updated": true,
+    "frozen_and_bn_unchanged": true,
+    "train_pairs": 8,
+    "eval_ids_disjoint": true
+  },
+  {
+    "kind": "prediction",
+    "clean_ce": 2.314453125,
+    "raw_aux": 0.0022798553109169006,
+    "weighted_aux": 0.0006839565932750701,
+    "detached": true,
+    "finite_gradient": true,
+    "updated": true,
+    "frozen_and_bn_unchanged": true,
+    "train_pairs": 8,
+    "eval_ids_disjoint": true
+  },
+  {
+    "kind": "augmentation",
+    "clean_ce": 2.314453125,
+    "raw_aux": 0.0012388546019792557,
+    "weighted_aux": 0.0003716563805937767,
+    "detached": true,
+    "finite_gradient": true,
+    "updated": true,
+    "frozen_and_bn_unchanged": true,
+    "train_pairs": 8,
+    "eval_ids_disjoint": true
+  }
+]

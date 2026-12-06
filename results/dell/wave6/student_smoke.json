@@ -1,0 +1,11 @@
+{
+  "ce": 2.314453125,
+  "scaled_kl": 14.738780975341797,
+  "total": 11.011482238769531,
+  "finite_gradients": true,
+  "teacher_detached": true,
+  "frozen_bn_unchanged": true,
+  "parameter_updates": true,
+  "targets_sha256": "cbe55d9ec806784b401ee59d0a8e62c8a07da9c155b77c4301179599697115cb",
+  "training_examples": 8
+}

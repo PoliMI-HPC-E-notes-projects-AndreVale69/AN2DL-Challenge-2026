@@ -1,0 +1,65 @@
+[
+  {
+    "precision": "fp32",
+    "status": "pass",
+    "seconds_per_step": 0.32672649400046794,
+    "images_per_second": 24.485311558445403,
+    "peak_xpu_mib": 479.13916015625,
+    "losses": [
+      2.314095973968506,
+      2.2568819522857666,
+      2.135408878326416,
+      1.9991933107376099,
+      1.8755669593811035,
+      1.7583160400390625,
+      1.7154484987258911
+    ],
+    "frozen_unchanged": true,
+    "bn_unchanged": true,
+    "trainable_changed": true,
+    "checkpoint_restore": true,
+    "trainable": 14892072
+  },
+  {
+    "precision": "bf16",
+    "status": "pass",
+    "seconds_per_step": 0.2843224200005352,
+    "images_per_second": 28.137070583406476,
+    "peak_xpu_mib": 651.94140625,
+    "losses": [
+      2.3125,
+      2.2578125,
+      2.1337890625,
+      1.9990234375,
+      1.8740234375,
+      1.7568359375,
+      1.7138671875
+    ],
+    "frozen_unchanged": true,
+    "bn_unchanged": true,
+    "trainable_changed": true,
+    "checkpoint_restore": true,
+    "trainable": 14892072
+  },
+  {
+    "precision": "fp16",
+    "status": "pass",
+    "seconds_per_step": 0.257224965000205,
+    "images_per_second": 31.10118024505757,
+    "peak_xpu_mib": 649.6572265625,
+    "losses": [
+      2.314208984375,
+      2.257080078125,
+      2.1356201171875,
+      1.999267578125,
+      1.875732421875,
+      1.758056640625,
+      1.71533203125
+    ],
+    "frozen_unchanged": true,
+    "bn_unchanged": true,
+    "trainable_changed": true,
+    "checkpoint_restore": true,
+    "trainable": 14892072
+  }
+]

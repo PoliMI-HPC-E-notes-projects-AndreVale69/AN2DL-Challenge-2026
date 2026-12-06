@@ -1,0 +1,60 @@
+deployed reference (all folds) 0.8498566
+
+[A lpr vs deployed LP s42 (k11 T4)] seeds evaluated: 1 (s42) | folds [1, 2, 3, 4] | n 2104
+  standalone wF1 0.8401 -> 0.8231
+  blend 0.84986 -> 0.85014 d +0.00029 P 0.57 | folds +0.0000 +0.0032 +0.0001 -0.0020 | fixed 5 broken 5 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.588)), 'R': (np.float64(0.414), np.float64(0.429))}, 6: {'P': (np.float64(0.811), np.float64(0.81)), 'R': (np.float64(0.791), np.float64(0.787))}, 7: {'P': (np.float64(0.749), np.float64(0.747)), 'R': (np.float64(0.775), np.float64(0.775))}} | compact6: n 53 err 23->23 | large6: n 55 err 4->4
+  tight<->loose (6<->7) errors 47 -> 47 | disturbed<->loose (0<->7) 56 -> 56
+  standalone compact6: n 53 errors 23 -> 25 | blend errors 23 -> 23
+  standalone large6: n 55 errors 7 -> 10 | blend errors 4 -> 4
+
+[B lpr vs lpx (Dell matched control)] seeds evaluated: 1 (s42) | folds [1, 2, 3, 4] | n 2104
+  standalone wF1 0.8348 -> 0.8231
+  blend 0.84872 -> 0.85014 d +0.00142 P 0.80 | folds +0.0019 +0.0059 -0.0021 -0.0002 | fixed 7 broken 4 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.583), np.float64(0.588)), 'R': (np.float64(0.421), np.float64(0.429))}, 6: {'P': (np.float64(0.802), np.float64(0.81)), 'R': (np.float64(0.787), np.float64(0.787))}, 7: {'P': (np.float64(0.742), np.float64(0.747)), 'R': (np.float64(0.772), np.float64(0.775))}} | compact6: n 53 err 23->23 | large6: n 55 err 5->4
+  tight<->loose (6<->7) errors 50 -> 47 | disturbed<->loose (0<->7) 56 -> 56
+  standalone compact6: n 53 errors 21 -> 25 | blend errors 23 -> 23
+  standalone large6: n 55 errors 8 -> 10 | blend errors 5 -> 4
+
+[C lpx (Dell) vs deployed LP s42 (k11 T4)] seeds evaluated: 1 (s42) | folds [1, 2, 3, 4] | n 2104
+  standalone wF1 0.8401 -> 0.8348
+  blend 0.84986 -> 0.84872 d -0.00114 P 0.22 | folds -0.0018 -0.0027 +0.0022 -0.0018 | fixed 3 broken 6 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.583)), 'R': (np.float64(0.414), np.float64(0.421))}, 6: {'P': (np.float64(0.811), np.float64(0.802)), 'R': (np.float64(0.791), np.float64(0.787))}, 7: {'P': (np.float64(0.749), np.float64(0.742)), 'R': (np.float64(0.775), np.float64(0.772))}} | compact6: n 53 err 23->23 | large6: n 55 err 4->5
+  tight<->loose (6<->7) errors 47 -> 50 | disturbed<->loose (0<->7) 56 -> 56
+  standalone compact6: n 53 errors 23 -> 21 | blend errors 23 -> 23
+  standalone large6: n 55 errors 7 -> 8 | blend errors 4 -> 5
+
+=== multi-seed | complete seeds: [42, 43, 44]
+  standalone s42: lpx 0.8348 lpr 0.8231 k11 0.8401
+
+[per-seed s42: lpr vs lpx in slot 42] seeds evaluated: 1 | folds [1,2,3,4] | n 2104
+  blend 0.84872 -> 0.85014 d +0.00142 P 0.80 | folds +0.0019 +0.0059 -0.0021 -0.0002 | fixed 7 broken 4 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.583), np.float64(0.588)), 'R': (np.float64(0.421), np.float64(0.429))}, 6: {'P': (np.float64(0.802), np.float64(0.81)), 'R': (np.float64(0.787), np.float64(0.787))}, 7: {'P': (np.float64(0.742), np.float64(0.747)), 'R': (np.float64(0.772), np.float64(0.775))}} | compact6: n 53 err 23->23 | large6: n 55 err 5->4
+  tight<->loose (6<->7) 50 -> 47 | disturbed<->loose (0<->7) 56 -> 56
+  blend compact6: n 53 errors 23 -> 23
+  blend large6: n 55 errors 5 -> 4
+  standalone s43: lpx 0.8245 lpr 0.8279 k11 0.8271
+
+[per-seed s43: lpr vs lpx in slot 43] seeds evaluated: 1 | folds [1,2,3,4] | n 2104
+  blend 0.84981 -> 0.85064 d +0.00082 P 0.76 | folds +0.0000 +0.0066 -0.0014 -0.0019 | fixed 3 broken 2 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.582)), 'R': (np.float64(0.414), np.float64(0.429))}, 6: {'P': (np.float64(0.807), np.float64(0.806)), 'R': (np.float64(0.791), np.float64(0.787))}, 7: {'P': (np.float64(0.748), np.float64(0.748)), 'R': (np.float64(0.769), np.float64(0.769))}} | compact6: n 53 err 23->23 | large6: n 55 err 4->4
+  tight<->loose (6<->7) 48 -> 48 | disturbed<->loose (0<->7) 57 -> 57
+  blend compact6: n 53 errors 23 -> 23
+  blend large6: n 55 errors 4 -> 4
+  standalone s44: lpx 0.8391 lpr 0.8277 k11 0.8310
+
+[per-seed s44: lpr vs lpx in slot 44] seeds evaluated: 1 | folds [1,2,3,4] | n 2104
+  blend 0.85044 -> 0.84829 d -0.00214 P 0.10 | folds -0.0039 +0.0049 -0.0038 -0.0057 | fixed 3 broken 8 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.573), np.float64(0.582)), 'R': (np.float64(0.414), np.float64(0.429))}, 6: {'P': (np.float64(0.812), np.float64(0.798)), 'R': (np.float64(0.796), np.float64(0.787))}, 7: {'P': (np.float64(0.747), np.float64(0.747)), 'R': (np.float64(0.775), np.float64(0.765))}} | compact6: n 53 err 22->23 | large6: n 55 err 4->4
+  tight<->loose (6<->7) 47 -> 49 | disturbed<->loose (0<->7) 57 -> 57
+  blend compact6: n 53 errors 22 -> 23
+  blend large6: n 55 errors 4 -> 4
+
+[B-bag lpr s42-44 vs lpx s42-44 (Dell matched)] seeds evaluated: 3 | folds [1,2,3,4] | n 2104
+  blend 0.85005 -> 0.84795 d -0.00210 P 0.14 | folds -0.0015 +0.0079 -0.0075 -0.0074 | fixed 5 broken 10 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.583), np.float64(0.57)), 'R': (np.float64(0.421), np.float64(0.429))}, 6: {'P': (np.float64(0.803), np.float64(0.794)), 'R': (np.float64(0.791), np.float64(0.787))}, 7: {'P': (np.float64(0.746), np.float64(0.746)), 'R': (np.float64(0.769), np.float64(0.762))}} | compact6: n 53 err 22->23 | large6: n 55 err 5->4
+  tight<->loose (6<->7) 51 -> 49 | disturbed<->loose (0<->7) 56 -> 58
+  blend compact6: n 53 errors 22 -> 23
+  blend large6: n 55 errors 5 -> 4
+
+[A-bag lpr s42-44 vs deployed k11 LP s42-44] seeds evaluated: 3 | folds [1,2,3,4] | n 2104
+  blend 0.84986 -> 0.84795 d -0.00191 P 0.18 | folds -0.0054 +0.0069 -0.0017 -0.0073 | fixed 6 broken 11 | cls(P ref/cand, R ref/cand) {0: {'P': (np.float64(0.579), np.float64(0.57)), 'R': (np.float64(0.414), np.float64(0.429))}, 6: {'P': (np.float64(0.811), np.float64(0.794)), 'R': (np.float64(0.791), np.float64(0.787))}, 7: {'P': (np.float64(0.749), np.float64(0.746)), 'R': (np.float64(0.775), np.float64(0.762))}} | compact6: n 53 err 23->23 | large6: n 55 err 4->4
+  tight<->loose (6<->7) 47 -> 49 | disturbed<->loose (0<->7) 56 -> 58
+  blend compact6: n 53 errors 23 -> 23
+  blend large6: n 55 errors 4 -> 4
+  standalone LP bag: k11 0.8382 lpx 0.8375 lpr 0.8304
+  standalone bag compact6: lpx err 24 lpr err 24 (n 53)
+  standalone bag large6: lpx err 8 lpr err 12 (n 55)
