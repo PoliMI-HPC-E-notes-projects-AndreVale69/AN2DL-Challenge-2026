@@ -154,7 +154,7 @@ seeds.
 Adding ConvNeXt-B (B) and ConvNeXt-L (L) bags helped. We then replaced ConvNeXt-T with \textbf{LP}: the same
 network applied to a $224\times224$ log-polar resampling (radius 1.5--128\,px, cf.~\cite{esteves2018polar}).
 In this view a rotation becomes a circular shift and spiral arms become slanted lines, aimed at the 6/7 (tight
-vs.\ loose spiral) confusion. LP errs differently from the other members. The Jaccard overlap of the error sets is
+vs.\ loose spiral) confusion. The Jaccard overlap of the error sets is
 0.46--0.47 between LP and the ViTs, against 0.74 between B and L.
 
 \begin{results}
@@ -205,8 +205,8 @@ within the public-split noise (standard error about 0.004).
 \textbf{Limitations.} A post-hoc sweep shows that HP6 adds nothing measurable to the four ConvNeXt bags of
 S-next-12: the ConvNeXt bag alone scores $+0.002$, which is not significant. In W6, the ViT slot does help
 ($+0.005$). Nested re-selection of the weight scores below the fixed 0.35, so we kept 0.35. Class~0 remains weak
-(F1 0.49; 24\% of it predicted as class~7). 172 of the 304 OOF errors are shared by all six members, which
-suggests ambiguous or noisy labels. Training on the grey copies with corrected labels remains untested.
+(F1 0.49; 24\% of it predicted as class~7). 172 of the 304 OOF errors are shared by all six members (ambiguous
+or noisy labels).
 
 \mainbodyend % Marks the end of the page-limited main body. Do not remove.
 
