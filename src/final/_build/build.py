@@ -1,6 +1,8 @@
 """Build the delivery notebooks in src/final/ from the percent-format sources in this folder.
 
-Usage: python src/final/_build/build.py
+Usage: python src/final/_build/build.py [--force] [notebook ...]
+Without names every notebook is built. A notebook that already contains outputs (an executed run) is skipped
+unless --force is given, so a rebuild can never silently wipe executed results.
 Cells are separated by '# %%' (code) and '# %% [markdown]' (markdown). Placeholders {NAME} are filled per notebook.
 """
 import json
@@ -9,7 +11,11 @@ from pathlib import Path
 
 import nbformat
 
+import sys
+
 HERE = Path(__file__).resolve().parent
+FORCE = "--force" in sys.argv
+ONLY = {a for a in sys.argv[1:] if not a.startswith("--")}
 OUT = HERE.parent
 
 
@@ -34,6 +40,11 @@ def render(template, values):
 
 
 def write(name, source):
+    if ONLY and name not in ONLY:
+        return
+    if (OUT / name).exists() and not FORCE and any(c.get("outputs") for c in nbformat.read(OUT / name, 4).cells):
+        print("skip (already executed, use --force):", name)
+        return
     nb = nbformat.v4.new_notebook()
     nb.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
     nb.metadata["language_info"] = {"name": "python"}

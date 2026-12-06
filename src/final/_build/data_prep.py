@@ -99,7 +99,9 @@ print(pd.crosstab(dev.fold, dev.label).to_string())
 #
 # **Training data for free:** each clean training image is shown in all 6 channel orders, and the classifier
 # learns to recognise which order it is looking at (multinomial logistic regression on standardised features).
-# The fit below is deterministic and reproduces the stored model used by all notebooks.
+# The fit below is deterministic. With this library build it lands within ~4e-2 of the stored parameters used by all
+# notebooks (the solver stops at its tolerance at a slightly different point); section 4 checks that both detectors take
+# the same decisions on the test set.
 
 # %%
 def color_features(img):
@@ -153,6 +155,13 @@ selected = (post.max(1) >= .8) & (post.argmax(1) != 0)
 print(f"scanned {len(test_ids)} test images in {time.time() - t:.0f}s; flagged as permuted: {selected.sum()}")
 print("detected order among flagged images:", pd.Series(np.array(ORDERS)[post.argmax(1)[selected]]).value_counts().to_dict())
 order = pd.DataFrame({"id": test_ids, "order": np.where(selected, np.array(ORDERS)[post.argmax(1)], "RGB")})
+# The refit detector (this run) differs slightly in its parameters from the stored one (different library builds of
+# the solver); what matters is whether it takes the same decisions on the test set:
+post_refit = lr.predict_proba(scaler.transform(F_test))
+sel_refit = (post_refit.max(1) >= .8) & (post_refit.argmax(1) != 0)
+print(f"refit detector on the test set: flagged {sel_refit.sum()}, same flagged images: {(sel_refit == selected).mean():.4f}, "
+      f"same detected order among flagged: {(post_refit.argmax(1) == post.argmax(1))[selected].mean():.4f}, "
+      f"max |posterior difference| = {np.abs(post_refit - post).max():.2e}")
 if (REF / "posterior_scan.npz").exists():
     with np.load(REF / "posterior_scan.npz") as a:
         print(f"vs stored scan: max |posterior difference| = {np.abs(a['posterior'] - post).max():.2e}, "
