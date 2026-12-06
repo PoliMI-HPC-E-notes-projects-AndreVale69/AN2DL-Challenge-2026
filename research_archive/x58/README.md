@@ -1,0 +1,3 @@
+# X58 research evidence — 2026-11-27
+
+The X58 agent independently published Wave 4–6 source implementations and notebooks in commit f1e91dd while this archive was prepared. Identical source snapshots are referenced in place rather than duplicated. Reports and frozen protocols preserve aggregate robustness, minority-class failure, dual-model recovery and negative results. Original local output directories and authorized local artifacts are needed for reproduction. The inventory records the source and archived SHA-256 digests. Datasets, per-image predictions, checkpoints, raw image galleries and competition submissions remain off Git in this archive. Final training and inference require separate authorization.

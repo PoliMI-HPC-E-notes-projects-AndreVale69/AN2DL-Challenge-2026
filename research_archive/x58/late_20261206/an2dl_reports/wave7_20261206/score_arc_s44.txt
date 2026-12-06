@@ -1,0 +1,5 @@
+
+=== seeds [44] | folds [1, 2, 3, 4] | n 2104
+  seed 44 standalone: dms 0.82886  dmc 0.83909 (d -0.01023)  deployed k11 0.83100
+[s44 MATCHED ] 0.85133 -> 0.85303  d +0.00169  P 0.887  folds +0.0021 +0.0001 +0.0022 +0.0021  fixed 6 broken 3  0<->7 57->58  6<->7 49->51  err 0/6/7 195->194 else 110->108  all-five-wrong right 0->0  macroF1 0.8379->0.8389
+[s44 DEPLOYED] 0.85196 -> 0.85303  d +0.00107  P 0.860  folds -0.0000 +0.0017 +0.0002 +0.0021  fixed 4 broken 2  0<->7 57->58  6<->7 49->51  err 0/6/7 194->194 else 110->108  all-five-wrong right 0->0  macroF1 0.8369->0.8389

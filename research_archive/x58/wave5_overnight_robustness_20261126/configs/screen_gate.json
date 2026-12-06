@@ -1,0 +1,40 @@
+{
+  "promote": false,
+  "candidate": "logpolar",
+  "control": "cart_control",
+  "checks": {
+    "practical_gain": false,
+    "positive_ensemble": false,
+    "macro": false,
+    "ensemble_macro": true,
+    "unrelated_classes": false,
+    "calibration": false,
+    "runtime": true,
+    "capacity": true
+  },
+  "standalone_delta": -0.13550541549252826,
+  "heterogeneous_delta": -0.0029182133733535176,
+  "macro_delta": -0.14434656325707917,
+  "heterogeneous_macro_delta": -0.0006008066142211277,
+  "capacity_delta": -0.12918746128156977,
+  "capacity_heterogeneous_delta": 0.007871536062446283,
+  "other_class_deltas": {
+    "1": -0.16041118814248145,
+    "2": -0.15767395689903618,
+    "3": -0.20308661417322837,
+    "5": -0.1828808446455506,
+    "8": -0.026018654884634285,
+    "9": -0.03608076795762993
+  },
+  "runtime_ratio": 1.0400709245160022,
+  "nll_delta": 0.3447027077690181,
+  "ece_delta": 0.019183344152380925,
+  "paired_ci95": [
+    -0.17360971129375977,
+    -0.0972223638668982
+  ],
+  "heterogeneous_ci95": [
+    -0.014907809019658358,
+    0.009331108913746786
+  ]
+}

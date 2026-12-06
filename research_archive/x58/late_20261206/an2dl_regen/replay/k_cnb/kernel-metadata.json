@@ -1,0 +1,24 @@
+{
+ "id": "andrevale69/an2dl-rpl-cnb",
+ "title": "an2dl-rpl-cnb",
+ "code_file": "an2dl-rpl-cnb.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": false,
+ "keywords": [
+  "gpu"
+ ],
+ "dataset_sources": [
+  "andrevale69/an2dl-d2arms-bundle2",
+  "andrevale69/an2dl-hp-dev-images"
+ ],
+ "kernel_sources": [
+  "andrevale69/an2dl-regen-cnb"
+ ],
+ "competition_sources": [],
+ "model_sources": [],
+ "machine_shape": "NvidiaTeslaT4"
+}

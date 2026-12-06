@@ -1,0 +1,30 @@
+
+=== seeds [42] | folds [1, 2, 3, 4] | n 2104
+  seed 42 standalone: dms 0.84135  dmc 0.83405 (d +0.00730)  deployed k11 0.84014
+[s42 MATCHED ] 0.85295 -> 0.85380  d +0.00085  P 0.757  folds +0.0018 +0.0018 -0.0002 -0.0002  fixed 4 broken 2  0<->7 57->56  6<->7 49->48  err 0/6/7 192->191 else 110->109  all-five-wrong right 0->0  macroF1 0.8375->0.8395
+[s42 DEPLOYED] 0.85196 -> 0.85380  d +0.00185  P 0.963  folds +0.0058 +0.0017 -0.0002 +0.0000  fixed 5 broken 1  0<->7 57->56  6<->7 49->48  err 0/6/7 194->191 else 110->109  all-five-wrong right 0->0  macroF1 0.8369->0.8395
+  SEED-42 ADVANCE RULE: FAIL (2/4 folds positive)
+
+=== seeds [43] | folds [1, 2, 3, 4] | n 2104
+  seed 43 standalone: dms 0.82728  dmc 0.82272 (d +0.00456)  deployed k11 0.82708
+[s43 MATCHED ] 0.84955 -> 0.85218  d +0.00263  P 1.000  folds +0.0020 +0.0037 +0.0014 +0.0033  fixed 6 broken 0  0<->7 57->58  6<->7 52->50  err 0/6/7 198->196 else 111->107  all-five-wrong right 0->0  macroF1 0.8354->0.8380
+[s43 DEPLOYED] 0.85196 -> 0.85218  d +0.00023  P 0.594  folds +0.0018 -0.0024 +0.0013 +0.0000  fixed 3 broken 2  0<->7 57->58  6<->7 49->50  err 0/6/7 194->196 else 110->107  all-five-wrong right 0->0  macroF1 0.8369->0.8380
+
+=== seeds [44] | folds [1, 2, 3, 4] | n 2104
+  seed 44 standalone: dms 0.83322  dmc 0.83909 (d -0.00586)  deployed k11 0.83100
+[s44 MATCHED ] 0.85133 -> 0.85240  d +0.00107  P 0.799  folds +0.0019 -0.0018 +0.0018 +0.0019  fixed 5 broken 3  0<->7 57->56  6<->7 49->50  err 0/6/7 195->194 else 110->109  all-five-wrong right 0->0  macroF1 0.8379->0.8392
+[s44 DEPLOYED] 0.85196 -> 0.85240  d +0.00044  P 0.638  folds -0.0002 -0.0002 -0.0001 +0.0019  fixed 3 broken 2  0<->7 57->56  6<->7 49->50  err 0/6/7 194->194 else 110->109  all-five-wrong right 0->0  macroF1 0.8369->0.8392
+
+=== seeds [42, 43, 44] | folds [1, 2, 3, 4] | n 2104
+  seed 42 standalone: dms 0.84135  dmc 0.83405 (d +0.00730)  deployed k11 0.84014
+[s42 MATCHED ] 0.85295 -> 0.85380  d +0.00085  P 0.757  folds +0.0018 +0.0018 -0.0002 -0.0002  fixed 4 broken 2  0<->7 57->56  6<->7 49->48  err 0/6/7 192->191 else 110->109  all-five-wrong right 0->0  macroF1 0.8375->0.8395
+[s42 DEPLOYED] 0.85196 -> 0.85380  d +0.00185  P 0.963  folds +0.0058 +0.0017 -0.0002 +0.0000  fixed 5 broken 1  0<->7 57->56  6<->7 49->48  err 0/6/7 194->191 else 110->109  all-five-wrong right 0->0  macroF1 0.8369->0.8395
+  SEED-42 ADVANCE RULE: FAIL (2/4 folds positive)
+  seed 43 standalone: dms 0.82728  dmc 0.82272 (d +0.00456)  deployed k11 0.82708
+[s43 MATCHED ] 0.84955 -> 0.85218  d +0.00263  P 1.000  folds +0.0020 +0.0037 +0.0014 +0.0033  fixed 6 broken 0  0<->7 57->58  6<->7 52->50  err 0/6/7 198->196 else 111->107  all-five-wrong right 0->0  macroF1 0.8354->0.8380
+[s43 DEPLOYED] 0.85196 -> 0.85218  d +0.00023  P 0.594  folds +0.0018 -0.0024 +0.0013 +0.0000  fixed 3 broken 2  0<->7 57->58  6<->7 49->50  err 0/6/7 194->196 else 110->107  all-five-wrong right 0->0  macroF1 0.8369->0.8380
+  seed 44 standalone: dms 0.83322  dmc 0.83909 (d -0.00586)  deployed k11 0.83100
+[s44 MATCHED ] 0.85133 -> 0.85240  d +0.00107  P 0.799  folds +0.0019 -0.0018 +0.0018 +0.0019  fixed 5 broken 3  0<->7 57->56  6<->7 49->50  err 0/6/7 195->194 else 110->109  all-five-wrong right 0->0  macroF1 0.8379->0.8392
+[s44 DEPLOYED] 0.85196 -> 0.85240  d +0.00044  P 0.638  folds -0.0002 -0.0002 -0.0001 +0.0019  fixed 3 broken 2  0<->7 57->56  6<->7 49->50  err 0/6/7 194->194 else 110->109  all-five-wrong right 0->0  macroF1 0.8369->0.8392
+[BAG MATCHED ] 0.85276 -> 0.85251  d -0.00025  P 0.426  folds +0.0041 -0.0052 -0.0020 +0.0018  fixed 3 broken 4  0<->7 56->56  6<->7 49->49  err 0/6/7 193->193 else 109->110  all-five-wrong right 0->0  macroF1 0.8380->0.8391
+[BAG DEPLOYED] 0.85196 -> 0.85251  d +0.00056  P 0.685  folds +0.0040 -0.0019 +0.0016 -0.0015  fixed 5 broken 4  0<->7 57->56  6<->7 49->49  err 0/6/7 194->193 else 110->110  all-five-wrong right 0->0  macroF1 0.8369->0.8391

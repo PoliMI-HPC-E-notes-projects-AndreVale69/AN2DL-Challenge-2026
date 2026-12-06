@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-28T20:12:38.463666+00:00",
+  "scope": "Implementation details fixed before any family fit. Original architectural protocol unchanged.",
+  "synthetic_native": {
+    "luminance": [
+      0.299,
+      0.587,
+      0.114
+    ],
+    "gain_uniform": [
+      1.5,
+      2.5
+    ],
+    "noise_sigma_uniform": [
+      3,
+      8
+    ],
+    "round_clip_uint8": true,
+    "variants_per_anchor": 2,
+    "normalization": "N2"
+  },
+  "geometry": {
+    "common_D4": true,
+    "shift_pixels": 8
+  },
+  "ssl_collapse": {
+    "train_only_anchor_count": 128,
+    "min_normalized_projector_mean_std": 0.01,
+    "min_effective_rank": 4
+  },
+  "arm_anchor": "ResGC4/N2 D (602074 parameters), not selected by held-out results",
+  "controller_order": "after full architecture candidate queue; before full-set TTA; same single sequential GPU lane",
+  "architecture_controller_old_sha256": "49a8ea236f6c55ae59d3c677288301b3dca9b36d8dc4d2a40290ba1438db833e",
+  "architecture_controller_new_sha256": "ef16d9933aea7788d1945f00a4b7f2617aebab0d79f5819cb22d30cf6bb95835"
+}

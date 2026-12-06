@@ -1,0 +1,82 @@
+{
+  "id": "seed_44",
+  "size": 128,
+  "arch": "multiview",
+  "seed": 44,
+  "inner": null,
+  "epochs": 80,
+  "micro": 16,
+  "effective_batch": 64,
+  "peak_lr": 0.002,
+  "weight_decay": 0.0001,
+  "warmup_epochs": 3,
+  "label_smoothing": 0.1,
+  "max_shift": 8,
+  "precision": "fp32",
+  "class_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "manifest_hashes": {
+    "outputs/splits/split_v1.csv": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "outputs/manifests/data_manifest_v1.csv": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9"
+  },
+  "commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+  "code_hashes": {
+    "qualify.py": "ea6abb4d46defb4f7ad41d80c4cd47769153e2132add01ad1c9973bc0ddcebe4",
+    "models.py": "df64efc25d1032090e7b06c84a2ac58ab0fbc560614c56a5dfc7e0202ec8ca66",
+    "train.py": "dc1922a65a5f499c8c78b27652bd607c70c728bba95421688daab1a08b2d127f"
+  },
+  "torch": "2.14.1+cu126",
+  "python": "3.12.14",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce GTX 1050 Ti",
+  "train_n": 2985,
+  "inner_n": 0,
+  "train_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "validation_fold": null,
+  "outer_access": true,
+  "scope": "final full clean training only; no outer evaluation",
+  "checkpoint_selection": "fixed epoch 80",
+  "reference_config_sha256": "bb79d95d0f5953d4aa7343fcb3e9be97b34b08371378342d8bd3f4b780504ab2",
+  "training_membership_sha256": "48439e7074be921727c30c9c71a156a9934572ab82d51dc30a0fa6bcb8aa09f9",
+  "source_hashes": {
+    "src/x58/independent_v1/run.py": "329d4e6e70f1536a1e8bfb93e000429834b35a7084678d27d9b22ef58c79c88a",
+    "src/dell_gate_x58_native_v2.py": "75bdbbe7262f09fb4d9cd32970e7a3a857eb3e7434f389d157b05554fd9da96e",
+    "src/dell_wave4_contract.py": "9e16ec6ba30435cb6c83cfed1c46451f6b072b6562c38dc1ffe759bf0a0120c3",
+    "src/galaxy_features.py": "8d2b18670b3257f2b2e240806538794b8a86eeef39d22df258a294e0c3db6a73",
+    "src/x58/wave2/predict_release.py": "ce3e816b373949e129f847044f2d19afd1ea9f908e97b6ad8d556659e4c8ee59",
+    "src/x58/wave2/export_fixed.py": "9b78fa366e9b61202b8e474afd766c1f5bf348df1b6a6a7ab1302e6f610043a9",
+    "src/x58/wave2/fit_release.py": "bdddfc37c2ce1f40ec50220f33e757bb42a961954e765cbfb599f2786d008c13",
+    "src/x58/train.py": "dc1922a65a5f499c8c78b27652bd607c70c728bba95421688daab1a08b2d127f",
+    "src/x58/models.py": "df64efc25d1032090e7b06c84a2ac58ab0fbc560614c56a5dfc7e0202ec8ca66",
+    "src/x58/architectures/symmetry.py": "0aa3bc9d7b77d922f73b76d5c95166ada34b6bebd5a60e7e375b5c7e922f4670",
+    "src/x58/architectures/run_variant.py": "145b57bc401886c2cbf7116ce029ab8c935836a3a5037b22a9fe8fc563649965"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.14.1+cu126",
+    "gpu": "NVIDIA GeForce GTX 1050 Ti",
+    "cuda": "12.6",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a"
+  },
+  "parameters": 584170,
+  "inference_policy": "ordinary; internal C4 only"
+}

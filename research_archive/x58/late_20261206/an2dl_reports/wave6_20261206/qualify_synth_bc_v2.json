@@ -1,0 +1,52 @@
+{
+ "S1_pitch_median_err": {
+  "10": 0.08,
+  "15": 0.51,
+  "20": 0.43,
+  "30": 0.37,
+  "40": 4.59
+ },
+ "S1_narm_rate": 0.9,
+ "S1_pass": 1.0,
+ "S2_neg_max_ratio": {
+  "smooth_disc": 0.042,
+  "inclined_q.5": 0.235,
+  "edge_on_q.25": 2.579,
+  "devauc_q.7": 0.129,
+  "bar_disc": 1.776,
+  "ring_disc": 0.103
+ },
+ "S2_pass": false,
+ "S3_cont_ratio_median": 0.969,
+ "S3_excess_ratio_median": 0.054,
+ "S3_pass": 1.0,
+ "S4_frag_ratio_median": 0.415,
+ "S4_pass": 0.0,
+ "S5_outer_gt_inner_rate": 1.0,
+ "S5_pass": 1.0,
+ "S6": {
+  "blur_err": 0.43309973253408884,
+  "noise_err": 0.43309973253408884,
+  "offset_err": 4.149507900215992,
+  "blur_ratio": 0.8617312148395161,
+  "noise_ratio": 0.8873517809116983,
+  "offset_ratio": 0.97083396549785,
+  "rot_cv_median": 0.03007043778816634,
+  "flip_rate": 1.0
+ },
+ "S6_pass": true,
+ "B_SYNTH_PASS": false,
+ "T1_single_rate": 0.8333333333333334,
+ "T1_pass": false,
+ "T2_detect_rate": 1.0,
+ "T2_bridge_vs_sep_spearman": -0.9286004795253516,
+ "T2_sep_err_median_px": 0.6134358603049535,
+ "T2_pass": 1.0,
+ "T3_star_rate": 1.0,
+ "T3_pass": true,
+ "T4_tail_rate": 0.0,
+ "T4_pass": false,
+ "T5_stable_rate": 0.9375,
+ "T5_pass": true,
+ "C_SYNTH_PASS": false
+}

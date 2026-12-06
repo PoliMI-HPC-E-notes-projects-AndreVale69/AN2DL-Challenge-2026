@@ -1,0 +1,50 @@
+{
+  "scope": "Wave10 prospective extension; fixed ResGC4/N2 anchor D; after full architecture confirmation queue. No fold0, test, external data, excluded labels, pseudo labels, new independent family claims, final fit or Git writes.",
+  "seeds": [
+    42,
+    44
+  ],
+  "folds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "fractions": [
+    1.0,
+    0.5,
+    0.25
+  ],
+  "arms": {
+    "clean": "CE clean+clean in paired phase; clean CE in fine-tune",
+    "synthetic": "CE clean+synthetic acquisition in paired phase; clean CE in fine-tune",
+    "real": "CE clean+verified grayscale derivative where available, identical synthetic fallback; clean CE in fine-tune",
+    "ssl_synthetic": "SimSiam clean+synthetic, then clean CE",
+    "ssl_real": "SimSiam clean+verified grayscale derivative or synthetic fallback, then clean CE",
+    "ssl_overlay": "Separate exploratory SSL overlay contrast against synthetic-only SSL, never overlay CE; only pre-verified same-fold families"
+  },
+  "phase1_epochs": 40,
+  "phase2_epochs": 40,
+  "effective_batch_families": 32,
+  "microbatch_families": 8,
+  "exposure": "Each phase uses exactly N=number of all strict training-side families slots per epoch. Paired phase two images per slot for all arms; second phase one image per slot. Label-reduced controls draw balanced shuffled cycles from selected families; SSL phase1 uses all training-side families without targets. Each family gets equal weight within its available population; no derivative increases family slots. Report actual labeled families, labeled presentations, unlabeled presentations, unique families, gradient updates and throughput. Same per-slot geometry across arms, independent view draws. Optimizer reset at phase boundary for all arms.",
+  "label_subset": "One deterministic nested class-stratified family subset per fold/seed; clean canonical label only. 25% subset of 50% subset of all, at least one family per class. Selection by hash independent of model errors. All clean evaluation rows retained.",
+  "views": "Select one approved clean anchor per family by sorted id; if a grey family has multiple clean anchors use canonical anchor that has direct verified relationship; rotate choices of verified derivatives uniformly within family, no oversampling. Synthetic view uses per-slot deterministic grayscale/gain/noise in native uint8 space with clipping, followed by N2. Fixed bank of two variants per canonical clean anchor; seed independent of fold performance. Existing common D4+shift8 applied independently per view.",
+  "ssl": "SimSiam symmetric negative cosine: 2-layer 128 projection (BN), 2-layer 64 predictor, stop-gradient targets; scratch backbone; phase2 discard projector/predictor, retain CE-trained classification head for supervised arms; SSL retains the common initial head which has never been trained. Report this deliberate objective distinction. No negative pairs or teacher labels. Qualification requires finite nonzero gradients, stop-gradient test, noncollapsed representations and real GPU paired update; reject collapsed SSL before supervised phase.",
+  "overlay": "Only direct strict matches with verified same safety group, no locked relatives, detected corrupted flag. No labels and no inpainting. Matched SSL synthetic replacement on the exact family slots; no oversampling. If fewer than 12 globally eligible overlay families, run seed42 all folds as low-power exploratory contrast only; no replication/promotion claims from overlay.",
+  "queue": "All five core full-label arms, all four folds, seeds42/44. Reduced fractions 50 and 25: all five core arms seed42 all folds. Replicate all five at seed44 only if any reduced-label contrast has practical +0.005 pooled F1 vs matched clean or +0.003 HP6 equal blend; otherwise report diminishing evidence. Overlay exploratory seed42 full label. No artificial time/GPU limit.",
+  "gates": {
+    "clean_gain": 0.005,
+    "hp6_gain": 0.003,
+    "class0_drop_max": 0.05,
+    "class6_7_drop_max": 0.04,
+    "macro_drop_max": 0.01,
+    "blur_drop_max": 0.025,
+    "ece_increase_max": 0.035,
+    "nll_increase_max": 0.08
+  },
+  "shared_errors": "Freeze HP6/D2/archived D fresh mean common-error subgroup before training; diagnostic only, not training weights, label selection or promotion optimization. Report rescues and breaks with paired family bootstrap; disaggregate 0/6/7 and correctness overlap. No learned ensemble policies.",
+  "statistics": "strict OOF, fixed arithmetic 50/50 HP6 and 50/25/25 HP6/D2/X58, corrected D2 version, paired family stratified bootstrap 2000 as Wave10; between seed descriptive. Compare real vs synthetic, SSL real vs SSL synthetic, SSL vs CE matched views, and all vs clean. Reduced labels means label fraction, not reduced access to unlabeled training families for SSL.",
+  "safety": "One GPU job at once, original thermal/disk guard, atomic checkpoints and restart from valid state. No autonomous final fit or Kaggle upload.",
+  "frozen_utc": "2026-11-28T20:08:00Z"
+}

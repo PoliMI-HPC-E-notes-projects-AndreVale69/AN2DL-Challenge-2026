@@ -1,0 +1,10 @@
+{
+ "weights_sha": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+ "device": "xpu",
+ "torch": "2.14.1+xpu",
+ "seconds": 337.71745347976685,
+ "views": "v: rot90^(v%4) after hflip if v>=4",
+ "tokens_sha": "8b2d6946ba788203a79086849a1a5993a2df20c854564b363615fba270a99db7",
+ "cls_sha": "da0e7ed56fda9ff1fa95c768c05c373b2bdc138da6cfada2bc37eba1351e2073",
+ "ids_sha": "57ee98bc45431c1da7d3da2468a062a6d82722c2ef401a5db3202c8cf8ae44e5"
+}

@@ -1,0 +1,19 @@
+{
+ "frozen_utc": "2026-11-27T23:57:00Z",
+ "status": "ADDENDUM formed AFTER observing the fold-4 screen (C standalone screen FAIL on class-0; C 3-member blend > matched two-Shared-C4 blend on fold 4, post hoc). Frozen BEFORE any fold 1-3 training of A-rerun or C. Does not modify or re-test any original gate; C's standalone screen verdict (FAIL) stands.",
+ "hypothesis_H_div": "ResGC4 (resgc4/N0) adds architecture-specific diversity to the HP6 + Shared C4 ensemble: a fixed 3-member blend with C beats HP6+A and the matched two-Shared-C4 control.",
+ "runs": "A = shared_c4/N0 Wave8 rerun folds 1-3 (needed anyway: reproduction check rejected archived controls); C = resgc4/N0 folds 1-3; matched second Shared C4 = archived wave4 baseline_seed43 (w4A, same recipe, differs only by CUDA nondeterminism). Seed 43, same fit.py/bench.py.",
+ "evaluation_folds": [1, 2, 3],
+ "primary_blend": "HP6 50% + A 25% + C 25%",
+ "comparators": {"R1": "HP6 50% + A 50% (current matched strict reference structure)", "R2_matched_two_cnn_control": "HP6 50% + A 25% + w4A 25%"},
+ "gate": {
+  "vs_R1_min_gain": 0.003,
+  "vs_R2_min_gain": 0.002,
+  "macro_f1_max_drop_vs_R1": 0.005,
+  "class0_f1_max_drop_vs_R1": 0.03,
+  "fold_guard": "no fold among 1-3 with primary-minus-R1 < -0.01"
+ },
+ "secondary_descriptive": ["HP6 60 + C 20 + mild 20 vs HP6 60 + A 20 + mild 20", "HP6 + C equal vs HP6 + A", "pooled folds 1-4 (fold 4 not independent)", "C standalone confirmation metrics (descriptive only)"],
+ "budget": "runs after the main chain releases the GPU; no new training after 05:15 UTC",
+ "interpretation_limits": "one training seed per architecture; paired safety-group bootstrap conditional on fitted models; a pass motivates multi-seed confirmation, not promotion"
+}

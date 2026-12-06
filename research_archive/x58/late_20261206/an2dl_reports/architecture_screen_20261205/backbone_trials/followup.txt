@@ -1,0 +1,6 @@
+13b errors 304 SigLIP 57 MaxViT 58 both 25 either 90
+all five components wrong 186 SigLIP 21 MaxViT 23 both 7 either 37
+Both models choose 13b runner-up F1 0.831654 delta -0.020304 fixed 23 broken 64 changed 94 folds [-0.01364, -0.014136, -0.030294, -0.022963] bootstrap 95% [-0.029538 -0.012021] positive draws 0.0
+Specialist eligible 434 original errors 96
+3-class specialist F1 0.846081 delta -0.005877 fixed 6 broken 19 changed 28 folds [-0.003312, -0.013058, -0.005696, -0.00189] bootstrap 95% [-0.010903 -0.001201] positive draws 0.009
+10-class head control F1 0.846069 delta -0.00589 fixed 7 broken 20 changed 31 folds [-0.003275, -0.013058, -0.008001, 0.000762] bootstrap 95% [-0.011264 -0.000796] positive draws 0.011

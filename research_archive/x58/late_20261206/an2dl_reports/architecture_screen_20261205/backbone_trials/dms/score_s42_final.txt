@@ -1,0 +1,5 @@
+=== seeds [42] | folds [1, 2, 3, 4] | n 2104
+  seed 42 standalone: dms 0.84135  dmc 0.83405 (d +0.00730)  deployed k11 0.84014
+[s42 MATCHED ] 0.85295 -> 0.85380  d +0.00085  P 0.757  folds +0.0018 +0.0018 -0.0002 -0.0002  fixed 4 broken 2  0<->7 57->56  6<->7 49->48  err 0/6/7 192->191 else 110->109  all-five-wrong right 0->0  macroF1 0.8375->0.8395
+[s42 DEPLOYED] 0.85196 -> 0.85380  d +0.00185  P 0.963  folds +0.0058 +0.0017 -0.0002 +0.0000  fixed 5 broken 1  0<->7 57->56  6<->7 49->48  err 0/6/7 194->191 else 110->109  all-five-wrong right 0->0  macroF1 0.8369->0.8395
+  SEED-42 ADVANCE RULE: FAIL (2/4 folds positive)

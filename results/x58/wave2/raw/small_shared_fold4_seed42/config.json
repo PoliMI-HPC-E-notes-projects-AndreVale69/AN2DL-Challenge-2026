@@ -1,0 +1,54 @@
+{
+  "id": "small_shared_fold4_seed42",
+  "arch": "small_shared",
+  "size": 128,
+  "inner": 4,
+  "seed": 42,
+  "epochs": 80,
+  "micro": 16,
+  "effective_batch": 64,
+  "peak_lr": 0.002,
+  "weight_decay": 0.0001,
+  "label_smoothing": 0.1,
+  "warmup_epochs": 3,
+  "max_shift": 8,
+  "precision": "fp32",
+  "manifest_hashes": {
+    "outputs/splits/split_v1.csv": "bad273c3a8f3e6e651359f2450c9636250bc3a6f0c0ec7e555d650e46e63c9db",
+    "outputs/manifests/data_manifest_v1.csv": "99caedaf0b40c0588842b82c819d60d6e68b7edadf8b255e5c3b00b7721655b9"
+  },
+  "manifest_path": "outputs/manifests/data_manifest_v1.csv",
+  "split_path": "outputs/splits/split_v1.csv",
+  "train_folds": [
+    1,
+    2,
+    3
+  ],
+  "validation_fold": 4,
+  "train_n": 1779,
+  "inner_n": 603,
+  "outer_access": false,
+  "checkpoint_selection": "fixed epoch 80",
+  "class_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "code_hashes": {
+    "qualify.py": "ea6abb4d46defb4f7ad41d80c4cd47769153e2132add01ad1c9973bc0ddcebe4",
+    "models.py": "df64efc25d1032090e7b06c84a2ac58ab0fbc560614c56a5dfc7e0202ec8ca66",
+    "train.py": "dc1922a65a5f499c8c78b27652bd607c70c728bba95421688daab1a08b2d127f"
+  },
+  "runner_sha256": "bdddfc37c2ce1f40ec50220f33e757bb42a961954e765cbfb599f2786d008c13",
+  "exporter_sha256": "9b78fa366e9b61202b8e474afd766c1f5bf348df1b6a6a7ab1302e6f610043a9",
+  "commit": "8974d6869cd7fb2311c159a487bcf09aaf72e73a",
+  "torch": "2.14.1+cu126",
+  "python": "3.12.14"
+}

@@ -1,8 +1,8 @@
 # X58 Wave 2 reproducibility
-Run in [local path omitted], exp/x58-custom-cnn, using existing locked venv:
+Run in /home/andre/AN2DL-X58, exp/x58-custom-cnn, using existing locked venv:
 ```bash
-export UV_PROJECT_ENVIRONMENT=[local path omitted]
-export PATH=[local path omitted]
+export UV_PROJECT_ENVIRONMENT=/home/andre/AN2DL-Challenge-2026/.venv
+export PATH=/home/andre/.local/bin:$PATH
 ```
 - export_fixed.py: recover last.pt on the exact held-out development fold. Metadata includes source/checkpoint/prediction hashes. Never uses fold0/test.
 - train_fixed.py: frozen original training loop, raw best outputs exploratory, primary fixed exports separate. Run IDs must be unique. Resume uses original --resume support; not tested in Wave2.

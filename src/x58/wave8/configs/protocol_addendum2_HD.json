@@ -1,0 +1,15 @@
+{
+ "frozen_utc": "2026-11-28T00:34:00Z",
+ "status": "ADDENDUM 2, formed AFTER the frozen fold-4 screen (B, C, D all FAIL; D fails class0_f1 -0.084, class0_recall -0.086 (3/35 images), ECE +0.041). Frozen BEFORE any fold 1-3 run of D or A-rerun exists. The screen verdicts stand; nothing here re-tests or relaxes them. Purpose: independent evidence for Q6 (which experiment deserves full confirmation).",
+ "hypothesis_H_D": "resgc4/N2 (D) improves the fixed equal HP6 blend on independent strict folds 1-3 without blend-level class-0/macro deterioration.",
+ "runs": "A = shared_c4/N0 Wave8 rerun folds 1-3; D = resgc4/N2 folds 1-3 (+ benchmark). Seed 43, same fit.py/bench.py, unchanged recipe.",
+ "gate_folds_1_3_pooled": {
+  "primary": "0.5 HP6 + 0.5 D minus 0.5 HP6 + 0.5 A >= +0.003",
+  "blend_class0_f1_max_drop": 0.03,
+  "blend_macro_f1_max_drop": 0.005,
+  "fold_guard": "no fold among 1-3 with primary delta < -0.01"
+ },
+ "descriptive": ["all original screen safety checks for standalone D vs A on folds 1-3 (D already failed the screen)", "robustness (blur, sky/galaxy blur, mixture, permutation)", "3-member blends incl. matched two-Shared-C4 control (A + archived w4A)", "pooled folds 1-4 vs 0.824357 (+0.003 target) - fold 4 not independent", "class-0 AUROC/AP 0v7, calibration"],
+ "order_change": "GPU order after the screen: A folds 1-3 -> D folds 1-3 -> C folds 1-3 (H_div addendum, if time) -> E' = resgc4_max/N2 fold 4 (anti-aliasing ablation moved from N0 to N2 because N2 is the context where ResGC4 is competitive; E with N0 was killed after 4 epochs (val wF1 0.11-0.23, uninformative), kept as runs/ABORTED_resgc4_max_N0_seed43_fold4). No new training after 05:15 UTC.",
+ "interpretation_limits": "one seed; one hypothesis-generating fold excluded from the gate; a pass justifies multi-seed full confirmation, not promotion to a competition candidate"
+}
