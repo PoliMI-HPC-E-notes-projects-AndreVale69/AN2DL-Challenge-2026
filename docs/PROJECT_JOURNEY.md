@@ -72,8 +72,151 @@ We had three computers plus free cloud GPUs, and each machine explored a differe
 Each machine kept a research log (`src/RESEARCH_LOG_X58.md`, `_DELL.md`, `_HP.md`) and worked in "waves" of
 experiments. On 6 December all research branches were merged into `andre/main`.
 
-We used AI assistants heavily for planning, coding, debugging and reviews (see Section 11), and we wrote every
+We used AI assistants heavily for planning, coding, debugging and reviews (see Section 15), and we wrote every
 decision rule down before running the experiment it judged.
+
+The three machines followed three different *ideas* about how to solve the problem. The next subsections tell each
+story separately; Sections 3–10 then tell the same story in time order, as the ideas met and merged.
+
+### 2.1 X58: "build the symmetry into the network" (custom CNNs from scratch)
+
+**The idea.** Galaxies have no "up": a galaxy rotated by 90° is the same galaxy. Instead of hoping that a network
+learns this from data, design small CNNs where it is guaranteed by construction. This line was inspired by the
+winning Galaxy Zoo solution (one shared encoder applied to rotated views) and by papers on rotation-equivariant
+networks. Everything was trained from scratch (no pretrained weights), with networks of about 0.4–0.6 million
+parameters that fit easily on the 4 GB GTX 1050 Ti.
+
+**What was developed.**
+
+* *Shared-C4 CNN* (584,170 parameters): the same encoder looks at the 4 rotated copies of the image, and their
+  features are averaged. The output is exactly the same whatever the rotation.
+* *Group-C4 CNN*: a mathematically "equivariant" network in which each filter exists in 4 rotated versions, so
+  features rotate together with the image (verified numerically to 10⁻⁸).
+* *ResGC4* (602,074 parameters): a residual version of Group-C4 with anti-aliased downsampling, plus *N2*, a new
+  noise-based brightness normalisation that makes the network robust to blur.
+* Geometry analysis tools: error anatomy per class pair, polar and **log-polar** transforms. In a log-polar image a
+  logarithmic spiral becomes a straight line whose slope is the spiral's pitch: the tool recovered pitches of 9.9°,
+  20.0° and 33.7° for ideal spirals of 10°, 20° and 35°.
+* Corruption-robust training: training with blur, noise and channel permutations, and "dual" models that average an
+  original and a robust network.
+
+**What was reached.**
+
+| Wave (date) | Experiment | Result |
+|---|---|---|
+| 1 (25 Nov) | 8 architectures on fold 4: plain CNN at 128/192/256 px, wide, residual, Shared-C4, Group-C4, parameter-matched control | Shared-C4 best (0.739); larger images *worse* (0.713 → 0.594 from 128 to 256 px); Group-C4 did not beat its control |
+| 2–3 (25 Nov) | Shared-C4 with a fixed 80-epoch schedule, 4 folds; distillation from HP's ViT | dev OOF 0.737 (seed 43: 0.760); **public 0.7365** alone; distillation +0.015 alone but −0.008 in the ensemble → rejected |
+| (26 Nov) | Shared-C4 averaged with HP's 4-block DINOv2 | **public 0.8274**, then **0.8282** with a second seed (team best of 26 Nov) |
+| 4 (26 Nov) | Geometry: structural descriptors, log-polar branch | descriptors +0.038 for the feature model; log-polar branch on the CNN failed (0.604 vs 0.739) |
+| 5–7 (26–27 Nov) | Corruption-robust training | robustness to strong blur +0.22, but class 0 collapsed; a "dual" model passed a screen; low-dose permutation failed |
+| 8 (27–28 Nov) | ResGC4 + N2 normalisation | +0.034 alone over Shared-C4; HP6 + ResGC4 0.8284; used in a Dell three-model blend (0.8339), later overtaken by ConvNeXt |
+
+**What it taught us and what survived.** From-scratch networks topped out around 0.74–0.76, far below pretrained
+backbones, so no X58 network is in the final ensemble. But three things from X58 did survive:
+
+* the symmetry thinking behind our C4/D4 augmentation and test-time averaging;
+* the log-polar analysis, which became the LP and LPL members once applied to a pretrained ConvNeXt;
+* the infrastructure: X58 is the Kaggle-CLI host for submissions, ran HP6 fold models for later experiments, and
+  executed the delivery notebooks 00, 03 (LP) and 07–08.
+
+### 2.2 Dell: "reuse what large pretrained CNNs already know" (transfer learning, then production)
+
+**The idea.** Networks pretrained on millions of generic images already know edges, textures and shapes. Re-use them
+and adapt them to galaxies. Dell's Intel Arc GPU (with fast bf16 arithmetic) was the strongest of our three local
+GPUs, so Dell also became the "factory" for the final models.
+
+**What was developed.**
+
+* Frozen-feature screens: ConvNeXt-T and EfficientNetV2-S as fixed feature extractors, also combined with our 36
+  hand-crafted features.
+* Fine-tuning schemes: last stage only (D1), last two stages (D2), and the whole network with layer-wise learning rates
+  (D2_full). LLRD, progressive unfreezing, LoRA, adapters, EMA and SWA were also compared.
+* The **channel-order detector** and the selective soft correction at test time (the S-next-6 jump).
+* Robustness experiments: training with random channel permutations, blur, dark sky.
+* Production: the final fits of every ConvNeXt member (T with 5 seeds, B, L, LP, LPL), test inference with the
+  channel correction, and the combiner scripts that build the submission files.
+
+**What was reached.**
+
+| Wave (date) | Experiment | Result |
+|---|---|---|
+| 1 (25 Nov) | Frozen ConvNeXt-T / EfficientNetV2-S features (+ hand-crafted features) | 0.58–0.66 on fold 4: frozen features are not enough |
+| 2–3 (25 Nov) | EfficientNetV2-S, last stage fine-tuned, D4 inference, 3 seeds | dev OOF 0.7185, **public 0.7074** (first Dell submission) |
+| 4–6 (25 Nov) | Fixed blends with HP and X58; distillation pilot | HP70/Dell30 **public 0.7933**; distillation +0.007, below the gate |
+| 5 (25 Nov) | Learning curves with 25/50/75/100% of the data | 0.631 / 0.673 / 0.726 / 0.746: more data still helps (data-limited) |
+| 9 (26 Nov) | Training with random channel permutations | better in all 12 matched comparisons: the first sign that colour order matters |
+| 11 (27–28 Nov) | **DINOv3 ConvNeXt-T** | frozen 0.685 vs EfficientNet 0.664; last stage fine-tuned 0.769; ConvNeXt V2 and two-view fusion failed |
+| 12 (28 Nov) | Fine-tuning depth: last stage (D1) vs last two stages (D2) | D2 0.811 (+0.042); with HP6, public 0.8372 |
+| 29 Nov | Full fine-tuning (D2_full) and the channel-order correction | public 0.8413 → **0.8519** |
+| 30 Nov – 1 Dec | Final fits: 5 ConvNeXt-T seeds, then B, L, LP, LPL | S-next-7 0.8559 … 10c **0.8688**, S-next-12 0.8685 |
+
+Night queues on 29–30 Nov also tested label smoothing, class weights, rotation, asinh, native 256 px, ConvNeXt-S,
+weight decay and longer training. All failed, and they taught us that single-seed differences are noise.
+
+**What survived.** Four of the six final members (LP, B, L, LPL) are Dell recipes, all trained on Dell. Dell also
+contributed the channel correction, and notebooks 04–06 were executed on Dell. Limits: an HP6 seed bag on Dell was
+stopped by the 90 °C thermal guard, which was never relaxed.
+
+### 2.3 HP: "let a self-supervised foundation model see the galaxies" (DINOv2 ViTs, statistics, coordination)
+
+**The idea.** DINOv2 learned visual features without any labels, from 142 million images. Such features may
+capture morphology (arms, bars, bulges) better than ImageNet classifiers. The challenge was to adapt a large Vision
+Transformer on a 4 GB GTX 1050 without overfitting 3,000 images.
+
+**What was developed.**
+
+* Frozen-feature probes with *radial pooling* (averaging patch features in three rings around the centre).
+* Gradual partial fine-tuning: last 1, 2, 4, then 6 of 12 transformer blocks. This produced **HP6**.
+* Engineering for a small GPU:
+  * the frozen first 6 blocks are computed once and cached, which halves training time;
+  * micro-batches of 16 with gradient accumulation;
+  * FP32 instead of FP16, which is slower on this older GPU;
+  * a thermal governor (90 °C limit);
+  * a bit-identical resume after interruptions.
+* The **evaluation framework** of the last week:
+  * the strict OOF scorers (paired seeds, group bootstrap, predeclared gates);
+  * the HP6 channel-order correction;
+  * error forensics (which images fail, and why).
+* The research hub of the last week: Kaggle kernels k1–k21 (T4 and TPU) were written and launched from HP. They
+  tested ConvNeXt-B/L, the log-polar view, pseudo-labelling and the other final ideas with 4–8 seeds each.
+
+**What was reached.**
+
+| Wave (date) | Experiment | Result |
+|---|---|---|
+| 1 (25 Nov) | Frozen DINOv2-S vs -B | ViT-B +0.065 over ViT-S; but frozen ViT-B (0.647) is below the CNN → fine-tuning needed |
+| 2–3 (25 Nov) | Last 1 block (3 seeds), last 2 blocks; fixed epoch 20 | 0.774 → 0.786; **public 0.7846** |
+| 4 (25–26 Nov) | Last 4 blocks (HP4), ensembles with X58 | 0.804; with Shared-C4 public 0.8274 / 0.8282 |
+| 5 (26–27 Nov) | Strict protocol rebuild; last 6 blocks; LoRA / adapter variants | HP4 0.790 → **HP6 0.8161** (+0.027, all 4 folds); **public 0.8250** |
+| 6–8 (27–28 Nov) | Channel-permutation augmentation, second seed, label-smoothing curriculum, DINOv3 ViT-S and recurrent heads | no new candidate |
+| 11 (29 Nov) | Data-scarcity study, noise-robust loss (GCE), shared-mistakes analysis | classes 6/7 still data-limited, class 0 not; in 70% of shared mistakes all models predict the *same* wrong class |
+| 30 Nov – 1 Dec | HP6 channel correction; Kaggle many-seed tests | +0.0185 on permuted images (public 0.8552); ConvNeXt-B/L and log-polar LP found on Kaggle k3–k13 |
+| 1–5 Dec | Pseudo-labelling, kNN graph, ViT-L, 252 px, D4 for HP6, weight editing, gap diagnosis | all negative or neutral (Sections 8–9) |
+
+**What survived.** HP6 is the ViT member of both final submissions. The evaluation framework decided every late
+choice. The HP6 member notebook (01) was re-run on HP, and its retrained weights came out bit-identical.
+
+### 2.4 Cloud and teammates
+
+* **Kaggle** (2×T4, ~30 GPU-hours a week, plus TPU v5e) ran the many-seed experiments the laptops could not
+  afford. It also ran the final ViT-L member (3 seeds × 4 fold models, 1.7 h), the kernel behind notebook 02.
+* **Colab** (free T4) ran a few extra seeds when Kaggle was busy; its free sessions were often lost after 40 minutes.
+* A teammate's "ladder" of from-scratch CNNs (submissions E04a, E04b, E06d, E06f) went from 0.561 to 0.797 public:
+  a useful reference for how far a model without pretraining can go.
+
+### 2.5 How the three ideas came together
+
+| Final ingredient | Came from |
+|---|---|
+| Clean population, safety groups, strict split | first-week data analysis (all machines), strict rebuild on HP/Dell |
+| HP6 (ViT slot) | HP |
+| ViT-L (ViT slot of W6) | HP recipe, trained on Kaggle |
+| ConvNeXt-B, ConvNeXt-L (ConvNeXt slot) | Dell recipe, selected on Kaggle, trained on Dell |
+| LP, LPL (log-polar view) | X58's geometry idea + Dell's ConvNeXt recipe, tested on Kaggle, trained on Dell |
+| Channel-order correction | Dell (detector), extended to HP6 on HP |
+| C4/D4 rotations in training and at test time | X58's symmetry work, used by every member |
+| 0.35 / 0.65 weights, seed bags, promotion gate | HP/Dell statistics |
+| Kaggle submissions, final ensembles, report figures | X58 |
 
 ---
 
