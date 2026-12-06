@@ -15,8 +15,8 @@ One short section per step: the question, what we did, what we found, what we do
 | 4 | E03a: E02 trained without the 266 aliens | 0.513 ± 0.009 | 0.435 ± 0.002 | not submitted | no measurable effect: the aliens taught the network nothing, and they cost it nothing either |
 | 4 | **E03b: E02 trained without aliens and without the 776 bright copies** (kept in step 4) | 0.512 ± 0.026 | 0.454 ± 0.010 | not submitted yet | the clean score does not move; the test-like score gains 0.03 over E02; the rule "bright and noisy: the other class" is gone |
 | 4 | E03c: E02 trained without aliens, the bright copies given the label of their original | 0.504 ± 0.003 | 0.444 ± 0.003 | not submitted | not separable from E03b by the scores; it trades the trap for a new shortcut, "bright: one of four classes" |
-| 5 | E04a: E03b with geometric augmentation (mirror, quarter turns, shift) | 0.677 ± 0.032 | 0.586 ± 0.026 | not submitted | the first change that moves the clean score (+ 0.165); the network stops learning its training images by heart (0.93 on them before, 0.73 now) |
-| 5 | **E04b: E04a with the looks of the test set in training** (kept) | 0.667 ± 0.004 | 0.644 ± 0.015 | **0.6574** (seed 42, 30/11; that network: clean 0.666, test-like 0.636) | the gap between the two scores closes (0.090 to 0.023); for this row the test-like score is not an independent judge; the class "disturbed" is all but lost, to tone and channel order together (follow-up of 30/11) |
+| 5 | E04a: E03b with geometric augmentation (mirror, quarter turns, shift) | 0.677 ± 0.032 | 0.586 ± 0.026 | **0.5612** (seed 42, 1/12; that network: clean 0.646, test-like 0.560) | the first change that moves the clean score (+ 0.165); the network stops learning its training images by heart (0.93 on them before, 0.73 now); on the leaderboard it scores what its test-like score said, 0.085 below its clean score |
+| 5 | **E04b: E04a with the looks of the test set in training** (kept) | 0.667 ± 0.004 | 0.644 ± 0.015 | **0.6574** (seed 42, 30/11; that network: clean 0.666, test-like 0.636) | the gap between the two scores closes (0.090 to 0.023); for this row the test-like score is not an independent judge, and on 1/12 the leaderboard confirmed its gain (+ 0.096 over E04a, seed 42); the class "disturbed" is all but lost, to tone and channel order together (follow-up of 30/11) |
 | 5, follow-up | E04b with one operation of its look left out: tone, blur with noise, saturation, channel order (four diagnostic variants, no new recipe) | 0.657 to 0.696 | 0.622 to 0.647 | not submitted | no single operation costs the class "disturbed": it comes back when tone or channel order is left out, at about 0.02 of the test-like score (counts for channel order only); the recipe stays E04b |
 | 6 | **E05a: the networks of E04b, every answer the mean over the eight symmetries of the image** (kept; nothing is trained) | 0.675 ± 0.011 | 0.660 ± 0.014 | not submitted yet | a small gain (clean + 0.009, undecided; test-like + 0.015, counts): the mean follows the majority of the views of each picture; what every view gets wrong stays wrong |
 | 6 | E05b: E05a with every view in the six channel orders (48 views) | 0.665 ± 0.016 | 0.657 ± 0.014 | not submitted | nothing gained over E05a: the loss on shuffled images disappears by construction, and five views in wrong colours cost every image about as much |
@@ -378,7 +378,7 @@ One idea outside the ladder: the channel order of a test image can be estimated 
 
 ### Still open
 
-- The public leaderboard score of E01: it decides which of the two estimates, clean or test-like, we report as "offline" from now on.
+- The public leaderboard score of E01: it decides which of the two estimates, clean or test-like, we report as "offline" from now on. **Answered on 1/12 by another file:** E04a (step 5) scored 0.5612 on the leaderboard, its test-like score is 0.560 and its clean score 0.646. The leaderboard follows the test-like score.
 - A second point for that comparison: `outputs/ladder/L03/submission_E02.csv` is ready; uploading it costs one of the team's 20 daily submissions.
 - Whether a gain or a gamma curve is the better imitation of brightened test images: the white point cannot tell once it is at 255.
 
@@ -644,7 +644,7 @@ A brightened test-like copy of one of the other six classes is answered 2, 3, 5 
 2. **They work by ending the learning by heart, and the gap closes from both sides.** On its own training images the network falls from 0.93 to 0.73, on new images it rises from 0.51 to 0.68. E03b recognises its own training images only as it saw them: turned by a quarter they score 0.47, like strangers. *Why:* with 5,000 variants of every image nothing can be remembered image by image; what the network learns instead has to hold for every variant, and that also holds for a galaxy it has never seen.
 3. **Geometric augmentation teaches nothing about looks.** E04a is better on every kind of test-like copy, because it reads galaxies better, but it loses *more* than E03b to a change of look (0.20 against 0.17 on shuffled channels), and its gap between the two scores grows to 0.090.
 4. **The looks of the test set close most of that gap** (0.090 to 0.023) and cost nothing measurable on normal images (− 0.010, undecided). The loss to brightening is gone; of the loss to shuffled channels, 0.05 of 0.20 stays.
-5. **For E04b the test-like score is not an independent judge.** The looks of training and the looks of the copies come from the same measurements of step 3. + 0.058 says "the network learned the operations we modelled"; whether the real test set is made of them, only the leaderboard can say. For E04a both scores are independent.
+5. **For E04b the test-like score is not an independent judge.** The looks of training and the looks of the copies come from the same measurements of step 3. + 0.058 says "the network learned the operations we modelled"; whether the real test set is made of them, only the leaderboard can say. For E04a both scores are independent. **The leaderboard said so on 1/12** ("The second public score" below): between the two uploaded networks the looks are worth + 0.096 there, against + 0.076 on our test-like copies.
 6. **Invariance is partial.** Trained on all eight symmetries, the network gives the same answer to all eight for six pictures in ten; in the six channel orders, for eight in ten. The slides warn that invariance "might not always be achieved in practice" (08, p. 74). Averaging the eight answers is step 6.
 7. **Augmentation teaches the range that is shown, not the idea behind it.** We expected E04b to read the bright copies better. It does not: the label of the original in 25 % of the cases, as for E03b, and a class outside the pair in 66 %. A copy is about twice as bright as its original (background 59 to 87; the brightest look of E04b gives 62). Inside the range of the test set the loss is gone, outside it nothing was learned.
 8. **A look can destroy a class.** With the looks in training the class "disturbed" is all but lost: F1 0.33 for E04a, 0.08 for E04b, in all three seeds; E04b answers "disturbed" for 1 % of the images, where the class is 6 %. Our guess on 28/11 was that darker tone, lower contrast and blur with noise hide the faint outer parts by which a disturbed galaxy is recognised (the warning of slides 08, pp. 68–69). Measured on 30/11 (follow-up below): it is not one operation. The class is lost when tone and channel order are in the look together and comes back in full when either is left out, so "tone hides the faint outer parts" is not the whole reason. The class weighs 0.015 of the weighted F1.
@@ -654,7 +654,7 @@ A brightened test-like copy of one of the other six classes is answered 2, 3, 5 
 
 ### Decision
 
-By the rule written before the runs: **E04a is kept over E03b** (decidedly better on both scores) and **E04b over E04a** (decidedly better on the test-like score, not decidedly worse on the clean one). From here on the ladder trains with the augmentation of E04b. Submission file of E04b (seed 42: clean 0.666, test-like 0.636): `outputs/ladder/L05/submission_E04b.csv`, 14,736 rows, format checked, uploaded on 30/11 (public score 0.6574, see below); the file of E04a is written too. Two things stay open with this decision: the leaderboard has to say whether the test-like gain is real (point 5), and the lost class has to be looked into before the looks are taken for granted (point 8; done on 30/11, see the follow-up below: the recipe stays).
+By the rule written before the runs: **E04a is kept over E03b** (decidedly better on both scores) and **E04b over E04a** (decidedly better on the test-like score, not decidedly worse on the clean one). From here on the ladder trains with the augmentation of E04b. Submission file of E04b (seed 42: clean 0.666, test-like 0.636): `outputs/ladder/L05/submission_E04b.csv`, 14,736 rows, format checked, uploaded on 30/11 (public score 0.6574, see below); the file of E04a is written too. Two things stay open with this decision: the leaderboard has to say whether the test-like gain is real (point 5; it did on 1/12, see "The second public score" below: the gain is real), and the lost class has to be looked into before the looks are taken for granted (point 8; done on 30/11, see the follow-up below: the recipe stays).
 
 ### The first public score (30/11)
 
@@ -667,6 +667,20 @@ Valeriia uploaded `submission_E04b.csv` on 30/11: **public leaderboard 0.6574** 
 | test-like copies | 0.636 |
 
 The public score lies between our two offline scores: 0.009 below the clean one and 0.021 above the test-like one. Both distances are inside the 95 % intervals of the offline scores (about ± 0.03), so this one point does not tell which of the two the leaderboard follows. What it tells: neither of them flatters this network. The teammate's CNN trained with geometric augmentation only lost 0.079 from its clean validation score to the leaderboard (next section). Whether the looks of the test set are what makes the difference is answered by the file of E04a (seed 42: clean 0.646, test-like 0.560): a public score near 0.56 would say that the test-like score is the one to follow and that the gain of the looks is real; a score near 0.65, that the clean score is.
+
+### The second public score (1/12): the leaderboard follows the test-like score
+
+Valeriia uploaded `submission_E04a.csv` on 1/12: **public leaderboard 0.5612**.
+
+| Seed 42, one answer per image | clean | test-like | public leaderboard |
+|---|---|---|---|
+| E04a: geometric augmentation only | 0.646 | 0.560 | **0.561** |
+| E04b: E04a and the looks of the test set | 0.666 | 0.636 | **0.657** |
+| what the looks give | + 0.021 | + 0.076 | **+ 0.096** |
+
+For the network that never saw a look the test-like score is right to 0.001 and the clean score is 0.085 too high. The gain of the looks, which our own test-like copies could not judge independently, is real: + 0.096 on the real test set. So from here on the test-like score is the one to read first, and a clean gain that the test-like score does not share is not a gain on the leaderboard. Two points and one seed each: the public score rests on about 5,900 test images (standard error about 0.006), and seeds 43 and 44 were not uploaded.
+
+It also decides the question left by the follow-up of 30/11 (next section). The rule, written before the score was known: at 0.61 or above tone is left out of the looks, below it E04b stays. E04b stays (Valeriia, after seeing the score: «тогда оставим как есть»); the class "disturbed" is taken up in step 7, by taking the tone change out of an image at the input instead of out of the training.
 
 ### Follow-up (30/11): which look costs the class "disturbed"?
 
@@ -746,8 +760,8 @@ One number of his fits ours: his CNN trained with geometric augmentation only sc
 
 ### Still open
 
-- The public leaderboard scores of E04a, E03b and E01: E04b has 0.6574 (30/11); the other files are ready, and the upload is Valeriia's. E04a against E04b tells whether the test-like gain of the looks is real; E01 and E03b tell which offline score the leaderboard follows for a network that never saw the looks.
-- Why tone and channel order together lose the class "disturbed" (follow-up of 30/11): two readings, not told apart. The opposite design (E04a plus tone, plus channel order, plus both; nine runs, about three and a half hours) would tell. Whether the cost of leaving one of them out is real on the test set is not known either: no variant was uploaded. What to do with the result (keep E04b as it is, drop blur with noise from the looks, run the opposite design) is Valeriia's decision.
+- The public leaderboard scores of E03b and E01: E04b has 0.6574 (30/11) and E04a 0.5612 (1/12; see "The second public score"); the other files are ready, and the upload is Valeriia's. They would add two points to the comparison of the offline scores with the leaderboard.
+- Why tone and channel order together lose the class "disturbed" (follow-up of 30/11): two readings, not told apart. The opposite design (E04a plus tone, plus channel order, plus both; nine runs, about three and a half hours) would tell. Whether the cost of leaving one of them out is real on the test set was not known when this was written: no variant was uploaded. **Decided on 1/12** by the public score of E04a and the rule written before it: E04b stays as it is.
 - The spread of E04a (0.646 to 0.710) comes with the stopping rule, which was kept on purpose; step 7 looks at it.
 - The share of the saturation change (25 %) rests on three twins of eight.
 - The shift wraps around the border: a star near the border can be cut in two. No effect was looked for.
