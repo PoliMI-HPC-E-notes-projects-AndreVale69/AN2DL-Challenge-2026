@@ -1,0 +1,10 @@
+{
+  "static_validation": {
+    "python": 74,
+    "shell": 14,
+    "notebook": 1,
+    "json": 35
+  },
+  "issues": [],
+  "note": "Historical snapshot; no full training or environment-independent execution claimed."
+}
