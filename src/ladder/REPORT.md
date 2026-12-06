@@ -32,8 +32,10 @@ One short section per step: the question, what we did, what we found, what we do
 | 7 | E06-256: E06e on the images at 256 px instead of 128 px (**two of three runs**; the third postponed on 2/12 by a rule written before the second run ended) | 0.725, 0.735 (their 128 px twins: 0.735, 0.745) | 0.717, 0.724 (their twins: 0.730, 0.735) | not submitted | not kept: both runs lie about 0.01 below their 128 px twins on both scores, at five times the time per epoch; no verdict by the rule of three seeds; the ladder stays at 128 px |
 | 9 | E08: a ConvNeXt-Tiny pretrained on ImageNet-1k, frozen, at 224 px, with a new linear head (backbone, input size and head chosen by 4-fold cross-validation on folds 1 to 4; added 3/12) | 0.617 ± 0.010 | 0.598 ± 0.005 | not submitted (not kept: no file is written) | not kept: worse than E06f by 0.165 and 0.180, both count; 62.2 and 60.4 right answers of 100; the borrowed filters are worth far more than random ones (0.58 against 0.23 for a linear layer on their features) and have never seen a galaxy; 7,690 weights are trained; the starting point of step 10 |
 | 9 | E08, every answer the mean over the eight symmetries (nothing is trained) | 0.639 ± 0.007 | 0.614 ± 0.001 | not submitted | + 0.022 and + 0.017 over one answer per image; worse than E06f with the same averaging by 0.156 and 0.173 |
+| 10 | E09: the network of E08 with every weight trained for 20 epochs (fine-tuning), the learning rate of 0.0001 chosen by 4-fold cross-validation on folds 1 to 4 (added 4/12) | 0.802 ± 0.006 | 0.798 ± 0.003 | not submitted (not kept: no file is written) | not kept: ahead of E06f by 0.020 on both scores and undecided on both (95 % intervals − 0.007 to + 0.048 and − 0.003 to + 0.044); 80.5 and 80.2 right answers of 100; better than the frozen E08 by 0.186 and 0.201; it fits its own images at 0.96; a learning rate of 0.0003, tried afterwards on folds 1 to 4, is better in all four |
+| 10 | E09, every answer the mean over the eight symmetries (nothing is trained) | 0.810 ± 0.012 | 0.806 ± 0.005 | not submitted | + 0.008 on both scores over one answer per image; ahead of E06f with the same averaging by 0.016 and 0.019, undecided on both |
 
-Mean ± standard deviation of three seeds. *Clean*: normal validation images the network has never seen. *Test-like*: the same images with the look of random test images (step 3). The row of E01 was measured in step 3 on the 478 fair images of its own validation part; from E02 on every row is measured on the same 598 pictures of the frozen protocol, so only rows from E02 on can be compared with each other. The follow-up row of step 5 gives the range of the means of its four variants; each of them is in the table of that follow-up. The rows of step 7 are one answer per image, except the two with the mean of eight; its last five rows were added on 2/12 and 3/12, after the notebooks of the two nights (weight decay and dropout rate; the input size; the learning rate, the budget of epochs and the size of the network). The row of E06-256 gives the two runs that exist, one by one, not a mean of three. The two rows of step 9 were added on 3/12; they are compared with E06f.
+Mean ± standard deviation of three seeds. *Clean*: normal validation images the network has never seen. *Test-like*: the same images with the look of random test images (step 3). The row of E01 was measured in step 3 on the 478 fair images of its own validation part; from E02 on every row is measured on the same 598 pictures of the frozen protocol, so only rows from E02 on can be compared with each other. The follow-up row of step 5 gives the range of the means of its four variants; each of them is in the table of that follow-up. The rows of step 7 are one answer per image, except the two with the mean of eight; its last five rows were added on 2/12 and 3/12, after the notebooks of the two nights (weight decay and dropout rate; the input size; the learning rate, the budget of epochs and the size of the network). The row of E06-256 gives the two runs that exist, one by one, not a mean of three. The two rows of step 9 were added on 3/12; they are compared with E06f. The two rows of step 10 were added on 4/12; they are compared with E06f too.
 
 ## Step 1: look at the data (26/11)
 
@@ -1372,3 +1374,111 @@ Read after our own result (`src/RESEARCH_LOG_DELL.md` on `andre/research/galaxy-
 - Valeriia's three questions on the step (what a pretrained network is and what we take from it; what "frozen" means and why the features can be stored; what the result shows and what step 10 changes) are not answered yet, and she made no prediction.
 - The check of the stored bank against a fresh view per epoch was not run.
 - The notebook of this step is not in Git: this section and its five figures were committed on 6/12, `L09_transfer_learning.ipynb` was not, so the link at the top of the section opens only where the file is (Valeriia's laptop).
+
+## Step 10: fine-tuning, E09 (3/12 to 4/12)
+
+Notebook: [L10_fine_tuning.ipynb](L10_fine_tuning.ipynb). One run in four starts, from 3/12 17:26 to 4/12 09:18 on the laptop's clock: 10.8 hours of computing on the laptop's Intel GPU, spread over 15.9 hours. The notebook was stopped three times because the laptop was needed, and started again; every finished training run was read from disk, and about eleven minutes of training were lost. `check_nb.py`: 35 cells, 19 code cells, 0 not executed, 0 error outputs. Log: `outputs/ladder/L10/run.log`. Nothing was installed or downloaded for this step: it uses the package `torchvision` and the ConvNeXt-Tiny weight file of step 9.
+
+**Question.** In step 9 the borrowed network was kept exactly as it came, and it lost to our own CNN by 0.17. What happens when its 28 million weights are allowed to learn our galaxies too?
+
+**Course link.** Slides 08, pp. 122–123: fine-tuning retrains the whole network from the pretrained weights with a lower learning rate; best practice is to train the new output layer alone first and to unfreeze afterwards. Lab of Lecture 7, third experiment: the transfer-learning model is loaded, every stage of EfficientNet-B0 is unfrozen and the learning rate goes from 0.001 to 0.00001. The instructors' logbook of 30/11, "Fine-Tuning" (riddles; our reading: the whole network may learn if the machine can carry it; and different learning rates for old and new layers, which this run does not try).
+
+**Predictions.** Written in the plan before any run (`steps/S10_working_plan.md` in our notes): in the search, fine-tuning beats the frozen network in all four folds, by a wide margin at 0.0001 and by less at 0.00001; E09 better than E06f on both scores, between 0.80 and 0.86 on the clean one (held with less confidence once E08 had come out at 0.617); own images well above new ones, a gap larger than the 0.11 of E06f; a small spread of the seeds; no expectation for "disturbed". Valeriia's prediction: offered on 3/12, none made.
+
+### What we did
+
+- **Fine-tuning** is training that goes on from weights that already know something. The backbone starts from its ImageNet weights, the head from the weights step 9 gave it, and from there every one of the 27,827,818 weights may move. In step 9 only 7,690 of them could.
+- **The network is the one step 9 ended with,** read from its files and not chosen again: ConvNeXt-Tiny at 224 px with a linear head. Each seed starts from the head of E08 of the same seed (slide 123: a new head starts from random weights, and its first gradients would damage the pretrained filters).
+- **The recipe:** AdamW, batches of 64, one learning rate for all weights, no weight decay, a cosine learning rate that falls to zero over 20 epochs, the weights of the last epoch. A training image is a fresh augmented view in every epoch (the augmentation of E04b at full size), as since step 5; the stored bank of step 9 only works for a frozen backbone. ConvNeXt-Tiny has no batch normalisation, so the lab's question of frozen batch statistics does not arise.
+- **The search has one knob, the fine-tuning learning rate,** on folds 1 to 4 with fold 0 closed: 0.00001 (the lab's value) and 0.0001. The current value at the start is no fine-tuning at all, the frozen network of step 9 on the same split, so fine-tuning has to earn its place before fold 0 is opened. The rule of step 7: a candidate replaces the current value only if its mean over the four folds is higher and it is the better one in at least three of them. For every split the head is trained again on its three training folds, so the held-out fold is in no head. Scored as in step 9: the held-out images in three random looks each.
+- **E09 on fold 0:** three seeds, fine-tuned on all 2,399 training images with the learning rate of the search and scored once under the frozen protocol, against the stored answers of E06f.
+- **The rules, written before any result and applied by the notebook:** E09 becomes the network of the ladder only if a difference counts in its favour on the test-like score and none counts against it on the clean score; otherwise E06f stays and no file is written ("undecided" is not "kept"); the diagnostics decide nothing.
+- **A look past the edge of the grid, planned before the run:** only if the search chooses its largest learning rate, the next larger one (0.0003) is trained on the same four splits, after everything else is finished and on disk. It reads no image of fold 0 and decides nothing.
+- **Checked:** the three checksums of the protocol are asserted at the start and unchanged at the end; the stored answers of E06f and of E08 give their recorded scores; before any training step the assembled network of every seed gives the stored answers of E08 on the clean images of fold 0; the frozen network of every split repeats the score step 9 recorded for it; every weight asks for a gradient, and the backbone is changed after training; the augmentation is the code of the earlier notebooks, unchanged; no image of fold 0 is in any split of the search. The notebook passed its smoke test twice before the run.
+
+### Results
+
+**The search** (weighted F1 on the held-out fold, three random looks per image):
+
+![The search](figures/L10_search.png)
+
+| Fine-tuning learning rate | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Mean | As they are | Training loss, last epoch | By the rule |
+|---|---|---|---|---|---|---|---|---|
+| none: the frozen network of step 9 (the start) | 0.601 | 0.615 | 0.601 | 0.590 | 0.602 | 0.615 | – | – |
+| 0.00001 (the lab's value) | 0.704 | 0.728 | 0.697 | 0.721 | 0.713 | 0.730 | 0.66 | + 0.111, better in 4 of 4: passes, with the lower mean |
+| **0.0001** | 0.821 | 0.797 | 0.784 | 0.798 | **0.800 ± 0.016** | 0.811 | 0.23 | **+ 0.198, 4 of 4: chosen** |
+| 0.0003 (past the edge of the grid; trained after E09 was judged; decides nothing) | 0.841 | 0.816 | 0.792 | 0.817 | 0.816 | 0.829 | 0.18 | + 0.017 over 0.0001, 4 of 4: it would have replaced it |
+
+For comparison: the recipe of E06f scored 0.758 on the same folds, images as they are (notebook L07d; by fold 0.775, 0.781, 0.716, 0.758). "Disturbed" recognised in the four folds together, of 145: 29, 39 and 55 (frozen, 0.00001, 0.0001).
+
+**E09 on fold 0:** ConvNeXt-Tiny at 224 px with its linear head, all 27,827,818 weights trained for 20 epochs with a learning rate of 0.0001.
+
+![Scores](figures/L10_scores.png)
+
+| | Clean | Test-like | Right of 100, clean | Right of 100, test-like | Own training images |
+|---|---|---|---|---|---|
+| E06f (the reference) | 0.782 ± 0.014 | 0.778 ± 0.011 | 78.9 | 78.4 | 0.891 |
+| E08 (step 9: the same network, frozen) | 0.617 ± 0.010 | 0.598 ± 0.005 | 62.2 | 60.4 | 0.720 |
+| **E09** | 0.802 ± 0.006 | 0.798 ± 0.003 | 80.5 | 80.2 | 0.961 |
+| E09 − E06f (95 % interval) | **+ 0.020 (− 0.007 to + 0.048): undecided** | **+ 0.020 (− 0.003 to + 0.044): undecided** | | | |
+| E09 − E08 (95 % interval) | + 0.186 (+ 0.148 to + 0.223): better | + 0.201 (+ 0.167 to + 0.234): better | | | |
+| E06f, mean of eight | 0.795 ± 0.003 | 0.787 ± 0.002 | 80.0 | 79.3 | |
+| E09, mean of eight | 0.810 ± 0.012 | 0.806 ± 0.005 | 81.5 | 80.9 | |
+| E09 − E06f, mean of eight | + 0.016 (− 0.010 to + 0.041): undecided | + 0.019 (− 0.006 to + 0.043): undecided | | | |
+
+Mean ± standard deviation of three seeds (E09 by seed: clean 0.807, 0.804, 0.796; test-like 0.801, 0.798, 0.795. E06f: clean 0.770, 0.778, 0.798; test-like 0.767, 0.778, 0.788). A difference counts when its 95 % interval over pictures does not contain zero and it is larger than the spread of the seeds (0.014 and 0.011 here). Both differences pass the second test and fail the first. More readings of the same answers; none of them decides anything:
+
+- **"Disturbed":** 10, 10 and 9 of its 37 images recognised (E06f: 10, 8, 10; E08: 11, 11, 10); F1 0.303 against 0.315, − 0.011 (− 0.166 to + 0.124): undecided.
+- **Class by class** (F1 on the clean images, E09 against E06f): better in two classes, on both scores: tight spiral 0.80 against 0.68 (+ 0.117, + 0.041 to + 0.198) and edge-on with bulge 0.95 against 0.91 (+ 0.048, + 0.011 to + 0.091). Undecided in the other eight: merging 0.85 against 0.82, barred spiral 0.84 against 0.81, round smooth 0.87 against 0.88, in-between smooth 0.90 against 0.90, cigar smooth 0.70 against 0.73, loose spiral 0.68 against 0.68, edge-on without bulge 0.86 against 0.86, and "disturbed". Worse in none.
+
+![Class by class](figures/L10_classes.png)
+
+- **The test-like copies by what was done to them** (right answers of 100, E09 against E06f): nothing changed 79.3 against 76.8; tone changed 81.1 against 79.2; blur and noise 77.9 against 77.4; channels in another order 79.3 against 76.8.
+- **The curves.** The two scores of fold 0 were written down every five epochs and chose nothing. The training loss falls from 1.3–1.4 to 0.20–0.22. The test-like score rises at every look in every seed (0.73–0.75, 0.77–0.78, 0.78–0.79 and 0.795–0.801 after 5, 10, 15 and 20 epochs) and reaches the mean of E06f after 10 to 15 epochs.
+
+![Curves](figures/L10_curves.png)
+
+**Predictions against results.** Held: fine-tuning beats the frozen network in all four folds at both learning rates, by more at 0.0001; own images well above new ones (a gap of 0.159 against 0.109); a small spread of the seeds (0.006 and 0.003). Not held: "better than E06f on both scores". E09 is ahead on both, and the rule calls both undecided; the clean score lies at the bottom of the expected range (0.80 to 0.86).
+
+### What the results mean
+
+1. **Fine-tuning changes the borrowed network completely.** Frozen, it answered 62 of 100 new images right; with every weight trained for 20 epochs it answers 80.5. On both scores E09 is better than E08 by 0.19 to 0.20, far outside any interval. The pretrained filters were a good start that had never seen a galaxy; twenty epochs on 2,399 galaxies were enough to adapt them.
+2. **Against our own CNN the answer is "ahead, not proven".** E09 is 0.020 above E06f on both scores: about ten pictures of 598. The 95 % intervals reach from − 0.007 to + 0.048 and from − 0.003 to + 0.044; they contain zero, and by the rule written before the run that is "undecided". On the test-like score every seed of E09 lies above every seed of E06f; on the clean score the seeds overlap.
+3. **The folds of the search lean further the same way.** On folds 1 to 4, images as they are, fine-tuning scores 0.811 where the recipe of E06f scored 0.758: ahead in all four folds (+ 0.059, + 0.017, + 0.086, + 0.051). On fold 0 the lead is 0.020. There a run has one seed and a quarter fewer training images, and the rule reads fold 0 only: a hint that the lead is real, and no more.
+4. **The larger the learning rate, the better, as far as we went:** 0.713, 0.800 and 0.816 for 0.00001, 0.0001 and 0.0003. The lab's value is too small for a budget of 20 epochs: its training loss ends at 0.66, and the weights have moved little when the schedule reaches zero. The best value may lie beyond 0.0003.
+5. **With a fresh augmented view in every epoch, all the weights learn to look past colour.** The two scores of E09 lie 0.004 apart, as for E06f; for the frozen E08 it was 0.019. Where the channels are in another order E09 answers 79.3 of 100 right (E08: 57.1).
+6. **It gains where a class differs from its neighbour by degree:** tight spiral against loose spiral (47 of the 61 tight spirals recognised by seed 42; E06f: 37) and edge-on with bulge. "Disturbed" does not move: about 10 of 37, as for E06f.
+7. **It learns its training images nearly by heart and is no worse on new ones for it.** 0.96 on its own images, 0.80 on new ones: a gap of 0.16 (E06f: 0.11). The instructors' riddle of 1/12 says to look before a regulariser is added. The look says there is room for one; it does not say that one would help.
+8. **The mean over the eight symmetries gives it less than it gave the frozen network** (+ 0.008 on both scores; E08: + 0.022 and + 0.017; E06f: + 0.013 and + 0.009). A likely reason, not tested: training on mirrored and turned views taught the fine-tuned filters what the frozen ones did not know, that a galaxy has no up and no down.
+
+### What did not go as hoped
+
+- **No kept network and no new file.** The lead over E06f is there in the numbers and too small for 598 pictures and three seeds to prove; a difference of about 0.03 would have counted.
+- **The learning rate ended at the edge of its grid, for the second step in a row.** This time the check was planned and ran by itself: 0.0003 is better than the chosen 0.0001 in all four folds (+ 0.017). So E09 was not trained with the best learning rate we know of, and 0.0003 is again the largest value tried.
+- **The first steps of fine-tuning throw the network off, and the recipe has no warm-up.** AdamW sizes the step of each weight from the gradients it has seen so far; at the first steps it has seen almost none, so all 28 million weights move by the full learning rate at once. The mean loss of the first epoch is 1.4 to 1.7 at 0.0001 and 2.3 to 2.6 at 0.0003 (the network starts at 1.1; a random guess gives 2.30). It is back below its start in the second epoch. A check on training images before the run (`tools/scratch_step9/warmup_check.py` in our notes) showed that a warm-up removes the jump and gives no lead after two epochs, so the recipe was left as planned; what the jump costs after 20 epochs was not measured.
+- **"Disturbed" did not improve.**
+- **Several things differ between E06f and E09 at once** (the filters, the architecture, the input size, the budget): the step is one idea, not one changed line.
+- **The search is scored on looks from our own generator,** with one seed per split.
+- **One night became sixteen hours.** The run stood still for five of them: it was stopped three times because the laptop was needed. In the evening of 3/12 the charger was out for most of an hour while the run trained, and the battery fell from 59 % to 14 %. Nothing was lost; nothing would have stopped the run either.
+
+### Decision
+
+By the rules written before the run, **E09 is not kept:** it is undecided on both scores. **The network of the ladder stays E06f;** the chain of kept networks is unchanged (E04b → E06a → E06d → E06e → E06f), no submission file is written, and the best file of the ladder is still that of E06f (public 0.7974). The three networks of E09 and their probabilities on the scored images and on the copies are stored for the ensemble of step 12 (`outputs/ladder/L10/`, outside Git). The first candidate for a next run is the same recipe with a learning rate of 0.0003. It is an expensive run and waits for Valeriia's word.
+
+### Compared with the team's work
+
+Read after our own result, on 4/12 (`src/RESEARCH_LOG_HP.md` and `src/RESEARCH_LOG_DELL.md` on Andrea's research branches: the passages on his fine-tuned ConvNeXt networks; his code was not read). His fine-tuned ConvNeXt-Tiny differs from E09 in what it starts from and in how it is trained: weights from DINOv3, a self-supervised pretraining on a far larger collection of images, loaded through `timm` (ours: the ImageNet-1k weights of `torchvision`); a learning rate of 0.001 for the head and 0.00002 to 0.00005 for the backbone (ours: 0.0001 for everything); a correction of the channel order in front of the network. His log gives 0.811 for it with the last two stages trained and about 0.82 with all of them, on his own out-of-fold folds 1 to 4; 0.83 for ConvNeXt-Base; 0.84 for a bag of four ConvNeXt-Large. Ours: 0.811 on our folds 1 to 4, images as they are, and 0.829 with the learning rate past the edge. Different weights, folds, image subsets and scoring: that the two lines end at the same size is all the comparison says. His log also reports what did not help him on top of that recipe: layer-wise learning rates, progressive unfreezing, LoRA, adapters, weight averaging, label smoothing, class weights, rotation augmentation, twice the epochs. His public scores of 0.855 to 0.869 are blends of several such networks with a DINOv2 vision transformer, not one network. New here: fine-tuning measured against the same network frozen and against a CNN trained from scratch, under one protocol with intervals; the learning rate chosen by a rule that starts from "no fine-tuning"; a planned look past the edge of the grid.
+
+### What we do next
+
+| Step | The one thing that changes | What of step 10 it uses |
+|---|---|---|
+| 10, a second run (waits for Valeriia's word) | E09 with a learning rate of 0.0003 on fold 0: three seeds, the same rule | the four finished search runs with 0.0003; the recipe, unchanged |
+| 12 | An ensemble of E06f with the fine-tuned network | the stored probabilities; equal weights fixed in advance |
+
+### Still open
+
+- Whether a second run is made, and with what: Valeriia's choice.
+- The explanations step 10 owes for the oral: what fine-tuning changes, step by step; why the head is trained first; the jump of the first steps of AdamW; why "undecided" is not "kept". Her three questions on step 9 are not answered yet either, and she made no prediction for E09.
+- Not tried: a warm-up; a smaller learning rate for the backbone than for the head; a longer budget; anything against the gap between own and new images.
+- The notebook of this step is not in Git either: this section and its four figures were committed on 6/12, `L10_fine_tuning.ipynb` was not, so the link at the top of the section opens only on Valeriia's laptop.
