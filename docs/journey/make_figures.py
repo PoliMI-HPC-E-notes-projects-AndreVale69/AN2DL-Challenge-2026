@@ -111,30 +111,77 @@ plt.tight_layout()
 save(fig, "logpolar")
 
 # 6. Final pipeline diagram ---------------------------------------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(11, 4.6)); ax.set_xlim(0, 11); ax.set_ylim(0, 4.6); ax.axis("off")
-def box(x, y, w, h, text, fc, ec=INK2, fs=8, bold=False):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.03,rounding_size=0.08", fc=fc, ec=ec, lw=1))
-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, fontweight="bold" if bold else "normal")
-def arrow(x1, y1, x2, y2): ax.annotate("", (x2, y2), (x1, y1), arrowprops=dict(arrowstyle="->", color=INK2, lw=1))
-box(0.1, 1.7, 1.5, 1.2, "test image\n256×256", "#f2f2f2")
-box(1.95, 1.7, 1.7, 1.2, "channel-order\ndetector\n(fix ~30% of images)", "#fde3d6")
-arrow(1.6, 2.3, 1.95, 2.3)
-vit = [("HP6  DINOv2 ViT-B\n6 blocks tuned", 3.5), ("ViT-L  DINOv2 ViT-L\n(W6 only)", 2.75)]
-conv = [("LP  ConvNeXt-T\nlog-polar", 1.85), ("B  ConvNeXt-B", 1.25), ("L  ConvNeXt-L", 0.65), ("LPL  ConvNeXt-L\nlog-polar (S-next-12 only)", 0.05)]
-for text, y in vit:
-    box(4.1, y, 2.3, 0.6, text, "#dbe9fb", fs=7.5); arrow(3.65, 2.3, 4.1, y + 0.3)
-for text, y in conv:
-    box(4.1, y, 2.3, 0.55, text, "#d6f3ec", fs=7.5); arrow(3.65, 2.3, 4.1, y + 0.27)
-box(6.9, 2.75, 1.6, 1.35, "ViT slot\nmean of its\nmembers\n× 0.35", "#dbe9fb", bold=True)
-box(6.9, 0.35, 1.6, 1.6, "ConvNeXt slot\nmean of its\nmembers\n× 0.65", "#d6f3ec", bold=True)
-for _, y in vit: arrow(6.4, y + 0.3, 6.9, 3.4)
-for _, y in conv: arrow(6.4, y + 0.27, 6.9, 1.15)
-box(8.95, 1.7, 1.0, 1.2, "sum of\nprobabilities\n→ most\nlikely class", "#f2f2f2")
-arrow(8.5, 3.4, 8.95, 2.5); arrow(8.5, 1.15, 8.95, 2.1)
-box(10.15, 1.95, 0.8, 0.7, "CSV", "#f2f2f2", bold=True); arrow(9.95, 2.3, 10.15, 2.3)
-ax.text(4.1, 4.35, "every member: rotated/mirrored views averaged (TTA), seed bag", fontsize=7.5, color=INK2)
-ax.set_title("The final solution: two families of pretrained networks, each probability-averaged, then mixed 35 / 65",
-             loc="left", fontsize=10)
+# Left-to-right stages. Members fan out from one vertical bus and merge into another, so no two arrows cross and no
+# arrow passes over a box. Coordinates are in inches (1 data unit = 1 inch).
+VIT_FC, VIT_EC, CNX_FC, CNX_EC = "#e3eefc", "#257de0", "#ddf5ee", "#00a383"
+fig, ax = plt.subplots(figsize=(14.1, 6.0)); ax.set_xlim(0, 14.1); ax.set_ylim(-0.75, 5.3); ax.axis("off")
+
+def box(x, yc, w, h, title, sub="", fc="#f4f4f4", ec=INK2, fs=8.5):
+    """Rounded box centred vertically on yc, with a bold title line and an optional lighter subtitle."""
+    ax.add_patch(FancyBboxPatch((x, yc - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.09", fc=fc, ec=ec, lw=1.1, zorder=2))
+    if sub:
+        ax.text(x + w / 2, yc + 0.02, title, ha="center", va="bottom", fontsize=fs, fontweight="bold", zorder=3)
+        ax.text(x + w / 2, yc - 0.02, sub, ha="center", va="top", fontsize=fs - 1, color=INK2, zorder=3, linespacing=1.25)
+    else:
+        ax.text(x + w / 2, yc, title, ha="center", va="center", fontsize=fs, fontweight="bold", zorder=3)
+
+def line(xs, ys): ax.plot(xs, ys, color=INK2, lw=1.1, solid_capstyle="round", zorder=1)
+def arrow(x1, y1, x2, y2): ax.annotate("", (x2, y2), (x1, y1), zorder=1,
+                                       arrowprops=dict(arrowstyle="-|>", color=INK2, lw=1.1, mutation_scale=9, shrinkA=0, shrinkB=0))
+
+def panel(y0, y1, fc, ec, label):
+    ax.add_patch(FancyBboxPatch((4.45, y0), 3.5, y1 - y0, boxstyle="round,pad=0,rounding_size=0.12", fc=fc, ec=ec,
+                                lw=1, ls=(0, (4, 3)), alpha=0.55, zorder=0))
+    ax.text(4.6, y1 - 0.1, label, ha="left", va="top", fontsize=8, color=ec, fontweight="bold")
+
+# Stage headers.
+for x, label in [(0.85, "INPUT"), (2.95, "PRE-PROCESSING"), (6.2, "SIX FINE-TUNED MEMBERS"), (9.5, "FAMILY AVERAGE"),
+                 (11.65, "ENSEMBLE"), (13.3, "OUTPUT")]:
+    ax.text(x, 5.25, label, ha="center", va="top", fontsize=7.5, color=INK2, fontweight="bold")
+
+YMID = 2.45
+box(0.15, YMID, 1.4, 1.0, "Test image", "256 × 256 RGB\n14,736 images")
+box(1.95, YMID, 2.0, 1.25, "Channel-order check", "detects permuted RGB\nand averages over likely\norders (4,522 images)",
+    fc="#fdeadf", ec=ORANGE)
+arrow(1.55, YMID, 1.95, YMID)
+
+vit = [("HP6", "ViT-B/14 · last 6 of 12 blocks", 4.2), ("ViT-L †", "ViT-L/14 · last 12 of 24 blocks", 3.5)]
+cnx = [("LP", "ConvNeXt-T · log-polar input", 2.15), ("B", "ConvNeXt-B", 1.5), ("L", "ConvNeXt-L", 0.85),
+       ("LPL ‡", "ConvNeXt-L · log-polar input", 0.2)]
+panel(3.05, 4.95, VIT_FC, VIT_EC, "DINOv2 ViT · partial fine-tuning")
+panel(-0.25, 2.8, CNX_FC, CNX_EC, "DINOv3 ConvNeXt · full fine-tuning")
+
+XB_IN, XM, WM, XB_OUT = 4.2, 4.65, 3.1, 8.2          # input bus, member x and width, output bus
+line([3.95, XB_IN], [YMID, YMID]); line([XB_IN, XB_IN], [cnx[-1][2], vit[0][2]])
+for name, desc, y in vit + cnx:
+    fc, ec = (VIT_FC, VIT_EC) if (name, desc, y) in vit else (CNX_FC, CNX_EC)
+    arrow(XB_IN, y, XM, y)
+    box(XM, y, WM, 0.48, "", fc="white", ec=ec)
+    ax.text(XM + 0.12, y, name, ha="left", va="center", fontsize=8.5, fontweight="bold", zorder=3)
+    ax.text(XM + 0.88, y, desc, ha="left", va="center", fontsize=7.8, zorder=3)
+    line([XM + WM, XB_OUT], [y, y])
+
+YV, YC = (vit[0][2] + vit[-1][2]) / 2, (cnx[0][2] + cnx[-1][2]) / 2
+line([XB_OUT, XB_OUT], [vit[-1][2], vit[0][2]]); line([XB_OUT, XB_OUT], [cnx[-1][2], cnx[0][2]])
+box(8.6, YV, 1.8, 0.95, "ViT average", "mean of the members'\nclass probabilities", fc=VIT_FC, ec=VIT_EC)
+box(8.6, YC, 1.8, 0.95, "ConvNeXt average", "mean of the members'\nclass probabilities", fc=CNX_FC, ec=CNX_EC)
+arrow(XB_OUT, YV, 8.6, YV); arrow(XB_OUT, YC, 8.6, YC)
+
+box(10.95, YMID, 1.4, 1.15, "Weighted mix", "0.35 · ViT\n+ 0.65 · ConvNeXt")
+for y0, w in [(YV, "× 0.35"), (YC, "× 0.65")]:
+    up = y0 > YMID
+    yin = YMID + (0.3 if up else -0.3)                          # where the arrow enters the mix box
+    line([10.4, 10.65], [y0, y0]); line([10.65, 10.65], [y0, yin]); arrow(10.65, yin, 10.95, yin)
+    ax.text(10.73, (y0 + yin) / 2 + (0.05 if up else -0.05), w, ha="left", va="center", fontsize=8, color=INK2, fontweight="bold")
+
+box(12.7, YMID, 1.2, 1.0, "Submission", "arg max class\n→ CSV")
+arrow(12.35, YMID, 12.7, YMID)
+
+ax.text(0.15, -0.45, "Every member: test-time augmentation over rotated and mirrored views, probabilities averaged over a "
+        "seed bag.     † only in W6-ViTL14 (public F1 0.8700)     ‡ only in S-next-12 (public F1 0.8685)",
+        ha="left", va="center", fontsize=7.8, color=INK2)
+ax.set_title("Final solution: two families of fine-tuned pretrained backbones, averaged per family, then mixed 35 / 65",
+             loc="left", fontsize=11, pad=12)
 save(fig, "pipeline")
 
 # 7. Members and finals, strict OOF -----------------------------------------------------------------------------------
