@@ -28,7 +28,7 @@ Mean ± standard deviation of three seeds. *Clean*: normal validation images the
 Notebook: [L01_look_at_the_data.ipynb](L01_look_at_the_data.ipynb). It runs in about 10 minutes without a GPU and logs every stage to `outputs/ladder/L01/run.log`:
 
 ```bash
-uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace src/ladder/L01_look_at_the_data.ipynb
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace src/experiments/incremental_baseline/L01_look_at_the_data.ipynb
 ```
 
 **Question.** What will the network be fed? What do we have, what can we not trust, and does the training set look like the test set?
@@ -126,7 +126,7 @@ Both options rest on one assumption, that the original carries the right label. 
 Notebook: [L02_naive_baseline.ipynb](L02_naive_baseline.ipynb). It runs in about 25 minutes on the laptop's Intel GPU and logs every epoch to `outputs/ladder/L02/run.log`:
 
 ```bash
-uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 src/ladder/L02_naive_baseline.ipynb
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 src/experiments/incremental_baseline/L02_naive_baseline.ipynb
 ```
 
 **Question.** What does the simplest reasonable CNN reach on the data exactly as given, and what does it learn from them? This is the reference point: every later step changes one thing and is compared with it.
@@ -244,7 +244,7 @@ One change per step, each measured with the protocol that step 3 freezes, three 
 Notebook: [L03_honest_measuring.ipynb](L03_honest_measuring.ipynb). It runs in about 30 minutes on the laptop's Intel GPU and logs every stage to `outputs/ladder/L03/run.log`:
 
 ```bash
-uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 src/ladder/L03_honest_measuring.ipynb
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 src/experiments/incremental_baseline/L03_honest_measuring.ipynb
 ```
 
 **Question.** How good is the baseline really, and how do we measure every later step so that two numbers can be compared?
@@ -356,7 +356,7 @@ E02 by seed:
 
 ### The frozen protocol
 
-In `src/ladder/protocol/`: `split.csv` (side and "scored" flag of every training image), `alterations.csv` (the 1,794 test-like copies, one row of parameters each), `leaderboard.csv` and `PROTOCOL.md` (the rules). Same images, same metric (weighted F1), same seeds (42, 43, 44) from now on; early stopping watches the clean score only; three checksums are asserted by every notebook before it scores anything.
+In `src/experiments/incremental_baseline/protocol/`: `split.csv` (side and "scored" flag of every training image), `alterations.csv` (the 1,794 test-like copies, one row of parameters each), `leaderboard.csv` and `PROTOCOL.md` (the rules). Same images, same metric (weighted F1), same seeds (42, 43, 44) from now on; early stopping watches the clean score only; three checksums are asserted by every notebook before it scores anything.
 
 Known limits: every brightened copy gets a gamma curve, although a gain is used too; saturation and raised contrast are left out (they cost this network at most 0.02); mild alterations that leave an image inside the normal range are not reproduced; the class shares of the test set are unknown; the comparison with the leaderboard rests on one point so far.
 
@@ -387,7 +387,7 @@ One idea outside the ladder: the channel order of a test image can be estimated 
 Notebook: [L04_cleaning.ipynb](L04_cleaning.ipynb). It runs in about 70 minutes on the laptop's Intel GPU (nine training runs of 5 to 10 minutes) and logs every stage to `outputs/ladder/L04/run.log`:
 
 ```bash
-uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 src/ladder/L04_cleaning.ipynb
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 src/experiments/incremental_baseline/L04_cleaning.ipynb
 ```
 
 **Question.** What do the 266 aliens and the 776 bright copies of the training side do to the network, and what should we do with them? And the assumption under every repair: which label of a pair is right, the original's or the copy's?
@@ -528,7 +528,7 @@ New here: the test-like score, which is where the copies cost something; what th
 Notebook: [L05_augmentation.ipynb](L05_augmentation.ipynb). It runs in about two hours on the laptop's Intel GPU (six training runs of 10 to 25 minutes) and logs every stage to `outputs/ladder/L05/run.log`:
 
 ```bash
-uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=14400 src/ladder/L05_augmentation.ipynb
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=14400 src/experiments/incremental_baseline/L05_augmentation.ipynb
 ```
 
 **Question.** The network of step 4 learns its training images by heart (0.93 on them, 0.51 on new ones) and knows every picture in one look only (it loses 0.06 as soon as a picture looks like a test image). What does augmentation do to each of the two?
@@ -673,7 +673,7 @@ The public score lies between our two offline scores: 0.009 below the clean one 
 Notebook: [L05b_looks_ablation.ipynb](L05b_looks_ablation.ipynb). Twelve training runs of 11 to 30 minutes, four and a quarter hours on the laptop's Intel GPU; it logs every stage to `outputs/ladder/L05b/run.log`:
 
 ```bash
-uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=43200 src/ladder/L05b_looks_ablation.ipynb
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=43200 src/experiments/incremental_baseline/L05b_looks_ablation.ipynb
 ```
 
 **Question.** Point 8 above: with the looks in training the class "disturbed" is all but lost. Of its 37 scored pictures E04a recognises 7, 8 and 10 (seeds 42, 43, 44), E04b 3, 1 and 1. Which of the four operations of a look does it, and what would leaving it out cost?
@@ -757,7 +757,7 @@ One number of his fits ours: his CNN trained with geometric augmentation only sc
 Notebook: [L06_test_time_augmentation.ipynb](L06_test_time_augmentation.ipynb). Nothing is trained. It ran in 29 minutes on the laptop's Intel GPU while another notebook was training on it, and logs every stage to `outputs/ladder/L06/run.log`:
 
 ```bash
-uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 src/ladder/L06_test_time_augmentation.ipynb
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 src/experiments/incremental_baseline/L06_test_time_augmentation.ipynb
 ```
 
 **Question.** The network of step 5 was trained on all eight symmetries of every image, and still gives the same answer to all eight for only 61 of 100 pictures, with the same accuracy in every orientation. What is gained when it answers every view and the answers are averaged? And does the same work for the channel orders, which a third of the test images have shuffled?
