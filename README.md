@@ -11,87 +11,91 @@
   <a href="https://github.com/AndreVale69/AN2DL-Challenge-2026/actions/workflows/environment-smoke.yml"><img alt="Environment CI" src="https://github.com/AndreVale69/AN2DL-Challenge-2026/actions/workflows/environment-smoke.yml/badge.svg"></a>
 </p>
 
-An ensemble of fine-tuned self-supervised vision backbones (DINOv2 ViTs and DINOv3 ConvNeXts) that classifies
-256×256 galaxy images into ten morphology classes. Before training anything, we worked out how the training data
-had been deliberately corrupted, and the cleaning and validation protocol built on that analysis accounts for most
-of the score. The final ensemble reaches a **weighted F1 of 0.870 on the public Kaggle leaderboard**, up from 0.57
-for our first classical baseline.
+|           |                                                                                                                                                                                                                                                        |
+|-----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Task**  | Classify 256×256 galaxy images into 10 morphology classes, scored by weighted F1                                                                                                                                                                       |
+| **Model** | An ensemble of 5 fine-tuned pretrained vision models: 2 DINOv2 Vision Transformers and 3 DINOv3 ConvNeXts. Each model's class probabilities are averaged over rotated and mirrored copies of the image, then the two families are combined 35 % / 65 % |
+| **Score** | **0.870** weighted F1 on the public leaderboard (first baseline: 0.574)                                                                                                                                                                                |
 
-## Highlights
-
-- **Data forensics first.** We found and documented the hidden traps in the training set: grey copies of images with
-  swapped labels, a pasted "alien" overlay on 332 images, near-duplicates with conflicting labels and colour-channel
-  permutations in 4,522 test images. Removing or correcting them shaped every later decision.
-- **Validation that predicts the leaderboard.** A group-safe 4-fold protocol, with a fold sealed for the whole
-  project, gives out-of-fold scores that track the public leaderboard with a Pearson correlation of 0.99 over
-  10 submissions.
-- **Ensembling different model families.** Six families (DINOv2 ViT-B/L and DINOv3 ConvNeXt-T/B/L, some on a
-  log-polar view of the image) are averaged with test-time augmentation over the symmetries of the image. The mix
-  scores about 0.01 higher than the best single member.
-- **Reproducible delivery.** Executed notebooks rebuild both submitted CSV files byte for byte from stored member
-  predictions. The environment is locked with uv across CPU, CUDA and Intel XPU backends.
-- **Negative results kept.** More than 40 ideas that did not help, including pseudo-labelling, distillation, LoRA,
-  focal losses and stacking, are recorded with the evidence against them.
+<p align="center">
+  <img src="docs/journey/img/pipeline.svg" alt="Pipeline: channel-order check, fine-tuned members in two families, per-family averages, 35/65 weighted mix, submission CSV" width="100%">
+</p>
 
 ## The challenge
 
-SPAGHETTI-1, an imaginary telescope, sends 256×256 RGB images of galaxies in ten classes named after pasta shapes.
-There are 4,328 labelled training images and 14,736 test images, with strong class imbalance (the smallest class
-is 1.9 % of the training set). Submissions are scored by **weighted F1**. The rules allow general-purpose pretrained
-models but forbid external data. The competition ran as a private, invitation-only Kaggle competition for the
-students of the course, so its page is not publicly accessible; [CHALLENGE.md](CHALLENGE.md) keeps a copy of the
+SPAGHETTI-1, an imaginary telescope, sends 256×256 RGB images of galaxies in ten classes named after pasta shapes
+(from *Spaghetti*, a disturbed galaxy, to *Lasagna*, an edge-on galaxy with a bulge). There are 4,328 labelled
+training images and 14,736 test images, and the classes are imbalanced: the smallest is 1.9 % of the training set.
+General-purpose pretrained models are allowed; external data is not. [CHALLENGE.md](CHALLENGE.md) has the full
 official description.
 
-## Approach
+## The model
 
-<p align="center">
-  <img src="docs/journey/img/pipeline.svg" alt="Pipeline: channel-order check, six fine-tuned members in two families, per-family averages, 35/65 weighted mix, submission CSV" width="100%">
-</p>
+Five pretrained backbones are fine-tuned on the cleaned training set, each trained with several random seeds:
 
-1. **Clean the training set** down to 2,979 trusted images, then build a split that keeps near-duplicate groups
-   inside one fold.
-2. **Fine-tune six members** on all approved images, with several seeds for most of them:
+| Family             | Backbone          | What is fine-tuned   | Input           | Validation F1 |
+|--------------------|-------------------|----------------------|-----------------|---------------|
+| Vision Transformer | [DINOv2 ViT-B/14](https://huggingface.co/facebook/dinov2-base) | last 6 of 12 blocks  | 224 px          | 0.816         |
+| Vision Transformer | [DINOv2 ViT-L/14](https://huggingface.co/facebook/dinov2-large) | last 12 of 24 blocks | 224 px          | 0.823         |
+| ConvNeXt           | [DINOv3 ConvNeXt-T](https://huggingface.co/timm/convnext_tiny.dinov3_lvd1689m) | whole network        | log-polar view¹ | 0.838         |
+| ConvNeXt           | [DINOv3 ConvNeXt-B](https://huggingface.co/timm/convnext_base.dinov3_lvd1689m) | whole network        | 224 px          | 0.834         |
+| ConvNeXt           | [DINOv3 ConvNeXt-L](https://huggingface.co/timm/convnext_large.dinov3_lvd1689m) | whole network        | 224 px          | 0.841         |
 
-   | Member | Backbone | Fine-tuned part | Input | Strict OOF F1 |
-   |---|---|---|---|---:|
-   | HP6 | DINOv2 ViT-B/14 | last 6 of 12 blocks | 224 px | 0.816 |
-   | ViT-L | DINOv2 ViT-L/14 | last 12 of 24 blocks | 224 px | 0.823 |
-   | LP | DINOv3 ConvNeXt-T | full network | log-polar | 0.838 |
-   | B | DINOv3 ConvNeXt-B | full network | 224 px | 0.834 |
-   | L | DINOv3 ConvNeXt-L | full network | 224 px | 0.841 |
-   | LPL | DINOv3 ConvNeXt-L | full network | log-polar | 0.842 |
+At test time each model predicts on the rotated and mirrored copies of every image, and the predictions are averaged.
+Some test images have their colour channels swapped; for those, a detector finds the likely channel orders and the
+predictions are averaged over them too. Finally, the two families are averaged separately and mixed with weights
+0.35 (Vision Transformers) and 0.65 (ConvNeXts).
 
-3. **Predict the test set** with test-time augmentation; for channel-permuted test images, also average over the
-   detected channel orders.
-4. **Average probabilities** with fixed weights: 0.35 for the ViT members, 0.65 for the ConvNeXt members.
+¹ The image resampled in polar coordinates around its centre, so that a rotation of the galaxy becomes a sideways
+shift.
+
+The backbone names link to the original pretrained models on Hugging Face. The ConvNeXt weights are the linked `timm`
+releases; the DINOv2 checkpoints were loaded from Meta's [DINOv2 repository](https://github.com/facebookresearch/dinov2)
+through `torch.hub`, and the links point to Meta's official Hugging Face release of the same models. *Validation F1*
+is the out-of-fold weighted F1 of our cross-validation protocol (see the glossary below).
+
+## What made the difference
+
+- **Cleaning the data.** The training set was deliberately corrupted: grey copies with swapped labels, a pasted
+  overlay on 332 images, near-duplicates with conflicting labels. We kept 2,979 trusted images.
+- **Validation we could trust.** A 4-fold split that keeps near-duplicates in the same fold gives scores that follow
+  the public leaderboard closely (Pearson correlation 0.99 over 10 submissions), so we chose models offline.
+- **Mixing two model families.** The ensemble scores about 0.01 above its best single model.
 
 ## Results
 
-| Submission | Recipe | Strict OOF F1 | Public LB F1 |
-|---|---|---:|---:|
-| `S-next-12` | 0.35·HP6 + 0.65·mean(LP, B, L, LPL) | 0.8521 | 0.8685 |
-| `W6-ViTL14-D4-s42-44_ctl` | 0.35·mean(HP6, ViT-L) + 0.65·mean(LP, B, L) | 0.8535 | **0.8700** |
+| Model                                                                                                   | Public leaderboard F1 |
+|---------------------------------------------------------------------------------------------------------|-----------------------|
+| First baseline: hand-crafted features + gradient boosting                                               | 0.574                 |
+| CNN trained from scratch, tuned step by step ([report](src/experiments/incremental_baseline/REPORT.md)) | 0.797                 |
+| **Final ensemble**                                                                                      | **0.870**             |
 
-The full story, including the phases of the work, what we learned and everything that did not work, is in
-[docs/PROJECT_JOURNEY.md](docs/PROJECT_JOURNEY.md).
+We also submitted a second ensemble (0.8685), which swaps the ViT-L model for a ConvNeXt-L on the log-polar view.
+The full story, including more than 40 ideas that did not help, is in [docs/PROJECT_JOURNEY.md](docs/PROJECT_JOURNEY.md).
 
-### Incremental baseline
+<details>
+<summary><strong>Glossary</strong></summary>
 
-Alongside the final ensemble, a second line of experiments started from the simplest possible model and added one
-idea per step, each measured under a fixed validation protocol with clean and test-like scores
-([src/experiments/incremental_baseline](src/experiments/incremental_baseline/REPORT.md)):
+- **Ensemble:** several models whose predicted class probabilities are averaged.
+- **Fine-tuning:** continuing to train a model that was pretrained on a large generic image collection, here on our
+  galaxy images.
+- **DINOv2 / DINOv3:** self-supervised pretrained models from Meta AI; we use their Vision Transformer (ViT) and
+  ConvNeXt (a modern convolutional network) versions.
+- **Test-time augmentation (TTA):** predicting on rotated and mirrored copies of an image and averaging the results.
+- **Out-of-fold validation:** the training set is split into 4 parts; each model is evaluated on the part it was not
+  trained on, so every training image gets an honest prediction.
 
-| Step | Idea | Offline weighted F1 (clean / test-like) | Public LB F1 |
-|---|---|---:|---:|
-| 2 | Naive CNN from the course lab, 128 px | 0.453 / 0.386 | — |
-| 4-5 | Cleaned training set, geometric and test-like augmentation | 0.667 / 0.644 | 0.6574 |
-| 7 | Batch normalisation, weight decay and budget chosen by cross-validation, 200 epochs, 8-view TTA | 0.782 / 0.778 | 0.7974 |
-| 9 | Frozen ImageNet ConvNeXt-T with a new linear head | 0.617 / 0.598 | — |
-| 10 | The same ConvNeXt-T, fully fine-tuned, 8-view TTA | 0.810 / 0.806 | — |
+</details>
 
-Offline scores are means over several seeds; step 7's offline score is for single-view prediction and its public score
-for 8-view TTA. The line shows how far a well-tuned CNN trained from scratch can go, and that general-purpose
-pretraining helps only once the whole network is fine-tuned.
+<details>
+<summary><strong>Where the data comes from</strong></summary>
+
+The course staff never named the source, but the images appear to come from the public
+[Galaxy10 DECaLS](https://github.com/henrysky/Galaxy10) dataset: its ten classes match the pasta classes one to one,
+in the same order, and its images are also 256×256 colour cut-outs. This is our inference, not a confirmed fact: to
+respect the ban on external data we never downloaded Galaxy10 or compared it with the competition images.
+
+</details>
 
 ## Repository structure
 
@@ -128,10 +132,9 @@ cd AN2DL-Challenge-2026
 The script detects your GPU, installs the matching locked PyTorch build, runs a short training step to check it, and
 offers a CPU fallback if the GPU setup fails.
 
-**Data.** The dataset is not in this repository, and the Kaggle competition that distributed it is private. To run
-the notebooks you need a copy of the competition data, extracted so that `data/` contains `train.csv`,
-`sample_submission.csv`, `train/` and `test/`. Course participants with access to the competition can download it
-with:
+**Data.** The dataset is not publicly available: it belongs to the AN2DL course staff and was distributed only through a
+private Kaggle competition, so we cannot share it. Course participants with access to the competition can download
+it and extract it so that `data/` contains `train.csv`, `sample_submission.csv`, `train/` and `test/`:
 
 ```bash
 kaggle-cli competitions download an2dl2627 -p data --unzip
@@ -251,5 +254,5 @@ uv run --locked --no-sync python scripts/tests/smoke_environment.py
 
 ## License
 
-Code released under the [MIT License](LICENSE). The competition data is not included and is subject to the
-competition rules.
+Code released under the [MIT License](LICENSE). The competition dataset is private: it is not included in this
+repository, is not covered by this licence and remains subject to the competition rules.
