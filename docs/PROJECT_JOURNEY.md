@@ -226,7 +226,7 @@ choice. The HP6 member notebook (01) was re-run on HP, and its retrained weights
 | 0.35 / 0.65 weights, seed bags, promotion gate | HP/Dell statistics |
 | Kaggle submissions, final ensembles, report figures | X58 |
 
-![Final pipeline diagram](journey/img/pipeline.png)
+![Final pipeline diagram](journey/img/pipeline.svg)
 
 *Figure 3. The final solution: the channel-order correction, two families of pretrained members, and a fixed 35/65 mix. ViT-L belongs only to W6-ViTL14 and LPL only to S-next-12.*
 

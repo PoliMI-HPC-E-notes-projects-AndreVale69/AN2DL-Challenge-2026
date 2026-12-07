@@ -44,7 +44,7 @@ models but forbid external data. See [CHALLENGE.md](CHALLENGE.md) for the offici
 ## Approach
 
 <p align="center">
-  <img src="docs/journey/img/pipeline.png" alt="Pipeline: data cleaning, six ensemble members, test-time augmentation, weighted average" width="820">
+  <img src="docs/journey/img/pipeline.svg" alt="Pipeline: channel-order check, six fine-tuned members in two families, per-family averages, 35/65 weighted mix, submission CSV" width="100%">
 </p>
 
 1. **Clean the training set** down to 2,979 trusted images, then build a split that keeps near-duplicate groups
