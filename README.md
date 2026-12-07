@@ -158,7 +158,7 @@ respect the ban on external data we never downloaded Galaxy10 or compared it wit
 ├── research_archive/           # research history: per-machine code and logs (dell/, hp/, x58/, shared/), snapshots
 ├── results/                    # recorded metrics, training histories and experiment configurations
 ├── tests/                      # independent verification suites
-└── scripts/                    # environment setup and Kaggle CLI launchers
+└── scripts/                    # environment setup, Kaggle CLI launchers, delivery ZIP builder (make-delivery-zip.sh)
 ```
 
 ## Getting started
