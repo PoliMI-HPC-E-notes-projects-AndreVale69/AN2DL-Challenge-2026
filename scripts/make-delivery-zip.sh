@@ -1,48 +1,71 @@
 #!/usr/bin/env bash
 # Build the notebook ZIP attached to the final email (CHALLENGE.md, "Report").
 #
-# The ZIP shows the whole process, from the first look at the data to the two submitted ensembles:
-#   1_exploration/          src/experiments/exploration     (data, corruption analysis and removal, first models)
-#   2_incremental_baseline/ src/experiments/incremental_baseline (CNN from scratch to fine-tuning, step by step)
-#   3_final/                src/final                       (the members and ensembles that were submitted)
-# Only executed notebooks go in: the course asks for fully executed notebooks with visible outputs. The two
-# incremental-baseline notebooks that were never run to the end (L07c, L07f) are left out and listed in the index.
-# The notebooks are copied as they are; the professor reads them, nothing has to run from the ZIP.
+# The ZIP is the academic submission, not the research archive: it holds the notebooks that demonstrate what the
+# three-page report describes (docs/report/main.tex), in the order of the report:
+#   1_data/               Dataset Description and Pre-processing: the data, the corruptions, the removal list
+#   2_early_experiments/  E01-E03: baselines without pretraining, rotation-invariant CNN, partial DINOv2 fine-tuning
+#   3_final/              E04-E07 and the two submissions: the members, the ensembles, the report benchmarks
+#   inputs/               the small manifests the final notebooks read (removal ledger, splits, detector)
+#   helpers/              the modules the data and early notebooks import
+# The rest of the research (incremental baseline, other machine waves) stays in the repository.
+#
+# Only fully executed notebooks without error outputs are packed. To fit the e-mail limit, embedded PNG outputs
+# larger than 400 kB (image galleries) are re-encoded as JPEG at the same resolution, in the ZIP copy only; text,
+# tables and numbers are untouched.
 #
 # Usage: scripts/make-delivery-zip.sh   ->  outputs/delivery/AN2DL2627_AlDenteLayers_notebooks.zip (git-ignored)
+# Needs python3 and ImageMagick (magick).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 NAME=AN2DL2627_AlDenteLayers_notebooks
 OUT="$ROOT/outputs/delivery"
 DIR="$OUT/$NAME"
-NOT_EXECUTED=(L07c_input_size.ipynb L07f_pooling_with_batch_norm.ipynb)
+EXP=src/experiments/exploration
+LIMIT_MB=24
 
 rm -rf "$DIR" "$OUT/$NAME.zip"
-mkdir -p "$DIR/1_exploration" "$DIR/2_incremental_baseline" "$DIR/3_final"
-
+mkdir -p "$DIR"/{1_data,2_early_experiments,3_final,inputs,helpers}
 cd "$ROOT"
-# 1. Exploration: notebooks 01-12 and the helper modules they import.
-cp src/experiments/exploration/*.ipynb src/experiments/exploration/*.py "$DIR/1_exploration/"
-# 2. Incremental baseline: executed notebooks, the written report, its figures and the frozen protocol.
-for nb in src/experiments/incremental_baseline/*.ipynb; do
-    skip=0
-    for x in "${NOT_EXECUTED[@]}"; do [[ "$(basename "$nb")" == "$x" ]] && skip=1; done
-    [[ $skip == 1 ]] || cp "$nb" "$DIR/2_incremental_baseline/"
-done
-cp -r src/experiments/incremental_baseline/{REPORT.md,figures,protocol} "$DIR/2_incremental_baseline/"
-# 3. Final: the delivery notebooks 00-08.
-cp src/final/0[0-8]_*.ipynb "$DIR/3_final/"
 
-# Refuse to ship a notebook with an unexecuted code cell or an error output.
+# source -> name in the ZIP (the README maps every notebook back to its repository path)
+copy() { cp "$1" "$DIR/$2"; }
+copy $EXP/01_dataset_reading.ipynb                                  1_data/01_dataset_reading.ipynb
+copy $EXP/02_corruption_analysis.ipynb                              1_data/02_corruption_analysis.ipynb
+copy $EXP/03_corruption_detection.ipynb                             1_data/03_corruption_detection.ipynb
+copy $EXP/06_classical_baseline.ipynb                               2_early_experiments/E01a_gradient_boosting_on_features.ipynb
+copy $EXP/08_cnn_long_training.ipynb                                2_early_experiments/E01b_cnn_from_scratch.ipynb
+copy $EXP/10_x58_wave2.ipynb                                        2_early_experiments/E02_shared_c4_cnn.ipynb
+copy research_archive/hp/code/hp_04_foundation_model_wave4.ipynb    2_early_experiments/E03_dinov2_finetuning_depth.ipynb
+cp src/final/0[0-8]_*.ipynb "$DIR/3_final/"
+cp src/final/inputs/* "$DIR/inputs/"
+cp $EXP/{spaghetti_utils,galaxy_features,review_app}.py "$DIR/helpers/"
+cp pyproject.toml uv.lock "$DIR/"
+
 python3 - "$DIR" <<'EOF'
-import json, pathlib, sys
+import base64, json, pathlib, subprocess, sys
 bad = []
 for p in sorted(pathlib.Path(sys.argv[1]).rglob("*.ipynb")):
-    cells = [c for c in json.loads(p.read_text())["cells"] if c["cell_type"] == "code" and "".join(c["source"]).strip()]
+    nb = json.loads(p.read_text())
+    cells = [c for c in nb["cells"] if c["cell_type"] == "code" and "".join(c["source"]).strip()]
     if any(c.get("execution_count") is None for c in cells) or any(
             o.get("output_type") == "error" for c in cells for o in c.get("outputs", [])):
         bad.append(str(p))
+    for c in cells:
+        for o in c.get("outputs", []):
+            data = o.get("data", {})
+            png = data.get("image/png")
+            if png is None:
+                continue
+            raw = base64.b64decode("".join(png) if isinstance(png, list) else png)
+            if len(raw) < 400_000:
+                continue
+            jpg = subprocess.run(["magick", "png:-", "-background", "white", "-flatten", "-quality", "88", "jpg:-"],
+                                 input=raw, capture_output=True, check=True).stdout
+            del data["image/png"]
+            data["image/jpeg"] = base64.b64encode(jpg).decode()
+    p.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n")
 if bad:
     sys.exit("not fully executed or with errors:\n  " + "\n  ".join(bad))
 EOF
@@ -50,53 +73,68 @@ EOF
 cat > "$DIR/README.md" <<'EOF'
 # AN2DL 2026/27 challenge: Al Dente Layers, executed notebooks
 
-The whole process, from the first look at the data to the two submitted ensembles. Every notebook is fully
-executed; scores, tables and figures are visible in the output cells. Read the folders in order.
+These notebooks demonstrate what our report describes, in the order of the report. Every notebook is fully
+executed: scores, tables and figures are visible in the output cells.
 
 Final submissions:
 - `W6-ViTL14-D4-s42-44_ctl` (best, public F1 0.8700) = 0.35 · mean(HP6, ViT-L) + 0.65 · mean(LP, B, L)
 - `S-next-12` (public F1 0.8685) = 0.35 · HP6 + 0.65 · mean(LP, B, L, LPL)
 
-## 1_exploration: understanding and cleaning the data, first models
+## Report section → notebook
 
-| Notebook | Content |
+| Report | Notebook | What it shows |
+|---|---|---|
+| 1 Dataset | `1_data/01_dataset_reading` | the 10 classes and their imbalance, image statistics; the corrupted images are first found here |
+| 2 Pre-processing | `1_data/02_corruption_analysis` | the two corruptions: grey photometric copies, and one pasted cartoon overlay in 4 rotations and several scales |
+| 2 Pre-processing | `1_data/03_corruption_detection` | the overlay detector (template matching + classical cues, two thresholds) and the removal list: 332 overlay, 982 grey, 28 borderline |
+| 2 Pre-processing | `3_final/00_data_preparation` | the final clean population (2,979 of 4,328), the strict split (folds 1-4, 2,104 images), the channel-order detector and the test scan (4,522 permuted images) |
+| E01 | `2_early_experiments/E01a_gradient_boosting_on_features` | gradient boosting on 172 hand-made features (0.620 on the clean validation fold) |
+| E01 | `2_early_experiments/E01b_cnn_from_scratch` | 5-block CNN from scratch, 80 epochs, 3 seeds, D4 TTA (0.736 ± 0.013 single, 0.745 ensemble) |
+| E02 | `2_early_experiments/E02_shared_c4_cnn` | CNN with filters shared over the four 90° rotations (Shared-C4), fixed-schedule confirmation |
+| E03 | `2_early_experiments/E03_dinov2_finetuning_depth` | DINOv2 ViT-B/14: fine-tuning the last 2 vs 4 blocks, out-of-fold, bootstrap and calibration (the 6-block HP6 follows in `3_final/01`) |
+| E03 | `3_final/01_member_hp6_dinov2_vitb` | HP6: DINOv2 ViT-B/14, last 6 of 12 blocks |
+| E04-E06 | `3_final/03`-`06` | the ConvNeXt members: LP (ConvNeXt-T, log-polar), B, L, LPL (ConvNeXt-L, log-polar) |
+| E07 | `3_final/02_member_vitl14_kaggle` | ViT-L: DINOv2 ViT-L/14, last 12 of 24 blocks, 3 seeds × 4 folds (Kaggle, 2 × T4) |
+| E04-E07 | `3_final/07_final_ensembles` | member and ensemble out-of-fold scores, bootstrap, and the rebuild of both submitted CSV files |
+| all tables, Additional Material | `3_final/08_report_benchmarks` | every report figure; offline vs public score of all 50 submissions (including the E02 EfficientNetV2-S row), weight sweep, leave-one-out, seed bagging, calibration |
+
+Each member notebook (`3_final/01`, `03`-`06`) recomputes the strict out-of-fold scores, re-runs the final fit of the
+member (seed 42) on all 2,979 clean images with the submitted recipe, and compares the re-trained model with the
+submitted one on a fixed subset of test images.
+
+## Inputs and external artefacts
+
+`inputs/` holds every small manifest the final notebooks read:
+
+| File | Content |
 |---|---|
-| `01_dataset_reading` | the data, classes and imbalance; the corrupted images are found here |
-| `02_corruption_analysis` | the two corruptions: grey copies (gain, noise, clipping) and the pasted cartoon ("alien") overlay |
-| `03_corruption_detection` | the overlay detector (template matching + classical cues) and the removal list: 332 overlay, 982 grey, 28 borderline images |
-| `04_data_preprocessing` | restoration and preprocessing of the clean images |
-| `05_feature_engineering` | hand-made morphology features |
-| `06_classical_baseline` | classical classifiers on those features |
-| `07_cnn_baseline`, `08_cnn_long_training` | a small CNN trained from scratch, then for longer |
-| `09`–`12_x58_wave*` | custom CNNs and geometry-aware models on the X58 machine |
+| `membership_ledger.csv` | every training image with its category and whether it is kept (the removal list of `03`) |
+| `final_train.csv` | the 2,979 clean training images and labels |
+| `strict_development.csv` | the strict split: fold and safety group of the 2,104 development images |
+| `rgb_order_model.json` | the channel-order detector (logistic regression coefficients) |
+| `kaggle_submissions.csv` | all team submissions with their public scores (used by `08`) |
 
-`spaghetti_utils.py`, `galaxy_features.py` and `review_app.py` are the helpers these notebooks import.
+Not included, and how to obtain them:
+- **Competition data** (`train.csv`, `sample_submission.csv`, `train/`, `test/`): the Kaggle competition `an2dl2627`,
+  which may not be redistributed. The notebooks read it from `AN2DL_DATA` (default `data/`).
+- **Pretrained weights**, all public and general-purpose: DINOv2 ViT-B/14 and ViT-L/14 (`facebookresearch/dinov2`
+  via `torch.hub`, Apache-2.0) and DINOv3 ConvNeXt-T/B/L (`timm/convnext_{tiny,base,large}.dinov3_lvd1689m` on
+  Hugging Face, DINOv3 License). Read from `AN2DL_WEIGHTS`.
+- **Trained checkpoints, out-of-fold and test probabilities** (several GB): regenerated by the member notebooks
+  (`3_final/01`-`06`), which write them to `AN2DL_WORK`; `07` and `08` read the stored copies from `AN2DL_OOF` and
+  `AN2DL_ENS`. Available from the team on request.
+- **Environment**: Python 3.12 and PyTorch 2.14.1, pinned in `pyproject.toml` and `uv.lock`
+  (`uv sync --locked`, then `uv run --locked --no-sync jupyter lab`).
 
-## 2_incremental_baseline: from a CNN trained from scratch to fine-tuning, one change at a time
+`helpers/` holds the modules imported by `1_data` and `2_early_experiments` (`spaghetti_utils.py`: paths and
+reading; `galaxy_features.py`: the 172 features; `review_app.py`: the manual review tool used in `03`).
+The early-experiment notebooks are the executed records of runs made on the team machines with the training
+scripts of our repository; the paths printed in their outputs refer to those machines.
 
-`L01` (look at the data) → `L02` naive baseline → `L03` honest validation → `L04` cleaning → `L05`/`L05b`
-augmentation → `L06` test-time augmentation → `L07`, `L07b`, `L07d`, `L07e` a better CNN and its hyper-parameters by
-cross-validation → `L09` transfer learning → `L10` fine-tuning. `REPORT.md` is the written account of every step,
-with the figures in `figures/`; `protocol/` holds the frozen split used by all steps.
-Not included: `L07c` (input size, interrupted) and `L07f` (pooling, planned but not run), which are not executed.
-
-## 3_final: the submitted models
-
-| Notebook | Content |
-|---|---|
-| `00_data_preparation` | applies the removal list of `03` (2,979 of 4,328 images kept), the strict 4-fold split, channel-order detector |
-| `01_member_hp6_dinov2_vitb` | HP6: DINOv2 ViT-B/14, last 6 of 12 blocks fine-tuned |
-| `02_member_vitl14_kaggle` | ViT-L: DINOv2 ViT-L/14, last 12 of 24 blocks, 3 seeds × 4 folds (Kaggle, 2 × T4) |
-| `03_member_convnext_t_logpolar` | LP: DINOv3 ConvNeXt-T on the log-polar view |
-| `04_member_convnext_b` | B: DINOv3 ConvNeXt-B |
-| `05_member_convnext_l` | L: DINOv3 ConvNeXt-L |
-| `06_member_convnext_l_logpolar` | LPL: DINOv3 ConvNeXt-L on the log-polar view |
-| `07_final_ensembles` | member and ensemble out-of-fold scores and rebuild of both submitted CSV files |
-| `08_report_benchmarks` | analyses and figures used in the report |
-
-Each member notebook recomputes the strict out-of-fold scores, re-runs the final fit of the member (seed 42) on all
-2,979 approved images with the submitted recipe, and compares it with the submitted model on a fixed test subset.
+Large image galleries in the outputs are stored as JPEG instead of PNG to keep the archive small.
 EOF
 
 cd "$OUT" && zip -q -r -9 "$NAME.zip" "$NAME"
-echo "$OUT/$NAME.zip: $(find "$NAME" -name '*.ipynb' | wc -l) notebooks, $(du -h "$NAME.zip" | cut -f1)"
+SIZE=$(du -m "$NAME.zip" | cut -f1)
+echo "$OUT/$NAME.zip: $(find "$NAME" -name '*.ipynb' | wc -l) notebooks, ${SIZE} MB"
+[[ $SIZE -le $LIMIT_MB ]] || { echo "larger than ${LIMIT_MB} MB" >&2; exit 1; }
