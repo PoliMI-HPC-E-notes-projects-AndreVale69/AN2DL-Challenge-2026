@@ -1,317 +1,240 @@
-# AN2DL Challenge 2026/27 — Al Dente Layers
+<!-- Logo placeholder: add the image (e.g. docs/assets/logo.png) and uncomment the block below.
+<p align="center">
+  <img src="docs/assets/logo.png" alt="Al Dente Layers logo" width="180">
+</p>
+-->
 
-Private team repository for the Politecnico di Milano Artificial Neural Networks and Deep Learning challenge: classify 256×256 RGB galaxy morphology images into ten classes using weighted F1. Official dataset: 4,328 labelled training and 14,736 test images. Our conservative v1 selection contains 2,985 clean images; development uses 2,382 in folds 1–4, original duplicate groups retained.
+<h1 align="center">Galaxy Morphology Classification: AN2DL Challenge 2026/27</h1>
 
-## Research snapshot — 25 November 2026
+<p align="center">
+  <strong>Team Al Dente Layers</strong> · Artificial Neural Networks and Deep Learning · Politecnico di Milano
+</p>
 
-| Model | Complete development OOF F1 | Actual public Kaggle F1 |
-|---|---:|---:|
-| Classical HGB | — | 0.5741 |
-| Original CNN ensemble | — | 0.6661 |
-| EfficientNetV2-S (Dell) | 0.718537 | 0.7074 |
-| Shared C4 CNN (X58) | 0.736651 | — |
-| Two-block DINOv2 (HP) | 0.785618 | 0.7846 |
-| HP70/Dell30 | 0.796385 | 0.7933 |
-| HP60/X58 20/Dell20 | 0.802023 | — |
-| HP50/X58 50 | 0.804026 | — |
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB.svg?logo=python&logoColor=white">
+  <img alt="PyTorch 2.14.1" src="https://img.shields.io/badge/PyTorch-2.14.1-EE4C2C.svg?logo=pytorch&logoColor=white">
+  <a href="https://github.com/AndreVale69/AN2DL-Challenge-2026/actions/workflows/environment-smoke.yml"><img alt="Environment CI" src="https://github.com/AndreVale69/AN2DL-Challenge-2026/actions/workflows/environment-smoke.yml/badge.svg"></a>
+</p>
 
-Public scores verified from the authorized team submissions list. OOF estimates are exploratory and not competition scores. Historical HGB/CNN validation used a different fold-0 protocol. Fold 0 remains locked during current development; the approved final fits include it, without scoring it.
+An ensemble of fine-tuned self-supervised vision backbones (DINOv2 ViTs and DINOv3 ConvNeXts) that classifies
+256×256 galaxy images into ten morphology classes. Before training anything, we worked out how the training data
+had been deliberately corrupted, and the cleaning and validation protocol built on that analysis accounts for most
+of the score. The final ensemble reaches a **weighted F1 of 0.870 on the public Kaggle leaderboard**, up from 0.57
+for our first classical baseline.
 
-## Navigate
+## Highlights
 
-- [Research index and registry](docs/research/INDEX.md): chronology, all model families, negative results and current status.
-- [Artifact restoration](docs/reproducibility/ARTIFACTS.md) and [environment inventory](docs/reproducibility/ENVIRONMENTS.md): pinned source hashes, checkpoint references, off-Git storage and backend profiles.
-- [Verification suites](tests/independent_review/README.md): original 26 tests and 14 Wave5 checks; restore private golden fixtures.
-- [Academic checklist](docs/academic/REPORT_CHECKLIST.md): report, oral study, contributions and AI-use inventory.
-- [Official challenge](CHALLENGE.md), [agent instructions](AGENTS.md), [course reference](knowledge/README.md).
-- `src/`: original notebooks, historical research modules and validated submission adapters, retained at their original paths. `docs/`: consolidated documentation. `tests/`: verification. `data/`, `outputs/`, `tmp/` and local environments are ignored.
+- **Data forensics first.** We found and documented the hidden traps in the training set: grey copies of images with
+  swapped labels, a pasted "alien" overlay on 332 images, near-duplicates with conflicting labels and colour-channel
+  permutations in 4,522 test images. Removing or correcting them shaped every later decision.
+- **Validation that predicts the leaderboard.** A group-safe 4-fold protocol, with a fold sealed for the whole
+  project, gives out-of-fold scores that track the public leaderboard with a Pearson correlation of 0.99 over
+  10 submissions.
+- **Ensembling different model families.** Six families (DINOv2 ViT-B/L and DINOv3 ConvNeXt-T/B/L, some on a
+  log-polar view of the image) are averaged with test-time augmentation over the symmetries of the image. The mix
+  scores about 0.01 higher than the best single member.
+- **Reproducible delivery.** Executed notebooks rebuild both submitted CSV files byte for byte from stored member
+  predictions. The environment is locked with uv across CPU, CUDA and Intel XPU backends.
+- **Negative results kept.** More than 40 ideas that did not help, including pseudo-labelling, distillation, LoRA,
+  focal losses and stacking, are recorded with the evidence against them.
 
-This branch preserves source rather than rewriting training loops or moving pinned files. Restore private authorized artifacts and exact configs before reproducing runs; no raw competition data, predictions, checkpoints or credentials are distributed through Git. Use the setup below and the model-specific reproduction entry points in the artifact guide. The vision dependency lock and self-contained final training notebooks remain open reproducibility tasks. HP Wave4 and X58 independent seed43 are ongoing and their incomplete results are excluded.
+## The challenge
 
-<h1>AN2DL Challenge 2026/2027 — Al Dente Layers</h1>
+SPAGHETTI-1, an imaginary telescope, sends 256×256 RGB images of galaxies in ten classes named after pasta shapes.
+There are 4,328 labelled training images and 14,736 test images, with strong class imbalance (the smallest class
+is 1.9 % of the training set). Submissions are scored by **weighted F1**. The rules allow general-purpose pretrained
+models but forbid external data. See [CHALLENGE.md](CHALLENGE.md) for the official description, and the
+[Kaggle competition page](https://www.kaggle.com/competitions/an2dl2627) for the data and rules.
 
-## Research results — X58
+## Approach
 
-[Browse the experiment outputs](results/x58/README.md) — metrics, histories, configurations and aggregate analyses. [Research log](src/RESEARCH_LOG_X58.md).
+<p align="center">
+  <img src="docs/journey/img/pipeline.png" alt="Pipeline: data cleaning, six ensemble members, test-time augmentation, weighted average" width="820">
+</p>
 
-## Research results — HP
+1. **Clean the training set** down to 2,979 trusted images, then build a split that keeps near-duplicate groups
+   inside one fold.
+2. **Fine-tune six members** on all approved images, with several seeds for most of them:
 
-[Browse the experiment outputs](results/hp/README.md) — metrics, histories, configurations and aggregate analyses. [Research log](src/RESEARCH_LOG_HP.md).
+   | Member | Backbone | Fine-tuned part | Input | Strict OOF F1 |
+   |---|---|---|---|---:|
+   | HP6 | DINOv2 ViT-B/14 | last 6 of 12 blocks | 224 px | 0.816 |
+   | ViT-L | DINOv2 ViT-L/14 | last 12 of 24 blocks | 224 px | 0.823 |
+   | LP | DINOv3 ConvNeXt-T | full network | log-polar | 0.838 |
+   | B | DINOv3 ConvNeXt-B | full network | 224 px | 0.834 |
+   | L | DINOv3 ConvNeXt-L | full network | 224 px | 0.841 |
+   | LPL | DINOv3 ConvNeXt-L | full network | log-polar | 0.842 |
 
-## Research results — DELL
+3. **Predict the test set** with test-time augmentation; for channel-permuted test images, also average over the
+   detected channel orders.
+4. **Average probabilities** with fixed weights: 0.35 for the ViT members, 0.65 for the ConvNeXt members.
 
-[Browse the experiment outputs](results/dell/README.md) — metrics, histories, configurations and aggregate analyses. [Research log](src/RESEARCH_LOG_DELL.md).
+## Results
 
+| Submission | Recipe | Strict OOF F1 | Public LB F1 |
+|---|---|---:|---:|
+| `S-next-12` | 0.35·HP6 + 0.65·mean(LP, B, L, LPL) | 0.8521 | 0.8685 |
+| `W6-ViTL14-D4-s42-44_ctl` | 0.35·mean(HP6, ViT-L) + 0.65·mean(LP, B, L) | 0.8535 | **0.8700** |
 
-<h2>Contents</h2>
+The private leaderboard score will be added when the challenge closes. The full story, including the phases of the
+work, what we learned and everything that did not work, is in [docs/PROJECT_JOURNEY.md](docs/PROJECT_JOURNEY.md).
 
-- [Quick start](#quick-start)
-- [Run notebooks and Python](#run-notebooks-and-python)
-  - [Option A — Use uv (no activation needed)](#option-a--use-uv-no-activation-needed)
-  - [Option B — Activate the environment](#option-b--activate-the-environment)
-- [Kaggle CLI](#kaggle-cli)
-  - [Data and notebooks](#data-and-notebooks)
-- [PyTorch backends](#pytorch-backends)
-- [Manage dependencies](#manage-dependencies)
-- [Tests](#tests)
+## Repository structure
 
-## Quick start
-
-**1.** Clone the repository using [Git](https://git-scm.com/downloads).
-
-**2.** Open a terminal in the repository folder and run the setup script:
-
-| Linux / macOS | Windows (PowerShell) |
-| --- | --- |
-| `./scripts/prepare-env.sh` | `.\scripts\prepare-env.ps1` |
-
-**3.** Follow the numbered choices shown in the terminal.
-
-The script handles everything:
-
-- Installs uv and Python 3.12 if missing (with your permission).
-- Detects your GPU and installs the compatible PyTorch version.
-- Creates `.venv` with all locked dependencies and tests a training step.
-- Offers CPU fallback if GPU setup fails.
-- Optionally installs the global `kaggle-cli` shortcut and configures PATH.
-
-**4.** Start JupyterLab:
-
-```bash
-uv run --locked --no-sync jupyter lab src
+```text
+├── src/
+│   ├── final/                  # delivery notebooks 00–08, executed, plus the submitted CSV files
+│   ├── experiments/            # experiment lines outside the delivery
+│   │   └── incremental_baseline/   # a CNN from scratch, improved one idea at a time (L01–L06)
+│   ├── 01_…–12_….ipynb         # early exploration: data, corruption detection, baselines, custom CNNs
+│   └── dell_* / hp_* / RESEARCH_LOG*.md   # research scripts and logs from each team machine
+├── docs/
+│   ├── PROJECT_JOURNEY.md      # plain-language account of the project
+│   ├── report/                 # LaTeX report and figures
+│   ├── research/               # research index and experiment registry
+│   ├── reproducibility/        # artifacts, environments, checksums
+│   └── academic/               # report checklist, AI and external tools, contributions
+├── results/                    # metrics, histories and configurations from each machine
+├── tests/                      # independent verification suites
+├── scripts/                    # environment setup and Kaggle CLI launchers
+└── knowledge/                  # local search tool over the course materials (separate environment)
 ```
 
-That's it! No administrator access is needed for Python packages.
+## Getting started
 
-> **Tip:** If a newly installed command is not found, reopen your terminal. GPU system drivers must be installed separately.
+**Requirements:** Git, and a supported platform: Linux x86-64/AArch64, Windows x86-64 or Apple Silicon macOS 14+.
+The setup script installs uv and Python 3.12 if they are missing.
+
+```bash
+git clone https://github.com/AndreVale69/AN2DL-Challenge-2026.git
+cd AN2DL-Challenge-2026
+./scripts/prepare-env.sh          # Windows: .\scripts\prepare-env.ps1
+```
+
+The script detects your GPU, installs the matching locked PyTorch build, runs a short training step to check it, and
+offers a CPU fallback if the GPU setup fails.
+
+**Data.** Join the competition on Kaggle, accept its rules, then download the data and extract it so that `data/`
+contains `train.csv`, `sample_submission.csv`, `train/` and `test/`:
+
+```bash
+kaggle-cli competitions download an2dl2627 -p data --unzip
+```
+
+**Run the notebooks:**
+
+```bash
+uv run --locked --no-sync jupyter lab src/final
+```
+
+> [!IMPORTANT]
+> Always pass `--locked --no-sync` to `uv run`. A plain `uv run` may replace your GPU build of PyTorch with the CPU
+> build.
+
+Model weights, checkpoints and stored predictions are not in Git. [src/final/README.md](src/final/README.md) lists
+what each notebook needs, the environment variables that point to it, and a quick smoke-test mode
+(`AN2DL_SMOKE=1`).
 
 <details>
-<summary>Setup options and troubleshooting</summary>
+<summary><strong>Setup options</strong></summary>
 
-If Windows blocks the script, run it with a temporary execution-policy override:
+| Option | What it does |
+| --- | --- |
+| *(none)* | Detect hardware automatically |
+| `--detect-only` | Show the selected backend without installing project packages |
+| `--extra cpu` | Force CPU |
+| `--extra cu126` / `cu130` / `cu132` | Force CUDA 12.6 / 13.0 / 13.2 |
+| `--extra xpu` | Force Intel GPU |
+| `--yes` | Approve all installation prompts |
+| `--skip-kaggle` | Skip the global `kaggle-cli` shortcut |
+
+If Windows blocks the script:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-env.ps1
 ```
 
-The setup script accepts these options on every platform:
-
-| Option | What it does |
-| --- | --- |
-| No option | Detect hardware automatically |
-| `--detect-only` | Show the selected backend without installing project packages |
-| `--extra cpu` | Force CPU |
-| `--extra cu126` | Force CUDA 12.6 |
-| `--extra cu130` | Force CUDA 13.0 |
-| `--extra cu132` | Force CUDA 13.2 |
-| `--extra xpu` | Force Intel GPU |
-| `--yes` | Approve all installation prompts automatically |
-| `--skip-kaggle` | Skip the global Kaggle shortcut |
-
-For example, to force CPU on Linux/macOS:
-
-```bash
-./scripts/prepare-env.sh --extra cpu
-```
-
-The Windows entry point accepts the same options. Even with `--detect-only`, the bootstrap may ask to install missing uv/Python.
-
 </details>
-
-## Run notebooks and Python
-
-Choose either approach after setup.
-
-### Option A — Use uv (no activation needed)
-
-```bash
-uv run --locked --no-sync jupyter lab src
-uv run --locked --no-sync python script.py
-```
-
-### Option B — Activate the environment
-
-Linux/macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-Windows (PowerShell):
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Then, on any platform:
-
-```bash
-jupyter lab src
-python script.py
-deactivate
-```
-
-In VS Code, select the Python interpreter inside `.venv` as the notebook kernel.
-
-> **Important:** Always use `--locked --no-sync` when running the root project through uv. Plain `uv run` may silently replace your GPU build with CPU. Running Python directly in the activated environment is also safe.
 
 <details>
-<summary>Execute a notebook without opening JupyterLab</summary>
+<summary><strong>PyTorch backends</strong></summary>
 
-```bash
-uv run --locked --no-sync jupyter nbconvert --to notebook --execute src/baseline.ipynb
-```
-
-Replace the example filename with your notebook. The executed notebook is saved separately.
-
-</details>
-
-## Kaggle CLI
-
-If you selected the Kaggle shortcut during setup, it is already installed and PATH is configured automatically.
-
-```bash
-kaggle-cli auth login  # Sign in to your Kaggle account.
-kaggle-cli quota       # Check your accelerator quota.
-kaggle-cli --help      # List available commands.
-```
-
-You can use it from any directory. Relative file paths are resolved from your current directory. Never commit Kaggle credentials.
-
-<details>
-<summary>Install the shortcut later or enable shell completion</summary>
-
-If you skipped it during setup:
-
-```bash
-uv run --locked --no-sync python scripts/kaggle-cli/install.py
-```
-
-The installer configures PATH for future terminals; reopen your terminal if the command is not immediately available. If you move the checkout, remove the old launcher from the directory reported by `uv tool dir --bin` and reinstall.
-
-Bash (persistent completion):
-
-```bash
-uv run --locked --no-sync python scripts/kaggle-cli/install.py --completion bash
-```
-
-Zsh (requires `compinit`):
-
-```zsh
-eval "$(uv run --locked --no-sync register-python-argcomplete --shell zsh kaggle-cli)"
-```
-
-PowerShell:
-
-```powershell
-uv run --locked --no-sync register-python-argcomplete --shell powershell kaggle-cli | Out-String | Invoke-Expression
-```
-
-Press Tab after `kaggle-cli` for commands or after `--` for options. Completion does not query remote datasets. For persistent Zsh/PowerShell completion, place the registration command in your shell profile and add `--project /path/to/repository` to the uv invocation.
-
-</details>
-
-### Data and notebooks
-
-Join the competition and accept its rules on Kaggle before downloading. Replace `COMPETITION` with its URL slug.
-
-```bash
-kaggle-cli competitions files COMPETITION                         # List competition files.
-kaggle-cli competitions download COMPETITION -p data/raw --unzip   # Download and extract data.
-kaggle-cli datasets download OWNER/DATASET -p data/raw --unzip      # Download a Kaggle dataset (if permitted).
-```
-
-For remote notebooks, prepare a folder containing your notebook and `kernel-metadata.json` (keep it private and follow the competition rules).
-
-```bash
-kaggle-cli kernels init -p NOTEBOOK_DIR                  # Create metadata template.
-kaggle-cli kernels push -p NOTEBOOK_DIR                  # Upload and run the notebook.
-kaggle-cli kernels status OWNER/NOTEBOOK                 # Check run status.
-kaggle-cli kernels logs OWNER/NOTEBOOK --follow          # Follow execution logs.
-kaggle-cli kernels output OWNER/NOTEBOOK -p outputs/run  # Download results.
-```
-
-Add `--accelerator NvidiaTeslaT4` to `kernels push` to request a GPU, subject to availability.
-
-### Challenge notebooks
-
-Extract the competition data to `data/` (`train/`, `test/`, `train.csv`, `sample_submission.csv`) and run the notebooks in `src/` in order: each writes cached results to `outputs/` (ignored by Git) for the next. `01` fixes the validation split, `02`–`03` analyse and detect corrupted training images, `04`–`07` cover preprocessing, features and baselines, `08` trains the CNN longer and writes a candidate submission. Experiments and measured results are summarised in [src/RESEARCH_LOG.md](src/RESEARCH_LOG.md).
-
-```bash
-uv run --locked --no-sync jupyter nbconvert --to notebook --execute src/01_dataset_reading.ipynb --output-dir outputs/executed
-```
-
-To review corruption candidates (development training images only), run the local review tool after notebook 03 and open <http://127.0.0.1:8765>:
-
-```bash
-uv run --locked --no-sync python src/review_app.py --reviewer YOUR_INITIALS
-```
-
-Decisions are appended to `outputs/review/annotations_v1.csv`. The dataset itself is never modified.
-
-## PyTorch backends
-
-All profiles share PyTorch **2.14.1** and a single `uv.lock`. Normally, the setup script chooses the correct profile for you.
+All profiles share PyTorch **2.14.1** and a single `uv.lock`.
 
 | Profile | Hardware | Required driver CUDA |
 | --- | --- | --- |
-| `cpu` (default) | CPU / Apple Silicon MPS | None |
-| `cu126` | Older NVIDIA GPUs, e.g. GTX 1050 Ti | 12.6+ |
-| `cu130` | Supported Turing and newer NVIDIA GPUs | 13.0+ |
-| `cu132` | Supported modern NVIDIA GPUs, e.g. RTX 5090 | 13.2+ |
-| `xpu` | Supported Intel Arc / Core Ultra graphics | Compatible Intel GPU driver |
+| `cpu` (default) | CPU / Apple Silicon MPS | none |
+| `cu126` | older NVIDIA GPUs, e.g. GTX 1050 Ti | 12.6+ |
+| `cu130` | Turing and newer NVIDIA GPUs | 13.0+ |
+| `cu132` | modern NVIDIA GPUs, e.g. RTX 5090 | 13.2+ |
+| `xpu` | Intel Arc / Core Ultra graphics | compatible Intel driver |
 
-Supported platforms: Linux x86-64 and AArch64, Windows x86-64, and Apple Silicon macOS 14+. CUDA and XPU extras are configured for x86-64 Linux/Windows only. Intel Macs, Windows ARM and AMD ROCm are not configured.
-
-<details>
-<summary>Manual installation and compatibility details</summary>
-
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.12, then choose **one** profile:
+Manual installation, with exactly one profile:
 
 ```bash
-uv python install 3.12
-uv sync --locked                                  # Default CPU / MPS.
-uv sync --locked --extra cpu                      # Explicit CPU.
-uv sync --locked --no-group cpu-default --extra cu126
-uv sync --locked --no-group cpu-default --extra cu130
-uv sync --locked --no-group cpu-default --extra cu132
-uv sync --locked --no-group cpu-default --extra xpu
-uv sync --locked --no-group cpu-default            # Base packages, without PyTorch.
+uv sync --locked                                   # CPU / MPS (default)
+uv sync --locked --no-group cpu-default --extra cu130   # or cu126, cu132, xpu
 ```
 
-GPU profiles disable the default CPU dependency group. Do not use `--all-extras`. A locked sync changes only the local environment, not `uv.lock`.
-
-The detector uses the GPU compute capability and the driver's maximum supported CUDA version, not a locally installed toolkit. It chooses the newest compatible **locked** wheel; a newer driver may run older wheels. Unknown architectures may require a future PyTorch upgrade. No separate CUDA toolkit is needed for standard training.
-
-Keep notebook device selection portable: check CUDA, XPU (if present), MPS and CPU at runtime instead of hardcoding an accelerator.
-
-References: [PyTorch releases](https://pytorch.org/get-started/previous-versions/), [PyTorch architecture matrix](https://dev-discuss.pytorch.org/t/introducing-cuda-13-2-and-deprecating-cuda-12-8-release-2-12/3337), [NVIDIA compatibility](https://docs.nvidia.com/datacenter/tesla/drivers/latest/cuda-toolkit-driver-and-architecture-matrix.html), [GPU compute capabilities](https://developer.nvidia.com/cuda-gpus), [Intel XPU](https://docs.pytorch.org/docs/stable/notes/get_start_xpu.html), [uv integration](https://docs.astral.sh/uv/guides/integration/pytorch/).
+GPU profiles disable the default CPU dependency group; never use `--all-extras`. CUDA and XPU profiles are
+configured for x86-64 Linux and Windows only.
 
 </details>
 
-## Manage dependencies
+<details>
+<summary><strong>Kaggle CLI</strong></summary>
 
-Use uv, not pip, to keep the project reproducible.
+If you accepted the shortcut during setup, `kaggle-cli` is on your PATH:
 
-| Command | Purpose |
-| --- | --- |
-| `uv add --no-sync PACKAGE` | Add a package |
-| `uv add --no-sync "PACKAGE==VERSION"` | Pin an exact version |
-| `uv add --no-sync --dev PACKAGE` | Add a development tool |
-| `uv remove --no-sync PACKAGE` | Remove a package |
-| `uv lock --upgrade-package PACKAGE` | Upgrade one dependency |
-| `uv lock --check` | Check the lockfile |
-| `uv tree --locked` | Inspect dependencies |
+```bash
+kaggle-cli auth login   # sign in
+kaggle-cli quota        # check accelerator quota
+```
 
-After adding or removing packages, rerun the setup script to synchronize your chosen backend. Commit `pyproject.toml` and `uv.lock`, never `.venv`. Coordinate PyTorch/torchvision changes across all profiles.
+To install it later: `uv run --locked --no-sync python scripts/kaggle-cli/install.py`
+(add `--completion bash` for shell completion). Never commit Kaggle credentials.
 
-The course RAG environment is separate: see [knowledge/README.md](knowledge/README.md).
+</details>
 
-## Tests
+<details>
+<summary><strong>Managing dependencies</strong></summary>
 
-[Environment CI](https://github.com/AndreVale69/AN2DL-Challenge-2026/actions/workflows/environment-smoke.yml) checks Ubuntu, Windows and Apple Silicon macOS. Local CPU and Intel XPU training passed on the Dell; NVIDIA GPU training and Windows XPU still require physical hardware validation.
+Use uv, not pip. Add or remove packages with `uv add --no-sync PACKAGE` / `uv remove --no-sync PACKAGE`, then rerun
+the setup script to resynchronise your backend. Commit `pyproject.toml` and `uv.lock`, never `.venv`.
+
+</details>
+
+## Testing
+
+The [environment CI](https://github.com/AndreVale69/AN2DL-Challenge-2026/actions/workflows/environment-smoke.yml)
+checks the setup on Ubuntu, Windows and Apple Silicon macOS. To run the checks locally:
 
 ```bash
 uv run --locked --no-sync python -m unittest discover -s scripts/tests -v
 uv run --locked --no-sync python scripts/tests/smoke_environment.py
 ```
+
+## Team
+
+**Al Dente Layers**
+
+| Member | GitHub |
+|---|---|
+| AndreVale69 | [@AndreVale69](https://github.com/AndreVale69) |
+| Valeriia | [@ValeryPotrebina](https://github.com/ValeryPotrebina) |
+| Samuel Andre Brunot Mueller | — |
+| Roméo Matisse Rizzon-Pallia | — |
+
+## Acknowledgements
+
+- The AN2DL course staff at Politecnico di Milano (AIRLab) for designing the challenge.
+- [DINOv2](https://github.com/facebookresearch/dinov2) (Meta AI) and DINOv3 ConvNeXt weights via
+  [timm](https://github.com/huggingface/pytorch-image-models), the pretrained backbones of the ensemble.
+- AI assistants were used during development (planning, coding, debugging and review). The tools and their roles
+  are listed in [docs/academic/AI_EXTERNAL_TOOLS.md](docs/academic/AI_EXTERNAL_TOOLS.md).
+
+## License
+
+Code released under the [MIT License](LICENSE). The competition data is not included and is subject to the
+competition rules.
