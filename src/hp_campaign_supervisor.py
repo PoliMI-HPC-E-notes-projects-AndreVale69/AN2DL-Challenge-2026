@@ -12,8 +12,7 @@ Guarantees
   classified STALL; SIGTERM/SIGINT terminate the child group cleanly (atomic
   checkpoints make this safe) and are recorded as INTERRUPTED;
 * never terminates silently: final state and reason are written to state.json and
-  REPORT.md; a cron watchdog (scripts/hp-campaign-watchdog.sh) restarts it after a
-  crash or reboot unless STOP exists or the campaign is finished.
+  REPORT.md. The supervisor can resume from its saved state after a crash or reboot.
 
 No wall-clock budgets. The 90 C limit is enforced inside the children (governor) and
 before each launch here.
@@ -199,7 +198,7 @@ def write_report(s):
              "| task | status | attempts | failures by class |", "|---|---|---|---|"]
     for k, v in s.get("tasks", {}).items():
         lines.append(f"| {k} | {v['status']} | {v['attempts']} | {v.get('by_class', {})} |")
-    lines += ["", "Attempt log: attempts.jsonl; child logs: logs/. Stop cleanly: `touch STOP` in this folder (watchdog will not restart). Resume: delete STOP; the cron watchdog or `scripts/hp-campaign-watchdog.sh` restarts the supervisor, which resumes every task from its atomic checkpoints."]
+    lines += ["", "Attempt log: attempts.jsonl; child logs: logs/. Stop cleanly: `touch STOP` in this folder. Resume: delete STOP and rerun `uv run --locked --no-sync python -u src/hp_campaign_supervisor.py` from the repository root. Tasks resume from their atomic checkpoints."]
     (C / "REPORT.md").write_text("\n".join(lines) + "\n")
 
 
