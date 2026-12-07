@@ -80,13 +80,31 @@ models but forbid external data. See [CHALLENGE.md](CHALLENGE.md) for the offici
 The private leaderboard score will be added when the challenge closes. The full story, including the phases of the
 work, what we learned and everything that did not work, is in [docs/PROJECT_JOURNEY.md](docs/PROJECT_JOURNEY.md).
 
+### Incremental baseline
+
+Alongside the final ensemble, a second line of experiments started from the simplest possible model and added one
+idea per step, each measured under a fixed validation protocol with clean and test-like scores
+([src/experiments/incremental_baseline](src/experiments/incremental_baseline/REPORT.md)):
+
+| Step | Idea | Offline weighted F1 (clean / test-like) | Public LB F1 |
+|---|---|---:|---:|
+| 2 | Naive CNN from the course lab, 128 px | 0.453 / 0.386 | — |
+| 4–5 | Cleaned training set, geometric and test-like augmentation | 0.667 / 0.644 | 0.6574 |
+| 7 | Batch normalisation, weight decay and budget chosen by cross-validation, 200 epochs, 8-view TTA | 0.782 / 0.778 | 0.7974 |
+| 9 | Frozen ImageNet ConvNeXt-T with a new linear head | 0.617 / 0.598 | — |
+| 10 | The same ConvNeXt-T, fully fine-tuned, 8-view TTA | 0.810 / 0.806 | — |
+
+Offline scores are means over several seeds; step 7's offline score is for single-view prediction and its public score
+for 8-view TTA. The line shows how far a well-tuned CNN trained from scratch can go, and that general-purpose
+pretraining helps only once the whole network is fine-tuned.
+
 ## Repository structure
 
 ```text
 ├── src/
 │   ├── final/                  # delivery notebooks 00–08, executed, plus the submitted CSV files
 │   ├── experiments/            # experiment lines outside the delivery
-│   │   └── incremental_baseline/   # a CNN from scratch, improved one idea at a time (L01–L06)
+│   │   └── incremental_baseline/   # step-by-step line: CNN from scratch, then transfer learning (L01–L10)
 │   ├── 01_…–12_….ipynb         # early exploration: data, corruption detection, baselines, custom CNNs
 │   └── dell_* / hp_* / RESEARCH_LOG*.md   # research scripts and logs from each team machine
 ├── docs/
