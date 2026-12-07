@@ -156,7 +156,8 @@ respect the ban on external data we never downloaded Galaxy10 or compared it wit
 │   ├── research/               # research index and experiment registry
 │   ├── reproducibility/        # artifacts, environments, checksums
 │   └── academic/               # report checklist, AI and external tools, contributions
-├── results/                    # metrics, histories and configurations from each machine
+├── research_archive/           # historical experiment snapshots and replay scripts
+├── results/                    # recorded metrics, training histories and experiment configurations
 ├── tests/                      # independent verification suites
 └── scripts/                    # environment setup and Kaggle CLI launchers
 ```
