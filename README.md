@@ -1,9 +1,3 @@
-<!-- Logo placeholder: add the image (e.g. docs/assets/logo.png) and uncomment the block below.
-<p align="center">
-  <img src="docs/assets/logo.png" alt="Al Dente Layers logo" width="180">
-</p>
--->
-
 <h1 align="center">Galaxy Morphology Classification: AN2DL Challenge 2026/27</h1>
 
 <p align="center">
@@ -77,8 +71,8 @@ models but forbid external data. See [CHALLENGE.md](CHALLENGE.md) for the offici
 | `S-next-12` | 0.35·HP6 + 0.65·mean(LP, B, L, LPL) | 0.8521 | 0.8685 |
 | `W6-ViTL14-D4-s42-44_ctl` | 0.35·mean(HP6, ViT-L) + 0.65·mean(LP, B, L) | 0.8535 | **0.8700** |
 
-The private leaderboard score will be added when the challenge closes. The full story, including the phases of the
-work, what we learned and everything that did not work, is in [docs/PROJECT_JOURNEY.md](docs/PROJECT_JOURNEY.md).
+The full story, including the phases of the work, what we learned and everything that did not work, is in
+[docs/PROJECT_JOURNEY.md](docs/PROJECT_JOURNEY.md).
 
 ### Incremental baseline
 
