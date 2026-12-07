@@ -1373,7 +1373,6 @@ Read after our own result (`src/RESEARCH_LOG_DELL.md` on `andre/research/galaxy-
 
 - Valeriia's three questions on the step (what a pretrained network is and what we take from it; what "frozen" means and why the features can be stored; what the result shows and what step 10 changes) are not answered yet, and she made no prediction.
 - The check of the stored bank against a fresh view per epoch was not run.
-- The notebook of this step is not in Git: this section and its five figures were committed on 6/12, `L09_transfer_learning.ipynb` was not, so the link at the top of the section opens only where the file is (Valeriia's laptop).
 
 ## Step 10: fine-tuning, E09 (3/12 to 4/12)
 
@@ -1481,4 +1480,4 @@ Read after our own result, on 4/12 (`src/RESEARCH_LOG_HP.md` and `src/RESEARCH_L
 - Whether a second run is made, and with what: Valeriia's choice.
 - The explanations step 10 owes for the oral: what fine-tuning changes, step by step; why the head is trained first; the jump of the first steps of AdamW; why "undecided" is not "kept". Her three questions on step 9 are not answered yet either, and she made no prediction for E09.
 - Not tried: a warm-up; a smaller learning rate for the backbone than for the head; a longer budget; anything against the gap between own and new images.
-- The notebook of this step is not in Git either: this section and its four figures were committed on 6/12, `L10_fine_tuning.ipynb` was not, so the link at the top of the section opens only on Valeriia's laptop.
+- The notebook of this step is not in Git: this section and its four figures were committed on 6/12, `L10_fine_tuning.ipynb` was not, so the link at the top of the section opens only on Valeriia's laptop.
