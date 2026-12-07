@@ -38,8 +38,9 @@ for our first classical baseline.
 SPAGHETTI-1, an imaginary telescope, sends 256×256 RGB images of galaxies in ten classes named after pasta shapes.
 There are 4,328 labelled training images and 14,736 test images, with strong class imbalance (the smallest class
 is 1.9 % of the training set). Submissions are scored by **weighted F1**. The rules allow general-purpose pretrained
-models but forbid external data. See [CHALLENGE.md](CHALLENGE.md) for the official description, and the
-[Kaggle competition page](https://www.kaggle.com/competitions/an2dl2627) for the data and rules.
+models but forbid external data. The competition ran as a private, invitation-only Kaggle competition for the
+students of the course, so its page is not publicly accessible; [CHALLENGE.md](CHALLENGE.md) keeps a copy of the
+official description.
 
 ## Approach
 
@@ -83,7 +84,7 @@ idea per step, each measured under a fixed validation protocol with clean and te
 | Step | Idea | Offline weighted F1 (clean / test-like) | Public LB F1 |
 |---|---|---:|---:|
 | 2 | Naive CNN from the course lab, 128 px | 0.453 / 0.386 | — |
-| 4–5 | Cleaned training set, geometric and test-like augmentation | 0.667 / 0.644 | 0.6574 |
+| 4-5 | Cleaned training set, geometric and test-like augmentation | 0.667 / 0.644 | 0.6574 |
 | 7 | Batch normalisation, weight decay and budget chosen by cross-validation, 200 epochs, 8-view TTA | 0.782 / 0.778 | 0.7974 |
 | 9 | Frozen ImageNet ConvNeXt-T with a new linear head | 0.617 / 0.598 | — |
 | 10 | The same ConvNeXt-T, fully fine-tuned, 8-view TTA | 0.810 / 0.806 | — |
@@ -96,11 +97,11 @@ pretraining helps only once the whole network is fine-tuned.
 
 ```text
 ├── src/
-│   ├── final/                  # delivery notebooks 00–08, executed, plus the submitted CSV files
-│   ├── experiments/            # experiment lines outside the delivery
-│   │   └── incremental_baseline/   # step-by-step line: CNN from scratch, then transfer learning (L01–L10)
-│   ├── 01_…–12_….ipynb         # early exploration: data, corruption detection, baselines, custom CNNs
-│   └── dell_* / hp_* / RESEARCH_LOG*.md   # research scripts and logs from each team machine
+│   ├── final/                            # delivery notebooks 00-08, executed, plus the submitted CSV files
+│   ├── experiments/                      # experiment lines outside the delivery
+│   │   └── incremental_baseline/         # step-by-step line: CNN from scratch, then transfer learning (L01-L10)
+│   ├── 01_…-12_….ipynb                   # early exploration: data, corruption detection, baselines, custom CNNs
+│   └── dell_* / hp_* / RESEARCH_LOG*.md  # research scripts and logs from each team machine
 ├── docs/
 │   ├── PROJECT_JOURNEY.md      # plain-language account of the project
 │   ├── report/                 # LaTeX report and figures
@@ -127,8 +128,10 @@ cd AN2DL-Challenge-2026
 The script detects your GPU, installs the matching locked PyTorch build, runs a short training step to check it, and
 offers a CPU fallback if the GPU setup fails.
 
-**Data.** Join the competition on Kaggle, accept its rules, then download the data and extract it so that `data/`
-contains `train.csv`, `sample_submission.csv`, `train/` and `test/`:
+**Data.** The dataset is not in this repository, and the Kaggle competition that distributed it is private. To run
+the notebooks you need a copy of the competition data, extracted so that `data/` contains `train.csv`,
+`sample_submission.csv`, `train/` and `test/`. Course participants with access to the competition can download it
+with:
 
 ```bash
 kaggle-cli competitions download an2dl2627 -p data --unzip
