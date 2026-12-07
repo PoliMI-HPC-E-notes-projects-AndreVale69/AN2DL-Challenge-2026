@@ -21,7 +21,7 @@ For each outer fold \(f=1,\ldots,4\), define \(L_f\) as the other three **strict
 
 ### 2. kNN and label propagation — use the measured baseline and one stronger graph
 
-I ran the cheapest falsification on the cached features. Each query used **20 cosine neighbors**, excluded its fold and safety group from the labeled gallery, and used weights proportional to `exp(cosine/.07)`. The feature was the final 768-dimensional DINOv2 ViT-B/14 CLS token, averaged over four rotations and L2-normalized. The integration was fixed at **85% incumbent, 15% neighbor vote**. [Frozen feature provenance](/home/andre/AN2DL-HP-foundation/outputs/runs/hp/wave8_new_foundation_recurrence_20261127/features/dinov2_vitb14/metadata.json) · [Course retrieval lab, cells 54–57, zero-indexed](</home/andre/AN2DL-HP-foundation/knowledge/course-materials/lab/Lecture 7/Image Augmentation and Image Retrieval.ipynb>)
+I ran the cheapest falsification on the cached features. Each query used **20 cosine neighbors**, excluded its fold and safety group from the labeled gallery, and used weights proportional to `exp(cosine/.07)`. The feature was the final 768-dimensional DINOv2 ViT-B/14 CLS token, averaged over four rotations and L2-normalized. The integration was fixed at **85% incumbent, 15% neighbor vote**. [Frozen feature provenance](/home/andre/AN2DL-HP-foundation/outputs/runs/hp/wave8_new_foundation_recurrence_20261127/features/dinov2_vitb14/metadata.json) · Lecture 7, *Image Augmentation and Image Retrieval*, cells 54–57, zero-indexed
 
 | CPU replay | Incumbent wF1 | With neighbor vote | Interpretation |
 |---|---:|---:|---|

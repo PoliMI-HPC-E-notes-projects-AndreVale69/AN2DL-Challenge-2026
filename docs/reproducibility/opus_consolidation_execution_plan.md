@@ -1,6 +1,6 @@
 # Consolidation execution plan (refines REPOSITORY_CONSOLIDATION_PLAN.md; nothing executed)
 
-Date: 2026-11-25. Worktree state: **66 untracked paths**, including 8 new Wave 5 files, the `data` symlink, the `knowledge/.rag-venv` symlink and `deep-research-report.md`. No Git action was taken.
+Date: 2026-11-25. Worktree state: **66 untracked paths**, including 8 new Wave 5 files, the `data` symlink, a local course retrieval environment symlink and `deep-research-report.md`. No Git action was taken.
 
 ## 0. Hard constraints discovered since the first plan
 
@@ -101,7 +101,7 @@ At every step: no golden fixture is regenerated to make a test pass. A deliberat
 Branch: `exp/dell-modern-cnn-hybrid` (research). Conventional Commits, one area per commit. Stage **explicit paths only**, never `git add -A`.
 
 1. `chore(git): ignore local symlinks and review scratch`
-   - worktree `.gitignore`: add `knowledge/.rag-venv` **without a trailing slash**. The current `/knowledge/.rag-venv/` pattern matches directories only, so the symlink still shows as untracked. Also add `data` (symlink to the main data directory).
+   - worktree `.gitignore`: ignore the `data` symlink to the main data directory.
    - main repo `.gitignore`: add `/tmp/` (or keep `tmp/claude-independent-review/` deliberately versioned on a separate docs branch, see step 7).
 2. `feat(submission): add dell independent v1 production pipeline`: the 12 files of §1a.
 3. `feat(research): add dell wave1-2 transfer-learning scripts`
@@ -112,14 +112,13 @@ Branch: `exp/dell-modern-cnn-hybrid` (research). Conventional Commits, one area 
 8. Optional, separate branch `docs/independent-review`: copy `tmp/claude-independent-review/` (≈ 25 MB; exclude any large artifacts if needed) so the audit, tests and fixtures are versioned. Wave 5 references the `tmp/` path, so copy rather than move.
 9. Annotated tag `research-archive-YYYYMMDD` whose message lists the approval SHA-256 values and the off-Git bundle hash.
 
-Never stage: `data`, `outputs/` (git-ignored), `knowledge/.rag-venv`, credentials, `deep-research-report.md` (separate decision: provenance and licence of its content unknown).
+Never stage: `data`, `outputs/` (git-ignored), private course materials and environments, credentials, `deep-research-report.md` (separate decision: provenance and licence of its content unknown).
 
 ## 5. Housekeeping proposal
 
 | Item | Proposal |
 |---|---|
 | `tmp/claude-independent-review/` (main repo, untracked, not ignored) | Keep in place while Wave 5 depends on it. Later either version it on a docs branch (step 8) or ignore `/tmp/` and keep it off-Git with its hashes in the archive manifest. Do not delete. |
-| `knowledge/.rag-venv` symlink (worktree) | Ignore with a no-slash pattern; never commit. The target environment remains in the main repo. |
 | `data` symlink (worktree) | ignore |
 | `an2dl2627.zip`, `deep-research-report.md` (main repo, untracked) | Team decision. The zip is presumably the competition data download: never commit it. |
 | `__pycache__` under `src/` and `final_gate/` | already ignored or harmless; verify with `git check-ignore` |

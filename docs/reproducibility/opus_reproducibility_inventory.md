@@ -97,7 +97,7 @@ Principles:
      - `feat(research): add dell wave4 integration and native adapters`
      - `feat(submission): add dell independent final pipeline`
      - `docs(research): add dell research log`
-   - Do not stage `data` (symlink), `knowledge/.rag-venv` (symlink) or `deep-research-report.md` without a separate decision.
+   - Do not stage `data` (symlink), private course materials or environments. Review `deep-research-report.md` separately.
    - Then create an annotated tag, e.g. `research-archive-2026-11-25`, whose message lists the approval-file SHA-256 values.
 4. **HP and X58:** ask each machine's owner to commit and tag their canonical source the same way, including their environment lock. Then record the commit IDs in the archive manifest, instead of relying on the transferred copies in `outputs/`.
 5. **Only after 1–4:** start the consolidation (`REPOSITORY_CONSOLIDATION_PLAN.md`). Every port must pass `equivalence/test_equivalence.py` with `AN2DL_IMPL=impl_package`.

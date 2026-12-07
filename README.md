@@ -158,8 +158,7 @@ respect the ban on external data we never downloaded Galaxy10 or compared it wit
 │   └── academic/               # report checklist, AI and external tools, contributions
 ├── results/                    # metrics, histories and configurations from each machine
 ├── tests/                      # independent verification suites
-├── scripts/                    # environment setup and Kaggle CLI launchers
-└── knowledge/                  # local search tool over the course materials (separate environment)
+└── scripts/                    # environment setup and Kaggle CLI launchers
 ```
 
 ## Getting started

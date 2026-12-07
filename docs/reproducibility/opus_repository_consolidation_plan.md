@@ -11,7 +11,7 @@ Date: 2026-11-25. Evidence: `tests/t09_code_inventory.py` → `artifacts/t09_cod
 | `src/RESEARCH_LOG_DELL.md` | 1 | research log |
 | `data` | 1 | **symlink** to the main repo's `data/`; must never be committed |
 | `deep-research-report.md` | 1 | external report; decide separately |
-| `knowledge/.rag-venv` | 1 | local virtual environment; must never be committed. `.gitignore` already lists `/knowledge/.rag-venv/`, but the entry still appears untracked, most likely because it is a symlink and a trailing-slash pattern matches only directories. Add a pattern without the trailing slash. |
+| Private course retrieval environment symlink | 1 | historical local environment. Keep private course materials and their environments outside the repository. |
 
 HP and X58 source exists in this repository only as **transferred copies** under the git-ignored `outputs/runs/dell/wave4/final_gate/*/src/`. Their canonical source lives on the HP and X58 machines.
 

@@ -12,7 +12,7 @@ All were authorized and read-only. Nothing was uploaded or transferred to any ex
 | S2 | Official Kaggle Rules excerpt captured by the team on 2026-11-25 (`outputs/runs/dell/independent_submission_v1/official_rules.json`, SHA-256 `002dc832…a4782`) | local file | read; **not re-fetched** (no Kaggle access used in this session) |
 | S3 | Kaggle submission counter snapshot (`…/submission_limits_at_start.txt`) | local file | read |
 | S4 | Instructor Logbook (Google Doc `1cT5GYReh-…`) | Google Drive connector, read-only, as AGENTS.md prescribes | read in full; latest entry "ADVICE 25/11 – AI Assistants" |
-| S5 | Course introduction slides `knowledge/course-materials/theory/00 - AN2DL Intro.pdf`, PDF pp. 16–18 | course retrieval (MCP) | read |
+| S5 | Course introduction slides `00 - AN2DL Intro.pdf`, PDF pp. 16–18 | private course reference | read |
 | S6 | Repository instructions `AGENTS.md`, `CLAUDE.md`, `README.md` | local files | read |
 | S7 | Team research log `src/RESEARCH_LOG.md` (records a Kaggle CLI rules check on 24/11) | local file | secondary source only |
 

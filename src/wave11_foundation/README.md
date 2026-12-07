@@ -76,7 +76,7 @@ checkpoint replay. The included tests use CPU and synthetic images. Live
 Kaggle Data and Rules were inaccessible during implementation. The queue uses
 the checked-in Challenge description and Wave 12's archived official rules.
 The connected instructor logbook was checked before implementation. The
-transfer-learning reference is `knowledge/course-materials/theory/2026_AN2DL_08_CNN_TL_Data_Scarcity.pdf`,
+transfer-learning reference is `2026_AN2DL_08_CNN_TL_Data_Scarcity.pdf`,
 PDF page 122.
 
 ## Historical final D2 audit and authorization

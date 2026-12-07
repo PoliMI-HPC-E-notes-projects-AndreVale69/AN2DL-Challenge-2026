@@ -11,7 +11,7 @@ Verified on 2026-11-25 (evening CET). All sources were accessed read-only with t
 | KD | Kaggle Discussion forum | `kaggle-cli competitions topics list an2dl2627` | "No topics found" at time of check |
 | OT | Official Overleaf template "AN2DL Report Template 2026-2027" (`main.tex`, `an2dl.sty` dated 2026/11/18) | built-in browser, view-only via the share link on the Evaluation page | content summarised below |
 | LB | Instructor Logbook (Google Doc) | Google Drive connector, read-only | latest entry: "ADVICE 25/11 – AI Assistants" (no newer entry) |
-| SL | Course intro slides `00 - AN2DL Intro.pdf`, pp. 16–18 | course retrieval (MCP) | — |
+| SL | Course intro slides `00 - AN2DL Intro.pdf`, pp. 16–18 | private course reference | — |
 
 Not accessible: **WeBeep** (university login required, not used). The browser could not open the Kaggle web pages without a signed-in session (HTTP 404 for a private competition), so the CLI was used instead.
 
