@@ -7,6 +7,23 @@ from io import StringIO
 from unittest.mock import patch
 
 import argcomplete
+from argcomplete.completers import FilesCompleter
+
+
+LOCAL_PATH_ARGS = {
+    "env_file", "example_file", "file", "file_path", "folder", "local_paths", "output", "path",
+}
+complete_files = FilesCompleter()
+
+
+def complete_local_path(*, prefix, action, parser, **kwargs):
+    # The download commands also use file_name, for files hosted on Kaggle.
+    command = parser.get_default("func")
+    if action.dest in LOCAL_PATH_ARGS or (
+        action.dest == "file_name" and getattr(command, "__name__", "") == "competition_submit_cli"
+    ):
+        return complete_files(prefix)
+    return []
 
 
 def complete(parser: argparse.ArgumentParser, *args, **kwargs):
@@ -21,7 +38,9 @@ def complete(parser: argparse.ArgumentParser, *args, **kwargs):
                     restore_choices(child)
 
     restore_choices(parser)
-    argcomplete.autocomplete(parser, always_complete_options=False)
+    argcomplete.autocomplete(
+        parser, always_complete_options=False, default_completer=complete_local_path
+    )
     raise SystemExit(0)
 
 
