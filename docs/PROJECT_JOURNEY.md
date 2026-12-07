@@ -538,8 +538,8 @@ Report figures that show these points: `docs/report/figures/` (built by `src/fin
 | What | Where |
 |---|---|
 | Delivery notebooks (all executed, with outputs) | `src/final/00`–`08` (see `src/final/README.md`) |
-| Early exploration notebooks | `src/exploration/01`–`08` (data, corruption analysis, features, baselines, CNNs) |
-| Machine-specific research notebooks and scripts | `src/exploration/09`–`12` (X58), `research_archive/{dell,hp,x58}/code/` |
+| Early exploration notebooks | `src/experiments/exploration/01`–`08` (data, corruption analysis, features, baselines, CNNs) |
+| Machine-specific research notebooks and scripts | `src/experiments/exploration/09`–`12` (X58), `research_archive/{dell,hp,x58}/code/` |
 | Research logs | `research_archive/shared/RESEARCH_LOG.md`, `research_archive/{x58,dell,hp}/code/RESEARCH_LOG_*.md` |
 | Submitted CSV files | `src/final/submissions/` |
 | Report source and figures | `docs/report/` |

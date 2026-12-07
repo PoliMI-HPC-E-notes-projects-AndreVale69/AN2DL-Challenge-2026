@@ -146,9 +146,9 @@ respect the ban on external data we never downloaded Galaxy10 or compared it wit
 ```text
 ├── src/
 │   ├── final/                            # delivery notebooks 00-08, executed, plus the submitted CSV files
-│   ├── experiments/                      # experiment lines outside the delivery
-│   │   └── incremental_baseline/         # step-by-step line: CNN from scratch, then transfer learning (L01-L10)
-│   └── exploration/                      # early notebooks 01-12: data, corruption detection, baselines, custom CNNs
+│   └── experiments/                      # everything outside the delivery
+│       ├── exploration/                  # early notebooks 01-12: data, corruption detection, baselines, custom CNNs
+│       └── incremental_baseline/         # step-by-step line: CNN from scratch, then transfer learning (L01-L10)
 ├── docs/
 │   ├── PROJECT_JOURNEY.md      # plain-language account of the project
 │   ├── report/                 # LaTeX report and figures

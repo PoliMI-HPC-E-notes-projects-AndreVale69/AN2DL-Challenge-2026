@@ -19,7 +19,7 @@ Until 7 December these files lived directly under `src/`. Older documents (for e
 
 | Old path | New path |
 |---|---|
-| `src/01_*.ipynb` … `src/12_*.ipynb`, `src/spaghetti_utils.py`, `src/galaxy_features.py`, `src/review_app.py` | `src/exploration/` |
+| `src/01_*.ipynb` … `src/12_*.ipynb`, `src/spaghetti_utils.py`, `src/galaxy_features.py`, `src/review_app.py` | `src/experiments/exploration/` |
 | `src/dell_*`, `src/wave9/`, `src/wave10_campaign/`, `src/wave11_*/`, `src/wave12_*/`, `src/RESEARCH_LOG_DELL.md` | `research_archive/dell/code/` |
 | `src/hp_*`, `src/hp6_*`, `src/kaggle_d2arms_20261130/`, `src/dell_export_20261201/`, `src/astra_high7_20261202/`, `src/test_hp_campaign.py`, `src/HP6_TRAINING_DIAGNOSTICS.md`, `src/RESEARCH_LOG_HP.md` | `research_archive/hp/code/` |
 | `src/x58/`, `src/RESEARCH_LOG_X58.md` | `research_archive/x58/code/` |
