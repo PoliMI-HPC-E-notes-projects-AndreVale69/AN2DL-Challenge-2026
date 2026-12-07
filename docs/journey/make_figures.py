@@ -2,7 +2,7 @@
 
 Run from the repository root:  uv run --locked --no-sync python docs/journey/make_figures.py
 Reads the competition images in data/ and the committed inputs in src/final/inputs/; writes PNGs to docs/journey/img/.
-The pipeline diagram (docs/journey/img/pipeline.svg) is drawn by hand and is not generated here.
+The pipeline diagrams (docs/journey/img/pipeline_*.svg) are drawn by hand and is not generated here.
 The log-polar grid is the one used by the LP/LPL members (src/final/_build/convnext_member.py).
 """
 from pathlib import Path

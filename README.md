@@ -148,15 +148,14 @@ respect the ban on external data we never downloaded Galaxy10 or compared it wit
 │   ├── final/                            # delivery notebooks 00-08, executed, plus the submitted CSV files
 │   ├── experiments/                      # experiment lines outside the delivery
 │   │   └── incremental_baseline/         # step-by-step line: CNN from scratch, then transfer learning (L01-L10)
-│   ├── 01_…-12_….ipynb                   # early exploration: data, corruption detection, baselines, custom CNNs
-│   └── dell_* / hp_* / RESEARCH_LOG*.md  # research scripts and logs from each team machine
+│   └── exploration/                      # early notebooks 01-12: data, corruption detection, baselines, custom CNNs
 ├── docs/
 │   ├── PROJECT_JOURNEY.md      # plain-language account of the project
 │   ├── report/                 # LaTeX report and figures
 │   ├── research/               # research index and experiment registry
 │   ├── reproducibility/        # artifacts, environments, checksums
 │   └── academic/               # report checklist, AI and external tools, contributions
-├── research_archive/           # historical experiment snapshots and replay scripts
+├── research_archive/           # research history: per-machine code and logs (dell/, hp/, x58/, shared/), snapshots
 ├── results/                    # recorded metrics, training histories and experiment configurations
 ├── tests/                      # independent verification suites
 └── scripts/                    # environment setup and Kaggle CLI launchers

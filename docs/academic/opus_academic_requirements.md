@@ -14,7 +14,7 @@ All were authorized and read-only. Nothing was uploaded or transferred to any ex
 | S4 | Instructor Logbook (Google Doc `1cT5GYReh-…`) | Google Drive connector, read-only, as AGENTS.md prescribes | read in full; latest entry "ADVICE 25/11 – AI Assistants" |
 | S5 | Course introduction slides `00 - AN2DL Intro.pdf`, PDF pp. 16–18 | private course reference | read |
 | S6 | Repository instructions `AGENTS.md`, `CLAUDE.md`, `README.md` | local files | read |
-| S7 | Team research log `src/RESEARCH_LOG.md` (records a Kaggle CLI rules check on 24/11) | local file | secondary source only |
+| S7 | Team research log `research_archive/shared/RESEARCH_LOG.md` (records a Kaggle CLI rules check on 24/11) | local file | secondary source only |
 
 **Not checked:** the live Kaggle Rules/Data tabs and the Discussion forum (no authenticated Kaggle session was used), and the Overleaf template (external link). Re-check these before the final submission. Logbook content is treated as instructor guidance; the playful text was not over-interpreted.
 

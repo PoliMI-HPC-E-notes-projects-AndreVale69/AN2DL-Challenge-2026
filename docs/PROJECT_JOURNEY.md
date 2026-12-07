@@ -5,7 +5,7 @@ Written on 6 December 2026, two days before the deadline.*
 
 This document is for a team member who was not following every experiment. It tries to explain every idea without
 assuming deep-learning jargon; a glossary is at the start. Numbers come from our executed notebooks, our research
-logs (`src/RESEARCH_LOG*.md`) and the Kaggle submission history (`src/final/inputs/kaggle_submissions.csv`).
+logs (`research_archive/*/code/RESEARCH_LOG*.md`) and the Kaggle submission history (`src/final/inputs/kaggle_submissions.csv`).
 
 ---
 
@@ -73,7 +73,7 @@ We had three computers plus free cloud GPUs, and each machine explored a differe
 | **Kaggle** | 2×T4 GPUs, TPU v5e | Many-seed experiments (kernels k1–k21), the ViT-L member |
 | **Colab** | free T4 | A few extra experiment runs |
 
-Each machine kept a research log (`src/RESEARCH_LOG_X58.md`, `_DELL.md`, `_HP.md`) and worked in "waves" of
+Each machine kept a research log (`research_archive/{x58,dell,hp}/code/RESEARCH_LOG_*.md`) and worked in "waves" of
 experiments. On 6 December all research branches were merged into `andre/main`.
 
 We used AI assistants heavily for planning, coding, debugging and reviews (see Section 15), and we wrote every
@@ -226,9 +226,9 @@ choice. The HP6 member notebook (01) was re-run on HP, and its retrained weights
 | 0.35 / 0.65 weights, seed bags, promotion gate | HP/Dell statistics |
 | Kaggle submissions, final ensembles, report figures | X58 |
 
-![Final pipeline diagram](journey/img/pipeline.svg)
+![Final pipeline diagram](journey/img/pipeline_w6.svg)
 
-*Figure 3. The final solution: the channel-order correction, two families of pretrained members, and a fixed 35/65 mix. ViT-L belongs only to W6-ViTL14 and LPL only to S-next-12.*
+*Figure 3. The final solution (submission W6-ViTL14): the channel-order correction, two families of pretrained members, and a fixed 35/65 mix. The other final submission, S-next-12, replaces ViT-L with LPL.*
 
 ---
 
@@ -538,9 +538,9 @@ Report figures that show these points: `docs/report/figures/` (built by `src/fin
 | What | Where |
 |---|---|
 | Delivery notebooks (all executed, with outputs) | `src/final/00`–`08` (see `src/final/README.md`) |
-| Early exploration notebooks | `src/01`–`08` (data, corruption analysis, features, baselines, CNNs) |
-| Machine-specific research notebooks | `src/09`–`12` (X58), `src/dell_*`, `src/hp_*` |
-| Research logs | `src/RESEARCH_LOG.md`, `_X58.md`, `_DELL.md`, `_HP.md` |
+| Early exploration notebooks | `src/exploration/01`–`08` (data, corruption analysis, features, baselines, CNNs) |
+| Machine-specific research notebooks and scripts | `src/exploration/09`–`12` (X58), `research_archive/{dell,hp,x58}/code/` |
+| Research logs | `research_archive/shared/RESEARCH_LOG.md`, `research_archive/{x58,dell,hp}/code/RESEARCH_LOG_*.md` |
 | Submitted CSV files | `src/final/submissions/` |
 | Report source and figures | `docs/report/` |
 | Benchmarks summary | `docs/academic/REPORT_BENCHMARKS.md` |
