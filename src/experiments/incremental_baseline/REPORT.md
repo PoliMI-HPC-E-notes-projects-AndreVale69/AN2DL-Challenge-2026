@@ -15,13 +15,27 @@ One short section per step: the question, what we did, what we found, what we do
 | 4 | E03a: E02 trained without the 266 aliens | 0.513 ± 0.009 | 0.435 ± 0.002 | not submitted | no measurable effect: the aliens taught the network nothing, and they cost it nothing either |
 | 4 | **E03b: E02 trained without aliens and without the 776 bright copies** (kept in step 4) | 0.512 ± 0.026 | 0.454 ± 0.010 | not submitted yet | the clean score does not move; the test-like score gains 0.03 over E02; the rule "bright and noisy: the other class" is gone |
 | 4 | E03c: E02 trained without aliens, the bright copies given the label of their original | 0.504 ± 0.003 | 0.444 ± 0.003 | not submitted | not separable from E03b by the scores; it trades the trap for a new shortcut, "bright: one of four classes" |
-| 5 | E04a: E03b with geometric augmentation (mirror, quarter turns, shift) | 0.677 ± 0.032 | 0.586 ± 0.026 | not submitted | the first change that moves the clean score (+ 0.165); the network stops learning its training images by heart (0.93 on them before, 0.73 now) |
-| 5 | **E04b: E04a with the looks of the test set in training** (kept) | 0.667 ± 0.004 | 0.644 ± 0.015 | **0.6574** (seed 42, 30/11; that network: clean 0.666, test-like 0.636) | the gap between the two scores closes (0.090 to 0.023); for this row the test-like score is not an independent judge; the class "disturbed" is all but lost, to tone and channel order together (follow-up of 30/11) |
+| 5 | E04a: E03b with geometric augmentation (mirror, quarter turns, shift) | 0.677 ± 0.032 | 0.586 ± 0.026 | **0.5612** (seed 42, 1/12; that network: clean 0.646, test-like 0.560) | the first change that moves the clean score (+ 0.165); the network stops learning its training images by heart (0.93 on them before, 0.73 now); on the leaderboard it scores what its test-like score said, 0.085 below its clean score |
+| 5 | **E04b: E04a with the looks of the test set in training** (kept) | 0.667 ± 0.004 | 0.644 ± 0.015 | **0.6574** (seed 42, 30/11; that network: clean 0.666, test-like 0.636) | the gap between the two scores closes (0.090 to 0.023); for this row the test-like score is not an independent judge, and on 1/12 the leaderboard confirmed its gain (+ 0.096 over E04a, seed 42); the class "disturbed" is all but lost, to tone and channel order together (follow-up of 30/11) |
 | 5, follow-up | E04b with one operation of its look left out: tone, blur with noise, saturation, channel order (four diagnostic variants, no new recipe) | 0.657 to 0.696 | 0.622 to 0.647 | not submitted | no single operation costs the class "disturbed": it comes back when tone or channel order is left out, at about 0.02 of the test-like score (counts for channel order only); the recipe stays E04b |
 | 6 | **E05a: the networks of E04b, every answer the mean over the eight symmetries of the image** (kept; nothing is trained) | 0.675 ± 0.011 | 0.660 ± 0.014 | not submitted yet | a small gain (clean + 0.009, undecided; test-like + 0.015, counts): the mean follows the majority of the views of each picture; what every view gets wrong stays wrong |
 | 6 | E05b: E05a with every view in the six channel orders (48 views) | 0.665 ± 0.016 | 0.657 ± 0.014 | not submitted | nothing gained over E05a: the loss on shuffled images disappears by construction, and five views in wrong colours cost every image about as much |
+| 7 | E06a: E04b trained for a fixed budget of 100 epochs with a learning rate that falls to zero along a cosine, no early stopping, the weights of the last epoch (kept by its rule) | 0.657 ± 0.022 | 0.645 ± 0.016 | not submitted | undecided on both scores (− 0.009, + 0.001): not a better network but a steadier way to train and measure; the score at the end of a run stops moving (0.002 against 0.013), and without the choice of the best epoch the three seeds are seen to end 0.04 apart |
+| 7 | E06b: E06a with a first layer that scales every image by its own background level and white point | 0.650 ± 0.006 | 0.639 ± 0.001 | not submitted | not kept: undecided on both scores (− 0.007, − 0.007), and the class "disturbed" does not come back (5, 0, 2 of 37); the layer does what the tone augmentation had already done |
+| 7 | E06c: E06a with global average pooling instead of flattening | 0.548 ± 0.009 | 0.529 ± 0.015 | not submitted | not kept: worse by 0.11 on both scores; it fits its own training images worse too (0.57 against 0.72), so it learns less, not less by heart; not tried together with batch normalisation |
+| 7 | **E06d: E06a with batch normalisation between every convolution and its ReLU** (kept) | 0.721 ± 0.006 | **0.708 ± 0.009** | not submitted (the file of the step answers with the mean of eight, next row) | the one change of the step that counts: + 0.064 and + 0.063 over E06a, + 0.055 and + 0.064 over E04b; every class gains against E04b; the network fits more (0.80 on its own images) and the gap to new images grows to 0.08 |
+| 7 | **E06d, every answer the mean over the eight symmetries** (the file of this step; nothing is trained) | 0.734 ± 0.007 | 0.719 ± 0.008 | **0.7431** (seed 42, 1/12; that network with the mean of eight: clean 0.733, test-like 0.724) | about one more right answer in 100 (+ 0.013, + 0.011: positive for every seed, undecided by the rule); + 0.059 on both scores over E05a, the same averaging on E04b |
+| 7 | **E06e: E06d with a weight decay of 1.0 and no dropout, both chosen by 4-fold cross-validation on folds 1 to 4** (kept; added 2/12) | 0.744 ± 0.009 | **0.736 ± 0.006** | not submitted (its file answers with the mean of eight, next row) | + 0.023 and + 0.028 over E06d, both count; the weight decay carries it (+ 0.010 on the mean of the folds), the dropout rate changed on a margin of 0.002; the network fits more with the strong weight decay, not less; "disturbed" does not move (4, 4, 6 of 37) |
+| 7 | **E06e, every answer the mean over the eight symmetries** (file written on 2/12; nothing is trained) | 0.761 ± 0.010 | 0.752 ± 0.006 | not uploaded: the file of E06f replaced it on 3/12 (seed 42 with the mean of eight: clean 0.752, test-like 0.747) | 77.3 and 76.3 right answers of 100 |
+| 7 | **E06f: E06e trained for 200 epochs instead of 100** (kept; the learning rate and the weight decay confirmed and the budget chosen by cross-validation; added 3/12) | 0.782 ± 0.014 | **0.778 ± 0.011** | not submitted (its file answers with the mean of eight, next row) | + 0.038 and + 0.042 over E06e, both count; 78.9 and 78.4 right answers of 100; the network had not finished learning at 100 epochs; it now fits its own images at 0.89 and the gap to new ones grows to 0.11; "disturbed" 10, 8, 10 of 37 |
+| 7 | **E06f, every answer the mean over the eight symmetries** (the file of the step since 3/12; nothing is trained) | 0.795 ± 0.003 | 0.787 ± 0.002 | **0.7974** (seed 42, 3/12; that network with the mean of eight: clean 0.797, test-like 0.785) | 80.0 and 79.3 right answers of 100; the averaging also evens out the seeds; on the leaderboard + 0.054 over the file of E06d |
+| 7 | E06-256: E06e on the images at 256 px instead of 128 px (**two of three runs**; the third postponed on 2/12 by a rule written before the second run ended) | 0.725, 0.735 (their 128 px twins: 0.735, 0.745) | 0.717, 0.724 (their twins: 0.730, 0.735) | not submitted | not kept: both runs lie about 0.01 below their 128 px twins on both scores, at five times the time per epoch; no verdict by the rule of three seeds; the ladder stays at 128 px |
+| 9 | E08: a ConvNeXt-Tiny pretrained on ImageNet-1k, frozen, at 224 px, with a new linear head (backbone, input size and head chosen by 4-fold cross-validation on folds 1 to 4; added 3/12) | 0.617 ± 0.010 | 0.598 ± 0.005 | not submitted (not kept: no file is written) | not kept: worse than E06f by 0.165 and 0.180, both count; 62.2 and 60.4 right answers of 100; the borrowed filters are worth far more than random ones (0.58 against 0.23 for a linear layer on their features) and have never seen a galaxy; 7,690 weights are trained; the starting point of step 10 |
+| 9 | E08, every answer the mean over the eight symmetries (nothing is trained) | 0.639 ± 0.007 | 0.614 ± 0.001 | not submitted | + 0.022 and + 0.017 over one answer per image; worse than E06f with the same averaging by 0.156 and 0.173 |
+| 10 | E09: the network of E08 with every weight trained for 20 epochs (fine-tuning), the learning rate of 0.0001 chosen by 4-fold cross-validation on folds 1 to 4 (added 4/12) | 0.802 ± 0.006 | 0.798 ± 0.003 | not submitted (not kept: no file is written) | not kept: ahead of E06f by 0.020 on both scores and undecided on both (95 % intervals − 0.007 to + 0.048 and − 0.003 to + 0.044); 80.5 and 80.2 right answers of 100; better than the frozen E08 by 0.186 and 0.201; it fits its own images at 0.96; a learning rate of 0.0003, tried afterwards on folds 1 to 4, is better in all four |
+| 10 | E09, every answer the mean over the eight symmetries (nothing is trained) | 0.810 ± 0.012 | 0.806 ± 0.005 | not submitted | + 0.008 on both scores over one answer per image; ahead of E06f with the same averaging by 0.016 and 0.019, undecided on both |
 
-Mean ± standard deviation of three seeds. *Clean*: normal validation images the network has never seen. *Test-like*: the same images with the look of random test images (step 3). The row of E01 was measured in step 3 on the 478 fair images of its own validation part; from E02 on every row is measured on the same 598 pictures of the frozen protocol, so only rows from E02 on can be compared with each other. The follow-up row of step 5 gives the range of the means of its four variants; each of them is in the table of that follow-up.
+Mean ± standard deviation of three seeds. *Clean*: normal validation images the network has never seen. *Test-like*: the same images with the look of random test images (step 3). The row of E01 was measured in step 3 on the 478 fair images of its own validation part; from E02 on every row is measured on the same 598 pictures of the frozen protocol, so only rows from E02 on can be compared with each other. The follow-up row of step 5 gives the range of the means of its four variants; each of them is in the table of that follow-up. The rows of step 7 are one answer per image, except the two with the mean of eight; its last five rows were added on 2/12 and 3/12, after the notebooks of the two nights (weight decay and dropout rate; the input size; the learning rate, the budget of epochs and the size of the network). The row of E06-256 gives the two runs that exist, one by one, not a mean of three. The two rows of step 9 were added on 3/12; they are compared with E06f. The two rows of step 10 were added on 4/12; they are compared with E06f too.
 
 ## Step 1: look at the data (26/11)
 
@@ -378,7 +392,7 @@ One idea outside the ladder: the channel order of a test image can be estimated 
 
 ### Still open
 
-- The public leaderboard score of E01: it decides which of the two estimates, clean or test-like, we report as "offline" from now on.
+- The public leaderboard score of E01: it decides which of the two estimates, clean or test-like, we report as "offline" from now on. **Answered on 1/12 by another file:** E04a (step 5) scored 0.5612 on the leaderboard, its test-like score is 0.560 and its clean score 0.646. The leaderboard follows the test-like score.
 - A second point for that comparison: `outputs/ladder/L03/submission_E02.csv` is ready; uploading it costs one of the team's 20 daily submissions.
 - Whether a gain or a gamma curve is the better imitation of brightened test images: the white point cannot tell once it is at 255.
 
@@ -644,7 +658,7 @@ A brightened test-like copy of one of the other six classes is answered 2, 3, 5 
 2. **They work by ending the learning by heart, and the gap closes from both sides.** On its own training images the network falls from 0.93 to 0.73, on new images it rises from 0.51 to 0.68. E03b recognises its own training images only as it saw them: turned by a quarter they score 0.47, like strangers. *Why:* with 5,000 variants of every image nothing can be remembered image by image; what the network learns instead has to hold for every variant, and that also holds for a galaxy it has never seen.
 3. **Geometric augmentation teaches nothing about looks.** E04a is better on every kind of test-like copy, because it reads galaxies better, but it loses *more* than E03b to a change of look (0.20 against 0.17 on shuffled channels), and its gap between the two scores grows to 0.090.
 4. **The looks of the test set close most of that gap** (0.090 to 0.023) and cost nothing measurable on normal images (− 0.010, undecided). The loss to brightening is gone; of the loss to shuffled channels, 0.05 of 0.20 stays.
-5. **For E04b the test-like score is not an independent judge.** The looks of training and the looks of the copies come from the same measurements of step 3. + 0.058 says "the network learned the operations we modelled"; whether the real test set is made of them, only the leaderboard can say. For E04a both scores are independent.
+5. **For E04b the test-like score is not an independent judge.** The looks of training and the looks of the copies come from the same measurements of step 3. + 0.058 says "the network learned the operations we modelled"; whether the real test set is made of them, only the leaderboard can say. For E04a both scores are independent. **The leaderboard said so on 1/12** ("The second public score" below): between the two uploaded networks the looks are worth + 0.096 there, against + 0.076 on our test-like copies.
 6. **Invariance is partial.** Trained on all eight symmetries, the network gives the same answer to all eight for six pictures in ten; in the six channel orders, for eight in ten. The slides warn that invariance "might not always be achieved in practice" (08, p. 74). Averaging the eight answers is step 6.
 7. **Augmentation teaches the range that is shown, not the idea behind it.** We expected E04b to read the bright copies better. It does not: the label of the original in 25 % of the cases, as for E03b, and a class outside the pair in 66 %. A copy is about twice as bright as its original (background 59 to 87; the brightest look of E04b gives 62). Inside the range of the test set the loss is gone, outside it nothing was learned.
 8. **A look can destroy a class.** With the looks in training the class "disturbed" is all but lost: F1 0.33 for E04a, 0.08 for E04b, in all three seeds; E04b answers "disturbed" for 1 % of the images, where the class is 6 %. Our guess on 28/11 was that darker tone, lower contrast and blur with noise hide the faint outer parts by which a disturbed galaxy is recognised (the warning of slides 08, pp. 68–69). Measured on 30/11 (follow-up below): it is not one operation. The class is lost when tone and channel order are in the look together and comes back in full when either is left out, so "tone hides the faint outer parts" is not the whole reason. The class weighs 0.015 of the weighted F1.
@@ -654,7 +668,7 @@ A brightened test-like copy of one of the other six classes is answered 2, 3, 5 
 
 ### Decision
 
-By the rule written before the runs: **E04a is kept over E03b** (decidedly better on both scores) and **E04b over E04a** (decidedly better on the test-like score, not decidedly worse on the clean one). From here on the ladder trains with the augmentation of E04b. Submission file of E04b (seed 42: clean 0.666, test-like 0.636): `outputs/ladder/L05/submission_E04b.csv`, 14,736 rows, format checked, uploaded on 30/11 (public score 0.6574, see below); the file of E04a is written too. Two things stay open with this decision: the leaderboard has to say whether the test-like gain is real (point 5), and the lost class has to be looked into before the looks are taken for granted (point 8; done on 30/11, see the follow-up below: the recipe stays).
+By the rule written before the runs: **E04a is kept over E03b** (decidedly better on both scores) and **E04b over E04a** (decidedly better on the test-like score, not decidedly worse on the clean one). From here on the ladder trains with the augmentation of E04b. Submission file of E04b (seed 42: clean 0.666, test-like 0.636): `outputs/ladder/L05/submission_E04b.csv`, 14,736 rows, format checked, uploaded on 30/11 (public score 0.6574, see below); the file of E04a is written too. Two things stay open with this decision: the leaderboard has to say whether the test-like gain is real (point 5; it did on 1/12, see "The second public score" below: the gain is real), and the lost class has to be looked into before the looks are taken for granted (point 8; done on 30/11, see the follow-up below: the recipe stays).
 
 ### The first public score (30/11)
 
@@ -667,6 +681,20 @@ Valeriia uploaded `submission_E04b.csv` on 30/11: **public leaderboard 0.6574** 
 | test-like copies | 0.636 |
 
 The public score lies between our two offline scores: 0.009 below the clean one and 0.021 above the test-like one. Both distances are inside the 95 % intervals of the offline scores (about ± 0.03), so this one point does not tell which of the two the leaderboard follows. What it tells: neither of them flatters this network. The teammate's CNN trained with geometric augmentation only lost 0.079 from its clean validation score to the leaderboard (next section). Whether the looks of the test set are what makes the difference is answered by the file of E04a (seed 42: clean 0.646, test-like 0.560): a public score near 0.56 would say that the test-like score is the one to follow and that the gain of the looks is real; a score near 0.65, that the clean score is.
+
+### The second public score (1/12): the leaderboard follows the test-like score
+
+Valeriia uploaded `submission_E04a.csv` on 1/12: **public leaderboard 0.5612**.
+
+| Seed 42, one answer per image | clean | test-like | public leaderboard |
+|---|---|---|---|
+| E04a: geometric augmentation only | 0.646 | 0.560 | **0.561** |
+| E04b: E04a and the looks of the test set | 0.666 | 0.636 | **0.657** |
+| what the looks give | + 0.021 | + 0.076 | **+ 0.096** |
+
+For the network that never saw a look the test-like score is right to 0.001 and the clean score is 0.085 too high. The gain of the looks, which our own test-like copies could not judge independently, is real: + 0.096 on the real test set. So from here on the test-like score is the one to read first, and a clean gain that the test-like score does not share is not a gain on the leaderboard. Two points and one seed each: the public score rests on about 5,900 test images (standard error about 0.006), and seeds 43 and 44 were not uploaded.
+
+It also decides the question left by the follow-up of 30/11 (next section). The rule, written before the score was known: at 0.61 or above tone is left out of the looks, below it E04b stays. E04b stays (Valeriia, after seeing the score: «тогда оставим как есть»); the class "disturbed" is taken up in step 7, by taking the tone change out of an image at the input instead of out of the training.
 
 ### Follow-up (30/11): which look costs the class "disturbed"?
 
@@ -746,8 +774,8 @@ One number of his fits ours: his CNN trained with geometric augmentation only sc
 
 ### Still open
 
-- The public leaderboard scores of E04a, E03b and E01: E04b has 0.6574 (30/11); the other files are ready, and the upload is Valeriia's. E04a against E04b tells whether the test-like gain of the looks is real; E01 and E03b tell which offline score the leaderboard follows for a network that never saw the looks.
-- Why tone and channel order together lose the class "disturbed" (follow-up of 30/11): two readings, not told apart. The opposite design (E04a plus tone, plus channel order, plus both; nine runs, about three and a half hours) would tell. Whether the cost of leaving one of them out is real on the test set is not known either: no variant was uploaded. What to do with the result (keep E04b as it is, drop blur with noise from the looks, run the opposite design) is Valeriia's decision.
+- The public leaderboard scores of E03b and E01: E04b has 0.6574 (30/11) and E04a 0.5612 (1/12; see "The second public score"); the other files are ready, and the upload is Valeriia's. They would add two points to the comparison of the offline scores with the leaderboard.
+- Why tone and channel order together lose the class "disturbed" (follow-up of 30/11): two readings, not told apart. The opposite design (E04a plus tone, plus channel order, plus both; nine runs, about three and a half hours) would tell. Whether the cost of leaving one of them out is real on the test set was not known when this was written: no variant was uploaded. **Decided on 1/12** by the public score of E04a and the rule written before it: E04b stays as it is.
 - The spread of E04a (0.646 to 0.710) comes with the stopping rule, which was kept on purpose; step 7 looks at it.
 - The share of the saturation change (25 %) rests on three twins of eight.
 - The shift wraps around the border: a star near the border can be cut in two. No effect was looked for.
@@ -889,3 +917,566 @@ Read after our own result (`src/RESEARCH_LOG.md` on `andre/main`, entry E15). Th
 - The public score of E05a: the file is ready, the upload is Valeriia's. Still to upload as well: E04a, E03b, E01 (step 5).
 - Shifts as test-time views were not tried.
 - The follow-up of step 5 (30/11, evening) changed no recipe, so the networks measured here are still the networks of the ladder. If the looks of training change later, the averaging is measured again on the new networks (minutes, nothing to train).
+
+## Step 7: a better CNN and training recipe, E06 (1/12)
+
+Notebook: [L07_better_cnn.ipynb](L07_better_cnn.ipynb). Twelve training runs of 21 to 48 minutes; the run recorded here took 5 h 52 min on the laptop's Intel GPU and logs every stage to `outputs/ladder/L07/run.log`. It runs from a clean kernel with the command below (the recorded run was started with a small script of our notes that calls the same executor and keeps the laptop awake):
+
+```bash
+uv run --locked --no-sync jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=43200 src/experiments/incremental_baseline/L07_better_cnn.ipynb
+```
+
+Two more notebooks of this step ran in the night after it (the weight decay and the dropout rate; the input size): their results were added on 2/12 at the end of this section, together with those of a fourth (the learning rate, the weight decay and the budget of epochs) and a fifth (the recipe of the search on fold 0, E06f, and the size of the network); a sixth, planned and not run, is named there.
+
+**Question.** Steps 4 to 6 changed the data and the way of answering. The network and its training are still those of the first baseline, and neither memory limits the network (0.71 on its own training images, 0.67 on new ones) nor orientation (19 pictures of 100 are wrong in all eight views). What do four changes of the course give, one at a time: a learning rate that falls to zero over a fixed budget of epochs, an input scaled by its own background level and white point, global average pooling, batch normalisation?
+
+**Course link.** Lab of Lecture 8, "Advancements in Convolutional Block Design": the cosine learning rate with a fixed budget of epochs and the weights of the last epoch, the head `'flatten'` or `'gap'`, batch normalisation before the activation. Slides 03, pp. 12 and 33–37; slides 09, pp. 43–56; slides 10, pp. 8–15.
+
+**Predictions.** What the plan expected of each experiment, written before the first run (`steps/S07_working_plan.md` in our notes), is in the card of that experiment below. Valeriia's prediction: none; asked on 1/12 at 19:40, she chose to see the results without predicting.
+
+### What we did
+
+The 2,399 training images (E03b), the augmentation (E04b), the seeds (42, 43, 44), the batches of 64, Adam with a learning rate of 0.001 at the start and the exam (598 scored images, 1,794 test-like copies, three checksums asserted) are those of steps 5 and 6. **One thing changes per experiment, and each experiment is compared with the network kept by the experiment before it,** on the same pictures and on plain answers (one pass per image):
+
+| Experiment | The one change | Built on | Aimed at |
+|---|---|---|---|
+| E04b (step 5, read from disk) | – | – | the reference |
+| *part C of the notebook, nothing trained* | saved networks answer images scaled by their own background level and white point | – | a preview of E06b |
+| **E06a** | a fixed budget of 100 epochs with a learning rate that falls to zero along a cosine; no early stopping, the weights of the last epoch | E04b | the luck of the stopping epoch |
+| **E06b** | a first layer without weights that scales every image by its own background level and white point | E06a | the tone changes of the test set; the lost class "disturbed" |
+| **E06c** | global average pooling instead of flattening: the last layer gets 256 inputs instead of 4,096 | E06a | a smaller head that does not depend on the image size |
+| **E06d** | batch normalisation between every convolution and its ReLU | E06a | the training of the stack of five blocks |
+
+- **Which score leads.** On 1/12 the leaderboard followed the test-like score (step 5, "The second public score"), so the test-like score leads here and the clean score is the guard.
+- **The rules for what is kept were written before the runs, and the notebook applies them itself:** what the next experiment builds on does not depend on anyone's reading of a table. A difference *counts* when its 95 % interval over pictures does not contain zero and it is larger than the spread of the seeds (rule 7 of the protocol); anything else is *undecided*. E06a is kept unless a difference counts against it on the test-like score (its purpose is a steadier way of measuring, and the clean score cannot judge it fairly: the clean score of E04b is that of its best epoch). E06b is kept if a difference counts in its favour on the test-like score or on the F1 of the class "disturbed", and none counts against it. E06c is kept unless a difference counts against it on either score. E06d is kept if a difference counts in its favour on the test-like score and none against it on the clean score.
+- **Decided before the runs as well:** the budget of 100 epochs (the first round number above every epoch at which a run of E04b ended: 83, 85, 90), fixed and not tuned on the scored images; the formula of the scaling (card of E06b); the head and the placement of batch normalisation of the lab.
+- **Checked:** with every switch off, the network of this notebook has the layers and, for the same seed, the initial weights of the network of steps 2 to 6 (433,578 of them), and three epochs of seed 42 repeat E04b of step 5 to the last digit; the scaling layer gives the same image whether a symmetry comes before or after it, and the same result on the GPU as on the CPU (largest difference 1.2e-07); batch normalisation in evaluation mode gives an image the same answer alone as in a batch; the three checksums of the protocol are asserted at the start and unchanged at the end.
+
+### Results
+
+![Scores](figures/L07_scores.png)
+
+| Experiment | Built on | Clean | Test-like | Right of 100, clean | Right of 100, test-like | Against what it was built on (clean; test-like) | Kept |
+|---|---|---|---|---|---|---|---|
+| E04b (step 5) | – | 0.667 ± 0.004 | 0.644 ± 0.015 | 68.5 | 66.2 | – | the reference |
+| E06a: fixed budget, falling learning rate | E04b | 0.657 ± 0.022 | 0.645 ± 0.016 | 67.6 | 66.2 | − 0.009, undecided; + 0.001, undecided | yes, by its rule |
+| E06b: input scaling | E06a | 0.650 ± 0.006 | 0.639 ± 0.001 | 66.6 | 65.3 | − 0.007, undecided; − 0.007, undecided | no |
+| E06c: global average pooling | E06a | 0.548 ± 0.009 | 0.529 ± 0.015 | 57.2 | 55.2 | − 0.109, worse; − 0.116, worse | no |
+| **E06d: batch normalisation** | E06a | **0.721 ± 0.006** | **0.708 ± 0.009** | 73.3 | 71.8 | + 0.064, better; + 0.063, better | **yes** |
+
+Mean ± standard deviation of three seeds; one answer per image.
+
+![Paired comparisons](figures/L07_differences.png)
+
+| Comparison | What changes | Clean: difference (95 % interval) | Test-like: difference (95 % interval) | F1 of "disturbed", clean | Verdict |
+|---|---|---|---|---|---|
+| E06a − E04b | fixed budget, falling learning rate, no early stopping | − 0.009 (− 0.026 to + 0.007) | + 0.001 (− 0.014 to + 0.015) | − 0.002 (− 0.060 to + 0.056) | undecided on all three |
+| E06b − E06a | the scaling layer | − 0.007 (− 0.025 to + 0.011) | − 0.007 (− 0.022 to + 0.010) | + 0.025 (− 0.031 to + 0.073) | undecided on all three |
+| E06c − E06a | global average pooling | **− 0.109 (− 0.140 to − 0.082)** | **− 0.116 (− 0.142 to − 0.089)** | − 0.025 (− 0.094 to + 0.045) | worse on both scores; "disturbed" undecided |
+| E06d − E06a | batch normalisation | **+ 0.064 (+ 0.037 to + 0.089)** | **+ 0.063 (+ 0.040 to + 0.085)** | **+ 0.127 (+ 0.023 to + 0.236)** | better on all three |
+| E06d − E04b | every kept change together | **+ 0.055 (+ 0.031 to + 0.077)** | **+ 0.064 (+ 0.043 to + 0.084)** | **+ 0.125 (+ 0.033 to + 0.221)** | better on all three |
+
+The spread of the seeds that a difference has to exceed is 0.022 on the clean score and 0.016 on the test-like score for everything built on E06a. E06c is the better one in no redraw of the pictures, E06d in every one.
+
+**Its own training images against new ones** (the weights of the last epoch, the training images as they are):
+
+![Own training images against new ones](figures/L07_own_against_new.png)
+
+| Weighted F1 on | E04b | E06a | E06b | E06c | E06d |
+|---|---|---|---|---|---|
+| its own training images | 0.712 | 0.720 | 0.716 | 0.573 | 0.801 |
+| new images (clean) | 0.667 | 0.657 | 0.650 | 0.548 | 0.721 |
+| new images in the look of the test set | 0.644 | 0.645 | 0.639 | 0.529 | 0.708 |
+| gap: own minus new | 0.046 | 0.062 | 0.066 | 0.024 | 0.080 |
+| right of 100: own, new | 72.8, 68.5 | 73.6, 67.6 | 72.9, 66.6 | 59.8, 57.2 | 81.0, 73.3 |
+
+**The start and the end of a run:**
+
+![Where a run ends](figures/L07_last_epochs.png)
+
+| | E04b | E06a | E06b | E06c | E06d |
+|---|---|---|---|---|---|
+| epochs run, by seed | 83, 85, 90 | 100 | 100 | 100 | 100 |
+| the clean score moves by, over the last ten epochs (standard deviation) | 0.013 | 0.002 | 0.002 | 0.003 | 0.003 |
+| passes the score of a random guess (0.12) at epoch, by seed | 3, 5, 4 | 3, 5, 2 | 5, 8, 2 | 10, 13, 7 | 2, 2, 1 |
+| minutes per run | 18 | 35 | 23 | 29 | 26 |
+
+All twelve runs trained: none stayed on its starting plateau. One run of E06a (seed 43) took 48 minutes because five of its epochs took 1 to 5 minutes each; a slow epoch changes the clock, not a number.
+
+**The class "disturbed"** (37 scored pictures, 6.2 % of the scored images):
+
+| | E04b | E06a | E06b | E06c | E06d |
+|---|---|---|---|---|---|
+| recognised of 37, by seed | 3, 1, 1 | 2, 1, 2 | 5, 0, 2 | 0, 2, 1 | 5, 6, 5 |
+| answered "disturbed" in 598, by seed | 8, 2, 6 | 6, 10, 7 | 9, 4, 10 | 1, 3, 2 | 15, 19, 13 |
+| F1 of the class, clean | 0.08 | 0.08 | 0.10 | 0.05 | 0.20 |
+| "disturbed" among the answers on the 14,736 test images (no labels) | 1.2 % | 1.3 % | 1.5 % | 0.2 % | 2.7 % |
+
+**Class by class.** E06d gains in every class against E04b, on the clean images (+ 0.01 to + 0.13) and on the test-like copies (+ 0.01 to + 0.14): most for "disturbed" (+ 0.13), barred spiral (+ 0.12) and cigar smooth (+ 0.09), least for round smooth (+ 0.01), which was at 0.87 already. Against E06a, which it was built on, one class does not gain on the test-like copies ("edge-on, no bulge", − 0.01). The weakest classes stay the weakest: "disturbed" 0.20, tight spiral 0.59, loose spiral 0.59.
+
+**The test-like copies, by what was done to them** (accuracy on the copies; in brackets the same pictures as they are):
+
+| Copies | E04b | E06a | E06b | E06c | E06d |
+|---|---|---|---|---|---|
+| left as they are (417) | 0.659 | 0.659 | 0.653 | 0.569 | 0.698 |
+| darker or lower white point only (265) | 0.712 (0.733) | 0.733 (0.741) | 0.687 (0.689) | 0.558 (0.575) | 0.770 (0.780) |
+| brighter only (122) | 0.658 (0.664) | 0.648 (0.658) | 0.705 (0.699) | 0.579 (0.577) | 0.749 (0.760) |
+| blur only (239) | 0.676 (0.681) | 0.676 (0.681) | 0.658 (0.660) | 0.545 (0.547) | 0.770 (0.771) |
+| channels only (323) | 0.648 (0.702) | 0.652 (0.681) | 0.641 (0.675) | 0.529 (0.584) | 0.712 (0.738) |
+| two or three alterations (428) | 0.636 (0.677) | 0.623 (0.649) | 0.625 (0.650) | 0.545 (0.576) | 0.674 (0.706) |
+
+No interval was computed by group, and a group has 122 to 428 copies: these rows show where a difference could be, not that there is one.
+
+**The eight symmetries of a picture** (the 598 scored images, one answer per view):
+
+| | E04b | E06a | E06b | E06c | E06d |
+|---|---|---|---|---|---|
+| the same answer in all eight | 61 % | 62 % | 63 % | 68 % | 71 % |
+| right in all eight | 50 % | 51 % | 51 % | 46 % | 60 % |
+| wrong in all eight | 19 % | 19 % | 19 % | 32 % | 15 % |
+
+The 220 bright copies of the validation side decide nothing here: a bright copy gets the label of its original in 25 % (E04b), 33 % (E06a), 32 % (E06b), 24 % (E06c) and 25 % (E06d) of the cases, and between the three seeds of E04b alone the number runs from 13 % to 36 %.
+
+**The plan's expectations against the results.** E06a: a clean score about 0.02 lower from the removed choice of the epoch and no loss on the test-like score: close (− 0.009 and + 0.001); a steadier measurement: the end of a run is steadier, the three seeds are not. E06b: the class "disturbed" back and a small gain on the test-like score: neither. E06c: no loss that counts: wrong, it lost 0.11. E06d: the plan named no size, and warned that the changes of this step might be worth about 0.01 each: it gained 0.06.
+
+### The four experiments, one card each
+
+#### E06a: a fixed budget of epochs with a learning rate that falls to zero
+
+- **Idea.** Let the learning rate fall from 0.001 to zero along a cosine over a fixed budget of 100 epochs and take the weights of the last epoch, so that no epoch is chosen on the scored images.
+- **Course link.** Lab of Lecture 8 (`CosineAnnealingLR`, a fixed budget, "the weights of the last epoch"); slides 03, p. 12 (early stopping).
+- **Prediction.** The plan's expectation: a steadier instrument, not a better network. The kept epochs of E04b lie 0.02 to 0.04 above the epochs around them, so a clean score about 0.02 lower is what the removed choice alone would give; the test-like score, which early stopping never watched, should not fall. Valeriia's prediction: none; asked on 1/12 at 19:40, she chose to see the results without predicting.
+- **Changed.** The schedule and the stopping rule, as one recipe: `CosineAnnealingLR` with `T_max = 100`, stepped once per epoch; no early stopping; the weights of the last epoch. They are two things at once on purpose: a run that stops early never reaches the small learning rates.
+- **Setup.** E04b otherwise (2,399 images, its augmentation, 128 px, batches of 64, Adam, 433,578 weights); seeds 42, 43, 44; 100 epochs; 28, 48 and 29 minutes on the laptop's Intel GPU.
+- **Result.** Clean 0.657 ± 0.022, test-like 0.645 ± 0.016; 67.6 and 66.2 right of 100 (E04b: 68.5 and 66.2). Against E04b: clean − 0.009 (− 0.026 to + 0.007), test-like + 0.001 (− 0.014 to + 0.015), F1 of "disturbed" − 0.002 (− 0.060 to + 0.056): undecided on all three. Not submitted.
+- **Observed.** At the end of a run the score stands still: over its last ten epochs the clean score moves with a standard deviation of 0.002, against 0.013 for E04b. The clean score of E04b was the score of a lucky epoch: its kept epochs (0.666, 0.663, 0.670) lie 0.023, 0.037 and 0.017 above the eleven epochs around them (0.643, 0.626, 0.654), + 0.026 on average, so the − 0.009 is smaller than what the choice had added. Choosing the best epoch would still add 0.009 on average here (0.024 for seed 43: 0.656 at epoch 67, 0.632 at the end); none of that is in the scores. **What did not go as hoped:** the three seeds end further apart, not closer: 0.670, 0.632 and 0.669, a standard deviation of 0.022 against 0.004 for the kept epochs of E04b. Most of this is not new: the levels of the three runs of E04b were already 0.028 apart, the same seed lowest, and early stopping had covered that by taking each run at its best moment.
+- **Compare.** The teammate's CNN went from 0.590 on his clean validation fold (at most 30 epochs, patience 6, one seed, still improving at the end) to 0.736 ± 0.013 when he trained it for 80 epochs with a warm-up, a cosine decay to zero, label smoothing, a shift in the augmentation and eight-view averaging, all changed together and not separated; he notes that most of the gain came while the learning rate decayed, and that best against last epoch differed by at most 0.02 (`src/RESEARCH_LOG.md` on `andre/main`, entries E13 and E15). His validation protocol differs from ours (his own fold of 603 images, the checkpoint chosen on an inner fold), so the numbers are not on our scale. Here the schedule and the stopping rule are changed alone, at a budget close to the length the runs already had: nothing that counts. Best against last epoch is 0.009 on average here, inside his bound.
+- **Decision.** Kept by its rule: nothing counts against it on the test-like score. Nothing counts in its favour either: it stays as the steadier way to train and to measure, not as a better network. Its spread is now the yardstick for what is built on it: a difference has to exceed 0.022 on the clean score and 0.016 on the test-like score to count.
+
+#### E06b: the input scaled by its own background level and white point
+
+- **Idea.** Take the tone change of a test image out at the input instead of teaching it by augmentation: a first layer without weights scales every image by two numbers that do not depend on the galaxy it shows, the level of its sky background and its white point.
+- **Course link.** No slide gives this layer. It is the "normalisation" of the row of step 7 in our plan, built on what step 3 measured about the tone of the test images and on the follow-up of step 5 (tone and channel order together cost the class "disturbed").
+- **Prediction.** The plan's expectation, from the preview on saved networks (part C; nothing trained): the class "disturbed" stays or comes back, the loss on brightened copies goes, and against E04b the test-like score gains a little or nothing that counts (the preview: + 0.017, undecided). With a caution written before the run: our test-like copies were made with the very tone curve that the scaling inverts, so an offline gain would be flattered by construction. Valeriia's prediction: none; asked on 1/12 at 19:40, she chose to see the results without predicting.
+- **Changed.** A layer in front of the network: `(x / w) ^ g` with `g = ln B / ln (b / w)`, where `b` is the background of the image as the network sees it (the median of a frame of 8 px at 128 px), `w` its brightest value and `B` = 0.129 the background of a normal training image. The formula was chosen among three by eight test images that show the same picture as a training image (step 3): their mean difference to the training image is 8.71 grey levels as they are, 4.03 and 3.66 with the two other formulas and 3.19 with this one, where the two pairs with no tone change are 3.24 apart. The choice was made on these numbers, before any network was scored; it had not been fixed in writing beforehand. The augmentation is unchanged, tone included: the scaling comes after the look.
+- **Setup.** E06a otherwise; 433,578 weights (the layer has none); 22, 21 and 26 minutes.
+- **Result.** Clean 0.650 ± 0.006, test-like 0.639 ± 0.001; 66.6 and 65.3 right of 100 (E06a: 67.6 and 66.2). Against E06a: clean − 0.007 (− 0.025 to + 0.011), test-like − 0.007 (− 0.022 to + 0.010), F1 of "disturbed" + 0.025 (− 0.031 to + 0.073, with a seed spread of 0.110): undecided on all three, and both scores lean against it. "Disturbed" is recognised 5, 0 and 2 times in 37. Not submitted.
+- **Observed.** The layer does what it was built for: of a tone change that the augmentation draws it leaves about a tenth (8.55 grey levels before the layer, 0.88 after it), and with it a copy with a changed tone is answered like its original (darker 0.687 against 0.689 on the same pictures as they are, brighter 0.705 against 0.699). But E06a, taught the tone change by augmentation, was nearly there already (0.733 against 0.741, 0.648 against 0.658): there was little left to gain. The preview had shown the same from the other side: a network trained *without* the tone change gets back what it lacked when its input is scaled (test-like 0.625 → 0.661, + 0.036, interval + 0.026 to + 0.046; clean unchanged) and keeps the class (7, 8, 7 of 37), while the network that was taught the tone change gains nothing from the scaling (test-like + 0.004, undecided; clean − 0.005, interval − 0.009 to − 0.001). **What did not go as hoped:** the class "disturbed" did not come back in E06b. Possible reasons, not told apart: the tenth of the tone change that the layer leaves, and the different recipe (fixed budget, no early stopping). A run with the tone change switched off in the augmentation would test the first.
+- **Compare.** For his hand-made features the teammate adopted a normalisation of every image, channel by channel, by its sky level, after measuring on 734 pairs of a normal image and its bright copy that it brings the two closest (relative error 0.116, against 1.14 without normalisation and 3.04 with one scale for the whole data set); on 16 × 16 thumbnails given to a boosted-tree model the sky-normalised input (with an asinh stretch) scored lower than the raw one (0.366 against 0.466), against his expectation (same log, entries E03, E10 and E12). His log does not say what normalisation his CNN gets and has no "with against without" for a network. His pairs are the bright copies (a gain of about 2), ours the tone changes of the test set; his protocol differs from ours.
+- **Decision.** Not kept: its rule asked for a difference that counts in its favour on the test-like score or on "disturbed", and there is none. E06c and E06d are built on E06a, without the layer.
+
+#### E06c: global average pooling instead of flattening
+
+- **Idea.** Replace the flattening of the last feature maps (4 × 4 positions × 256 channels = 4,096 numbers) by their average over the 16 positions (256 numbers): a smaller last layer that does not depend on the image size and no longer knows where in the picture a feature was seen.
+- **Course link.** Slides 09, pp. 43–56; lab of Lecture 8 (the head `'gap'`).
+- **Prediction.** The plan's expectation: no loss that counts. Its rule keeps the change unless a difference counts against it, because it is the smaller network (2,570 weights in the last layer instead of 40,970) and the one the experiment on the input size was to be built on. A loss of 0.11 was not expected. Valeriia's prediction: none; asked on 1/12 at 19:40, she chose to see the results without predicting.
+- **Changed.** The head: `AdaptiveAvgPool2d(1)`, `Flatten`, `Dropout(0.2)`, `Linear(256, 10)` instead of `Flatten`, `Dropout(0.2)`, `Linear(4096, 10)`.
+- **Setup.** E06a otherwise; 395,178 weights (38,400 fewer); 31, 29 and 27 minutes.
+- **Result.** Clean 0.548 ± 0.009, test-like 0.529 ± 0.015; 57.2 and 55.2 right of 100 (E06a: 67.6 and 66.2). Against E06a: clean − 0.109 (− 0.140 to − 0.082), test-like − 0.116 (− 0.142 to − 0.089): worse on both. F1 of "disturbed" − 0.025 (− 0.094 to + 0.045), undecided (0, 2 and 1 of 37 recognised). Not submitted.
+- **Observed.** It fits less; it does not memorise less. It answers 59.8 of 100 of its own training images right (E06a: 73.6; weighted F1 0.573 against 0.720), and its gap to new images is the smallest of the step (0.024) only because both numbers fell. It learns slowly from the first epoch to the last: it passes the score of a random guess at epochs 10, 13 and 7 (E06a: 3, 5, 2), and its training loss after 100 epochs (1.24, 1.25, 1.13) is where E06a was after 31 to 33 epochs (E06a ends at 0.85, 0.84, 0.78). It gives one answer to all eight symmetries of a picture more often than E06a (68 % against 62 %), but mostly by being wrong in all eight more often (32 % against 19 %; right in all eight: 46 % against 51 %). Pooling made the answer depend less on how the picture lies, as intended, and that did not make it right.
+- **Compare.** The teammate's log says nothing about the head of his CNN (flattening or pooling), so there is nothing to compare.
+- **Decision.** Not kept: worse on both scores. The ladder keeps the flattening head, and the experiment on the input size is run with that head on both sides. Why pooling loses so much is not shown by these runs. Possible reasons: the last layer no longer knows where in the picture a feature was seen; and without batch normalisation this network learns too slowly to finish in 100 epochs. A run with pooling and batch normalisation together, which was not made, would separate the two.
+
+#### E06d: batch normalisation
+
+- **Idea.** Put a batch normalisation between every convolution and its ReLU, so that every layer gets its inputs on the same scale whatever the layers before it are doing.
+- **Course link.** Slides 03, pp. 33–37; slides 10, pp. 8–15; lab of Lecture 8 (batch normalisation "placed before the activation").
+- **Prediction.** The plan's expectation: kept only if a difference counts in its favour on the test-like score. The plan named no size; its caution was that several changes of this step might be worth about + 0.01 each and stay undecided one by one. A gain of 0.06 was not predicted. Valeriia's prediction: none; asked on 1/12 at 19:40, she chose to see the results without predicting.
+- **Changed.** In each of the five blocks: `Conv2d(bias=False)`, `BatchNorm2d`, `ReLU`, `MaxPool2d` instead of `Conv2d`, `ReLU`, `MaxPool2d`.
+- **Setup.** E06a otherwise; 434,074 weights (992 for the normalisations, while the 496 biases of the convolutions go); 26, 26 and 27 minutes.
+- **Result.** Clean 0.721 ± 0.006, test-like 0.708 ± 0.009; 73.3 and 71.8 right of 100 (E06a: 67.6 and 66.2; E04b: 68.5 and 66.2). Against E06a: clean + 0.064 (+ 0.037 to + 0.089), test-like + 0.063 (+ 0.040 to + 0.085), F1 of "disturbed" + 0.127 (+ 0.023 to + 0.236): better on all three, each larger than the spread of the seeds (0.022, 0.016, 0.029). Submitted on 1/12 as the file of the step, seed 42 answering with the mean over the eight symmetries: public score 0.7431 (described below).
+- **Observed.** It helps the network fit; it does not regularise it. On its own training images the weighted F1 goes from 0.720 to 0.801 (81.0 of 100 right), on new ones from 0.657 to 0.721, and the gap grows from 0.062 to 0.080, the largest of the step. A run leaves the starting plateau at epoch 2, 2 and 1 (E06a: 3, 5, 2). Every class gains against E04b; every group of test-like copies gains against E06a, by 0.04 to 0.10 of accuracy and by as much on the same pictures as they are: the network got better, not better at one look. One answer for all eight symmetries of a picture: 71 % of the pictures against 62 %, right in all eight 60 % against 51 %. "Disturbed" is recognised three times as often and is still mostly lost: 5, 6 and 5 of 37, and about one in three of its "disturbed" answers is right.
+- **Compare.** The teammate's log does not mention batch normalisation; it gives his CNN as 0.58 M parameters without its layers. Nothing to compare.
+- **Decision.** Kept: better on both scores and on "disturbed". Open with it: whether a regulariser closes the gap of 0.080 without costing the fit (notebook L07b, running).
+
+### The kept network with the mean over the eight symmetries, and the file
+
+Comparisons in this step are on plain answers; the averaging of step 6 is measured again here, on what was kept.
+
+| E06d | One answer | Mean of eight | Difference (95 % interval; by seed) | Right of 100 | Verdict |
+|---|---|---|---|---|---|
+| clean | 0.721 ± 0.006 | 0.734 ± 0.007 | + 0.013 (+ 0.001 to + 0.025; + 0.010, + 0.001, + 0.027) | 73.3 → 74.6 | undecided |
+| test-like | 0.708 ± 0.009 | 0.719 ± 0.008 | + 0.011 (+ 0.002 to + 0.020; + 0.008, + 0.000, + 0.024) | 71.8 → 73.1 | undecided |
+
+- **About one more right answer in 100, and by the rule undecided.** Both intervals stay clear of zero and all six differences are positive, but the three seeds disagree on the size: the mean of the three differences (0.013 and 0.011) is not larger than their spread (0.013 and 0.012), which the rule asks for. For one of the three networks the averaging changes next to nothing.
+- **The gain is about what step 6 found for E04b** (clean + 0.009, test-like + 0.015), although E06d already gives one answer to all eight views for 71 pictures of 100 instead of 61.
+- **Against the row of step 6** (E05a, E04b with eight answers): clean 0.734 against 0.675, + 0.059 (+ 0.034 to + 0.081); test-like 0.719 against 0.660, + 0.059 (+ 0.038 to + 0.080). Better on both; the spread of the seeds is 0.011 and 0.014.
+- **"Disturbed" with the mean of eight:** 5, 6 and 7 of the 37 pictures recognised (5, 6, 5 with one answer).
+- **The file.** `outputs/ladder/L07/submission_E06d_mean_of_eight.csv`: the seed-42 network of E06d answering with the mean over the eight symmetries; 14,736 rows in the order of `sample_submission.csv`, labels 0 to 9, none missing; written, read back and checked. On our validation images that network scores 0.733 (clean) and 0.724 (test-like) with the mean of eight, 0.723 and 0.716 with one answer. `submission_E06d_one_answer.csv` holds its plain answers. The notebook writes the files and uploads nothing; Valeriia uploaded the first of them on 1/12 (the public score is two bullets below).
+- **On the test images, without labels:** the mean of eight changes 8.3 % of the answers of E06d; the network gives one answer to all eight views of 72.0 % of the test images (71.2 % of the scored images, same network); about a quarter of its answers differ from the file behind our public score of 0.6574 (the same answer for 75.8 % with one answer, 76.8 % with the mean of eight); "disturbed" is 2.9 % of its answers with one answer and 2.6 % with the mean of eight (the uploaded file: 1.2 %).
+- **What to expect of the upload,** as an expectation and not as a result: both public scores we have lie between the test-like and the clean score of the uploaded network (0.5612 between 0.560 and 0.646; 0.6574 between 0.636 and 0.666). For this file those two numbers are 0.724 and 0.733.
+- **The public score, uploaded by Valeriia on 1/12 at about 19:55: 0.7431.** Higher than expected: not between the two offline scores of the file, but 0.010 above its clean score and 0.019 above its test-like score. Against the file of E04b (0.6574, one answer per image) the leaderboard gained 0.086; the two networks behind the two files differ by + 0.088 on the test-like score (0.636 to 0.724) and by + 0.067 on the clean score (0.666 to 0.733). The gain on the leaderboard is the gain on the test-like score. For both networks trained with the looks of the test set the public score lies about 0.02 above the test-like score of the uploaded file (+ 0.021 for E04b, + 0.019 here; + 0.001 for E04a, trained without the looks): that offset, and not "between the two scores", is the better rule of thumb for the next upload. Three points, one seed each, about 5,900 test images behind a public score; our own scores, on 598 pictures, carry an interval of about ± 0.035.
+
+### The course's methods against overfitting, with what this step measured
+
+The table of our plan (asked for by Valeriia on 28/11), filled in:
+
+| Method | Measured in this step | Still to be measured |
+|---|---|---|
+| Early stopping (slides 03, p. 12) | Replaced by a fixed budget in E06a. Without it the gap between own and new images is 0.062 instead of 0.046, and no score fell in a way that counts. What it had added was a clean score about 0.026 above the level of the run. | – |
+| Dropout (slides 03, pp. 17–22) | 0.2 before the last layer in every experiment, unchanged. | The rate, by cross-validation on folds 1 to 4: notebook L07b. |
+| Weight decay (slides 03, pp. 14–15) | 0 in every experiment. | The value, by the same cross-validation: L07b. |
+| Batch normalisation (slides 03, pp. 33–37; slides 10, pp. 8–15) | E06d: clean + 0.064, test-like + 0.063. The network fits more (0.720 → 0.801 on its own images) and the gap grows (0.062 → 0.080). | Whether a regulariser closes the gap of 0.080 without costing the fit: L07b. |
+| Global average pooling (slides 09, pp. 43–56) | E06c: clean − 0.109, test-like − 0.116. The gap falls to 0.024 because the network fits less (0.573 on its own images). | Together with batch normalisation: not run in this step. |
+| Data augmentation (slides 08, pp. 64–80) | That of E04b (step 5) in every experiment, unchanged. | – |
+| Mixup, cutout (slides 08, pp. 70–72) | Not tried (see "Not done in this step"). | – |
+| Test-time augmentation (slides 08, pp. 81–84) | The mean over the eight symmetries on E06d: clean + 0.013, test-like + 0.011, undecided. | – |
+| Transfer learning (slides 08, pp. 107–130) | Not in this step. | Steps 9 and 10. |
+| Cross-validation for the hyperparameters (slides 03, pp. 6–10, 13, 16) | Not used here: every experiment is one change on the frozen hold-out, with three seeds. | L07b. |
+| Input size (not a method against overfitting; the other open question of this step) | 128 px in every experiment. | 256 px against 128 px, with the kept flattening head on both sides: notebook L07c. |
+
+### What the results mean
+
+1. **Batch normalisation is what this network was missing.** One change: 5.7 more right answers in 100 normal pictures and 5.6 more in 100 in the look of the test set than the same network without it. It is the only change of the step that counts in its favour. Every class gains against E04b, every kind of copy gains, and a run leaves the starting plateau within two epochs.
+2. **It helps the network fit; it does not regularise it.** On its own training images the score goes from 0.720 to 0.801, on new ones from 0.657 to 0.721: the gap grows from 0.062 to 0.080. Both numbers are still far from 1, so the network does not know its images by heart, and a gap of 0.08 is small next to the 0.42 before augmentation. But it is the largest gap since step 5: whether weight decay or another dropout rate closes it without costing the fit is the question of notebook L07b.
+3. **A learning rate that falls to zero lets a run end quietly and takes the choice of the epoch off the scored images.** The score at the end of a run moves by 0.002 instead of 0.013. It did not make the network better (undecided on both scores), and it showed what early stopping had covered: the clean score of E04b was about 0.026 above the level of its runs, and three seeds of the same recipe end 0.04 apart, not 0.007.
+4. **Scaling the input by its own background and white point does what the tone augmentation already did.** A copy with a changed tone is answered like its original with the layer, and nearly so without it. Both scores lean against the layer (− 0.007, undecided), and the class "disturbed" did not come back (5, 0, 2 of 37).
+5. **Global average pooling cost this network 0.11 on both scores.** It fits its own training images worse (0.573 against 0.720), needs 7 to 13 epochs to leave the starting plateau, and gives one answer to all eight views of a picture more often mostly because it is wrong in all eight more often (32 % against 19 %). It was not run together with batch normalisation.
+6. **The class "disturbed" is recognised three times as often and is still mostly lost:** 5.3 of its 37 pictures on average (1.7 for E04b), and about one in three answers "disturbed" is right. The networks of the follow-up of step 5 that were trained without the tone change recognised 9, 7 and 6.
+7. **The mean over the eight symmetries still adds about one right answer in 100** to the kept network: positive for every seed, undecided by the rule.
+
+### What did not go as hoped
+
+- **The seed spread that E06a uncovered.** A fixed budget was meant to give a steadier measurement. Inside a run it does; between runs the three seeds now end 0.04 apart on the clean score (standard deviation 0.022; 0.016 on the test-like score), and that spread is the yardstick for everything built on E06a. With three seeds a change worth less than about 0.02 cannot count here: "undecided" for the schedule and for the scaling layer says that, not "no effect".
+- **E06a is kept without evidence in its favour.** Its rule keeps it because nothing counts against it.
+- **E06b is not kept,** and the class "disturbed", which the step was to take up at the input, did not come back.
+- **E06c is worse by 0.11,** where the plan expected no loss and had built the experiment on the input size on it. That experiment now uses the flattening head on both sides; its last layer then has 16,384 inputs at 256 px instead of 4,096.
+- **Pooling was never run together with batch normalisation,** and neither was the scaling layer: each of E06b, E06c and E06d was tried on E06a alone, and no two of them together.
+- **The scores of the kept network were chosen on the pictures that score it.** Four decisions were taken on the same 598 pictures and their copies, so the scores of E06d could be a little flattered by the choosing. The leaderboard, asked on 1/12 after this was written, did not show it: 0.7431 for the file of the step, above both of its offline scores.
+
+### Decision
+
+By the rules written before the runs, which the notebook applied itself, the chain of kept networks is E04b → E06a → E06d. **E06a is kept:** nothing counts against it on the test-like score. **E06b is not kept:** no difference counts in its favour. **E06c is not kept:** worse on both scores. **E06d is kept:** better on both scores and on "disturbed". The network of the ladder is now the CNN of steps 2 to 6 with a batch normalisation between every convolution and its ReLU (434,074 weights), trained for 100 epochs with a learning rate that falls from 0.001 to zero along a cosine, the weights of the last epoch; flattening head, dropout 0.2 before the last layer, no weight decay, no scaling layer, the augmentation of E04b. Its file is `outputs/ladder/L07/submission_E06d_mean_of_eight.csv`; Valeriia uploaded it on 1/12: public score 0.7431 (E04b: 0.6574). From here on networks are trained for a fixed budget and compared on their plain answers at the last epoch; the mean over the eight symmetries is measured at the end, on what was kept.
+
+### Compared with the team's first analysis
+
+Read after our own results (`src/RESEARCH_LOG.md` on `andre/main`, last changed on 25/11; entries E03, E10, E12, E13 and E15); what it says on each of the four questions is in the "Compare" line of each card. In sum: the teammate's log has the learning-rate schedule as one of several changes made together (0.590 to 0.736 on his clean validation fold, not separated) and a per-image normalisation by the sky level for his hand-made features; it has nothing on the head of his CNN and nothing on batch normalisation. His validation protocol differs from ours, so no number of his is on our scale. New here: each of the four changes alone, with three seeds, on the same pictures and with a rule written in advance; that for this network the schedule alone moves nothing that counts while batch normalisation alone gives 0.06; that pooling costs 0.11 without batch normalisation; and what a fixed budget shows about the spread of the seeds.
+
+### Not done in this step
+
+- **Mixup and cutout** (slides 08, pp. 70–72): Valeriia's decision of 1/12, "not now". Each would be one more experiment of three runs.
+- **The second laptop** (an RTX 3070): not touched, her decision of 1/12; every run of this step is on the one laptop with the Intel GPU.
+- Outside the step by the plan: more layers or channels, dropout after the blocks, a warm-up, label smoothing, another optimizer, class weights (step 8).
+
+### Still open
+
+- The file of E05a (step 6) is not uploaded. After the public score of the file of this step (0.7431 on 1/12) it would only add a fourth point to the comparison of our offline scores with the leaderboard.
+- Global average pooling together with batch normalisation: three runs, not made.
+- Why E06b lost the class "disturbed" that the saved networks without tone kept on scaled input: two possible reasons (card of E06b), not told apart.
+- Valeriia made no prediction for the four experiments: asked on 1/12 at 19:40, she chose to see the results without predicting. Her three questions on the step are still to be answered.
+
+### Added on 2/12: E06e, the weight decay and the dropout rate chosen by cross-validation
+
+Notebook: [L07b_cross_validation.ipynb](L07b_cross_validation.ipynb), run in the night of 1/12 (19:18 to 02:24, 7 h 6 min; log in `outputs/ladder/L07b/run.log`).
+
+- **Idea.** E06d has two brakes against overfitting that nobody chose by a measurement: a dropout rate of 0.2 and no weight decay. Choose both without looking at fold 0: for every candidate, four runs on the training side of the frozen split (train on three of the folds 1 to 4, score on the fourth).
+- **Course link.** Slides 03, pp. 6–10, 13 and 16 (cross-validation), pp. 14–15 (weight decay), pp. 17–22 (dropout); the lab of Lecture 3, "Cross Validation and Tuning", whose grid of weight decays (0, 0.1, 1.0) is used.
+- **The rule, written before the runs.** A candidate replaces the current value only if its mean over the four folds is higher and it is the better one in at least three of the four folds. Weight decay first (with the dropout rate of 0.2), then the dropout rate (with the chosen weight decay). Only if a value changes are three seeds trained on all of folds 1 to 4 and scored on fold 0; the new network is kept unless a difference counts against it on either score.
+- **Prediction.** The plan expected little from either brake, since the network does not fit its own training images fully (0.80), and had allowed for a weight decay of 1.0 that would be clearly bad. Valeriia's prediction: none asked for this notebook; she saw the first fold scores during the run.
+- **The search** (20 runs of about 16 minutes, 335 minutes of training):
+
+| Candidate | Mean of the four folds | By fold | Own training images | Against the current value |
+|---|---|---|---|---|
+| weight decay 0 (current), dropout 0.2 | 0.722 ± 0.022 | 0.717, 0.754, 0.708, 0.710 | 0.784 | – |
+| weight decay 0.1 | 0.721 ± 0.017 | 0.730, 0.739, 0.703, 0.711 | 0.792 | − 0.002, better in 2 of 4: no |
+| **weight decay 1.0** | 0.732 ± 0.021 | 0.730, 0.758, 0.707, 0.734 | 0.802 | + 0.010, better in 3 of 4: **chosen** |
+| **dropout 0**, weight decay 1.0 | 0.735 ± 0.010 | 0.735, 0.742, 0.720, 0.742 | 0.801 | + 0.002, better in 3 of 4: **chosen** |
+| dropout 0.2 (current), weight decay 1.0 | 0.732 ± 0.021 | 0.730, 0.758, 0.707, 0.734 | 0.802 | – |
+| dropout 0.5, weight decay 1.0 | 0.730 ± 0.008 | 0.724, 0.742, 0.725, 0.730 | 0.789 | − 0.002, better in 1 of 4: no |
+
+- **Result on fold 0 (E06e: weight decay 1.0, dropout rate 0; three seeds, 26 to 30 minutes each).** Clean 0.744 ± 0.009, test-like 0.736 ± 0.006; 75.7 and 74.7 right of 100 (E06d: 73.3 and 71.8). Against E06d: clean + 0.023 (+ 0.002 to + 0.044), test-like + 0.028 (+ 0.009 to + 0.046): both better by rule 7. F1 of "disturbed" 0.184 against 0.202, − 0.018 (− 0.129 to + 0.094): undecided. With the mean over the eight symmetries: clean 0.761 ± 0.010, test-like 0.752 ± 0.006 (77.3 and 76.3 right of 100).
+- **Observed.** The strong weight decay did not act as a brake: with it the network fits its own training images better (0.802 against 0.784 in the search; 0.832 against 0.801 on the three seeds) and ends with a lower loss on the training side and on the held-out side, and the gap between own and new images grows a little (0.088 against 0.080). That is what one expects if, in a network with batch normalisation, weight decay works through the effective learning rate (the size of a convolution's weights does not change what the layer computes; smaller weights make the same step turn them further). The notebook does not test this explanation; the next notebook searches the learning rate together with the weight decay. A dropout rate of 0.5 does act as a brake (it lowers the fit and narrows the gap), and the held-out score gains nothing from it.
+- **What did not go as hoped.** The best weight decay is the largest value that was tried: the search has not seen what lies beyond it. The margin for the dropout rate (0.002) is inside the noise: the choice says that dropout is not needed here, not that it hurts. Fold 0 measures two changed values at once and cannot say which carries the gain; the cross-validation points to the weight decay. The lower end of the clean interval is + 0.002. "Disturbed" does not move (4, 4, 6 of 37 recognised; E06d: 5, 6, 5).
+- **Decision.** E06e is kept: the chain of kept networks is E04b → E06a → E06d → E06e. Its file, `outputs/ladder/L07b/submission_E06e_mean_of_eight.csv` (seed 42 with the mean of eight: clean 0.752, test-like 0.747; 14,736 rows, checked by the notebook), is written and was not uploaded: the file of E06f replaced it on 3/12.
+
+### Added on 2/12: the input size, 256 px against 128 px (two runs of three)
+
+Notebook: [L07c_input_size.ipynb](L07c_input_size.ipynb). **It has not been executed to its end;** what follows is from the log of its first execution (`outputs/ladder/L07c/run_interrupted.log`) and the two runs it saved.
+
+- **Idea.** The hosts' images are 256 px; every notebook so far averages them down to 128 px. Train the kept network (E06e, the flattening head on both sides) on the full-size images, with the same augmentation at twice the shift, and compare with the three seeds of E06e at 128 px, which are read and not trained again. The rule, written before the runs: 256 px is kept only if a difference counts in its favour on the test-like score and none against it on the clean score.
+- **What happened.** The notebook started at 02:24 on 2/12. The laptop ran on its battery for stretches of the night (the system log shows the changes of the power source; it was not plugged in from 02:02 on); at 03:10 the battery was empty and the laptop slept until 08:36. The training went on at the epoch where it had stopped. The time limit per cell of our runner counts the hours asleep, so the execution could not have reached its end: it was stopped after its second run was saved (12:51).
+- **A rule for the third run, agreed with Valeriia at 11:31, before the second run ended** (the first run had come out a little below its twin): the third run is trained right away only if the second beats its 128 px twin on the test-like score; otherwise it is postponed and the laptop goes to the learning-rate search. The second run did not beat its twin.
+
+| Seed | Clean, 128 px (E06e) | Clean, 256 px | Test-like, 128 px | Test-like, 256 px |
+|---|---|---|---|---|
+| 42 | 0.7347 | 0.7248 | 0.7304 | 0.7172 |
+| 43 | 0.7452 | 0.7350 | 0.7351 | 0.7241 |
+| 44 | 0.7525 | not trained | 0.7415 | not trained |
+
+- **Reading.** Both runs lie about 0.01 below their twins on both scores, at about 90 s per epoch against 17 s (the network has 556,954 weights instead of 434,074: the last layer has 16,384 inputs instead of 4,096). Two runs give no verdict by the protocol (three seeds, a bootstrap interval), and a difference of 0.01 is about the spread of the seeds. What they do say is enough for the decision the rule asks for: there is no sign of a gain that would count in favour of 256 px.
+- **Decision.** The ladder stays at 128 px. The two runs stay on disk; the notebook can read them when it is executed again (a run that an interrupted execution finished is read, not trained, after a check that its reloaded weights give the scores of its last epoch), so the third run and the full comparison cost one run of about two and a half hours if a free slot appears. Until then this experiment is **not finished**, and its notebook holds no outputs.
+
+### Added on 2/12: the learning rate with the weight decay, then the budget of epochs
+
+Notebook: [L07d_learning_rate_and_budget.ipynb](L07d_learning_rate_and_budget.ipynb). Run on 2/12 in two starts (13:04 to 21:19, stopped by hand; 21:19 to 23:44, which read the finished runs from disk), 32 training runs in all; `check_nb.py`: 34 cells, 18 code cells, 0 not executed, 0 error outputs. Log: `outputs/ladder/L07d/run.log`. This notebook chooses on folds 1 to 4 and measures nothing on fold 0: it adds no row to the results table.
+
+- **Idea.** Two numbers of the recipe had never been chosen by a measurement: the starting learning rate (0.001, the value of the course lab) and the budget (100 epochs, a round number fixed before the runs of 1/12). Choose both the way L07b chose. The learning rate is searched on one grid with the weight decay: `AdamW` multiplies the two at every step, and with batch normalisation weight decay acts through the effective learning rate.
+- **Course link.** Slides 03, pp. 6–10, 13 and 16; the lab of Lecture 3, "Cross Validation and Tuning".
+- **The rule, written before the runs.** As in L07b: a candidate replaces the current value only if its mean over the four folds is higher and it is the better one in at least three of the four folds.
+- **Prediction** (in the notebook, before the runs): the lowest learning rate loses; the corner with the highest learning rate and the strongest decay may not train; whether 0.003 beats 0.001 is not known; 200 epochs score at least as well as 100. Valeriia made none before the run; with four cells known she judged that the current values were already right, and the other cells agreed.
+- **Stage 1, the grid** (mean clean weighted F1 of the four held-out folds; 100 epochs; in brackets the same networks on their own training images):
+
+| Learning rate | Weight decay 0.3 | 1.0 | 3.0 |
+|---|---|---|---|
+| 0.0003 | 0.688 (0.747) | 0.693 (0.750) | 0.705 (0.759) |
+| 0.001 | 0.729 (0.797) | **0.735 (0.801), the current cell** | 0.724 (0.768) |
+| 0.003 | 0.707 (0.786) | 0.686 (0.753) | not run |
+
+- **Stage 2, the budget,** at 0.001 with 1.0: 100 epochs 0.735 ± 0.010 (own images 0.801); **200 epochs 0.758 ± 0.029** (own images 0.879): + 0.023, better in three of four folds (+ 0.040, + 0.039, − 0.004, + 0.016): chosen.
+- **Observed.** The current cell stays: none of the seven others passes the rule. The learning rate matters most: at a weight decay of 1.0 both neighbours lose 0.04 to 0.05 in all four folds, so the lab's value was the right one. Near the top the weight decay matters little (0.729, 0.735, 0.724), and beyond 1.0 it begins to act as a brake (own images 0.768, gap 0.044). With the low learning rate more decay helps (0.688, 0.693, 0.705). The product of the two is not all that matters: cells with the same arithmetic of the decay differ by 0.03 to 0.04 in favour of the learning rate of 0.001. With twice the epochs the network fits its own images much more (0.879 against 0.801): it had not finished at 100. About a third of that arrives on new images, and the gap between own and new nearly doubles (0.122 against 0.067). "Disturbed" is recognised in 32 of 145 held-out images with 200 epochs, against 17.
+- **What did not go as hoped.** The grid of stage 1 cost about eight hours and gave no gain, only the knowledge that the two values were right. **One of its nine cells (0.003 with 3.0) was left out after 25 of the 32 runs,** when the current cell led the seven finished ones and both steps towards that corner had lowered the score: Valeriia asked whether there was a point in waiting for an answer that was already clear, and decided to go on. This was decided after seeing results, not by a rule written before; the notebook says so and shows the cell as not run. Only one longer budget was tried. The spread of the folds grows with 200 epochs (fold 3 gains nothing).
+- **Decision.** The recipe the search ends with is that of E06e with 200 epochs. It is not yet the network of the ladder: notebook L07e trains it on all of folds 1 to 4 with three seeds and scores it on fold 0 (experiment E06f), under a stricter rule because a run now costs twice as much.
+
+### Added on 3/12: E06f, the recipe of the search on fold 0, and the size of the network
+
+Notebook: [L07e_size_and_confirmation.ipynb](L07e_size_and_confirmation.ipynb). Run in the night of 2/12 in three starts, one after the other without a pause: stage 4 alone (23:44 to 02:19), stage 3 alone (02:19 to 04:23), then the notebook with both stages (04:23 to 04:28), which read what the two others had left. `check_nb.py`: 38 cells, 21 code cells, 0 not executed, 0 error outputs. Log: `outputs/ladder/L07e/run.log`.
+
+- **Idea.** Measure the recipe of the search once on pictures that chose nothing: E06e with 200 epochs, three seeds on all of folds 1 to 4, scored on fold 0 (E06f). And ask the question of the plan about capacity: does a wider network (32 channels in the first block instead of 16; 1,651,498 weights against 434,074) do better, by the same cross-validation?
+- **Course link.** Slides 03, pp. 6–10, 13 and 16; the lab of Lecture 3; the lab of Lecture 6 for `initial_channels`.
+- **The rules, written before the runs.** Size: the rule of the search (higher mean and better in three of four folds). E06f: kept if no difference counts against it on either score and, because a run costs twice as much, only if in addition a difference counts in its favour on the test-like score.
+- **Prediction** (in the notebook, before the runs): the wider network fits its own images better, and the held-out score may or may not follow; the gain of the search on fold 0 should be smaller than on the folds. Valeriia: none asked.
+- **E06f on fold 0** (three seeds of 50 minutes): clean 0.782 ± 0.014, test-like 0.778 ± 0.011; 78.9 and 78.4 right of 100 (E06e: 75.7 and 74.7). Against E06e: clean + 0.038 (+ 0.019 to + 0.058), test-like + 0.042 (+ 0.026 to + 0.058): both better; F1 of "disturbed" 0.315 against 0.184, + 0.131 (− 0.011 to + 0.265): undecided, 10, 8 and 10 of 37 recognised (E06e: 4, 4, 6). With the mean over the eight symmetries: clean 0.795 ± 0.003, test-like 0.787 ± 0.002 (80.0 and 79.3 right of 100).
+- **The size** (100 epochs, learning rate 0.001, mean of the four folds): the current network 0.735 (own images 0.801, 17.5 minutes a run); the wider network 0.728 (own images 0.815, 30.3 minutes a run): − 0.007, better in one fold of four by 0.00002. It does not pass.
+- **Observed.** Twice the epochs is the largest gain of the study, and larger on fold 0 than in the search (+ 0.038 against + 0.023), against our expectation; the runs here train on all four folds, and the budget was chosen between two candidates only. The network fits more (0.891 on its own images against 0.832) and the gap to new images grows (0.109 against 0.088). Nearly four times the weights buy 0.014 on the network's own images and nothing on new ones: at 100 epochs capacity was not what held the network back, time was. The plan had named capacity as the most likely lever of the study; that was wrong.
+- **What did not go as hoped.** The wider network gave nothing. It was tried at one learning rate and 100 epochs only; the deeper network and the wider one with 200 epochs were not run. A wider network that had passed would not have been measured on fold 0 in this notebook, for time. The seeds of E06f lie further apart than those of E06e (0.014 against 0.009). The gap between own and new images is now 0.11.
+- **Decision.** **E06f is kept:** the chain of kept networks is E04b → E06a → E06d → E06e → E06f. Its file, `outputs/ladder/L07e/submission_E06f_mean_of_eight.csv` (seed 42 with the mean of eight: clean 0.797, test-like 0.785; 14,736 rows, checked by the notebook), was written in the night of 2/12 and uploaded by Valeriia on 3/12 (next point). Written before the upload: from the two uploads of networks trained with the looks the public score lay about 0.02 above the test-like score of the file, which would put this one at about 0.80: an expectation, not a result.
+- **The public score (3/12).** Valeriia uploaded the file at about 11:20: **public leaderboard 0.7974**, her best so far (the file of E06d: 0.7431; the first file of the ladder, E04b: 0.6574). The network of the file has clean 0.7965 and test-like 0.7848 with the mean of eight, so the public score lies 0.013 above its test-like score and 0.001 above its clean score. The expectation of about 0.80 held; the rule "test-like + 0.02" would have said 0.805, which is 0.008 too high. For the three files of networks trained with the looks the public score lies 0.021 (E04b), 0.019 (E06d) and 0.013 (E06f) above the test-like score of the file. Between the files of E06d and E06f the leaderboard rose by 0.054, and their test-like and clean scores by about 0.06 each (0.724 → 0.785 and 0.733 → 0.797): the gain of the hyperparameter study (a weight decay of 1.0 with no dropout, then 200 epochs) is there on the test set too, a little smaller than on fold 0. One file and one seed per network: these are single points, with no interval. For comparison, read on 3/12 from Andrea's research logs as he pushed them on 1/12: the team's best public score is 0.8636, an ensemble of fine-tuned pretrained networks. Step 9 is where the ladder starts on pretrained networks.
+
+### Planned, not run
+
+- **L07f**, [L07f_pooling_with_batch_norm.ipynb](L07f_pooling_with_batch_norm.ipynb): E06g, the kept network with global average pooling instead of flattening. Proposed by Valeriia on 2/12 after the lesson on E06c; written and checked without the GPU; **planned, not run** (her word of 2/12: not yet).
+
+## Step 9: transfer learning, E08 (3/12)
+
+Notebook: [L09_transfer_learning.ipynb](L09_transfer_learning.ipynb). One run on 3/12 from 13:59 to 16:13: 2 h 14 min on the laptop's Intel GPU, half an hour of it standby pauses of the laptop. `check_nb.py`: 45 cells, 25 code cells, 0 not executed, 0 error outputs. Log: `outputs/ladder/L09/run.log`. The notebook needs two things that are not in the team's lock file, both installed or downloaded on 3/12 after Valeriia's yes to a question that named every file, its source and its size: the package `torchvision` 0.29.1 (in our own environment only; `uv.lock` and `pyproject.toml` are unchanged) and three ImageNet-1k weight files from `download.pytorch.org` (in `outputs/ladder/pretrained/`, outside Git).
+
+**Question.** Every network of the ladder learned its filters from our 2,399 training images. What do filters give that were learned elsewhere: a general-purpose pretrained network, kept exactly as it is, with a new last layer for our ten classes?
+
+**Course link.** Slides 08, pp. 107–130 (transfer learning and fine-tuning; p. 123: train the new output layer first, unfreeze afterwards). Lab of Lecture 7, "Transfer Learning and Fine-Tuning": EfficientNet-B0, frozen, with a dropout and a linear layer on top. Rule 3 of the competition forbids external data and allows pretrained weights of general-purpose models; ImageNet weights are the second.
+
+**Predictions.** Written in the plan before any run (`steps/S09_working_plan.md` in our notes): E08 most likely below E06f on both scores, between 0.60 and 0.75 on the clean one; a larger distance between the clean and the test-like score than for E06f; random weights far below pretrained ones; the last stage of the backbone not clearly better than the stage before it; a small gap between own and new images; no expectation for the backbone or for the input size. Valeriia's prediction: offered on 3/12, none made.
+
+### What we did
+
+- **Three words.** A *pretrained backbone* is a network whose weights were learned before, on another task: here ImageNet-1k, 1.28 million everyday photographs in 1,000 classes. Its convolution layers turn a picture into a short list of numbers, the *features*; its own last layer (features → 1,000 classes) is thrown away. *Frozen:* no weight of the backbone changes (no gradient is computed for it, and it runs in evaluation mode). The *head* is the new last part and the only thing that is trained: a linear layer from the features to our ten classes.
+- **Features are computed once.** A frozen backbone gives the same features for the same picture every time. So each training image went through each backbone once, in 16 augmented views (the augmentation of E04b at full size), the features were stored, and every head was trained on stored numbers, in seconds, on the CPU.
+- **Six candidates ("eyes"):** ResNet-18, EfficientNet-B0 (the backbone of the lab) and ConvNeXt-Tiny from `torchvision`, each at 224 px and at 128 px. The whole picture is resized (the published recipe cuts out the centre; the outer part of a galaxy image belongs to the galaxy) and scaled with the ImageNet mean and standard deviation.
+- **The search, on folds 1 to 4 with fold 0 closed,** by the rule of step 7: a candidate replaces the current value only if its mean over the four folds is higher and it is the better one in at least three of them. For every eye: the learning rate (0.0003, 0.001, 0.003, 0.01) with the weight decay (0, 0.1, 1.0), then the dropout rate (0, 0.1, 0.5), then a hidden layer of 256 units against none; start: the lab's recipe (0.001, no weight decay, dropout 0.1). Then the eye, each with its own head; start: EfficientNet-B0 at 224 px. Scored on the held-out images in three random looks each (our own generator of looks; the protocol's copies exist for fold 0 only). 90 candidates, 360 heads.
+- **E08 is the one eye and head the search ends with:** three seeds, each trained on all 2,399 training images for 100 epochs (AdamW, a cosine learning rate, the weights of the last epoch) and scored once on fold 0 under the frozen protocol, against the stored answers of E06f.
+- **The rules, written before any result and applied by the notebook:** E08 becomes the network of the ladder only if a difference counts in its favour on the test-like score and none counts against it on the clean score; otherwise E06f stays and no file is written; whatever E08 scores, it is the starting point of step 10; the diagnostics decide nothing.
+- **Checked:** each weight file loads with every key matched, carries the hash of its name and has the published number of weights; no weight of a backbone asks for a gradient, and the fingerprint of every tensor of every backbone is the same at the end of the notebook as after loading; an image gets the same features alone, in a batch and twice; the stored answers of E06f give its recorded scores; the augmentation is the code of the earlier notebooks, unchanged; the three checksums of the protocol are asserted at the start and unchanged at the end.
+
+### Results
+
+**The search** (weighted F1, mean of the four folds):
+
+![Every eye with its own head](figures/L09_search_eyes.png)
+
+| Eye | Its head: learning rate, weight decay, dropout | Held-out, three looks | Held-out, as they are | Own training images | Against the start |
+|---|---|---|---|---|---|
+| ResNet-18, 224 px | linear: 0.01, 0, 0.1 | 0.484 | 0.507 | 0.564 | − 0.064, better in 0 of 4 |
+| ResNet-18, 128 px | hidden layer of 256: 0.003, 0, 0 | 0.457 | 0.472 | 0.571 | − 0.091, 0 of 4 |
+| EfficientNet-B0, 224 px (the start) | linear: 0.01, 0.1, 0 | 0.548 | 0.565 | 0.702 | – |
+| EfficientNet-B0, 128 px | linear: 0.01, 0, 0.1 | 0.518 | 0.524 | 0.653 | − 0.030, 0 of 4 |
+| **ConvNeXt-Tiny, 224 px** | **linear: 0.01, 0, 0** | **0.602 ± 0.010** | 0.615 | 0.723 | **+ 0.054, 4 of 4: chosen** |
+| ConvNeXt-Tiny, 128 px | hidden layer of 256: 0.01, 0, 0 | 0.553 | 0.564 | 0.669 | + 0.005, 3 of 4: passes, with the lower mean |
+
+For comparison: the recipe of E06f scored 0.758 on the same folds, images as they are (notebook L07d).
+
+**E08 on fold 0:** the frozen ConvNeXt-Tiny at 224 px (27,820,128 weights, none changed) with a linear head (7,690 weights, the only ones trained).
+
+![Scores](figures/L09_scores.png)
+
+| | Clean | Test-like | Right of 100, clean | Right of 100, test-like | Own training images |
+|---|---|---|---|---|---|
+| E06f (the reference) | 0.782 ± 0.014 | 0.778 ± 0.011 | 78.9 | 78.4 | 0.891 |
+| **E08** | 0.617 ± 0.010 | 0.598 ± 0.005 | 62.2 | 60.4 | 0.720 |
+| E08 − E06f (95 % interval) | **− 0.165 (− 0.203 to − 0.130): worse** | **− 0.180 (− 0.213 to − 0.147): worse** | | | |
+| E06f, mean of eight | 0.795 ± 0.003 | 0.787 ± 0.002 | 80.0 | 79.3 | |
+| E08, mean of eight | 0.639 ± 0.007 | 0.614 ± 0.001 | 64.5 | 62.1 | |
+| E08 − E06f, mean of eight | − 0.156 (− 0.193 to − 0.120): worse | − 0.173 (− 0.206 to − 0.140): worse | | | |
+
+Mean ± standard deviation of three seeds (E08 by seed: clean 0.606, 0.619, 0.625; test-like 0.594, 0.603, 0.596). Three more readings of the same answers; none of them decides anything:
+
+- **"Disturbed":** 11, 11 and 10 of its 37 images recognised (E06f: 10, 8, 10); F1 0.360 against 0.315, + 0.045 (− 0.088 to + 0.181): undecided.
+- **Class by class** (F1 on the clean images, E08 against E06f): in-between smooth 0.58 against 0.90, merging 0.55 against 0.82, cigar smooth 0.47 against 0.73, barred spiral 0.61 against 0.81, round smooth 0.71 against 0.88, loose spiral 0.51 against 0.68, tight spiral 0.55 against 0.68: worse in all seven. Undecided: edge-on without bulge 0.80 against 0.86, edge-on with bulge 0.85 against 0.91, and "disturbed".
+
+![Class by class](figures/L09_classes.png)
+
+- **The test-like copies by what was done to them** (right answers of 100, E08 against E06f): nothing changed 63.7 against 76.8; tone changed 59.1 against 79.2; blur and noise 60.4 against 77.4; channels in another order 57.1 against 76.8.
+
+**Two diagnostics** (a linear layer on the standardised features of the training images as they are, by the four folds of the search, one fixed recipe; fold 0 not used):
+
+![Readable by depth](figures/L09_depth.png)
+
+| Features of ConvNeXt-Tiny at 224 px | Numbers per image | Held-out weighted F1 |
+|---|---|---|
+| random weights, the last features | 768 | 0.227 ± 0.020 |
+| pretrained, after the first layer (patches) | 96 | 0.205 ± 0.015 |
+| pretrained, after stage 1 | 96 | 0.317 ± 0.012 |
+| pretrained, after stage 2 | 192 | 0.408 ± 0.004 |
+| pretrained, after stage 3 | 384 | 0.556 ± 0.032 |
+| pretrained, after stage 4 | 768 | 0.581 ± 0.006 |
+
+A random guess gives 0.12.
+
+**Predictions against results.** Held: below E06f on both scores; a larger distance between the clean and the test-like score (0.019 against 0.004); random weights far below pretrained ones and above a guess; the last stage not clearly better than the one before it. Not held: the gap between own and new images is not small (0.104; E06f: 0.109). The clean score came out at the very bottom of the expected range.
+
+### What the results mean
+
+1. **A frozen pretrained backbone with a new head is far below our own CNN.** Of 100 new images it answers 62 right, E06f 79; of 100 copies in the look of the test set 60 against 78. Both differences are more than ten times the spread of the seeds.
+2. **The borrowed filters are worth a lot all the same.** The same architecture with random weights gives 0.23 where the pretrained one gives 0.58: what ImageNet taught the filters carries over to galaxies. It is not enough because these filters have never seen a galaxy, and our small CNN (64 times fewer weights) spent 200 epochs on nothing else. In the picture below nothing was trained on our images yet: the two edge-on classes already sit apart, the other classes lie on top of each other.
+
+![The training images as the frozen backbones describe them](figures/L09_features.jpg)
+
+3. **The frozen eye fails where classes differ by degree.** It tells an edge-on galaxy from the rest nearly as well as E06f (undecided on the clean images, a little worse on the copies), and mixes in-between smooth with round smooth (17 of 68 in-between smooth galaxies are called round, seed 42) and the three spiral classes with each other: how round, how tightly wound.
+4. **The features set the limit, not the head.** The head reaches only 0.72 on the very images it was trained on; the largest learning rate, no weight decay and no dropout won; a hidden layer added nothing. Larger learning rates and three times the epochs, checked after the run (next section), make the head fit its own images better and leave the held-out score where it was.
+5. **The backbone that is better on ImageNet is better on galaxies** (published accuracy 69.8, 77.7, 82.5 of 100; our held-out score 0.484, 0.548, 0.602), **and 224 px beats 128 px for all three** (+ 0.027 to + 0.049), unlike for our own CNN in step 7.
+6. **Frozen features move with the colours.** E08 loses most on copies with a changed tone or with the channels in another order, and its two scores lie 0.019 apart. Our own CNN learned from the augmentation, with all its weights, to look past these changes; here only the head could adapt.
+7. **The mean over the eight symmetries gives a little more than it gave E06f** (+ 0.022 and + 0.017 against + 0.013 and + 0.009). A likely reason, not tested: ImageNet photographs have an up and a down, and nothing told the frozen filters that a galaxy has none.
+8. **Our classes become readable in the third of the four stages** (+ 0.15, the largest step); the last stage adds 0.025. The two stages hold 90 % of the weights of the backbone. So fine-tuning has to reach at least these two, not only the last one.
+
+### What did not go as hoped
+
+- **E08 lies at the bottom of the expected range,** 0.17 below E06f.
+- **The chosen learning rate of the head is the largest of its grid, for five of the six eyes,** and the score was still rising towards it. Checked after the results on the same four folds from the stored features (`tools/scratch_step9/edge_check.py` in our notes; fold 0 not read; a diagnostic that decides nothing). Held-out score in three looks, in brackets the head on its own training images:
+
+| Learning rate of the head | 100 epochs | 300 epochs |
+|---|---|---|
+| 0.01 (chosen) | 0.602 (0.723) | 0.600 (0.755) |
+| 0.03 | 0.599 (0.743) | 0.594 (0.769) |
+| 0.1 | 0.586 (0.750) | 0.583 (0.770) |
+| 0.3 | 0.579 (0.744) | not run |
+
+  Nothing lies beyond the edge: the grid ended where the answer was.
+- **What the bank of 16 stored views costs** against a fresh view in every epoch (the lab's way) is not measured: that check of the plan was not run.
+- **Several things change at once between E06f and E08:** the filters, the architecture, the input size and its scaling, the head. Step 9 is one idea, not one changed line; only the diagnostic with random weights separates the pretraining from the architecture.
+- **The search is scored on looks from our own generator,** not on the protocol's copies; and it took 47 minutes (12 of them a standby pause), not the "seconds" a single head costs: there are 360 heads.
+- **The laptop went to standby three times during the run** and ran on its battery for part of it; the run survived, half an hour was lost.
+
+### Decision
+
+By the rules written before the run, **E08 is not kept:** it is worse on both scores. **The network of the ladder stays E06f;** the chain of kept networks is unchanged (E04b → E06a → E06d → E06e → E06f), no submission file is written, and the best file of the ladder is still that of E06f (public 0.7974). By rule 3, E08 is the starting point of step 10: its backbone, its input size and its trained heads. Its probabilities on the scored images and on the copies are stored for the ensemble of step 12 (`outputs/ladder/L09/probabilities_E08.npz`).
+
+### Compared with the team's work
+
+Read after our own result (`src/RESEARCH_LOG_DELL.md` on `andre/research/galaxy-morphology-classification`, the lines on frozen features only). Andrea started his pretrained line the same way: frozen encoders at 224 px, the whole picture resized, one view without augmentation, a linear or small head on standardised features. His frozen ConvNeXt-Tiny with a linear head scored 0.580 on one fold (the best epoch chosen on that fold); our fixed linear probe on the same architecture gives 0.577 ± 0.011 on four folds, and our head trained with augmentation 0.615. Different weights (`timm` against `torchvision`), different subsets and folds: the same size is all the comparison says. His frozen EfficientNetV2-S (0.607 over four folds) and frozen DINOv2 ViT-B/14 (0.663) are not among our candidates. He moved on to fine-tuning, as step 10 does. New here: three backbones at two input sizes chosen by one rule; the comparison with a CNN trained from scratch under one protocol with intervals; random against pretrained weights; and where in the backbone our classes appear.
+
+### What we do next
+
+| Step | The one thing that changes | What of step 9 it uses |
+|---|---|---|
+| 10 (E09) | Fine-tuning: the network of E08 with every weight trainable, a small learning rate chosen on folds 1 to 4 | ConvNeXt-Tiny at 224 px; the head of E08 of the same seed as the start (slide 123: head first, then unfreeze); the finding that stages 3 and 4 matter |
+| 12 | An ensemble of E06f with the network of step 10 | the stored probabilities; equal weights fixed in advance |
+
+### Still open
+
+- Valeriia's three questions on the step (what a pretrained network is and what we take from it; what "frozen" means and why the features can be stored; what the result shows and what step 10 changes) are not answered yet, and she made no prediction.
+- The check of the stored bank against a fresh view per epoch was not run.
+
+## Step 10: fine-tuning, E09 (3/12 to 4/12)
+
+Notebook: [L10_fine_tuning.ipynb](L10_fine_tuning.ipynb). One run in four starts, from 3/12 17:26 to 4/12 09:18 on the laptop's clock: 10.8 hours of computing on the laptop's Intel GPU, spread over 15.9 hours. The notebook was stopped three times because the laptop was needed, and started again; every finished training run was read from disk, and about eleven minutes of training were lost. `check_nb.py`: 35 cells, 19 code cells, 0 not executed, 0 error outputs. Log: `outputs/ladder/L10/run.log`. Nothing was installed or downloaded for this step: it uses the package `torchvision` and the ConvNeXt-Tiny weight file of step 9.
+
+**Question.** In step 9 the borrowed network was kept exactly as it came, and it lost to our own CNN by 0.17. What happens when its 28 million weights are allowed to learn our galaxies too?
+
+**Course link.** Slides 08, pp. 122–123: fine-tuning retrains the whole network from the pretrained weights with a lower learning rate; best practice is to train the new output layer alone first and to unfreeze afterwards. Lab of Lecture 7, third experiment: the transfer-learning model is loaded, every stage of EfficientNet-B0 is unfrozen and the learning rate goes from 0.001 to 0.00001. The instructors' logbook of 30/11, "Fine-Tuning" (riddles; our reading: the whole network may learn if the machine can carry it; and different learning rates for old and new layers, which this run does not try).
+
+**Predictions.** Written in the plan before any run (`steps/S10_working_plan.md` in our notes): in the search, fine-tuning beats the frozen network in all four folds, by a wide margin at 0.0001 and by less at 0.00001; E09 better than E06f on both scores, between 0.80 and 0.86 on the clean one (held with less confidence once E08 had come out at 0.617); own images well above new ones, a gap larger than the 0.11 of E06f; a small spread of the seeds; no expectation for "disturbed". Valeriia's prediction: offered on 3/12, none made.
+
+### What we did
+
+- **Fine-tuning** is training that goes on from weights that already know something. The backbone starts from its ImageNet weights, the head from the weights step 9 gave it, and from there every one of the 27,827,818 weights may move. In step 9 only 7,690 of them could.
+- **The network is the one step 9 ended with,** read from its files and not chosen again: ConvNeXt-Tiny at 224 px with a linear head. Each seed starts from the head of E08 of the same seed (slide 123: a new head starts from random weights, and its first gradients would damage the pretrained filters).
+- **The recipe:** AdamW, batches of 64, one learning rate for all weights, no weight decay, a cosine learning rate that falls to zero over 20 epochs, the weights of the last epoch. A training image is a fresh augmented view in every epoch (the augmentation of E04b at full size), as since step 5; the stored bank of step 9 only works for a frozen backbone. ConvNeXt-Tiny has no batch normalisation, so the lab's question of frozen batch statistics does not arise.
+- **The search has one knob, the fine-tuning learning rate,** on folds 1 to 4 with fold 0 closed: 0.00001 (the lab's value) and 0.0001. The current value at the start is no fine-tuning at all, the frozen network of step 9 on the same split, so fine-tuning has to earn its place before fold 0 is opened. The rule of step 7: a candidate replaces the current value only if its mean over the four folds is higher and it is the better one in at least three of them. For every split the head is trained again on its three training folds, so the held-out fold is in no head. Scored as in step 9: the held-out images in three random looks each.
+- **E09 on fold 0:** three seeds, fine-tuned on all 2,399 training images with the learning rate of the search and scored once under the frozen protocol, against the stored answers of E06f.
+- **The rules, written before any result and applied by the notebook:** E09 becomes the network of the ladder only if a difference counts in its favour on the test-like score and none counts against it on the clean score; otherwise E06f stays and no file is written ("undecided" is not "kept"); the diagnostics decide nothing.
+- **A look past the edge of the grid, planned before the run:** only if the search chooses its largest learning rate, the next larger one (0.0003) is trained on the same four splits, after everything else is finished and on disk. It reads no image of fold 0 and decides nothing.
+- **Checked:** the three checksums of the protocol are asserted at the start and unchanged at the end; the stored answers of E06f and of E08 give their recorded scores; before any training step the assembled network of every seed gives the stored answers of E08 on the clean images of fold 0; the frozen network of every split repeats the score step 9 recorded for it; every weight asks for a gradient, and the backbone is changed after training; the augmentation is the code of the earlier notebooks, unchanged; no image of fold 0 is in any split of the search. The notebook passed its smoke test twice before the run.
+
+### Results
+
+**The search** (weighted F1 on the held-out fold, three random looks per image):
+
+![The search](figures/L10_search.png)
+
+| Fine-tuning learning rate | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Mean | As they are | Training loss, last epoch | By the rule |
+|---|---|---|---|---|---|---|---|---|
+| none: the frozen network of step 9 (the start) | 0.601 | 0.615 | 0.601 | 0.590 | 0.602 | 0.615 | – | – |
+| 0.00001 (the lab's value) | 0.704 | 0.728 | 0.697 | 0.721 | 0.713 | 0.730 | 0.66 | + 0.111, better in 4 of 4: passes, with the lower mean |
+| **0.0001** | 0.821 | 0.797 | 0.784 | 0.798 | **0.800 ± 0.016** | 0.811 | 0.23 | **+ 0.198, 4 of 4: chosen** |
+| 0.0003 (past the edge of the grid; trained after E09 was judged; decides nothing) | 0.841 | 0.816 | 0.792 | 0.817 | 0.816 | 0.829 | 0.18 | + 0.017 over 0.0001, 4 of 4: it would have replaced it |
+
+For comparison: the recipe of E06f scored 0.758 on the same folds, images as they are (notebook L07d; by fold 0.775, 0.781, 0.716, 0.758). "Disturbed" recognised in the four folds together, of 145: 29, 39 and 55 (frozen, 0.00001, 0.0001).
+
+**E09 on fold 0:** ConvNeXt-Tiny at 224 px with its linear head, all 27,827,818 weights trained for 20 epochs with a learning rate of 0.0001.
+
+![Scores](figures/L10_scores.png)
+
+| | Clean | Test-like | Right of 100, clean | Right of 100, test-like | Own training images |
+|---|---|---|---|---|---|
+| E06f (the reference) | 0.782 ± 0.014 | 0.778 ± 0.011 | 78.9 | 78.4 | 0.891 |
+| E08 (step 9: the same network, frozen) | 0.617 ± 0.010 | 0.598 ± 0.005 | 62.2 | 60.4 | 0.720 |
+| **E09** | 0.802 ± 0.006 | 0.798 ± 0.003 | 80.5 | 80.2 | 0.961 |
+| E09 − E06f (95 % interval) | **+ 0.020 (− 0.007 to + 0.048): undecided** | **+ 0.020 (− 0.003 to + 0.044): undecided** | | | |
+| E09 − E08 (95 % interval) | + 0.186 (+ 0.148 to + 0.223): better | + 0.201 (+ 0.167 to + 0.234): better | | | |
+| E06f, mean of eight | 0.795 ± 0.003 | 0.787 ± 0.002 | 80.0 | 79.3 | |
+| E09, mean of eight | 0.810 ± 0.012 | 0.806 ± 0.005 | 81.5 | 80.9 | |
+| E09 − E06f, mean of eight | + 0.016 (− 0.010 to + 0.041): undecided | + 0.019 (− 0.006 to + 0.043): undecided | | | |
+
+Mean ± standard deviation of three seeds (E09 by seed: clean 0.807, 0.804, 0.796; test-like 0.801, 0.798, 0.795. E06f: clean 0.770, 0.778, 0.798; test-like 0.767, 0.778, 0.788). A difference counts when its 95 % interval over pictures does not contain zero and it is larger than the spread of the seeds (0.014 and 0.011 here). Both differences pass the second test and fail the first. More readings of the same answers; none of them decides anything:
+
+- **"Disturbed":** 10, 10 and 9 of its 37 images recognised (E06f: 10, 8, 10; E08: 11, 11, 10); F1 0.303 against 0.315, − 0.011 (− 0.166 to + 0.124): undecided.
+- **Class by class** (F1 on the clean images, E09 against E06f): better in two classes, on both scores: tight spiral 0.80 against 0.68 (+ 0.117, + 0.041 to + 0.198) and edge-on with bulge 0.95 against 0.91 (+ 0.048, + 0.011 to + 0.091). Undecided in the other eight: merging 0.85 against 0.82, barred spiral 0.84 against 0.81, round smooth 0.87 against 0.88, in-between smooth 0.90 against 0.90, cigar smooth 0.70 against 0.73, loose spiral 0.68 against 0.68, edge-on without bulge 0.86 against 0.86, and "disturbed". Worse in none.
+
+![Class by class](figures/L10_classes.png)
+
+- **The test-like copies by what was done to them** (right answers of 100, E09 against E06f): nothing changed 79.3 against 76.8; tone changed 81.1 against 79.2; blur and noise 77.9 against 77.4; channels in another order 79.3 against 76.8.
+- **The curves.** The two scores of fold 0 were written down every five epochs and chose nothing. The training loss falls from 1.3–1.4 to 0.20–0.22. The test-like score rises at every look in every seed (0.73–0.75, 0.77–0.78, 0.78–0.79 and 0.795–0.801 after 5, 10, 15 and 20 epochs) and reaches the mean of E06f after 10 to 15 epochs.
+
+![Curves](figures/L10_curves.png)
+
+**Predictions against results.** Held: fine-tuning beats the frozen network in all four folds at both learning rates, by more at 0.0001; own images well above new ones (a gap of 0.159 against 0.109); a small spread of the seeds (0.006 and 0.003). Not held: "better than E06f on both scores". E09 is ahead on both, and the rule calls both undecided; the clean score lies at the bottom of the expected range (0.80 to 0.86).
+
+### What the results mean
+
+1. **Fine-tuning changes the borrowed network completely.** Frozen, it answered 62 of 100 new images right; with every weight trained for 20 epochs it answers 80.5. On both scores E09 is better than E08 by 0.19 to 0.20, far outside any interval. The pretrained filters were a good start that had never seen a galaxy; twenty epochs on 2,399 galaxies were enough to adapt them.
+2. **Against our own CNN the answer is "ahead, not proven".** E09 is 0.020 above E06f on both scores: about ten pictures of 598. The 95 % intervals reach from − 0.007 to + 0.048 and from − 0.003 to + 0.044; they contain zero, and by the rule written before the run that is "undecided". On the test-like score every seed of E09 lies above every seed of E06f; on the clean score the seeds overlap.
+3. **The folds of the search lean further the same way.** On folds 1 to 4, images as they are, fine-tuning scores 0.811 where the recipe of E06f scored 0.758: ahead in all four folds (+ 0.059, + 0.017, + 0.086, + 0.051). On fold 0 the lead is 0.020. There a run has one seed and a quarter fewer training images, and the rule reads fold 0 only: a hint that the lead is real, and no more.
+4. **The larger the learning rate, the better, as far as we went:** 0.713, 0.800 and 0.816 for 0.00001, 0.0001 and 0.0003. The lab's value is too small for a budget of 20 epochs: its training loss ends at 0.66, and the weights have moved little when the schedule reaches zero. The best value may lie beyond 0.0003.
+5. **With a fresh augmented view in every epoch, all the weights learn to look past colour.** The two scores of E09 lie 0.004 apart, as for E06f; for the frozen E08 it was 0.019. Where the channels are in another order E09 answers 79.3 of 100 right (E08: 57.1).
+6. **It gains where a class differs from its neighbour by degree:** tight spiral against loose spiral (47 of the 61 tight spirals recognised by seed 42; E06f: 37) and edge-on with bulge. "Disturbed" does not move: about 10 of 37, as for E06f.
+7. **It learns its training images nearly by heart and is no worse on new ones for it.** 0.96 on its own images, 0.80 on new ones: a gap of 0.16 (E06f: 0.11). The instructors' riddle of 1/12 says to look before a regulariser is added. The look says there is room for one; it does not say that one would help.
+8. **The mean over the eight symmetries gives it less than it gave the frozen network** (+ 0.008 on both scores; E08: + 0.022 and + 0.017; E06f: + 0.013 and + 0.009). A likely reason, not tested: training on mirrored and turned views taught the fine-tuned filters what the frozen ones did not know, that a galaxy has no up and no down.
+
+### What did not go as hoped
+
+- **No kept network and no new file.** The lead over E06f is there in the numbers and too small for 598 pictures and three seeds to prove; a difference of about 0.03 would have counted.
+- **The learning rate ended at the edge of its grid, for the second step in a row.** This time the check was planned and ran by itself: 0.0003 is better than the chosen 0.0001 in all four folds (+ 0.017). So E09 was not trained with the best learning rate we know of, and 0.0003 is again the largest value tried.
+- **The first steps of fine-tuning throw the network off, and the recipe has no warm-up.** AdamW sizes the step of each weight from the gradients it has seen so far; at the first steps it has seen almost none, so all 28 million weights move by the full learning rate at once. The mean loss of the first epoch is 1.4 to 1.7 at 0.0001 and 2.3 to 2.6 at 0.0003 (the network starts at 1.1; a random guess gives 2.30). It is back below its start in the second epoch. A check on training images before the run (`tools/scratch_step9/warmup_check.py` in our notes) showed that a warm-up removes the jump and gives no lead after two epochs, so the recipe was left as planned; what the jump costs after 20 epochs was not measured.
+- **"Disturbed" did not improve.**
+- **Several things differ between E06f and E09 at once** (the filters, the architecture, the input size, the budget): the step is one idea, not one changed line.
+- **The search is scored on looks from our own generator,** with one seed per split.
+- **One night became sixteen hours.** The run stood still for five of them: it was stopped three times because the laptop was needed. In the evening of 3/12 the charger was out for most of an hour while the run trained, and the battery fell from 59 % to 14 %. Nothing was lost; nothing would have stopped the run either.
+
+### Decision
+
+By the rules written before the run, **E09 is not kept:** it is undecided on both scores. **The network of the ladder stays E06f;** the chain of kept networks is unchanged (E04b → E06a → E06d → E06e → E06f), no submission file is written, and the best file of the ladder is still that of E06f (public 0.7974). The three networks of E09 and their probabilities on the scored images and on the copies are stored for the ensemble of step 12 (`outputs/ladder/L10/`, outside Git). The first candidate for a next run is the same recipe with a learning rate of 0.0003. It is an expensive run and waits for Valeriia's word.
+
+### Compared with the team's work
+
+Read after our own result, on 4/12 (`src/RESEARCH_LOG_HP.md` and `src/RESEARCH_LOG_DELL.md` on Andrea's research branches: the passages on his fine-tuned ConvNeXt networks; his code was not read). His fine-tuned ConvNeXt-Tiny differs from E09 in what it starts from and in how it is trained: weights from DINOv3, a self-supervised pretraining on a far larger collection of images, loaded through `timm` (ours: the ImageNet-1k weights of `torchvision`); a learning rate of 0.001 for the head and 0.00002 to 0.00005 for the backbone (ours: 0.0001 for everything); a correction of the channel order in front of the network. His log gives 0.811 for it with the last two stages trained and about 0.82 with all of them, on his own out-of-fold folds 1 to 4; 0.83 for ConvNeXt-Base; 0.84 for a bag of four ConvNeXt-Large. Ours: 0.811 on our folds 1 to 4, images as they are, and 0.829 with the learning rate past the edge. Different weights, folds, image subsets and scoring: that the two lines end at the same size is all the comparison says. His log also reports what did not help him on top of that recipe: layer-wise learning rates, progressive unfreezing, LoRA, adapters, weight averaging, label smoothing, class weights, rotation augmentation, twice the epochs. His public scores of 0.855 to 0.869 are blends of several such networks with a DINOv2 vision transformer, not one network. New here: fine-tuning measured against the same network frozen and against a CNN trained from scratch, under one protocol with intervals; the learning rate chosen by a rule that starts from "no fine-tuning"; a planned look past the edge of the grid.
+
+### What we do next
+
+| Step | The one thing that changes | What of step 10 it uses |
+|---|---|---|
+| 10, a second run (waits for Valeriia's word) | E09 with a learning rate of 0.0003 on fold 0: three seeds, the same rule | the four finished search runs with 0.0003; the recipe, unchanged |
+| 12 | An ensemble of E06f with the fine-tuned network | the stored probabilities; equal weights fixed in advance |
+
+### Still open
+
+- Whether a second run is made, and with what: Valeriia's choice.
+- The explanations step 10 owes for the oral: what fine-tuning changes, step by step; why the head is trained first; the jump of the first steps of AdamW; why "undecided" is not "kept". Her three questions on step 9 are not answered yet either, and she made no prediction for E09.
+- Not tried: a warm-up; a smaller learning rate for the backbone than for the head; a longer budget; anything against the gap between own and new images.
