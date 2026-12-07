@@ -18,8 +18,11 @@
 | **Score** | **0.870** weighted F1 on the public leaderboard (first baseline: 0.574)                                                                                                                                                                                |
 
 <p align="center">
-  <img src="docs/journey/img/pipeline.svg" alt="Pipeline: channel-order check, fine-tuned members in two families, per-family averages, 35/65 weighted mix, submission CSV" width="100%">
+  <img src="docs/journey/img/pipeline_w6.svg" alt="Pipeline: channel-order check, five fine-tuned members in two families, per-family averages, 35/65 weighted mix, submission CSV" width="100%">
 </p>
+
+<p align="center"><em>The final model: our best submission, <code>W6-ViTL14-D4-s42-44_ctl</code> (public leaderboard F1
+0.8700). All figures and numbers in this README describe this model unless stated otherwise.</em></p>
 
 ## The challenge
 
@@ -31,7 +34,11 @@ official description.
 
 ## The model
 
-Five pretrained backbones are fine-tuned on the cleaned training set, each trained with several random seeds:
+This section describes our final and best submission, `W6-ViTL14-D4-s42-44_ctl` (public leaderboard F1 0.8700). Our
+second submission, `S-next-12` (0.8685), differs only in the members: it drops the ViT-L/14 and adds a ConvNeXt-L on
+the log-polar view.
+
+Five pretrained backbones are fine-tuned on the cleaned training set, most of them with several random seeds:
 
 | Family             | Backbone          | What is fine-tuned   | Input           | Validation F1 |
 |--------------------|-------------------|----------------------|-----------------|---------------|
@@ -46,6 +53,34 @@ Some test images have their colour channels swapped; for those, a detector finds
 predictions are averaged over them too. Finally, the two families are averaged separately and mixed with weights
 0.35 (Vision Transformers) and 0.65 (ConvNeXts).
 
+**Vision Transformers.** The first half of each pretrained network stays frozen; the second half and a new head on
+the CLS token are trained.
+
+<p align="center">
+  <img src="docs/journey/img/members_vit.svg" alt="DINOv2 ViT-B/14 and ViT-L/14: patch embedding and first half of the blocks frozen, second half fine-tuned, frozen final LayerNorm, new head on the CLS token" width="100%">
+</p>
+
+**ConvNeXts.** The whole pretrained network is trained, with smaller learning rates for the early stages, and a new
+two-layer head replaces the classifier.
+
+<p align="center">
+  <img src="docs/journey/img/members_convnext.svg" alt="DINOv3 ConvNeXt-T (log-polar), ConvNeXt-B and ConvNeXt-L: all stages fine-tuned with layer-wise learning rates, global pooling, new MLP head" width="100%">
+</p>
+
+**Putting it together.** The final model is 21 trained networks. Each predicts several rotated and mirrored copies of
+the test image, and the probabilities are averaged per member, per family, and finally mixed 35 / 65.
+
+<p align="center">
+  <img src="docs/journey/img/members_assembly.svg" alt="21 trained networks, each predicting 4 or 8 test-time views, averaged per member, per family and mixed 0.35 / 0.65" width="100%">
+</p>
+
+**A worked example.** What each piece does to one image, from the raw input to the predicted class. The galaxy is a
+drawing (the competition images cannot be redistributed) and the probabilities are illustrative.
+
+<p align="center">
+  <img src="docs/journey/img/worked_example.svg" alt="Worked example: a galaxy image is checked, resized and copied in 8 orientations; Vision Transformers cut it into patches, ConvNeXts build feature maps; each head outputs 10 class probabilities, mixed 0.35 / 0.65 into the prediction" width="100%">
+</p>
+
 ¹ The image resampled in polar coordinates around its centre, so that a rotation of the galaxy becomes a sideways
 shift.
 
@@ -53,14 +88,6 @@ The backbone names link to the original pretrained models on Hugging Face. The C
 releases; the DINOv2 checkpoints were loaded from Meta's [DINOv2 repository](https://github.com/facebookresearch/dinov2)
 through `torch.hub`, and the links point to Meta's official Hugging Face release of the same models. *Validation F1*
 is the out-of-fold weighted F1 of our cross-validation protocol (see the glossary below).
-
-## What made the difference
-
-- **Cleaning the data.** The training set was deliberately corrupted: grey copies with swapped labels, a pasted
-  overlay on 332 images, near-duplicates with conflicting labels. We kept 2,979 trusted images.
-- **Validation we could trust.** A 4-fold split that keeps near-duplicates in the same fold gives scores that follow
-  the public leaderboard closely (Pearson correlation 0.99 over 10 submissions), so we chose models offline.
-- **Mixing two model families.** The ensemble scores about 0.01 above its best single model.
 
 ## Results
 
@@ -70,7 +97,24 @@ is the out-of-fold weighted F1 of our cross-validation protocol (see the glossar
 | CNN trained from scratch, tuned step by step ([report](src/experiments/incremental_baseline/REPORT.md)) | 0.797                 |
 | **Final ensemble**                                                                                      | **0.870**             |
 
-We also submitted a second ensemble (0.8685), which swaps the ViT-L model for a ConvNeXt-L on the log-polar view.
+### The two submitted models
+
+The competition allowed two final submissions. Both are ensembles of five fine-tuned members; they differ only in
+which members they use.
+
+| Submission | Members | Validation F1 (OOF) | Public leaderboard F1 |
+|---|---|---:|---:|
+| **`W6-ViTL14-D4-s42-44_ctl`** (final model) | 0.35 · mean(ViT-B, ViT-L) + 0.65 · mean(ConvNeXt-T log-polar, ConvNeXt-B, ConvNeXt-L) | 0.8535 | **0.8700** |
+| `S-next-12` | 0.35 · ViT-B + 0.65 · mean(ConvNeXt-T log-polar, ConvNeXt-B, ConvNeXt-L, ConvNeXt-L log-polar) | 0.8521 | 0.8685 |
+
+<p align="center">
+  <img src="docs/journey/img/pipeline_w6.svg" alt="Submission 1, W6-ViTL14: ViT-B and ViT-L averaged, ConvNeXt-T log-polar, ConvNeXt-B and ConvNeXt-L averaged, mixed 0.35 / 0.65; public F1 0.8700" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/journey/img/pipeline_snext12.svg" alt="Submission 2, S-next-12: ViT-B alone, four ConvNeXts averaged (T log-polar, B, L, L log-polar), mixed 0.35 / 0.65; public F1 0.8685" width="100%">
+</p>
+
 The full story, including more than 40 ideas that did not help, is in [docs/PROJECT_JOURNEY.md](docs/PROJECT_JOURNEY.md).
 
 <details>

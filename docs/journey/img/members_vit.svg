@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 668" width="1480" height="668" role="img" aria-labelledby="title desc">
+  <title id="title">Vision Transformer members (DINOv2)</title>
+  <desc id="desc">Two DINOv2 Vision Transformers. The patch embedding and the first half of the transformer blocks stay frozen; the second half is fine-tuned; a new head reads the CLS token after the frozen final LayerNorm.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#f1f5f9"/><line x1="0" y1="0" x2="0" y2="6" stroke="#e2e8f0" stroke-width="2.5"/>
+    </pattern>
+    <radialGradient id="galaxy" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff7e6"/><stop offset="0.25" stop-color="#fcd9a8"/>
+      <stop offset="0.6" stop-color="#7c6aa8" stop-opacity="0.55"/><stop offset="1" stop-color="#0b1020" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lpgrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7e6"/><stop offset="0.22" stop-color="#fcd9a8"/>
+      <stop offset="0.55" stop-color="#7c6aa8" stop-opacity="0.6"/><stop offset="1" stop-color="#0b1020" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      text { font-family: Inter, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .title { font-size: 22px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #64748b; }
+      .row-title { font-size: 15px; font-weight: 700; }
+      .row-sub { font-size: 12.5px; fill: #64748b; }
+      .box-title { font-size: 13px; font-weight: 700; }
+      .box-sub { font-size: 11.5px; fill: #64748b; }
+      .tiny { font-size: 10.5px; fill: #64748b; }
+      .tiny-b { font-size: 10.5px; font-weight: 700; }
+      .lr { font-size: 11px; font-weight: 700; }
+      .legend { font-size: 12px; fill: #475569; }
+      .badge { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .foot { font-size: 12px; fill: #64748b; }
+      .foot-b { font-size: 12px; font-weight: 700; fill: #475569; }
+      .wire { fill: none; stroke: #94a3b8; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .card { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.2; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="1479" height="667" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="title" x="40" y="52">Vision Transformer members · DINOv2</text>
+  <text class="subtitle" x="40" y="78">The first half of the pretrained network stays frozen, the second half is fine-tuned, and a new head classifies the CLS token.</text>
+  <rect x="40" y="107" width="22" height="14" rx="3" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="legend" x="70" y="118">pretrained, frozen</text>
+  <rect x="206.0" y="107" width="22" height="14" rx="3" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="legend" x="236.0" y="118">pretrained, fine-tuned</text>
+  <rect x="400.0" y="107" width="22" height="14" rx="3" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="legend" x="430.0" y="118">new layer, trained from scratch</text>
+  <rect x="30" y="142" width="1420" height="214" rx="16" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="48" y="156" width="62" height="26" rx="13" fill="#4f46e5" stroke="none" stroke-width="1.2"/>
+  <text class="badge" x="79.0" y="174" text-anchor="middle">HP6</text>
+  <text class="row-title" x="124" y="174">DINOv2 ViT-B/14</text>
+  <text class="row-sub" x="275.0" y="174">1 model  ·  12 blocks, last 6 fine-tuned  ·  width 768</text>
+  <g filter="url(#shadow)"><rect x="48" y="216" width="130" height="124" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/></g>
+  <rect x="73" y="226" width="80" height="80" rx="8" fill="#0b1020"/>
+  <ellipse cx="113.0" cy="266.0" rx="33.6" ry="22.400000000000002" fill="url(#galaxy)" transform="rotate(-25 113.0 266.0)"/>
+  <path d="M89.0,272.4 q12.0,-20.0 25.6,-8.0" stroke="#c8b8ef" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M137.0,259.6 q-12.0,20.0 -25.6,8.0" stroke="#c8b8ef" stroke-width="2" fill="none" opacity="0.7"/>
+  <circle cx="113.0" cy="266.0" r="5.6000000000000005" fill="#fffaf0"/>
+  <text class="box-sub" x="113" y="324" text-anchor="middle">224 × 224 px</text>
+  <path class="wire" d="M178,278 H204" marker-end="url(#arrow)"/>
+  <rect x="206" y="226" width="138" height="104" rx="12" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <g fill="none" stroke="#94a3b8" stroke-width="1.4"><path d="M320,240 v-2.5 a3,3 0 0 1 6,0 v2.5"/></g>
+  <rect x="318" y="239.5" width="10" height="7" rx="1.5" fill="#94a3b8"/>
+  <text class="box-title" x="220" y="256">Patch embedding</text>
+  <text class="box-sub" x="220" y="276">16 × 16 patches</text>
+  <text class="box-sub" x="220" y="293">+ CLS token</text>
+  <text class="box-sub" x="220" y="310">257 tokens × 768</text>
+  <path class="wire" d="M344,278 H370" marker-end="url(#arrow)"/>
+  <rect x="372.0" y="232" width="46.7" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="395.3" y="283" text-anchor="middle" style="fill:#94a3b8">1</text>
+  <rect x="426.7" y="232" width="46.7" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="450.0" y="283" text-anchor="middle" style="fill:#94a3b8">2</text>
+  <rect x="481.3" y="232" width="46.7" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="504.7" y="283" text-anchor="middle" style="fill:#94a3b8">3</text>
+  <rect x="536.0" y="232" width="46.7" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="559.3" y="283" text-anchor="middle" style="fill:#94a3b8">4</text>
+  <rect x="590.7" y="232" width="46.7" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="614.0" y="283" text-anchor="middle" style="fill:#94a3b8">5</text>
+  <rect x="645.3" y="232" width="46.7" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="668.7" y="283" text-anchor="middle" style="fill:#94a3b8">6</text>
+  <rect x="700.0" y="232" width="46.7" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="723.3" y="283" text-anchor="middle" style="fill:#ffffff">7</text>
+  <rect x="754.7" y="232" width="46.7" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="778.0" y="283" text-anchor="middle" style="fill:#ffffff">8</text>
+  <rect x="809.3" y="232" width="46.7" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="832.7" y="283" text-anchor="middle" style="fill:#ffffff">9</text>
+  <rect x="864.0" y="232" width="46.7" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="887.3" y="283" text-anchor="middle" style="fill:#ffffff">10</text>
+  <rect x="918.7" y="232" width="46.7" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="942.0" y="283" text-anchor="middle" style="fill:#ffffff">11</text>
+  <rect x="973.3" y="232" width="46.7" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="996.7" y="283" text-anchor="middle" style="fill:#ffffff">12</text>
+  <path d="M372,336 v6 H692.0 v-6" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M700.0,336 v6 H1020 v-6" fill="none" stroke="#4f46e5" stroke-width="1.2"/>
+  <g fill="none" stroke="#94a3b8" stroke-width="1.4"><path d="M474.0,356 v-2.5 a3,3 0 0 1 6,0 v2.5"/></g>
+  <rect x="472.0" y="355.5" width="10" height="7" rx="1.5" fill="#94a3b8"/>
+  <text class="tiny" x="488.0" y="361" style="fill:#64748b">blocks 1–6 frozen</text>
+  <circle cx="789.0" cy="356.5" r="5" fill="#4f46e5"/>
+  <path d="M789.0,353 l1.6,3.5 l-1.6,3.5 l-1.6,-3.5 Z" fill="#ffffff"/>
+  <text class="tiny-b" x="800.0" y="361" style="fill:#4f46e5">blocks 7–12 fine-tuned · lr 3e-5</text>
+  <text class="tiny-b" x="696.0" y="222" text-anchor="middle" style="fill:#475569">Transformer blocks</text>
+  <path class="wire" d="M1020,278 H1046" marker-end="url(#arrow)"/>
+  <rect x="1048" y="232" width="92" height="92" rx="12" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <g fill="none" stroke="#94a3b8" stroke-width="1.4"><path d="M1118,246 v-2.5 a3,3 0 0 1 6,0 v2.5"/></g>
+  <rect x="1116" y="245.5" width="10" height="7" rx="1.5" fill="#94a3b8"/>
+  <text class="box-title" x="1094" y="274" text-anchor="middle">Final</text>
+  <text class="box-title" x="1094" y="291" text-anchor="middle">LayerNorm</text>
+  <path class="wire" d="M1140,278 H1176" marker-end="url(#arrow)"/>
+  <text class="tiny-b" x="1158" y="268" text-anchor="middle" style="fill:#475569">CLS</text>
+  <g filter="url(#shadow)"><rect x="1178" y="206" width="254" height="144" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/></g>
+  <clipPath id="hc1178206"><rect x="1178" y="206" width="254" height="144" rx="12"/></clipPath>
+  <rect x="1178" y="206" width="254" height="5" rx="0" fill="#d97706" stroke="none" stroke-width="1.2" clip-path="url(#hc1178206)"/>
+  <text class="box-title" x="1192" y="232">New head</text>
+  <text class="lr" x="1418" y="232" text-anchor="end" style="fill:#d97706">lr 1e-3</text>
+  <rect x="1190" y="246" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="261" style="fill:#0f172a">LayerNorm (no learned parameters)</text>
+  <rect x="1190" y="272" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="287" style="fill:#0f172a">Dropout 0.1</text>
+  <rect x="1190" y="298" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="313" style="fill:#0f172a">Linear 768 → 10 classes</text>
+  <rect x="30" y="377" width="1420" height="214" rx="16" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="48" y="391" width="62" height="26" rx="13" fill="#4f46e5" stroke="none" stroke-width="1.2"/>
+  <text class="badge" x="79.0" y="409" text-anchor="middle">ViT-L</text>
+  <text class="row-title" x="124" y="409">DINOv2 ViT-L/14</text>
+  <text class="row-sub" x="275.0" y="409">3 seeds × 4 fold models = 12 networks  ·  24 blocks, last 12 fine-tuned  ·  width 1024</text>
+  <g filter="url(#shadow)"><rect x="48" y="451" width="130" height="124" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/></g>
+  <rect x="73" y="461" width="80" height="80" rx="8" fill="#0b1020"/>
+  <ellipse cx="113.0" cy="501.0" rx="33.6" ry="22.400000000000002" fill="url(#galaxy)" transform="rotate(-25 113.0 501.0)"/>
+  <path d="M89.0,507.4 q12.0,-20.0 25.6,-8.0" stroke="#c8b8ef" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M137.0,494.6 q-12.0,20.0 -25.6,8.0" stroke="#c8b8ef" stroke-width="2" fill="none" opacity="0.7"/>
+  <circle cx="113.0" cy="501.0" r="5.6000000000000005" fill="#fffaf0"/>
+  <text class="box-sub" x="113" y="559" text-anchor="middle">224 × 224 px</text>
+  <path class="wire" d="M178,513 H204" marker-end="url(#arrow)"/>
+  <rect x="206" y="461" width="138" height="104" rx="12" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <g fill="none" stroke="#94a3b8" stroke-width="1.4"><path d="M320,475 v-2.5 a3,3 0 0 1 6,0 v2.5"/></g>
+  <rect x="318" y="474.5" width="10" height="7" rx="1.5" fill="#94a3b8"/>
+  <text class="box-title" x="220" y="491">Patch embedding</text>
+  <text class="box-sub" x="220" y="511">16 × 16 patches</text>
+  <text class="box-sub" x="220" y="528">+ CLS token</text>
+  <text class="box-sub" x="220" y="545">257 tokens × 1024</text>
+  <path class="wire" d="M344,513 H370" marker-end="url(#arrow)"/>
+  <rect x="372.0" y="467" width="21.2" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="382.6" y="518" text-anchor="middle" style="fill:#94a3b8">1</text>
+  <rect x="399.2" y="467" width="21.2" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="409.9" y="518" text-anchor="middle" style="fill:#94a3b8">2</text>
+  <rect x="426.5" y="467" width="21.2" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="437.1" y="518" text-anchor="middle" style="fill:#94a3b8">3</text>
+  <rect x="453.8" y="467" width="21.2" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="464.4" y="518" text-anchor="middle" style="fill:#94a3b8">4</text>
+  <rect x="481.0" y="467" width="21.2" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="491.6" y="518" text-anchor="middle" style="fill:#94a3b8">5</text>
+  <rect x="508.2" y="467" width="21.2" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="518.9" y="518" text-anchor="middle" style="fill:#94a3b8">6</text>
+  <rect x="535.5" y="467" width="21.2" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="546.1" y="518" text-anchor="middle" style="fill:#94a3b8">7</text>
+  <rect x="562.8" y="467" width="21.2" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="573.4" y="518" text-anchor="middle" style="fill:#94a3b8">8</text>
+  <rect x="590.0" y="467" width="21.2" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="600.6" y="518" text-anchor="middle" style="fill:#94a3b8">9</text>
+  <rect x="617.2" y="467" width="21.2" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="627.9" y="518" text-anchor="middle" style="fill:#94a3b8">10</text>
+  <rect x="644.5" y="467" width="21.2" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="655.1" y="518" text-anchor="middle" style="fill:#94a3b8">11</text>
+  <rect x="671.8" y="467" width="21.2" height="92" rx="6" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="tiny-b" x="682.4" y="518" text-anchor="middle" style="fill:#94a3b8">12</text>
+  <rect x="699.0" y="467" width="21.2" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="709.6" y="518" text-anchor="middle" style="fill:#ffffff">13</text>
+  <rect x="726.2" y="467" width="21.2" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="736.9" y="518" text-anchor="middle" style="fill:#ffffff">14</text>
+  <rect x="753.5" y="467" width="21.2" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="764.1" y="518" text-anchor="middle" style="fill:#ffffff">15</text>
+  <rect x="780.8" y="467" width="21.2" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="791.4" y="518" text-anchor="middle" style="fill:#ffffff">16</text>
+  <rect x="808.0" y="467" width="21.2" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="818.6" y="518" text-anchor="middle" style="fill:#ffffff">17</text>
+  <rect x="835.2" y="467" width="21.2" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="845.9" y="518" text-anchor="middle" style="fill:#ffffff">18</text>
+  <rect x="862.5" y="467" width="21.2" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="873.1" y="518" text-anchor="middle" style="fill:#ffffff">19</text>
+  <rect x="889.8" y="467" width="21.2" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="900.4" y="518" text-anchor="middle" style="fill:#ffffff">20</text>
+  <rect x="917.0" y="467" width="21.2" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="927.6" y="518" text-anchor="middle" style="fill:#ffffff">21</text>
+  <rect x="944.2" y="467" width="21.2" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="954.9" y="518" text-anchor="middle" style="fill:#ffffff">22</text>
+  <rect x="971.5" y="467" width="21.2" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="982.1" y="518" text-anchor="middle" style="fill:#ffffff">23</text>
+  <rect x="998.8" y="467" width="21.2" height="92" rx="6" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.2"/>
+  <text class="tiny-b" x="1009.4" y="518" text-anchor="middle" style="fill:#ffffff">24</text>
+  <path d="M372,571 v6 H692.0 v-6" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+  <path d="M700.0,571 v6 H1020 v-6" fill="none" stroke="#4f46e5" stroke-width="1.2"/>
+  <g fill="none" stroke="#94a3b8" stroke-width="1.4"><path d="M474.0,591 v-2.5 a3,3 0 0 1 6,0 v2.5"/></g>
+  <rect x="472.0" y="590.5" width="10" height="7" rx="1.5" fill="#94a3b8"/>
+  <text class="tiny" x="488.0" y="596" style="fill:#64748b">blocks 1–12 frozen</text>
+  <circle cx="789.0" cy="591.5" r="5" fill="#4f46e5"/>
+  <path d="M789.0,588 l1.6,3.5 l-1.6,3.5 l-1.6,-3.5 Z" fill="#ffffff"/>
+  <text class="tiny-b" x="800.0" y="596" style="fill:#4f46e5">blocks 13–24 fine-tuned · lr 3e-5</text>
+  <text class="tiny-b" x="696.0" y="457" text-anchor="middle" style="fill:#475569">Transformer blocks</text>
+  <path class="wire" d="M1020,513 H1046" marker-end="url(#arrow)"/>
+  <rect x="1048" y="467" width="92" height="92" rx="12" fill="url(#hatch)" stroke="#cbd5e1" stroke-width="1.2"/>
+  <g fill="none" stroke="#94a3b8" stroke-width="1.4"><path d="M1118,481 v-2.5 a3,3 0 0 1 6,0 v2.5"/></g>
+  <rect x="1116" y="480.5" width="10" height="7" rx="1.5" fill="#94a3b8"/>
+  <text class="box-title" x="1094" y="509" text-anchor="middle">Final</text>
+  <text class="box-title" x="1094" y="526" text-anchor="middle">LayerNorm</text>
+  <path class="wire" d="M1140,513 H1176" marker-end="url(#arrow)"/>
+  <text class="tiny-b" x="1158" y="503" text-anchor="middle" style="fill:#475569">CLS</text>
+  <g filter="url(#shadow)"><rect x="1178" y="441" width="254" height="144" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/></g>
+  <clipPath id="hc1178441"><rect x="1178" y="441" width="254" height="144" rx="12"/></clipPath>
+  <rect x="1178" y="441" width="254" height="5" rx="0" fill="#d97706" stroke="none" stroke-width="1.2" clip-path="url(#hc1178441)"/>
+  <text class="box-title" x="1192" y="467">New head</text>
+  <text class="lr" x="1418" y="467" text-anchor="end" style="fill:#d97706">lr 1e-3</text>
+  <rect x="1190" y="481" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="496" style="fill:#0f172a">LayerNorm (no learned parameters)</text>
+  <rect x="1190" y="507" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="522" style="fill:#0f172a">Dropout 0.1</text>
+  <rect x="1190" y="533" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="548" style="fill:#0f172a">Linear 1024 → 10 classes</text>
+  <line x1="40" y1="616" x2="1440" y2="616" stroke="#f1f5f9" stroke-width="1.2"/>
+  <text x="40" y="646"><tspan class="foot-b">Training: </tspan><tspan class="foot">AdamW, weight decay 0.01, batch 32, 20 epochs (2 warm-up + cosine decay), gradient clipping 1.0, random rotations as augmentation (HP6: 4 rotations; ViT-L: rotations and mirrors).</tspan></text>
+</svg>

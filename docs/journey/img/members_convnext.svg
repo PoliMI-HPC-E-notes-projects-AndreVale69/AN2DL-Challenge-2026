@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 830" width="1480" height="830" role="img" aria-labelledby="title desc">
+  <title id="title">ConvNeXt members (DINOv3)</title>
+  <desc id="desc">Three DINOv3 ConvNeXts, fully fine-tuned with layer-wise learning rates: 2e-5 for the stem and the first three stages, 5e-5 for the last stage and its LayerNorm, 1e-3 for a new MLP head after global average pooling.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#94a3b8"/>
+    </marker>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#f1f5f9"/><line x1="0" y1="0" x2="0" y2="6" stroke="#e2e8f0" stroke-width="2.5"/>
+    </pattern>
+    <radialGradient id="galaxy" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff7e6"/><stop offset="0.25" stop-color="#fcd9a8"/>
+      <stop offset="0.6" stop-color="#7c6aa8" stop-opacity="0.55"/><stop offset="1" stop-color="#0b1020" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lpgrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7e6"/><stop offset="0.22" stop-color="#fcd9a8"/>
+      <stop offset="0.55" stop-color="#7c6aa8" stop-opacity="0.6"/><stop offset="1" stop-color="#0b1020" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      text { font-family: Inter, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .title { font-size: 22px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #64748b; }
+      .row-title { font-size: 15px; font-weight: 700; }
+      .row-sub { font-size: 12.5px; fill: #64748b; }
+      .box-title { font-size: 13px; font-weight: 700; }
+      .box-sub { font-size: 11.5px; fill: #64748b; }
+      .tiny { font-size: 10.5px; fill: #64748b; }
+      .tiny-b { font-size: 10.5px; font-weight: 700; }
+      .lr { font-size: 11px; font-weight: 700; }
+      .legend { font-size: 12px; fill: #475569; }
+      .badge { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .foot { font-size: 12px; fill: #64748b; }
+      .foot-b { font-size: 12px; font-weight: 700; fill: #475569; }
+      .wire { fill: none; stroke: #94a3b8; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .card { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.2; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="1479" height="829" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="title" x="40" y="52">ConvNeXt members · DINOv3</text>
+  <text class="subtitle" x="40" y="78">The whole pretrained network is fine-tuned, with smaller learning rates for the early layers; a new two-layer head replaces the classifier.</text>
+  <rect x="40" y="107" width="22" height="14" rx="3" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <text class="legend" x="70" y="118">pretrained, fine-tuned · lr 2e-5</text>
+  <rect x="304.0" y="107" width="22" height="14" rx="3" fill="#0d9488" stroke="#0d9488" stroke-width="1.2"/>
+  <text class="legend" x="334.0" y="118">pretrained, fine-tuned · lr 5e-5</text>
+  <rect x="568.0" y="107" width="22" height="14" rx="3" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="legend" x="598.0" y="118">new layer, trained from scratch · lr 1e-3</text>
+  <rect x="30" y="142" width="1420" height="196" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="48" y="156" width="62" height="26" rx="13" fill="#0d9488" stroke="none" stroke-width="1.2"/>
+  <text class="badge" x="79.0" y="174" text-anchor="middle">LP</text>
+  <text class="row-title" x="124" y="174">DINOv3 ConvNeXt-T</text>
+  <text class="row-sub" x="293.8" y="174">3 seeds  ·  log-polar input  ·  3 + 3 + 9 + 3 blocks</text>
+  <g filter="url(#shadow)"><rect x="48" y="204" width="130" height="116" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/></g>
+  <rect x="73" y="212" width="80" height="80" rx="8" fill="#0b1020"/>
+  <clipPath id="lpclip73212"><rect x="73" y="212" width="80" height="80" rx="8"/></clipPath>
+  <g clip-path="url(#lpclip73212)"><rect x="73" y="212" width="80" height="80" fill="url(#lpgrad)"/><path d="M77.0,274.4 l24.0,-28.799999999999997" stroke="#c8b8ef" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/><path d="M117.0,274.4 l24.0,-28.799999999999997" stroke="#c8b8ef" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/></g>
+  <text class="box-sub" x="113" y="308" text-anchor="middle">log-polar 224 px</text>
+  <path class="wire" d="M178,262 H204" marker-end="url(#arrow)"/>
+  <rect x="206" y="222" width="66" height="80" rx="10" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <text class="box-title" x="239" y="258" text-anchor="middle">Stem</text>
+  <text class="tiny" x="239" y="275" text-anchor="middle" style="fill:#0f172a">4×4 conv</text>
+  <path class="wire" d="M272,262 H296" marker-end="url(#arrow)"/>
+  <rect x="298" y="222" width="45.6" height="80" rx="10" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <rect x="302.0" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="317.2" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="332.4" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <text class="tiny-b" x="320.8" y="212" text-anchor="middle" style="fill:#475569">Stage 1</text>
+  <text class="tiny" x="320.8" y="318" text-anchor="middle">96 ch</text>
+  <path class="wire" d="M343.6,262 H359.6"/>
+  <rect x="359.6" y="222" width="45.6" height="80" rx="10" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <rect x="363.6" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="378.8" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="394.0" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <text class="tiny-b" x="382.4" y="212" text-anchor="middle" style="fill:#475569">Stage 2</text>
+  <text class="tiny" x="382.4" y="318" text-anchor="middle">192 ch</text>
+  <path class="wire" d="M405.2,262 H421.2"/>
+  <rect x="421.2" y="222" width="136.8" height="80" rx="10" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <rect x="425.2" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="440.4" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="455.6" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="470.8" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="486.0" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="501.2" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="516.4" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="531.6" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="546.8" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <text class="tiny-b" x="489.6" y="212" text-anchor="middle" style="fill:#475569">Stage 3</text>
+  <text class="tiny" x="489.6" y="318" text-anchor="middle">384 ch</text>
+  <path class="wire" d="M558.0,262 H574.0"/>
+  <rect x="574.0" y="222" width="45.6" height="80" rx="10" fill="#0d9488" stroke="#0d9488" stroke-width="1.2"/>
+  <rect x="578.0" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.35"/>
+  <rect x="593.2" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.35"/>
+  <rect x="608.4" y="238" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.35"/>
+  <text class="tiny-b" x="596.8" y="212" text-anchor="middle" style="fill:#475569">Stage 4</text>
+  <text class="tiny" x="596.8" y="318" text-anchor="middle">768 ch</text>
+  <path class="wire" d="M619.6,262 H1046" marker-end="url(#arrow)"/>
+  <rect x="1048" y="222" width="104" height="80" rx="10" fill="#0d9488" stroke="#0d9488" stroke-width="1.2"/>
+  <text class="box-title" x="1100" y="256" text-anchor="middle" style="fill:#ffffff">Global pool</text>
+  <text class="box-title" x="1100" y="274" text-anchor="middle" style="fill:#ffffff">+ LayerNorm</text>
+  <path class="wire" d="M1152,262 H1176" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)"><rect x="1178" y="184" width="254" height="156" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/></g>
+  <clipPath id="hc1178184"><rect x="1178" y="184" width="254" height="156" rx="12"/></clipPath>
+  <rect x="1178" y="184" width="254" height="5" rx="0" fill="#d97706" stroke="none" stroke-width="1.2" clip-path="url(#hc1178184)"/>
+  <text class="box-title" x="1192" y="210">New head</text>
+  <text class="lr" x="1418" y="210" text-anchor="end" style="fill:#d97706">lr 1e-3</text>
+  <rect x="1190" y="224" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="239" style="fill:#0f172a">Linear 768 → 256</text>
+  <rect x="1190" y="250" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="265" style="fill:#0f172a">GELU</text>
+  <rect x="1190" y="276" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="291" style="fill:#0f172a">Dropout 0.3</text>
+  <rect x="1190" y="302" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="317" style="fill:#0f172a">Linear 256 → 10 classes</text>
+  <rect x="30" y="362" width="1420" height="196" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="48" y="376" width="62" height="26" rx="13" fill="#0d9488" stroke="none" stroke-width="1.2"/>
+  <text class="badge" x="79.0" y="394" text-anchor="middle">B</text>
+  <text class="row-title" x="124" y="394">DINOv3 ConvNeXt-B</text>
+  <text class="row-sub" x="293.8" y="394">2 seeds  ·  224 px input  ·  3 + 3 + 27 + 3 blocks</text>
+  <g filter="url(#shadow)"><rect x="48" y="424" width="130" height="116" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/></g>
+  <rect x="73" y="432" width="80" height="80" rx="8" fill="#0b1020"/>
+  <ellipse cx="113.0" cy="472.0" rx="33.6" ry="22.400000000000002" fill="url(#galaxy)" transform="rotate(-25 113.0 472.0)"/>
+  <path d="M89.0,478.4 q12.0,-20.0 25.6,-8.0" stroke="#c8b8ef" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M137.0,465.6 q-12.0,20.0 -25.6,8.0" stroke="#c8b8ef" stroke-width="2" fill="none" opacity="0.7"/>
+  <circle cx="113.0" cy="472.0" r="5.6000000000000005" fill="#fffaf0"/>
+  <text class="box-sub" x="113" y="528" text-anchor="middle">224 × 224 px</text>
+  <path class="wire" d="M178,482 H204" marker-end="url(#arrow)"/>
+  <rect x="206" y="442" width="66" height="80" rx="10" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <text class="box-title" x="239" y="478" text-anchor="middle">Stem</text>
+  <text class="tiny" x="239" y="495" text-anchor="middle" style="fill:#0f172a">4×4 conv</text>
+  <path class="wire" d="M272,482 H296" marker-end="url(#arrow)"/>
+  <rect x="298" y="442" width="45.6" height="80" rx="10" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <rect x="302.0" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="317.2" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="332.4" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <text class="tiny-b" x="320.8" y="432" text-anchor="middle" style="fill:#475569">Stage 1</text>
+  <text class="tiny" x="320.8" y="538" text-anchor="middle">128 ch</text>
+  <path class="wire" d="M343.6,482 H359.6"/>
+  <rect x="359.6" y="442" width="45.6" height="80" rx="10" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <rect x="363.6" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="378.8" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="394.0" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <text class="tiny-b" x="382.4" y="432" text-anchor="middle" style="fill:#475569">Stage 2</text>
+  <text class="tiny" x="382.4" y="538" text-anchor="middle">256 ch</text>
+  <path class="wire" d="M405.2,482 H421.2"/>
+  <rect x="421.2" y="442" width="410.4" height="80" rx="10" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <rect x="425.2" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="440.4" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="455.6" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="470.8" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="486.0" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="501.2" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="516.4" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="531.6" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="546.8" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="562.0" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="577.2" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="592.4" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="607.6" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="622.8" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="638.0" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="653.2" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="668.4" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="683.6" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="698.8" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="714.0" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="729.2" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="744.4" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="759.6" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="774.8" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="790.0" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="805.2" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="820.4" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <text class="tiny-b" x="626.4" y="432" text-anchor="middle" style="fill:#475569">Stage 3</text>
+  <text class="tiny" x="626.4" y="538" text-anchor="middle">512 ch</text>
+  <path class="wire" d="M831.6,482 H847.6"/>
+  <rect x="847.6" y="442" width="45.6" height="80" rx="10" fill="#0d9488" stroke="#0d9488" stroke-width="1.2"/>
+  <rect x="851.6" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.35"/>
+  <rect x="866.8" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.35"/>
+  <rect x="882.0" y="458" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.35"/>
+  <text class="tiny-b" x="870.4" y="432" text-anchor="middle" style="fill:#475569">Stage 4</text>
+  <text class="tiny" x="870.4" y="538" text-anchor="middle">1024 ch</text>
+  <path class="wire" d="M893.2,482 H1046" marker-end="url(#arrow)"/>
+  <rect x="1048" y="442" width="104" height="80" rx="10" fill="#0d9488" stroke="#0d9488" stroke-width="1.2"/>
+  <text class="box-title" x="1100" y="476" text-anchor="middle" style="fill:#ffffff">Global pool</text>
+  <text class="box-title" x="1100" y="494" text-anchor="middle" style="fill:#ffffff">+ LayerNorm</text>
+  <path class="wire" d="M1152,482 H1176" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)"><rect x="1178" y="404" width="254" height="156" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/></g>
+  <clipPath id="hc1178404"><rect x="1178" y="404" width="254" height="156" rx="12"/></clipPath>
+  <rect x="1178" y="404" width="254" height="5" rx="0" fill="#d97706" stroke="none" stroke-width="1.2" clip-path="url(#hc1178404)"/>
+  <text class="box-title" x="1192" y="430">New head</text>
+  <text class="lr" x="1418" y="430" text-anchor="end" style="fill:#d97706">lr 1e-3</text>
+  <rect x="1190" y="444" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="459" style="fill:#0f172a">Linear 1024 → 256</text>
+  <rect x="1190" y="470" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="485" style="fill:#0f172a">GELU</text>
+  <rect x="1190" y="496" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="511" style="fill:#0f172a">Dropout 0.3</text>
+  <rect x="1190" y="522" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="537" style="fill:#0f172a">Linear 256 → 10 classes</text>
+  <rect x="30" y="582" width="1420" height="196" rx="16" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="48" y="596" width="62" height="26" rx="13" fill="#0d9488" stroke="none" stroke-width="1.2"/>
+  <text class="badge" x="79.0" y="614" text-anchor="middle">L</text>
+  <text class="row-title" x="124" y="614">DINOv3 ConvNeXt-L</text>
+  <text class="row-sub" x="293.8" y="614">3 seeds  ·  224 px input  ·  3 + 3 + 27 + 3 blocks</text>
+  <g filter="url(#shadow)"><rect x="48" y="644" width="130" height="116" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/></g>
+  <rect x="73" y="652" width="80" height="80" rx="8" fill="#0b1020"/>
+  <ellipse cx="113.0" cy="692.0" rx="33.6" ry="22.400000000000002" fill="url(#galaxy)" transform="rotate(-25 113.0 692.0)"/>
+  <path d="M89.0,698.4 q12.0,-20.0 25.6,-8.0" stroke="#c8b8ef" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M137.0,685.6 q-12.0,20.0 -25.6,8.0" stroke="#c8b8ef" stroke-width="2" fill="none" opacity="0.7"/>
+  <circle cx="113.0" cy="692.0" r="5.6000000000000005" fill="#fffaf0"/>
+  <text class="box-sub" x="113" y="748" text-anchor="middle">224 × 224 px</text>
+  <path class="wire" d="M178,702 H204" marker-end="url(#arrow)"/>
+  <rect x="206" y="662" width="66" height="80" rx="10" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <text class="box-title" x="239" y="698" text-anchor="middle">Stem</text>
+  <text class="tiny" x="239" y="715" text-anchor="middle" style="fill:#0f172a">4×4 conv</text>
+  <path class="wire" d="M272,702 H296" marker-end="url(#arrow)"/>
+  <rect x="298" y="662" width="45.6" height="80" rx="10" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <rect x="302.0" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="317.2" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="332.4" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <text class="tiny-b" x="320.8" y="652" text-anchor="middle" style="fill:#475569">Stage 1</text>
+  <text class="tiny" x="320.8" y="758" text-anchor="middle">192 ch</text>
+  <path class="wire" d="M343.6,702 H359.6"/>
+  <rect x="359.6" y="662" width="45.6" height="80" rx="10" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <rect x="363.6" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="378.8" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="394.0" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <text class="tiny-b" x="382.4" y="652" text-anchor="middle" style="fill:#475569">Stage 2</text>
+  <text class="tiny" x="382.4" y="758" text-anchor="middle">384 ch</text>
+  <path class="wire" d="M405.2,702 H421.2"/>
+  <rect x="421.2" y="662" width="410.4" height="80" rx="10" fill="#5eead4" stroke="#5eead4" stroke-width="1.2"/>
+  <rect x="425.2" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="440.4" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="455.6" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="470.8" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="486.0" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="501.2" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="516.4" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="531.6" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="546.8" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="562.0" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="577.2" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="592.4" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="607.6" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="622.8" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="638.0" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="653.2" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="668.4" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="683.6" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="698.8" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="714.0" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="729.2" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="744.4" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="759.6" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="774.8" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="790.0" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="805.2" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <rect x="820.4" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.55"/>
+  <text class="tiny-b" x="626.4" y="652" text-anchor="middle" style="fill:#475569">Stage 3</text>
+  <text class="tiny" x="626.4" y="758" text-anchor="middle">768 ch</text>
+  <path class="wire" d="M831.6,702 H847.6"/>
+  <rect x="847.6" y="662" width="45.6" height="80" rx="10" fill="#0d9488" stroke="#0d9488" stroke-width="1.2"/>
+  <rect x="851.6" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.35"/>
+  <rect x="866.8" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.35"/>
+  <rect x="882.0" y="678" width="7.2" height="48" rx="3" fill="#ffffff" opacity="0.35"/>
+  <text class="tiny-b" x="870.4" y="652" text-anchor="middle" style="fill:#475569">Stage 4</text>
+  <text class="tiny" x="870.4" y="758" text-anchor="middle">1536 ch</text>
+  <path class="wire" d="M893.2,702 H1046" marker-end="url(#arrow)"/>
+  <rect x="1048" y="662" width="104" height="80" rx="10" fill="#0d9488" stroke="#0d9488" stroke-width="1.2"/>
+  <text class="box-title" x="1100" y="696" text-anchor="middle" style="fill:#ffffff">Global pool</text>
+  <text class="box-title" x="1100" y="714" text-anchor="middle" style="fill:#ffffff">+ LayerNorm</text>
+  <path class="wire" d="M1152,702 H1176" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)"><rect x="1178" y="624" width="254" height="156" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/></g>
+  <clipPath id="hc1178624"><rect x="1178" y="624" width="254" height="156" rx="12"/></clipPath>
+  <rect x="1178" y="624" width="254" height="5" rx="0" fill="#d97706" stroke="none" stroke-width="1.2" clip-path="url(#hc1178624)"/>
+  <text class="box-title" x="1192" y="650">New head</text>
+  <text class="lr" x="1418" y="650" text-anchor="end" style="fill:#d97706">lr 1e-3</text>
+  <rect x="1190" y="664" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="679" style="fill:#0f172a">Linear 1536 → 256</text>
+  <rect x="1190" y="690" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="705" style="fill:#0f172a">GELU</text>
+  <rect x="1190" y="716" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="731" style="fill:#0f172a">Dropout 0.3</text>
+  <rect x="1190" y="742" width="230" height="22" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text class="box-sub" x="1200" y="757" style="fill:#0f172a">Linear 256 → 10 classes</text>
+  <line x1="40" y1="776" x2="1440" y2="776" stroke="#f1f5f9" stroke-width="1.2"/>
+  <text x="40" y="806"><tspan class="foot-b">Training: </tspan><tspan class="foot">AdamW, weight decay 0.05, batch 32, 12 epochs; random rotations and mirrors (log-polar: circular shifts and flips of the angle axis); 8 views averaged at test time.</tspan></text>
+</svg>
