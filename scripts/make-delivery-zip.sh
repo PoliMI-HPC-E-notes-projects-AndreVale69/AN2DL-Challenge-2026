@@ -40,7 +40,7 @@ copy $EXP/10_x58_wave2.ipynb                                        2_early_expe
 copy research_archive/hp/code/hp_04_foundation_model_wave4.ipynb    2_early_experiments/E03_dinov2_finetuning_depth.ipynb
 cp src/final/0[0-8]_*.ipynb "$DIR/3_final/"
 cp src/final/inputs/* "$DIR/inputs/"
-cp $EXP/{spaghetti_utils,galaxy_features,review_app}.py "$DIR/helpers/"
+cp $EXP/{spaghetti_utils,galaxy_features}.py "$DIR/helpers/"
 cp pyproject.toml uv.lock "$DIR/"
 
 python3 - "$DIR" <<'EOF'
@@ -127,7 +127,7 @@ Not included, and how to obtain them:
   (`uv sync --locked`, then `uv run --locked --no-sync jupyter lab`).
 
 `helpers/` holds the modules imported by `1_data` and `2_early_experiments` (`spaghetti_utils.py`: paths and
-reading; `galaxy_features.py`: the 172 features; `review_app.py`: the manual review tool used in `03`).
+reading; `galaxy_features.py`: the 172 features).
 The early-experiment notebooks are the executed records of runs made on the team machines with the training
 scripts of our repository; the paths printed in their outputs refer to those machines.
 
