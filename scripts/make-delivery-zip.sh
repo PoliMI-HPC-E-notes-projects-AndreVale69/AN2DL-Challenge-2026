@@ -5,7 +5,7 @@
 # three-page report describes (docs/report/main.tex), in the order of the report:
 #   1_data/               Dataset Description and Pre-processing: the data, the corruptions, the removal list
 #   2_early_experiments/  E01-E03: baselines without pretraining, rotation-invariant CNN, partial DINOv2 fine-tuning
-#   3_final/              E04-E07 and the two submissions: the members, the ensembles, the report benchmarks
+#   3_final/              E03-E06 and the two submissions: the members, the ensembles, the report benchmarks
 #   inputs/               the small manifests the final notebooks read (removal ledger, splits, detector)
 #   helpers/              the modules the data and early notebooks import
 # The rest of the research (incremental baseline, other machine waves) stays in the repository.
@@ -88,15 +88,15 @@ Final submissions:
 | 2 Pre-processing | `1_data/02_corruption_analysis` | the two corruptions: grey photometric copies, and one pasted cartoon overlay in 4 rotations and several scales |
 | 2 Pre-processing | `1_data/03_corruption_detection` | the overlay detector (template matching + classical cues, two thresholds) and the removal list: 332 overlay, 982 grey, 28 borderline |
 | 2 Pre-processing | `3_final/00_data_preparation` | the final clean population (2,979 of 4,328), the strict split (folds 1-4, 2,104 images), the channel-order detector and the test scan (4,522 permuted images) |
-| E01 | `2_early_experiments/E01a_gradient_boosting_on_features` | gradient boosting on 172 hand-made features (0.620 on the clean validation fold) |
+| E01 | `2_early_experiments/E01a_gradient_boosting_on_features` | gradient boosting on 36 hand-made scalar features (0.620 on the clean validation fold; all 172 features score lower) |
 | E01 | `2_early_experiments/E01b_cnn_from_scratch` | 4-block CNN from scratch, 80 epochs, 3 seeds, D4 TTA (0.736 $\pm$ 0.013 single, 0.745 ensemble) |
 | E02 | `2_early_experiments/E02_shared_c4_cnn` | CNN with filters shared over the four $90^\circ$ rotations (Shared-C4), fixed-schedule confirmation |
 | E03 | `2_early_experiments/E03_dinov2_finetuning_depth` | DINOv2 ViT-B/14: fine-tuning the last 2 vs 4 blocks, out-of-fold, bootstrap and calibration (the 6-block HP6 follows in `3_final/01`) |
 | E03 | `3_final/01_member_hp6_dinov2_vitb` | HP6: DINOv2 ViT-B/14, last 6 of 12 blocks |
-| E04-E06 | `3_final/03`-`06` | the ConvNeXt members: LP (ConvNeXt-T, log-polar), B, L, LPL (ConvNeXt-L, log-polar) |
-| E07 | `3_final/02_member_vitl14_kaggle` | ViT-L: DINOv2 ViT-L/14, last 12 of 24 blocks, 3 seeds of 4 fold models (Kaggle, 2 T4 GPUs) |
-| E04-E07 | `3_final/07_final_ensembles` | member and ensemble out-of-fold scores, bootstrap, and the rebuild of both submitted CSV files |
-| all tables, Additional Material | `3_final/08_report_benchmarks` | every report figure; offline vs public score of all 50 submissions (including the E02 EfficientNetV2-S row), weight sweep, leave-one-out, seed bagging, calibration |
+| E04 | `3_final/03`-`06` | the ConvNeXt members: LP (ConvNeXt-T, log-polar), B, L, LPL (ConvNeXt-L, log-polar) |
+| E06 | `3_final/02_member_vitl14_kaggle` | ViT-L: DINOv2 ViT-L/14, last 12 of 24 blocks, 3 seeds of 4 fold models (Kaggle, 2 T4 GPUs) |
+| E05-E06 | `3_final/07_final_ensembles` | member and ensemble out-of-fold scores, bootstrap, and the rebuild of both submitted CSV files |
+| all tables, Additional Material | `3_final/08_report_benchmarks` | every report figure; offline vs public score of all 50 submissions (including the E03 EfficientNetV2-S row), weight sweep, leave-one-out, seed bagging, calibration |
 
 Each member notebook (`3_final/01`, `03`-`06`) recomputes the strict out-of-fold scores, re-runs the final fit of the
 member (seed 42) on all 2,979 clean images with the submitted recipe, and compares the re-trained model with the
