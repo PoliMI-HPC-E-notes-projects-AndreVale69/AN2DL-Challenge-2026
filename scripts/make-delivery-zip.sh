@@ -77,10 +77,10 @@ These notebooks demonstrate what our report describes, in the order of the repor
 executed: scores, tables and figures are visible in the output cells.
 
 Final submissions:
-- `W6-ViTL14-D4-s42-44_ctl` (best, public F1 0.8700) = 0.35 · mean(HP6, ViT-L) + 0.65 · mean(LP, B, L)
-- `S-next-12` (public F1 0.8685) = 0.35 · HP6 + 0.65 · mean(LP, B, L, LPL)
+- `W6-ViTL14-D4-s42-44_ctl` (best, public F1 0.8700) = $0.35 \cdot$ mean(HP6, ViT-L) $+\, 0.65 \cdot$ mean(LP, B, L)
+- `S-next-12` (public F1 0.8685) = $0.35 \cdot$ HP6 $+\, 0.65 \cdot$ mean(LP, B, L, LPL)
 
-## Report section → notebook
+## From report section to notebook
 
 | Report | Notebook | What it shows |
 |---|---|---|
@@ -89,12 +89,12 @@ Final submissions:
 | 2 Pre-processing | `1_data/03_corruption_detection` | the overlay detector (template matching + classical cues, two thresholds) and the removal list: 332 overlay, 982 grey, 28 borderline |
 | 2 Pre-processing | `3_final/00_data_preparation` | the final clean population (2,979 of 4,328), the strict split (folds 1-4, 2,104 images), the channel-order detector and the test scan (4,522 permuted images) |
 | E01 | `2_early_experiments/E01a_gradient_boosting_on_features` | gradient boosting on 172 hand-made features (0.620 on the clean validation fold) |
-| E01 | `2_early_experiments/E01b_cnn_from_scratch` | 5-block CNN from scratch, 80 epochs, 3 seeds, D4 TTA (0.736 ± 0.013 single, 0.745 ensemble) |
-| E02 | `2_early_experiments/E02_shared_c4_cnn` | CNN with filters shared over the four 90° rotations (Shared-C4), fixed-schedule confirmation |
+| E01 | `2_early_experiments/E01b_cnn_from_scratch` | 4-block CNN from scratch, 80 epochs, 3 seeds, D4 TTA (0.736 $\pm$ 0.013 single, 0.745 ensemble) |
+| E02 | `2_early_experiments/E02_shared_c4_cnn` | CNN with filters shared over the four $90^\circ$ rotations (Shared-C4), fixed-schedule confirmation |
 | E03 | `2_early_experiments/E03_dinov2_finetuning_depth` | DINOv2 ViT-B/14: fine-tuning the last 2 vs 4 blocks, out-of-fold, bootstrap and calibration (the 6-block HP6 follows in `3_final/01`) |
 | E03 | `3_final/01_member_hp6_dinov2_vitb` | HP6: DINOv2 ViT-B/14, last 6 of 12 blocks |
 | E04-E06 | `3_final/03`-`06` | the ConvNeXt members: LP (ConvNeXt-T, log-polar), B, L, LPL (ConvNeXt-L, log-polar) |
-| E07 | `3_final/02_member_vitl14_kaggle` | ViT-L: DINOv2 ViT-L/14, last 12 of 24 blocks, 3 seeds × 4 folds (Kaggle, 2 × T4) |
+| E07 | `3_final/02_member_vitl14_kaggle` | ViT-L: DINOv2 ViT-L/14, last 12 of 24 blocks, 3 seeds of 4 fold models (Kaggle, 2 T4 GPUs) |
 | E04-E07 | `3_final/07_final_ensembles` | member and ensemble out-of-fold scores, bootstrap, and the rebuild of both submitted CSV files |
 | all tables, Additional Material | `3_final/08_report_benchmarks` | every report figure; offline vs public score of all 50 submissions (including the E02 EfficientNetV2-S row), weight sweep, leave-one-out, seed bagging, calibration |
 
