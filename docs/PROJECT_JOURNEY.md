@@ -562,7 +562,7 @@ As required by the template, the report must list them with exact versions (each
 * **Claude Opus 5.5 (Anthropic) via Claude Code**: planning and running experiments on the three machines, code,
   debugging, statistical checks, reproducibility of the delivery notebooks, report drafting.
 * **OpenAI Codex with `gpt-6.2-astra`** ("Astra" consultations in the HP log) and **`gpt-6.2-sol`**: independent
-  reviews, idea ranking, the offline human-review app.
+  reviews and idea ranking.
 * **ChatGPT GPT-6.2**: planning and debugging (as recorded in `docs/academic/AI_EXTERNAL_TOOLS.md`).
 * Pretrained weights: DINOv2 (Meta), DINOv3 via `timm`, ImageNet EfficientNetV2-S. No external data.
 

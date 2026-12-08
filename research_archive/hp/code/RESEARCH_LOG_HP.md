@@ -2418,7 +2418,7 @@ Dell: log-polar Tiny final fit s42 running (s10lp.py, ~2 min/epoch; epoch 1 loss
 - k15 (kernel15/run.py sha 959c6afc): lpc (re-centred, cap 8 px; HP check median shift 1.3 px, 8.5% capped) and lph (hybrid radius), seeds 42-44,
   CPU smoke passed; pushed 15:19 CET. k14 (LP-L) still QUEUED.
 
-### 2026-12-01 15:50 CET — pseudo-labelling allowed (instructor), k16 prepared; human-review app; S-next-10c built
+### 2026-12-01 15:50 CET — pseudo-labelling allowed (instructor), k16 prepared; human-review set; S-next-10c built
 - Instructor answer relayed by the user (A. Archetti): pseudo-labelling the test set with our own models for self-training is allowed. This lifts
   the mission's "no test-set training" for that use only. User asked about a space-specific model "only to understand images": not used
   (rules forbid space-specific models + external data); suggested asking the instructors.
@@ -2427,7 +2427,7 @@ Dell: log-polar Tiny final fit s42 running (s10lp.py, ~2 min/epoch; epoch 1 loss
   folds != f + test pseudo-labels with conf >= .90 (hard), 6 epochs -> arm lpst. CPU smoke passed. Push refused: Kaggle 2-GPU-session limit
   (k14 RUNNING, k15 QUEUED); retry when a slot frees.
 - Human review set: human_review_20261201/ (build_set.py; 103 {0,6,7} errors + 102 class/fold-matched correct controls, opaque ids G001-G205,
-  key in private_key.csv outside the app; 75 reference images). Offline app built by Codex gpt-6.2-sol (high): app/, galaxy_review_app.zip.
+  key in private_key.csv; 75 reference images).
 - Dell LP s44 done; S-next-10_LP42-43-44_B42-43_L42-43-44 built, not submitted (seed averaging = variance only; 10b .8682 vs 10a .8683).
 
 ### 2026-12-01 15:57 CET — S-next-10c submitted (user: "submit the three-seed file, consider it extra")
