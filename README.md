@@ -102,10 +102,10 @@ is the out-of-fold weighted F1 of our cross-validation protocol (see the glossar
 The competition allowed two final submissions. Both are ensembles of five fine-tuned members; they differ only in
 which members they use.
 
-| Submission | Members | Validation F1 (OOF) | Public leaderboard F1 |
-|---|---|---:|---:|
-| **`W6-ViTL14-D4-s42-44_ctl`** (final model) | 0.35 · mean(ViT-B, ViT-L) + 0.65 · mean(ConvNeXt-T log-polar, ConvNeXt-B, ConvNeXt-L) | 0.8535 | **0.8700** |
-| `S-next-12` | 0.35 · ViT-B + 0.65 · mean(ConvNeXt-T log-polar, ConvNeXt-B, ConvNeXt-L, ConvNeXt-L log-polar) | 0.8521 | 0.8685 |
+| Submission | Members | Validation F1 (OOF) | Public leaderboard F1 | Weights |
+|---|---|---:|---:|---|
+| **`W6-ViTL14-D4-s42-44_ctl`** (final model) | 0.35 · mean(ViT-B, ViT-L) + 0.65 · mean(ConvNeXt-T log-polar, ConvNeXt-B, ConvNeXt-L) | 0.8535 | **0.8700** | [aldente-galaxy-vitl](https://huggingface.co/AndreVale69/aldente-galaxy-vitl) |
+| `S-next-12` | 0.35 · ViT-B + 0.65 · mean(ConvNeXt-T log-polar, ConvNeXt-B, ConvNeXt-L, ConvNeXt-L log-polar) | 0.8521 | 0.8685 | [aldente-galaxy-logpolar](https://huggingface.co/AndreVale69/aldente-galaxy-logpolar) |
 
 <p align="center">
   <img src="docs/journey/img/pipeline_w6.svg" alt="Submission 1, W6-ViTL14: ViT-B and ViT-L averaged, ConvNeXt-T log-polar, ConvNeXt-B and ConvNeXt-L averaged, mixed 0.35 / 0.65; public F1 0.8700" width="100%">
@@ -192,6 +192,9 @@ uv run --locked --no-sync jupyter lab src/final
 > [!IMPORTANT]
 > Always pass `--locked --no-sync` to `uv run`. A plain `uv run` may replace your GPU build of PyTorch with the CPU
 > build.
+
+The trained weights of both submissions are on Hugging Face, each with a self-contained inference script and a model
+card: [aldente-galaxy-vitl](https://huggingface.co/AndreVale69/aldente-galaxy-vitl) (W6, final model) and [aldente-galaxy-logpolar](https://huggingface.co/AndreVale69/aldente-galaxy-logpolar) (S-next-12).
 
 Model weights, checkpoints and stored predictions are not in Git. [src/final/README.md](src/final/README.md) lists
 what each notebook needs, the environment variables that point to it, and a quick smoke-test mode
@@ -298,4 +301,6 @@ uv run --locked --no-sync python scripts/tests/smoke_environment.py
 ## License
 
 Code released under the [MIT License](LICENSE). The competition dataset is private: it is not included in this
-repository, is not covered by this licence and remains subject to the competition rules.
+repository, is not covered by this licence and remains subject to the competition rules. The trained weights on
+Hugging Face have their own licences, set by the pretrained backbones: DINOv3 License for the ConvNeXt members,
+Apache-2.0 for the DINOv2 members (see each model card).
