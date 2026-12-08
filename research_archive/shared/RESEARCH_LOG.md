@@ -56,8 +56,8 @@ Validation protocol (`outputs/splits/split_v1.csv`, notebook 01 §11): duplicate
 - **Result:** development: 3,166 clean / 25 uncertain / 271 corrupted; validation (counts only): 802 / 3 / 61; no grey image flagged. **Test (descriptive): 0 images ≥ t_corrupt, 0.44 % uncertain, no score above 0.85** → the test set contains no overlays at the template's poses.
 - **Auto-exclusion remains disabled** until review measures precision on the evaluation subset.
 
-## E09 — Review workload (notebook 03 §7, `src/review_app.py`)
-- Manifest `outputs/review/candidates_v1.csv`: **445 development images** (271 auto-flags, 25 uncertain, 119 random low-score, 9 cue disagreements, 20 grey samples, 1 blank) ≈ 22 min at 3 s/image. Validation images refused by construction (tested: HTTP 403/400).
+## E09 — Review workload (notebook 03 §7)
+- Manifest `outputs/review/candidates_v1.csv`: **445 development images** (271 auto-flags, 25 uncertain, 119 random low-score, 9 cue disagreements, 20 grey samples, 1 blank) ≈ 22 min at 3 s/image.
 - **Not yet done:** human review. Until it is done, precision/recall of the detector are **not measured** and `AUTO_EXCLUDE_OVERLAY = False`.
 
 ## E10 — Preprocessing (notebook 04)
