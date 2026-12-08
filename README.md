@@ -151,7 +151,7 @@ respect the ban on external data we never downloaded Galaxy10 or compared it wit
 │       └── incremental_baseline/         # step-by-step line: CNN from scratch, then transfer learning (L01-L10)
 ├── docs/
 │   ├── PROJECT_JOURNEY.md      # plain-language account of the project
-│   ├── report/                 # LaTeX report and figures
+│   ├── report/                 # first LaTeX draft of the report and its figures (the final report is kept on Overleaf)
 │   ├── research/               # research index and experiment registry
 │   ├── reproducibility/        # artifacts, environments, checksums
 │   └── academic/               # report checklist, AI and external tools, contributions
