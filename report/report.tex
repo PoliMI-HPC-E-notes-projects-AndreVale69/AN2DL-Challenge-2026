@@ -1,0 +1,314 @@
+% Template from: https://www.overleaf.com/project/6b04bff3f198011de6fb3958
+%
+\documentclass[11pt,a4paper]{article}
+\usepackage{an2dl}
+\usepackage[x11names]{xcolor}
+
+\newcommand{\todo}{\textcolor{Red3}{\textbf{\underline{TODO:}}} }%
+
+\teamname{Al Dente Layers}
+\member{Andrea Valentini}{...}{...}
+\member{Valeriia Potrebina}{...}{...}
+\member{Rizzon-Pallia Roméo}{...}{...}
+\member{Brunot-Mueller Samuel}{...}{...}
+
+\begin{document}
+
+\maketitle
+% Read and understand the rules, then remove this command
+% \showrules
+
+% =========================================================
+% SHORT VERSION for the delivery (3-page main body). The full version, with all
+% TODO comments and the complete experiment details, is main.tex: edit the content
+% there first, then shorten here.
+% =========================================================
+
+% =========================================================
+\section{Dataset Description}
+\label{sec:dataset}
+% =========================================================
+
+We classify $256\times256$ RGB galaxy images into 10 classes, with $4'328$ training and $14'736$ test images. The training set is corrupted (Section~\ref{sec:preprocessing}): $996$ \emph{grey} images are brighter, noisier copies of other images with labels swapped ($2\leftrightarrow3$, $5\leftrightarrow6$), and $332$ carry a pasted alien (from the 2011 film \emph{Paul}~\cite{wikipedia_paul2011}), with $14$ more uncertain. Of the $2'979$ images we keep, most classes hold 10-15\%, but classes 8, 0 and 4 only respectively 8\%, 6\% and 2\%. The test set has few grey images ($\approx3\%$), almost no aliens, and $31\%$ with permuted colour channels.
+
+% =========================================================
+\section{Pre-processing}
+\label{sec:preprocessing}
+% =========================================================
+
+All experiments share one cleaned training set of $2'979$ images (Figure~\ref{fig:data}).
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/fig_data_examples.pdf}
+    \caption{From left: a training image and its grey copy (label swapped from 2 to 3); an image with the alien; a test image with permuted channels (BGR) and after our correction.}
+    \label{fig:data}
+\end{figure}
+
+\paragraph{Grey copies.} The sky level of the image border is bimodal, so we flag the 996 images with median border above 50 as \emph{grey}. Matching every image to its most similar ones by normalised cross-correlation (NCC) over the 8 rotations and reflections shows that 946 of them are copies of a normal image ($y\approx\mathrm{clip}(2x+3+\varepsilon)$, no geometric change), and in 916 of the 917 pairs the label is swapped. We remove all grey images: they add no new galaxies, their labels are almost certainly wrong, and grey is a shortcut~\cite{geirhos2020shortcut} for classes 2, 3, 5 and 6 that the test set does not share.
+
+\paragraph{Alien overlays.} The alien is always the same opaque picture, rotated by a multiple of $90^\circ$, rescaled (0.7-1.15) and placed anywhere. Its maximum masked NCC~\cite{padfield2012masked} against 40 rotated and scaled templates is bimodal; we remove the 332 clear and 14 uncertain cases, 1 blank image and 6 copies with conflicting labels.
+
+\paragraph{Inputs.} Pretrained backbones get $224\times224$ bicubic resizes (or a log-polar resampling, E04) with ImageNet normalisation; the CNNs trained from scratch get noise-normalised, asinh-stretched~\cite{lupton2004asinh} $128\times128$ images. For the test images, a logistic regression on 27 colour statistics recognises the channel order (cross-validated accuracy 96.9\%); a test image is corrected when it predicts a non-RGB order with probability $\ge0.8$ ($4'522$ images).
+
+% =========================================================
+\section{Experiments Log}
+\label{sec:log}
+% =========================================================
+
+Our final submissions average the probabilities of fine-tuned self-supervised ViTs (DINOv2) and ConvNeXts (DINOv3) and reach $0.8700$ and $0.8685$ on the public leaderboard. We use a stratified 5-fold split where near-duplicate copies never cross folds, and report the weighted F1 on held-out fold 0 (603 images), or out-of-fold (OOF) on folds 1-4 ($2'382$ images). From E03 on, a \emph{strict} split also keeps the relatives of fold-0 images out of folds 1-4 ($2'104$ OOF images). Standard deviations are over seeds 42-44; a \emph{bag} averages them. Unless stated otherwise, we use AdamW~\cite{loshchilov2019adamw} with warm-up and cosine decay~\cite{loshchilov2017sgdr}, lower learning rates for pretrained layers than for the head, a random right-angle rotation (and reflection) per training image, and the average over these views at test time (TTA). $^\dagger$: recorded at submission, not recomputed by a delivered notebook. Full settings: Tables~\ref{tab:setup}-\ref{tab:members} (appendix).
+
+% ---------------------------------------------------------
+\subsection{E01: Baseline}
+\label{exp:e01}
+% ---------------------------------------------------------
+
+We start from an ImageNet ResNet-18~\cite{he2016resnet} with a new 10-class head, training only its last two stages and the head (learning rates $10^{-5}$ / $3\times10^{-5}$, dropout 0.2); weight decay, label smoothing and a head warm-up did not help. It overfits and loses 8 points on the leaderboard. Two references trained from scratch on the cleaned data do better: gradient boosting~\cite{pedregosa2011sklearn} on 36 hand-crafted features, and a four-block CNN (0.58\,M parameters, 80 epochs, label smoothing~\cite{szegedy2016rethinking}, 8-view TTA).
+
+\begin{results}
+    ResNet-18, last two stages fine-tuned & 0.6190 $\pm$ 0.0191 & 0.5361 \\
+    Hand-crafted features + gradient boosting (fold 0) & 0.6198 & 0.5741 \\
+    CNN from scratch, 3-seed ensemble (fold 0) & 0.7454 & 0.6661 \\
+\end{results}
+
+% ---------------------------------------------------------
+\subsection{E02: Geometric augmentations and rotation invariance}
+\label{exp:e02}
+% ---------------------------------------------------------
+
+To reduce the overfitting of E01, we add flips, right-angle rotations and a moderate zoom to the ResNet-18; arbitrary-angle rotations were worse, likely due to interpolation and border artefacts. Building the symmetry into the network~\cite{dieleman2016cyclic,cohen2016group} works better: our \emph{Shared-C4} CNN applies one encoder to the 4 rotations of the image and averages the features~\cite{dieleman2015rotation}, so its prediction is exactly rotation-invariant. On fold 4 it beats the same CNN without sharing by $0.028$ (95\% bootstrap interval $[-0.0001, 0.055]$).
+
+\begin{results}
+    E01 + flips + right-angle rotations & 0.7231 $\pm$ 0.0013 & -- \\
+    \quad + moderate zoom & 0.7442 $\pm$ 0.0088 & 0.6771 \\
+    Shared-C4 CNN, OOF on folds 1-4$^\dagger$ & 0.7367 & 0.7365 \\
+\end{results}
+
+% ---------------------------------------------------------
+\subsection{E03: Self-supervised Vision Transformer (DINOv2)}
+\label{exp:e03}
+% ---------------------------------------------------------
+
+With about $2'400$ images, ImageNet transfer (EfficientNetV2-S~\cite{tan2021efficientnetv2}, last stage) is no better than Shared-C4. Self-supervised DINOv2~\cite{oquab2024dinov2} features, learnt from 142\,M unlabelled images, transfer much better. With a ViT-B/14~\cite{dosovitskiy2021vit}, a frozen backbone gives only $0.635$ on fold 4 and training the last block $0.789$, so we unfroze more blocks step by step: 2, 4, then 6 of 12 (\emph{HP6}: learning rate $3\times10^{-5}$, head $10^{-3}$, 20 epochs). Full fine-tuning did not fit our 4\,GB GPUs; to save time, we cache the output of the frozen blocks.
+
+\begin{results}
+    EfficientNetV2-S, ImageNet (OOF)$^\dagger$ & 0.7185 & 0.7074 \\
+    DINOv2 ViT-B/14, last 2 blocks (OOF) & 0.7861 $\pm$ 0.0025 & 0.7846 \\
+    \quad last 4 blocks (OOF, seed 42) & 0.8037 & -- \\
+    \quad last 6 blocks, HP6 (strict OOF) & 0.8161 & 0.8250 \\
+\end{results}
+
+% ---------------------------------------------------------
+\subsection{E04: Self-supervised ConvNeXt (DINOv3) and log-polar view}
+\label{exp:e04}
+% ---------------------------------------------------------
+
+For a second model family with a convolutional inductive bias, we fine-tune all layers of DINOv3~\cite{simeoni2025dinov3} ConvNeXts~\cite{liu2022convnext} (12 epochs, layer-wise learning rates); training all layers beats training only the last two stages ($0.8371$ vs.\ $0.8198$ public for ConvNeXt-T). Since galaxies are centred, we also feed a log-polar resampling~\cite{esteves2018polar}, where a rotation becomes a circular shift. The log-polar models are as accurate as the cartesian ones but make different mistakes: the error sets of LP and ConvNeXt-B overlap by $0.55$ (Jaccard), ConvNeXt-B and -L by $0.74$.
+
+\begin{results}
+    ConvNeXt-B, all layers (2 seeds) & 0.8301 $\pm$ 0.0005 & -- \\
+    ConvNeXt-L, all layers (3 seeds) & 0.8333 $\pm$ 0.0043 & -- \\
+    LP: log-polar ConvNeXt-T (3 seeds) & 0.8327 $\pm$ 0.0067 & -- \\
+    LPL: log-polar ConvNeXt-L (3 seeds) & 0.8372 $\pm$ 0.0079 & -- \\
+\end{results}
+
+% ---------------------------------------------------------
+\subsection{E05: Two-family ensemble and channel-order correction}
+\label{exp:e05}
+% ---------------------------------------------------------
+
+We average the ViT slot (weight $w=0.35$, chosen by nested OOF selection and then fixed) and the mean of the ConvNeXt slot~\cite{lakshminarayanan2017ensembles}. For test images with a confident non-RGB channel order, each model is run on the re-ordered image and its outputs are weighted by the detector probabilities; on simulated permutations of the OOF this gains $+0.0185$ on permuted images and nothing on normal ones.
+
+\begin{results}
+    0.5 HP6 + 0.5 ConvNeXt-T (all layers) & -- & 0.8413 \\
+    \quad + channel-order correction, weighted TTA & -- & 0.8552 \\
+    0.35 HP6 + 0.65 mean(T, B, L)$^\dagger$ & 0.8466 & 0.8646 \\
+    0.35 HP6 + 0.65 mean(LP, B, L) & 0.8499 & 0.8688 \\
+\end{results}
+
+% ---------------------------------------------------------
+\subsection{E06: Larger ViT and final submissions}
+\label{exp:e06}
+% ---------------------------------------------------------
+
+61\% of the remaining OOF errors were shared by all model families, so we trained a larger DINOv2 ViT-L/14 (last 12 of 24 blocks, Kaggle 2$\times$T4), whose bag reaches $0.823$. Our two finals add either LPL to the ConvNeXt slot (\emph{S-next-12}) or ViT-L to the ViT slot (\emph{W6-ViTL14}). Their paired-bootstrap difference~\cite{efron1993bootstrap} is $+0.0013$ (95\% interval $[-0.0034, 0.0060]$), so we submitted both.
+
+\begin{results}
+    S-next-12 $=$ 0.35 HP6 + 0.65 mean(LP, B, L, LPL) & 0.8521 & 0.8685 \\
+    W6-ViTL14 $=$ 0.35 mean(HP6, ViT-L) + 0.65 mean(LP, B, L) & 0.8535 & 0.8700 \\
+\end{results}
+
+Most of the gain came from self-supervised backbones on cleaned data ($0.71\rightarrow0.825$), the second family with the channel-order correction ($\rightarrow0.856$) and the log-polar and larger ConvNeXts ($\rightarrow0.869$) (Figure~\ref{fig:path}). Offline and public scores agree (Pearson $r=0.99$ over 10 submissions; public $\approx$ OOF $+0.015$, since final models train on all images). The main limitation is class 0 (F1 $0.49$, 24\% predicted as class 7); 172 of the 304 OOF errors are shared by all six members, suggesting ambiguous images or label noise. Untested: higher resolution, full ViT fine-tuning, grey copies with labels swapped back.
+
+% Non-floating figure: a float would be pushed after the 3-page limit.
+\makeatletter
+\par\vspace{2pt}\noindent
+\begin{minipage}{\linewidth}
+    \centering
+    \def\@captype{figure}
+    \includegraphics[width=\linewidth]{figures/fig_development_path_short.pdf}
+    \caption{Public score of every team submission, with the best score so far.}
+    \label{fig:path}
+\end{minipage}
+\makeatother
+
+\mainbodyend % Marks the end of the page-limited main body. Do not remove.
+
+% =========================================================
+\clearpage
+\bibliographystyle{abbrv}
+\bibliography{references}
+
+% =========================================================
+% APPENDIX (not counted in the page limit)
+% =========================================================
+\clearpage
+\appendix
+
+\section{Team Contributions (mandatory)}
+
+% \guide{One line per member, listing experiments and other
+% activities. Example:}
+
+% \guide{\textbf{Name1 Surname1}: data analysis, pre-processing study, E01.\\
+%     \textbf{Name2 Surname2}: validation protocol, E02, final ensemble.\\
+%     \textbf{Name3 Surname3}: augmentation study, E03, report writing.\\
+% \textbf{Name4 Surname4}: hyperparameter tuning, E04, final report revision.}
+
+\textbf{Andrea Valentini}: data analysis and corruption study (grey copies, alien detector, cleaned training set), validation protocol (group-aware splits), channel-order detector, E01 baselines from scratch (gradient boosting, CNN), E02 Shared-C4 CNN, E03-E06 (DINOv2 and DINOv3 fine-tuning, log-polar view, ensembles, ViT-L on Kaggle), benchmarks, delivery of the notebooks, Sections 1-2 and E03-E06 of the report.
+
+% TODO (Valeriia): confirm this line, and decide whether the ladder L01-L10 should be added to the delivery ZIP and to the log.
+\textbf{Valeriia Potrebina}: incremental study from a naive CNN to transfer learning, one change per step with a fixed validation protocol (data cleaning, augmentation and its ablation, test-time augmentation, batch normalisation, input size, learning rate and budget, pooling, cross-validation, fine-tuning of a pretrained network).
+
+% TODO (Romeo, Samuel): confirm or correct the split of work below, and add your notebooks to the delivery (see the E01/E02 TODOs).
+\textbf{Roméo Rizzon-Pallia}: set-up of the report from the course template; with Samuel, transfer-learning baseline with an ImageNet ResNet-18 (fine-tuning of the last two residual stages, separate learning rates for backbone and head, dropout, weight decay, label smoothing, two-stage head warm-up), E01; geometric augmentation study on this baseline (horizontal and vertical flips, right-angle and arbitrary-angle rotations, random zoom, analysis of the training and validation curves), E02; text of E01 and E02.
+
+\textbf{Samuel Brunot-Mueller}: transfer-learning baseline with an ImageNet ResNet-18 (E01): adaptation of the course lab code to the challenge data, choice of the layers to fine-tune (last two residual stages) and of separate learning rates for backbone and head, comparison of dropout, weight decay, label smoothing and a two-stage head warm-up, analysis of the overfitting, and submission of its test predictions; with Roméo, geometric augmentation study (E02); revision of the report (number format, AI-use section).
+
+% ================================================
+\section{Use of AI and External Tools (mandatory)}
+
+% \guide{List every AI model or tool used, with its exact name and version,
+%     and what it was used for, or write ``None''. Example: ``We used Claude
+%     Opus 5.5 to debug the data loader and to edit the language of Sections 1
+% and 3, and GitHub Copilot for code completion in the training scripts.''}
+
+% Raw list from the team (kept for reference; the paragraph below is the proposed rewrite):
+% Claude Opus 5.5 (andre (orchestrator of my 3 computers cluster), valery?)
+% Claude Fable 5.2 (valery)
+% Claude Opus 5.5 (samuel (adapting scipts from the course and debugging))
+% OpenAI Astra 6.2 (andre (ask for deep analysis on the implementation, and new fancy ideas))
+% OpenAI Sol 6.2 (andre (boring implementations, like python graphs))
+% OpenAI Luna 6 (andre (lightweight stuff, like commits, push, etc))
+% ChatGPT Chat (andre (heavy brainstorming))
+% ChatGPT Chat  (romeo (brainstorming, assistance in adapting code from course practical sessions to our project, and debugging))
+% Valeriia (via Andrea, 8 Dec 2026): she used Claude Fable 5.2 for all her work, not Claude Opus 5.5.
+
+\textbf{Andrea Valentini} used Claude Opus 5.5 (Anthropic, through Claude Code) to coordinate the experiments on Andrea's own three computers, to write and debug code, and to draft Sections 1, 2 and E03-E06 from our notebooks and to edit the language of the report; OpenAI Astra 6.2 for in-depth reviews of the implementations and for new ideas; OpenAI Sol 6.2 for routine code such as plots; OpenAI Luna 6 for small tasks such as Git commits; and ChatGPT for brainstorming.
+
+\textbf{Valeriia Potrebina} used Claude Fable 5.2 throughout her work: to design, write and debug the notebooks of her incremental CNN study and to analyse their results.
+
+\textbf{Samuel Brunot-Mueller} used Claude Opus 5.5 to adapt scripts from the course labs to our project and to debug them.
+
+\textbf{Roméo Rizzon-Pallia} used ChatGPT for brainstorming, to adapt code from the course labs to our project and to debug it.
+
+Every number in this report comes from code that we ran: the delivered notebooks, or, where marked with $^\dagger$, our records of the submitted runs. Pretrained weights (DINOv2, DINOv3 ConvNeXt, ImageNet ResNet-18 and EfficientNetV2-S) are public, general-purpose models; no external data was used.
+
+\clearpage
+
+\section{Additional Material (optional)}
+
+% \guide{Optional supporting material, e.g., learning curves, confusion
+%     matrices, per-class results, or hyperparameter tables. Teachers may
+%     ignore this section, so the main body must be self-contained: do not
+%     move results or explanations needed to follow
+% Sections~\ref{sec:dataset}--\ref{sec:log} here.}
+
+\begin{table}[!htp]
+    \centering
+    \small
+    \begin{tabularx}{\linewidth}{@{}lX@{}}
+        \toprule
+        \textbf{Item} & \textbf{Setting} \\
+        \midrule
+        Data split        & Stratified 5-fold split of the cleaned images in which near-duplicate copies (Section~\ref{sec:preprocessing}) never cross folds; fold 0 is held out. E01-E03 use the first version: the held-out fold 0 (603 clean images), or out-of-fold (OOF) predictions on folds 1-4 ($2'382$ images). From HP6 (E03) on, a \emph{strict} version also keeps every relative of a fold-0 image out of the development folds: OOF on folds 1-4 ($2'104$ images), fold 0 never used. \\
+        Metric            & Weighted F1 (official), higher is better; macro and per-class F1 are also tracked. Each OOF prediction comes from a model trained on the other three folds. \\
+        Repetitions       & Mean $\pm$ standard deviation over seeds 42-44 when several seeds were run; a \emph{bag} averages the softmax outputs of the seeds. \\
+        Training defaults & AdamW~\cite{loshchilov2019adamw}, linear warm-up then cosine decay~\cite{loshchilov2017sgdr}, lower learning rate for pretrained layers than for the new head ($3\times10^{-5}$ / $10^{-3}$ for ViTs, $2$--$5\times10^{-5}$ / $10^{-3}$ for ConvNeXts), weight decay 0.01 (ViT) or 0.05 (ConvNeXt), head dropout 0.1 or 0.3, batch 32, a fixed budget of 20 (ViT) or 12 (ConvNeXt) epochs without early stopping, a random right-angle rotation (and reflection, except for HP6) per image in training, and the average softmax over the 4 or 8 such views at test time (TTA). \\
+        Compute           & Three personal computers of Andrea Valentini (GTX 1050 4\,GB, GTX 1050 Ti, Intel Arc) and Kaggle (2$\times$T4, TPU); from about 15 minutes (CNN, one seed) to 1.7 hours (the whole ViT-L run on 2$\times$T4). \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Evaluation protocol and shared training choices.}
+    \label{tab:setup}
+\end{table}
+
+\begin{table}[!htp]
+    \centering
+    \small
+    \small
+    \begin{tabularx}{\linewidth}{@{}llXlll@{}}
+        \toprule
+        \textbf{Member} & \textbf{Backbone} & \textbf{Trained layers, input view} & \textbf{Epochs} & \textbf{Seeds} & \textbf{Strict OOF (bag)} \\
+        \midrule
+        HP6   & DINOv2 ViT-B/14 & last 6 of 12 blocks, cartesian, 4 rotations & 20 & 42 & 0.8161 \\
+        ViT-L & DINOv2 ViT-L/14 & last 12 of 24 blocks, cartesian, 8 views & 20 & 42-44 & 0.8229 \\
+        LP    & DINOv3 ConvNeXt-T & all layers, log-polar, 8 views & 12 & 42-44 & 0.8382 \\
+        B     & DINOv3 ConvNeXt-B & all layers, cartesian, 8 views & 12 & 42-43 & 0.8339 \\
+        L     & DINOv3 ConvNeXt-L & all layers, cartesian, 8 views & 12 & 42-44 & 0.8408 \\
+        LPL   & DINOv3 ConvNeXt-L & all layers, log-polar, 8 views & 12 & 42-44 & 0.8417 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Members of the final ensembles (E03-E06). All use AdamW, warm-up and cosine decay, batch 32 and $224\times224$ inputs.}
+    \label{tab:members}
+\end{table}
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/fig_per_class_f1.pdf}
+    \caption{Per-class F1 on the strict OOF of the members (above the line) and of the final ensembles (below). Class 0 (irregular galaxies) is the weakest for every model.}
+    \label{fig:perclass}
+\end{figure}
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/fig_confusion_snext12.pdf}
+    \caption{Confusion matrix of S-next-12 on the strict OOF, rows normalised. Most errors of class 0 go to class 7.}
+    \label{fig:confusion}
+\end{figure}
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.55\linewidth]{figures/fig_error_overlap.pdf}
+    \caption{Overlap (Jaccard index) of the strict OOF error sets of the members. The log-polar LP and the ViTs share the fewest errors.}
+    \label{fig:overlap}
+\end{figure}
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/fig_weight_sweep.pdf}
+    \caption{Strict OOF weighted F1 of the two final ensembles as a function of the ViT-slot weight $w$ (the ConvNeXt slot gets $1-w$); we use $w=0.35$. At $w=0$ the four ConvNeXt bags alone reach $0.8543$, so on the strict OOF HP6 adds nothing measurable to S-next-12 ($-0.0021$, 95\% interval $[-0.010, +0.006]$); the ViT slot helps W6-ViTL14 ($0.8485$ at $w=0$, $0.8535$ at $w=0.35$).}
+    \label{fig:sweep}
+\end{figure}
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/fig_seed_bagging.pdf}
+    \caption{Strict OOF weighted F1 of the ConvNeXt members when averaging 1, 2 or 3 seeds (mean over all bags of $k$ seeds).}
+    \label{fig:bagging}
+\end{figure}
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/fig_calibration.pdf}
+    \caption{Reliability of the predicted probabilities on the strict OOF. Expected calibration error~\cite{guo2017calibration}: 0.06-0.11 for the members, 0.034-0.035 for the ensembles.}
+    \label{fig:calibration}
+\end{figure}
+
+\begin{figure}[!htp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/fig_leave_one_out.pdf}
+    \caption{Change of the strict OOF weighted F1 when one member is removed from each final ensemble.}
+    \label{fig:loo}
+\end{figure}
+
+\end{document}
