@@ -114,6 +114,19 @@ submitted one on a fixed subset of test images.
 | `rgb_order_model.json` | the channel-order detector (logistic regression coefficients) |
 | `kaggle_submissions.csv` | all team submissions with their public scores (used by `08`) |
 
+**Provenance.** These manifests are not written by the delivered notebooks: they were produced during development,
+before the final models were trained, and then frozen. They contain decisions, not results, and none of them uses test
+labels or leaderboard feedback.
+- The removal categories (grey copies, alien overlays, uncertain and blank images) are computed in `1_data/02` and `03`.
+  The near-duplicate families, the safety groups and the strict split come from our duplicate-audit scripts
+  (`research_archive/hp/code/hp_wave5_audit.py` and `hp_independent_v3_hp6.py` in the repository), which also remove the 6
+  images whose families carry conflicting labels.
+- The channel-order detector was fitted by `research_archive/dell/code/wave12_targeted_refinement/submit_selective.py`;
+  `3_final/00` fits it again from the raw images and shows that it flags the same test images.
+- `3_final/00` checks every manifest against the raw `train.csv`: same ids and labels, 2,979 kept images, folds 1-4 only,
+  and no safety group shared between folds.
+- `kaggle_submissions.csv` was exported with `kaggle competitions submissions an2dl2627 --csv` on 6 Dec 2026.
+
 Not included, and how to obtain them:
 - **Competition data** (`train.csv`, `sample_submission.csv`, `train/`, `test/`): the Kaggle competition `an2dl2627`,
   which may not be redistributed. The notebooks read it from `AN2DL_DATA` (default `data/`).
