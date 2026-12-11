@@ -8,20 +8,20 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776AB.svg?logo=python&logoColor=white">
   <img alt="PyTorch 2.14.1" src="https://img.shields.io/badge/PyTorch-2.14.1-EE4C2C.svg?logo=pytorch&logoColor=white">
-  <a href="https://github.com/AndreVale69/AN2DL-Challenge-2026/actions/workflows/environment-smoke.yml"><img alt="Environment CI" src="https://github.com/AndreVale69/AN2DL-Challenge-2026/actions/workflows/environment-smoke.yml/badge.svg"></a>
+  <a href="https://github.com/PoliMI-HPC-E-notes-projects-AndreVale69/AN2DL-Challenge-2026/actions/workflows/environment-smoke.yml"><img alt="Environment CI" src="https://github.com/PoliMI-HPC-E-notes-projects-AndreVale69/AN2DL-Challenge-2026/actions/workflows/environment-smoke.yml/badge.svg"></a>
 </p>
 
 |           |                                                                                                                                                                                                                                                        |
 |-----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Task**  | Classify 256×256 galaxy images into 10 morphology classes, scored by weighted F1                                                                                                                                                                       |
 | **Model** | An ensemble of 5 fine-tuned pretrained vision models: 2 DINOv2 Vision Transformers and 3 DINOv3 ConvNeXts. Each model's class probabilities are averaged over rotated and mirrored copies of the image, then the two families are combined 35 % / 65 % |
-| **Score** | **0.870** weighted F1 on the public leaderboard (first baseline: 0.574)                                                                                                                                                                                |
+| **Score** | **54th of 176 teams** with **0.8758** weighted F1 on the final Kaggle leaderboard (best public score: 0.8700)                                                                                                                                                                                |
 
 <p align="center">
   <img src="docs/journey/img/pipeline_w6.svg" alt="Pipeline: channel-order check, five fine-tuned members in two families, per-family averages, 35/65 weighted mix, submission CSV" width="100%">
 </p>
 
-<p align="center"><em>The final model: our best submission, <code>W6-ViTL14-D4-s42-44_ctl</code> (public leaderboard F1
+<p align="center"><em>Our highest-scoring public submission, <code>W6-ViTL14-D4-s42-44_ctl</code> (weighted F1
 0.8700). All figures and numbers in this README describe this model unless stated otherwise.</em></p>
 
 ## The challenge
@@ -34,9 +34,9 @@ official description.
 
 ## The model
 
-This section describes our final and best submission, `W6-ViTL14-D4-s42-44_ctl` (public leaderboard F1 0.8700). Our
-second submission, `S-next-12` (0.8685), differs only in the members: it drops the ViT-L/14 and adds a ConvNeXt-L on
-the log-polar view.
+This section describes `W6-ViTL14-D4-s42-44_ctl`, our highest-scoring submission on the public leaderboard (0.8700).
+`S-next-12`, which earned our final leaderboard score of 0.8758, drops the ViT-L/14 and adds a ConvNeXt-L on the
+log-polar view.
 
 Five pretrained backbones are fine-tuned on the cleaned training set, most of them with several random seeds:
 
@@ -67,7 +67,7 @@ two-layer head replaces the classifier.
   <img src="docs/journey/img/members_convnext.svg" alt="DINOv3 ConvNeXt-T (log-polar), ConvNeXt-B and ConvNeXt-L: all stages fine-tuned with layer-wise learning rates, global pooling, new MLP head" width="100%">
 </p>
 
-**Putting it together.** The final model is 21 trained networks. Each predicts several rotated and mirrored copies of
+**Putting it together.** The W6 ensemble combines 21 trained networks. Each predicts several rotated and mirrored copies of
 the test image, and the probabilities are averaged per member, per family, and finally mixed 35 / 65.
 
 <p align="center">
@@ -95,17 +95,19 @@ is the out-of-fold weighted F1 of our cross-validation protocol (see the glossar
 |---------------------------------------------------------------------------------------------------------|-----------------------|
 | First baseline: hand-crafted features + gradient boosting                                               | 0.574                 |
 | CNN trained from scratch, tuned step by step ([report](src/experiments/incremental_baseline/REPORT.md)) | 0.797                 |
-| **Final ensemble**                                                                                      | **0.870**             |
+| **W6 ensemble**                                                                                      | **0.870**             |
 
 ### The two submitted models
+
+Al Dente Layers finished **54th of 176 teams** with **0.8758 weighted F1** from S-next-12. [Final Kaggle leaderboard](https://www.kaggle.com/competitions/an2dl2627/leaderboard)
 
 The competition allowed two final submissions. Both are ensembles of five fine-tuned members; they differ only in
 which members they use.
 
-| Submission | Members | Validation F1 (OOF) | Public leaderboard F1 | Weights |
-|---|---|---:|---:|---|
-| **`W6-ViTL14-D4-s42-44_ctl`** (final model) | 0.35 · mean(ViT-B, ViT-L) + 0.65 · mean(ConvNeXt-T log-polar, ConvNeXt-B, ConvNeXt-L) | 0.8535 | **0.8700** | [aldente-galaxy-vitl](https://huggingface.co/AndreVale69/aldente-galaxy-vitl) |
-| `S-next-12` | 0.35 · ViT-B + 0.65 · mean(ConvNeXt-T log-polar, ConvNeXt-B, ConvNeXt-L, ConvNeXt-L log-polar) | 0.8521 | 0.8685 | [aldente-galaxy-logpolar](https://huggingface.co/AndreVale69/aldente-galaxy-logpolar) |
+| Submission | Members | Validation F1 (OOF) | Public leaderboard F1 | Final leaderboard F1 | Weights |
+|---|---|---:|---:|---:|---|
+| `W6-ViTL14-D4-s42-44_ctl` | 0.35 · mean(ViT-B, ViT-L) + 0.65 · mean(ConvNeXt-T log-polar, ConvNeXt-B, ConvNeXt-L) | 0.8535 | **0.8700** | 0.8744 | [aldente-galaxy-vitl](https://huggingface.co/AndreVale69/aldente-galaxy-vitl) |
+| **`S-next-12`** | 0.35 · ViT-B + 0.65 · mean(ConvNeXt-T log-polar, ConvNeXt-B, ConvNeXt-L, ConvNeXt-L log-polar) | 0.8521 | 0.8685 | **0.8758** | [aldente-galaxy-logpolar](https://huggingface.co/AndreVale69/aldente-galaxy-logpolar) |
 
 <p align="center">
   <img src="docs/journey/img/pipeline_w6.svg" alt="Submission 1, W6-ViTL14: ViT-B and ViT-L averaged, ConvNeXt-T log-polar, ConvNeXt-B and ConvNeXt-L averaged, mixed 0.35 / 0.65; public F1 0.8700" width="100%">
@@ -167,7 +169,7 @@ respect the ban on external data we never downloaded Galaxy10 or compared it wit
 The setup script installs uv and Python 3.12 if they are missing.
 
 ```bash
-git clone https://github.com/AndreVale69/AN2DL-Challenge-2026.git
+git clone https://github.com/PoliMI-HPC-E-notes-projects-AndreVale69/AN2DL-Challenge-2026.git
 cd AN2DL-Challenge-2026
 ./scripts/prepare-env.sh          # Windows: .\scripts\prepare-env.ps1
 ```
@@ -194,7 +196,7 @@ uv run --locked --no-sync jupyter lab src/final
 > build.
 
 The trained weights of both submissions are on Hugging Face, each with a self-contained inference script and a model
-card: [aldente-galaxy-vitl](https://huggingface.co/AndreVale69/aldente-galaxy-vitl) (W6, final model) and [aldente-galaxy-logpolar](https://huggingface.co/AndreVale69/aldente-galaxy-logpolar) (S-next-12).
+card: [aldente-galaxy-vitl](https://huggingface.co/AndreVale69/aldente-galaxy-vitl) (W6) and [aldente-galaxy-logpolar](https://huggingface.co/AndreVale69/aldente-galaxy-logpolar) (S-next-12).
 
 Model weights, checkpoints and stored predictions are not in Git. [src/final/README.md](src/final/README.md) lists
 what each notebook needs, the environment variables that point to it, and a quick smoke-test mode
@@ -271,7 +273,7 @@ the setup script to resynchronise your backend. Commit `pyproject.toml` and `uv.
 
 ## Testing
 
-The [environment CI](https://github.com/AndreVale69/AN2DL-Challenge-2026/actions/workflows/environment-smoke.yml)
+The [environment CI](https://github.com/PoliMI-HPC-E-notes-projects-AndreVale69/AN2DL-Challenge-2026/actions/workflows/environment-smoke.yml)
 checks the setup on Ubuntu, Windows and Apple Silicon macOS. To run the checks locally:
 
 ```bash
