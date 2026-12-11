@@ -17,12 +17,14 @@
 | **Model** | An ensemble of 5 fine-tuned pretrained vision models: 2 DINOv2 Vision Transformers and 3 DINOv3 ConvNeXts. Each model's class probabilities are averaged over rotated and mirrored copies of the image, then the two families are combined 35 % / 65 % |
 | **Score** | **54th of 176 teams** with **0.8758** weighted F1 on the final Kaggle leaderboard (best public score: 0.8700)                                                                                                                                                                                |
 
-<p align="center">
-  <img src="docs/journey/img/pipeline_w6.svg" alt="Pipeline: channel-order check, five fine-tuned members in two families, per-family averages, 35/65 weighted mix, submission CSV" width="100%">
-</p>
+## Trained models on Hugging Face
 
-<p align="center"><em>Our highest-scoring public submission, <code>W6-ViTL14-D4-s42-44_ctl</code> (weighted F1
-0.8700). All figures and numbers in this README describe this model unless stated otherwise.</em></p>
+Both submitted ensembles have a Hugging Face model repository with trained weights, a model card and a
+self-contained inference script. Open the model card for setup and inference instructions. If prompted, sign in
+with a Hugging Face account that has access to the repository.
+
+- **S-next-12**, our highest-scoring submission on the final leaderboard (0.8758 weighted F1). [Hugging Face model](https://huggingface.co/AndreVale69/aldente-galaxy-logpolar)
+- **W6-ViTL14**, our highest-scoring submission on the public leaderboard (0.8700 weighted F1). [Hugging Face model](https://huggingface.co/AndreVale69/aldente-galaxy-vitl)
 
 ## The challenge
 
@@ -37,6 +39,10 @@ official description.
 This section describes `W6-ViTL14-D4-s42-44_ctl`, our highest-scoring submission on the public leaderboard (0.8700).
 `S-next-12`, which earned our final leaderboard score of 0.8758, drops the ViT-L/14 and adds a ConvNeXt-L on the
 log-polar view.
+
+<p align="center">
+  <img src="docs/journey/img/pipeline_w6.svg" alt="W6-ViTL14 pipeline: channel-order check, five fine-tuned members in two families, per-family averages, 35/65 weighted mix, submission CSV" width="100%">
+</p>
 
 Five pretrained backbones are fine-tuned on the cleaned training set, most of them with several random seeds:
 
@@ -104,7 +110,7 @@ Al Dente Layers finished **54th of 176 teams** with **0.8758 weighted F1** from 
 The competition allowed two final submissions. Both are ensembles of five fine-tuned members; they differ only in
 which members they use.
 
-| Submission | Members | Validation F1 (OOF) | Public leaderboard F1 | Final leaderboard F1 | Weights |
+| Submission | Members | Validation F1 (OOF) | Public leaderboard F1 | Final leaderboard F1 | Hugging Face model |
 |---|---|---:|---:|---:|---|
 | `W6-ViTL14-D4-s42-44_ctl` | 0.35 · mean(ViT-B, ViT-L) + 0.65 · mean(ConvNeXt-T log-polar, ConvNeXt-B, ConvNeXt-L) | 0.8535 | **0.8700** | 0.8744 | [aldente-galaxy-vitl](https://huggingface.co/AndreVale69/aldente-galaxy-vitl) |
 | **`S-next-12`** | 0.35 · ViT-B + 0.65 · mean(ConvNeXt-T log-polar, ConvNeXt-B, ConvNeXt-L, ConvNeXt-L log-polar) | 0.8521 | 0.8685 | **0.8758** | [aldente-galaxy-logpolar](https://huggingface.co/AndreVale69/aldente-galaxy-logpolar) |
@@ -195,12 +201,9 @@ uv run --locked --no-sync jupyter lab src/final
 > Always pass `--locked --no-sync` to `uv run`. A plain `uv run` may replace your GPU build of PyTorch with the CPU
 > build.
 
-The trained weights of both submissions are on Hugging Face, each with a self-contained inference script and a model
-card: [aldente-galaxy-vitl](https://huggingface.co/AndreVale69/aldente-galaxy-vitl) (W6) and [aldente-galaxy-logpolar](https://huggingface.co/AndreVale69/aldente-galaxy-logpolar) (S-next-12).
-
-Model weights, checkpoints and stored predictions are not in Git. [src/final/README.md](src/final/README.md) lists
-what each notebook needs, the environment variables that point to it, and a quick smoke-test mode
-(`AN2DL_SMOKE=1`).
+For inference with the released weights, see [Trained models on Hugging Face](#trained-models-on-hugging-face).
+The [notebook README](src/final/README.md) lists the artifacts and environment variables for reproducing the
+experiments, plus a quick smoke-test mode (`AN2DL_SMOKE=1`).
 
 <details>
 <summary><strong>Setup options</strong></summary>
