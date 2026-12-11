@@ -1,3 +1,4 @@
+% From this directory: latexmk -pdf oral-exam-guide.tex
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype}
@@ -15,8 +16,8 @@
 \usepackage{fancyhdr}
 \usepackage[skip=6pt,indent=0pt]{parskip}
 \usepackage{hyperref}
-\graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.1.0}
+\graphicspath{{../figures/}}
+\newcommand{\guideversion}{v0.2.0}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{182839}
@@ -31,7 +32,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\color{navy}AL DENTE LAYERS}
 \fancyhead[R]{\small\color{navy}AN2DL 2026--2027}
-\fancyfoot[L]{\small\color{navy}Oral exam study guide}
+\fancyfoot[L]{\small\color{navy}Oral exam study guide \guideversion}
 \fancyfoot[R]{\small\color{navy}\thepage}
 \setlist{leftmargin=*,itemsep=3pt,topsep=3pt}
 \setlength{\emergencystretch}{1.2em}
@@ -84,31 +85,60 @@ title={Beyond the course: #1},before skip=10pt,after skip=8pt}
 
 \begin{document}
 \color{ink}
-\thispagestyle{plain}
-{\color{accent}\large Artificial Neural Networks and Deep Learning\par}
-\vspace{5mm}
-{\color{navy}\Huge\bfseries Galaxy morphology\\[3pt] classification\par}
-\vspace{4mm}
-{\Large Oral exam study guide \guideversion\par}
-\smallskip
-{\large Al Dente Layers $\cdot$ Politecnico di Milano $\cdot$ 2026--2027\par}
-\vspace{7mm}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \color{ink}
+    \sffamily
+    \noindent\begin{minipage}{0.78\textwidth}
+        {\large\bfseries Politecnico di Milano\par}
+        \smallskip
+        {\color{navy}Artificial Neural Networks and Deep Learning\par}
+        {Academic year 2026--2027\par}
+    \end{minipage}\hfill
+    \begin{minipage}{0.16\textwidth}
+        \raggedleft
+        \includegraphics[width=23mm]{../polimi.png}
+    \end{minipage}
+
+    \vfill
+    {\color{accent}\rule{26mm}{2pt}\par}
+    \vspace{7mm}
+    {\color{navy}\fontsize{40}{44}\selectfont\bfseries
+        Galaxy morphology\\classification\par}
+    \vspace{6mm}
+    {\LARGE Oral exam study guide \guideversion\par}
+    \vfill
+
+    {\color{accent}\rule{\textwidth}{0.6pt}\par}
+    \medskip
+    {\large\bfseries Al Dente Layers\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\pdfbookmark[0]{Contents}{guide-contents}
+\begingroup
+    \setcounter{tocdepth}{1}
+    \renewcommand{\contentsname}{\textcolor{navy}{Contents}}
+    \makeatletter
+    \renewcommand*\l@section[2]{%
+        \vspace{4pt}\@dottedtocline{1}{0em}{2.4em}{#1}{#2}}
+    \makeatother
+    \tableofcontents
+\endgroup
+
+\clearpage
+\pdfbookmark[0]{Guide overview}{guide-overview}
+\section*{\textcolor{navy}{Guide overview}}
 
 \oral{A one-minute explanation of our project}{We classified $256\times256$ colour images of galaxies into ten morphology classes. First we removed training images that were corrupted or carried misleading labels, and we built a validation split that keeps copies of the same galaxy together, so that validation measures performance on galaxies the model has never seen. We fine-tuned two families of pretrained models, Vision Transformers (DINOv2) and convolutional ConvNeXts (DINOv3). Some ConvNeXts saw the image in log-polar coordinates, with radius and angle as axes. At inference we corrected test images whose colour channels were shuffled, predicted several rotated and mirrored versions of each image, and averaged the class probabilities of all models. Our two final submissions scored 0.8700 and 0.8685 public weighted F1, and 0.8535 and 0.8521 on our strict local validation. The local evidence cannot reliably separate the two. Irregular galaxies remained the hardest class.}
 
 \textbf{How to use this guide.} Each section explains one idea from first principles. It then shows how we used it, what we measured, and what the evidence can and cannot support. \emph{Diagrams} are drawings made for this guide. \emph{Report Figures} are the original figures of the delivered report, reproduced here so that you can study them next to the explanation. Examples marked \emph{illustrative} use invented numbers for explanation. Every other number comes from the delivered report, the notebook archive or the submitted files. Section~\ref{sec:glossary} is a glossary of all technical terms. Section~\ref{sec:course} explains how the guide is linked to the course lectures, and Section~\ref{sec:onepage} condenses the whole project into one page.
 
-\begingroup
-\footnotesize
-\setcounter{tocdepth}{1}
-\makeatletter
-\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.8em}}
-\makeatother
-\tableofcontents
-\endgroup
+\clearpage
+\pagenumbering{arabic}
 
 % =====================================================================
-\clearpage
 \section{How this guide connects to the course}
 \label{sec:course}
 You have studied the course slides, so the guide does not teach those ideas again from zero. Three kinds of boxes tell you where to slow down.
