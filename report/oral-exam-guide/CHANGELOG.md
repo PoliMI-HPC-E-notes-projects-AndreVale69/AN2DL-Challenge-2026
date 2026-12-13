@@ -1,5 +1,14 @@
 # Oral exam study guide changelog
 
+## v0.2.27
+
+- Explain duplicate-group construction in Section 4.1, including D4 thumbnail
+  retrieval, full-resolution DoG/NCC verification and connected components.
+- Add native TikZ diagrams and a mathematical, intuitive DoG explanation;
+  distinguish inferred source identity from conservative safety groups and
+  describe the later exhaustive duplicate audit and cross-fold/locked-family
+  exclusion accounting.
+
 ## v0.2.26
 
 - Rewrite the model-selection-bias remark with a concrete equal-performance

@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.26}
+\newcommand{\guideversion}{v0.2.27}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -1582,6 +1582,68 @@ We split the data into five \textbf{folds}, five disjoint parts. A split is \tex
 
 This problem is called \textbf{data leakage}: information about the validation examples leaks into training. A leaked score looks better than the model's real performance on new galaxies. We therefore used groups of detected relatives as the unit of splitting. The price is that with group constraints an exactly balanced class distribution per fold can be impossible, especially for rare classes. Class~4 has only 8 to 12 images per development fold, so its per-fold scores are noisy.
 
+\paragraph{How did we know which images belong to the same galaxy?}
+The supplied class label describes morphology, not the identity of an individual galaxy. A class contains many different galaxies; a duplicate group contains images inferred to depict the same source, potentially rotated, reflected or corrupted. We had no supplied source-identity key. Notebook 01 constructed groups from image similarity, using the following two-stage detector on the 4,328 labelled files.
+
+\begin{enumerate}
+    \item \textbf{Coarse retrieval.} Convert RGB to grayscale by averaging the three channels, average $4\times4$ pixel blocks to obtain $64\times64$ thumbnails, and apply Gaussian smoothing ($\sigma=1$ thumbnail pixel). Compare each thumbnail with every other thumbnail using NCC, maximised over the eight D4 transformations (four quarter-turns, with and without reflection). Exclude self-matches and retain the ten highest-scoring candidates per image.
+    \item \textbf{Fine verification.} At the original $256\times256$ resolution, compute the Difference of Gaussians (DoG) representation for each grayscale image. Mean-centre and L2-normalise the resulting pixel vector, then compute the maximum NCC over the eight D4 alignments for each candidate pair. Accept a link when the score is strictly greater than 0.6. A high score is evidence of a possible duplicate, not proof of identity.
+    \item \textbf{Build the groups.} Treat each file as a node in an undirected graph and each accepted link as an edge. Assign one group ID to every connected component; an isolated file forms a singleton group. Whole groups are the units of splitting, while class labels guide stratification.
+\end{enumerate}
+
+\begin{gfig}
+    \begin{tikzpicture}[x=1cm,y=1cm]
+        \node[tbox,text width=3.1cm] (a) at (0,0) {4,328 files\\ grayscale + $64\times64$};
+        \node[tbox,text width=3.1cm] (b) at (4.1,0) {D4 NCC retrieval\\ top 10 per image};
+        \node[tbox,text width=3.1cm] (c) at (8.2,0) {Full-resolution DoG\\ D4 NCC $>0.6$};
+        \node[tbox,text width=3.1cm] (d) at (12.3,0) {Graph\\ connected components};
+        \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+        \begin{scope}[shift={(.5,-1.7)},every node/.style={font=\small}]
+            \draw[rounded corners,accent,dashed,fill=accent!5] (-1,-1.1) rectangle (4.1,.8);
+            \draw[rounded corners,navy,dashed,fill=pale] (4.7,-1.1) rectangle (7.5,.8);
+            \draw[rounded corners,gray,dashed] (8.1,-1.1) rectangle (10.4,.8);
+            \node[circle,draw=accent,fill=white] (A) at (-.4,-.05) {A};
+            \node[circle,draw=accent,fill=white] (B) at (1.55,-.05) {A$'$};
+            \node[circle,draw=accent,fill=white] (C) at (3.5,-.05) {A$''$};
+            \draw[thick,accent] (A)--node[above,font=\scriptsize]{.92}(B)--node[above,font=\scriptsize]{.87}(C);
+            \node[circle,draw=navy,fill=white] (D) at (5.3,-.05) {B};
+            \node[circle,draw=navy,fill=white] (E) at (6.9,-.05) {B$'$};
+            \draw[thick,navy] (D)--node[above,font=\scriptsize]{.95}(E);
+            \node[circle,draw=gray] at (9.25,-.05) {C};
+            \node at (1.55,-.72) {Group 1}; \node at (6.1,-.72) {Group 2}; \node at (9.25,-.72) {Group 3};
+        \end{scope}
+    \end{tikzpicture}
+    \captionof{figure}{From pixel similarity to duplicate groups. The lower graph is illustrative: A and A$''$ share a component through A$'$ even without a direct edge. Each component moves as a unit when assigning folds.}
+    \label{fig:group-construction}
+\end{gfig}
+
+\begin{remarkbox}[Difference of Gaussians (DoG): what does it retain?]
+    Gaussian smoothing replaces a pixel with a weighted average of nearby pixels. The standard deviation $\sigma$ controls the spatial extent of the averaging: a larger $\sigma$ produces a stronger blur. Our detector used two Gaussian-filtered versions of the same grayscale image $I$:
+    \[
+        D(I)=\underbrace{G_{1.5}*I}_{\text{moderate blur}}-\underbrace{G_{6}*I}_{\text{strong blur}},
+    \]
+    where $G_\sigma$ is a normalised Gaussian kernel, $\sigma$ is measured in original-image pixels, and $*$ denotes convolution. The first blur attenuates fine noise; the second retains mainly broad, slowly varying structures. Subtracting them suppresses shared low-frequency content, leaving predominantly intermediate-scale structures. This is a \textbf{band-pass filter}.
+
+    \begin{center}
+    \begin{tikzpicture}[x=.74cm,y=1cm,font=\scriptsize]
+        \foreach \x/\lab in {0/{Original profile},5.7/{Two Gaussian blurs},11.4/{Difference (DoG)}}{
+            \draw[->,gray] (\x,0)--++(4.7,0); \draw[->,gray] (\x,-.45)--++(0,2.1);
+            \node[font=\small\bfseries] at ({\x+2.35},1.95) {\lab};}
+        \draw[navy,thick,domain=0:4.5,samples=95,smooth,variable=\t] plot ({\t},{.30+1.12*exp(-((\t-2.25)/.66)^2)+.09*sin(1300*\t)});
+        \draw[accent,thick,domain=0:4.5,samples=65,smooth,variable=\t] plot ({5.7+\t},{.30+1.02*exp(-((\t-2.25)/.80)^2)});
+        \draw[warn,thick,dashed,domain=0:4.5,samples=65,smooth,variable=\t] plot ({5.7+\t},{.30+.55*exp(-((\t-2.25)/1.48)^2)});
+        \draw[navy,thick,domain=0:4.5,samples=65,smooth,variable=\t] plot ({11.4+\t},{1.02*exp(-((\t-2.25)/.80)^2)-.55*exp(-((\t-2.25)/1.48)^2)});
+        \draw[accent,thick] (6,-.65)--(6.6,-.65) node[right,text=ink] {$\sigma=1.5$};
+        \draw[warn,thick,dashed] (8.5,-.65)--(9.1,-.65) node[right,text=ink] {$\sigma=6$};
+        \node[align=center] at (2.35,-.65) {Background + structure + noise};
+        \node[align=center] at (13.75,-.65) {Signed local contrast};
+    \end{tikzpicture}
+    \end{center}
+    \textbf{Why use it for matching?} A constant sky offset cancels because both Gaussian kernels sum to one. The remaining structures can be compared using NCC, which also removes a positive global gain. This makes matching less dependent on overall brightness, but it does not undo clipping or guarantee that similar-looking galaxies are identical. The schematic profiles above illustrate the operation, not measured dataset values.
+\end{remarkbox}
+
+\textbf{What changed in the later audit?} The initial top-10 search missed genuine partners, especially for grey copies. An independent exhaustive D4 search using sky subtraction, noise scaling and an asinh intensity stretch recovered 80 additional clean--grey links (62 crossed historical fold boundaries); the original DoG verifier was retained. The audit also identified false-positive links, for example shared alien templates. The later strict protocol used conservative safety groups and embargoes to isolate detected relatives, including relatives of fold 0, rather than assuming that a similarity-based group was a certain astronomical identity. It kept the historical fold assignments for retained rows and excluded unsafe membership; the population counts are given in the next subsection.
+
 \subsection{Three populations you must keep apart}
 \begin{center}
     \small
@@ -1596,7 +1658,7 @@ This problem is called \textbf{data leakage}: information about the validation e
     \end{tabularx}
 \end{center}
 
-The strict split removed 278 images from the 2,382 historical development images ($2{,}382-278=2{,}104$). The archived audit records 272 exclusions of relatives of fold-0 images (``guarded'' membership) and the six label conflicts. Fold~0 was set aside during strict development. After model selection, the final fits train on all 2,979 images, fold~0 included, so there is no independent fold-0 score for the final fits. In the oral, say ``fold~0 was held out \emph{during strict development}''.
+The strict split removed 278 images from the 2,382 historical development images ($2{,}382-278=2{,}104$). The archived audit records 272 exclusions under cross-fold or locked-family safety guards (``guarded'' membership) and the six label conflicts. Fold~0 was set aside during strict development. After model selection, the final fits train on all 2,979 images, fold~0 included, so there is no independent fold-0 score for the final fits. In the oral, say ``fold~0 was held out \emph{during strict development}''.
 
 \begin{remarkbox}[Model selection bias: why the winning score can be too optimistic]
     \textbf{Two different ways to learn.} The training set determines the model weights. The validation set determines our choice of architecture, learning rate, augmentation and other hyperparameters. For each configuration we train on the training set, measure validation F1, and use that score to decide what to try next. The validation images do not update the weights directly, but their scores influence our choices.
