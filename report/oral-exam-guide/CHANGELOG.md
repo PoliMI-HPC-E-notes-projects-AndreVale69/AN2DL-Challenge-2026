@@ -1,5 +1,13 @@
 # Oral exam study guide changelog
 
+## v0.2.30
+
+- Expand Section 6.1 with separate general transfer-learning remark boxes:
+  pretraining, backbone/head, replacement classifiers, freezing, unfreezing,
+  partial/full fine-tuning and differential learning rates.
+- Reframe the ResNet-18 baseline around its motivation, actual adaptation and
+  results; add native TikZ diagrams for head replacement and E01 configuration.
+
 ## v0.2.29
 
 - Refine the Section 4 recap spacing around the DoG graph, group-aware

@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.29}
+\newcommand{\guideversion}{v0.2.30}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -1997,7 +1997,73 @@ Why train with cross-entropy and not directly with weighted F1? Weighted F1 depe
 \subsection{What did we learn from the baselines?}
 A \textbf{baseline} is a simple reference model. It tells us what ``good'' means: a later, more complex idea is worth keeping only if it beats the baseline under the same evaluation. E01 compared three different routes.
 
-\textbf{1. Transfer from ImageNet: ResNet-18.} ResNet is a convolutional network built from \textbf{residual blocks}. Instead of learning a mapping $x\mapsto F(x)$ directly, each block outputs $x+F(x)$ (Diagram~\ref{fig:residual}). The ``skip connection'' gives the signal, and during training its gradient, a direct path through the network. This is what makes very deep networks trainable. We started from weights pretrained on ImageNet (1.2 million everyday photographs in 1,000 classes) and replaced the final 1,000-class layer with a new 10-class head. We trained only the last two stages and the head, with learning rates $10^{-5}$ and $3\cdot10^{-5}$ and dropout 0.2. Weight decay, label smoothing and a head-only warm-up (a first phase that trains only the head with the backbone frozen) did not help. The model overfitted: its fold-0 score of 0.619 fell to 0.536 on the public leaderboard, about 8 points lower.
+\textbf{1. Transfer from ImageNet: ResNet-18.}
+
+\begin{remarkbox}[General concepts: pretraining, backbone and head]
+    \textbf{Pretraining} means learning weights on a source dataset before tackling the target task. \textbf{Transfer learning} reuses this prior knowledge instead of starting the entire network from random weights. It is particularly useful when the target dataset is small.
+
+    An image classifier can be divided into two parts. The \textbf{backbone} is the feature extractor: it transforms an image $x$ into a representation $h=f_\theta(x)$. The \textbf{classification head} converts this representation into class logits. For a linear head, $z=Wh+b$; the softmax then converts the logits into probabilities. In ResNet-18, global average pooling produces a vector of 512 features.
+
+    \textbf{Why replace the head?} The original ImageNet classifier maps 512 features to 1,000 categories (such as cats, cars and dogs), whereas our target labels are ten galaxy morphologies. We keep the feature extractor and initialise a new classifier with ten outputs. It must learn which combinations of features predict our labels; the original classifier's output weights are not appropriate for this task.
+    \begin{center}
+        \begin{tikzpicture}[node distance=4mm]
+            \node[tbox,text width=3.0cm] (bb) {Pretrained backbone\\512 features};
+            \node[frz,text width=3.0cm,right=14mm of bb,yshift=5.5mm] (old) {Original head\\$512\to1000$};
+            \node[trn,text width=3.0cm,right=14mm of bb,yshift=-7mm] (new) {New head\\$512\to10$};
+            \node[font=\scriptsize,anchor=west,right=4mm of old] {ImageNet (removed)};
+            \node[font=\scriptsize,anchor=west,right=4mm of new] {Galaxy task (trained)};
+            \draw[gray,dashed,-{Latex[length=2mm]}] (bb.east)--(old.west);
+            \draw[arr] (bb.east)--(new.west);
+        \end{tikzpicture}
+    \end{center}
+\end{remarkbox}
+
+\begin{remarkbox}[General concepts: freezing and fine-tuning]
+    \textbf{Freeze} a layer: its existing weights remain fixed, but it still processes the image during the forward pass. \textbf{Unfreeze} a layer: allow its weights to be updated by the optimiser during training on the target dataset. Unfreezing does not reset or manually replace its pretrained weights.
+    \[
+        \underbrace{w_{t+1}=w_t}_{\text{frozen}}
+        \qquad\qquad
+        \underbrace{w_{t+1}=w_t-\eta\frac{\partial\mathcal L}{\partial w_t}}_{\text{unfrozen (SGD example)}}.
+    \]
+    Freezing parameters alone does not freeze batch-normalisation running statistics; keeping such statistics fixed also requires the appropriate evaluation mode.
+
+    \textbf{Why unfreeze?} Early CNN layers often detect reusable patterns such as edges, colour gradients and textures. Deeper layers combine them into more task-specific representations. Features learned on everyday photographs may therefore need adaptation to recognise galaxy arms, nuclei, elongation and symmetry. Updating some pretrained weights on the new task is called \textbf{fine-tuning}.
+
+    \begin{center}
+        \begin{tabularx}{\linewidth}{@{}p{.27\linewidth}Y Y@{}}
+            \toprule
+            Strategy & Benefit & Limitation \\
+            \midrule
+            Frozen backbone & Cheap; preserves learned features & Limited adaptation \\
+            Partial fine-tuning & Adapts selected layers; retains other features & Must choose which layers to update \\
+            Full fine-tuning & Maximum flexibility & More computation and potential overfitting \\
+            \bottomrule
+        \end{tabularx}
+    \end{center}
+    Use a smaller learning rate to adapt pretrained features gently, and a larger one to train the new head faster. Both choices require experimental validation.
+\end{remarkbox}
+
+\textbf{Why did we choose ResNet-18?} In E01, we wanted a standard pretrained CNN baseline, adapting the course laboratory code to the challenge. A natural motivation for this choice is that ImageNet pretraining provides reusable features, while our clean dataset contains only about 3,000 images. ResNet-18 is also relatively lightweight compared with deeper ResNets. These are technical reasons for using it as a reference, not evidence that it is optimal for galaxies.
+
+\textbf{How did we use it?} We started from ImageNet-pretrained weights (about 1.2 million photographs in 1,000 classes). We replaced the final classifier with a new ten-class head, froze the stem and the first two residual stages, and fine-tuned stages 3 and 4 together with the head. We used learning rates $10^{-5}$ for the unfrozen backbone and $3\cdot10^{-5}$ for the head, with dropout 0.2 before the classifier. The head therefore had a three-times larger learning rate than the pretrained layers.
+
+\begin{gfig}
+    \begin{tikzpicture}[node distance=3.5mm]
+        \node[box] (im) {Galaxy};
+        \node[frz,right=of im,text width=2.65cm] (early) {Stem + stages 1--2\\\textbf{Frozen}};
+        \node[trn,right=of early,text width=2.65cm] (late) {Stages 3--4\\$\eta=10^{-5}$};
+        \node[tbox,right=of late,text width=1.6cm] (pool) {Global avg.\\pooling};
+        \node[hot,right=of pool,text width=2.65cm] (head) {Dropout 0.2\\Linear $512\to10$\\$\eta=3\cdot10^{-5}$};
+        \node[box,right=of head] (out) {10 logits};
+        \draw[arr] (im)--(early); \draw[arr] (early)--(late); \draw[arr] (late)--(pool); \draw[arr] (pool)--(head); \draw[arr] (head)--(out);
+    \end{tikzpicture}
+    \captionof{figure}{Our partial fine-tuning configuration in E01. Grey: fixed pretrained parameters; green: trainable pretrained stages; orange: the new trainable classifier.}
+    \label{fig:resnet-transfer-config}
+\end{gfig}
+
+\textbf{What did we learn?} Weight decay, label smoothing and a head-only warm-up (first train only the head, then fine-tune the chosen backbone stages) did not help. The baseline reached $0.6190\pm0.0191$ local weighted F1 and 0.5361 public F1. The report attributes the poor generalisation to overfitting; the local--public difference alone cannot establish its cause because the evaluation populations also differ. Geometric augmentation later improved this baseline (E02).
+
+For architectural context, ResNet uses residual blocks: an identity skip connection gives the signal and its gradient a direct path, as illustrated in Diagram~\ref{fig:residual}. The key experimental decision here is not to redesign the residual blocks, but to decide which pretrained weights to retain and which to adapt.
 
 \begin{gfig}
     \begin{tikzpicture}[node distance=6mm]
