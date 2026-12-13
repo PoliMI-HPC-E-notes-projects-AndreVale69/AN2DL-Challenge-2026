@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.17}
+\newcommand{\guideversion}{v0.2.18}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -612,6 +612,14 @@ Return to the worked example: the first image has $m_R=34\leq50$, so it is not f
     The border is a proxy for the sky, not a guarantee: a large galaxy can extend into it. The threshold identifies a suspicious population, not its original images or their correct labels. Matching and label checks are separate investigations.
 \end{remarkbox}
 
+\begin{remarkbox}[Why do we call it \emph{grey corruption}?]
+    We use the expression \definition{grey corruption} as a descriptive name for this family of altered images. The affected galaxies are not necessarily grayscale images in the strict sense: they retain RGB channels. However, compared with normal images, their backgrounds are brighter, their colours can appear more washed out, and the image looks visually greyer (see Diagram~\ref{fig:data-examples}).
+
+    The fitted model discussed in Step 2 also shows that the corruption acts similarly on all three channels, with mean gain values close to 2 in red, green and blue. A positive offset and clipping can contribute to the washed-out appearance. This is a broadly similar brightness and contrast transformation across channels, not evidence of an explicit conversion to grayscale or a separate desaturation operation.
+
+    We call it a \emph{corruption} because this artificial alteration is an unwanted dataset artefact, not a meaningful property of galaxy morphology. Therefore, \emph{grey corruption} is a convenient project label referring to the appearance of the corrupted copies, not a formal image-processing category.
+\end{remarkbox}
+
 \Needspace{5\baselineskip}
 \textbf{Step 2: reverse-engineer the grey corruption.} Step 1 tells us \emph{which} images have an unusually bright background, but not \emph{how} they became grey. Notebook 02 (Section 2, Q1) asks a different question: given a presumed normal original and its grey copy, can we discover the operation that produced the copy? Understanding that operation tells us whether we can reverse it or whether information has been lost.
 
@@ -699,7 +707,7 @@ For each pair we compare the corresponding pixels in one colour channel at a tim
 
 \Needspace{5\baselineskip}
 \textbf{3. Keep only pixels suitable for a straight-line fit.}
-We want to estimate the affine part of the transformation, before clipping. If a pixel has already been clipped, its stored intensity no longer reveals the original value of $ax_i+b$.
+We estimate gain and offset by fitting a line $y=ax+b$ to corresponding pixel intensities. However, an 8-bit image cannot store values above 255. Once a pixel reaches this limit, increasing its original intensity no longer increases its stored value. These saturated points do not follow the line we want to estimate.
 
 \begin{gfig}
     \begin{tikzpicture}
@@ -715,12 +723,12 @@ We want to estimate the affine part of the transformation, before clipping. If a
             \addlegendentry{Stored intensity}
             \draw[gray,dotted] (axis cs:0,250)--(axis cs:180,250);
             \draw[warn,thick,<->] (axis cs:150,255)--(axis cs:150,303);
-            \node[font=\scriptsize,anchor=west,text=warn,align=left] at (axis cs:153,280) {Lost\\information};
+            \node[font=\scriptsize,anchor=east,text=warn,align=right] at (axis cs:147,280) {$303-255=48$\\lost to clipping};
             \fill[navy] (axis cs:150,303) circle[radius=2pt];
             \fill[warn] (axis cs:150,255) circle[radius=2pt];
         \end{axis}
     \end{tikzpicture}
-    \par\smallskip{\small Illustrative mapping: fitting the clipped point $(150,255)$ as if it were an ordinary linear observation would distort the estimate.}
+    \par\smallskip{\small Illustrative example: the blue line predicts $2(150)+3=303$, but the orange curve stores only 255. Treating $(150,255)$ as an ordinary point would pull the fitted line down and bias the gain estimate.}
 \end{gfig}
 
 \[
@@ -728,7 +736,7 @@ We want to estimate the affine part of the transformation, before clipping. If a
     \qquad
     \mathcal I=\{i:x_i<240,\ y_i<250\}.
 \]
-These are the notebook's practical upper-intensity cut-offs. They are unrelated to the grey-detection threshold of 50. Only pixels in $\mathcal I$ enter the regression.
+Here, intensity is the 8-bit pixel value in one RGB channel (0--255). Both cut-offs leave a safety margin below saturation without assuming the unknown gain or offset. Although 240 is high, the grey-copy condition is much more restrictive: with the fitted approximation $y\approx 2x+3$, ignoring noise, $y<250$ implies $x<123.5$. The mask $\mathcal I$ selects pixel positions for regression, not entire image pairs; it does not modify the images. These cut-offs are unrelated to the grey-detection threshold of 50.
 
 \Needspace{6\baselineskip}
 \textbf{Fitting one image pair and channel (Steps 4--5).}
@@ -1016,6 +1024,123 @@ Read the formula in three steps:
     \item \textbf{Compare the two patterns:} compute the dot product of the resulting unit vectors.
 \end{enumerate}
 For nonconstant signals, the result lies between $-1$ and $1$. A score of $1$ means identical centred patterns up to a positive scale; $-1$ means opposite patterns, and $0$ means no linear correlation between the aligned centred patterns.
+
+
+\begin{gfig}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+        \node[font=\small\bfseries] at (7.95,1.05) {How NCC removes brightness and contrast differences};
+        \draw[navy,thick] (2.65,.48)--(3.35,.48);
+        \fill[navy] (3,.48) circle[radius=1.5pt];
+        \node[anchor=west,font=\small] at (3.45,.48) {Original $a$};
+        \draw[warn,dashed,thick] (8,.48)--(8.7,.48);
+        \draw[warn,thick,fill=white] (8.285,.415) rectangle (8.415,.545);
+        \node[anchor=west,font=\small] at (8.8,.48) {Grey copy $b=2a+3$};
+
+        \draw[navy,rounded corners=3pt,fill=white] (0,0) rectangle (5.1,-5.82);
+        \node[anchor=north,font=\small\bfseries,text=navy] at (2.55,-.15) {1. Raw intensities};
+        \draw[gray!65] (0.780,-3.870)--(4.800,-3.870); \node[font=\scriptsize,anchor=east,inner sep=2pt] at (0.780,-3.870) {0};
+        \draw[gray!20] (0.780,-2.648)--(4.800,-2.648); \node[font=\scriptsize,anchor=east,inner sep=2pt] at (0.780,-2.648) {80};
+        \draw[gray!20] (0.780,-1.426)--(4.800,-1.426); \node[font=\scriptsize,anchor=east,inner sep=2pt] at (0.780,-1.426) {160};
+        \draw[gray!65] (0.780,-1.120)--(0.780,-3.870)--(4.800,-3.870);
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (0.930,-3.870) {1};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (1.674,-3.870) {2};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (2.418,-3.870) {3};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (3.162,-3.870) {4};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (3.906,-3.870) {5};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (4.650,-3.870) {6};
+        \node[font=\scriptsize] at (2.79,-4.39) {Aligned pixel index};
+        \draw[warn,dashed,thick] (0.930,-3.519)--(1.674,-2.602)--(2.418,-1.380)--(3.162,-2.602)--(3.906,-3.519)--(4.650,-3.671);
+        \draw[warn,thick,fill=white] (0.865,-3.584) rectangle (0.995,-3.454);
+        \draw[warn,thick,fill=white] (1.609,-2.667) rectangle (1.739,-2.537);
+        \draw[warn,thick,fill=white] (2.353,-1.445) rectangle (2.483,-1.315);
+        \draw[warn,thick,fill=white] (3.097,-2.667) rectangle (3.227,-2.537);
+        \draw[warn,thick,fill=white] (3.841,-3.584) rectangle (3.971,-3.454);
+        \draw[warn,thick,fill=white] (4.585,-3.736) rectangle (4.715,-3.606);
+        \draw[navy,solid,thick] (0.930,-3.717)--(1.674,-3.259)--(2.418,-2.648)--(3.162,-3.259)--(3.906,-3.717)--(4.650,-3.794);
+        \fill[navy] (0.930,-3.717) circle[radius=1.5pt];
+        \fill[navy] (1.674,-3.259) circle[radius=1.5pt];
+        \fill[navy] (2.418,-2.648) circle[radius=1.5pt];
+        \fill[navy] (3.162,-3.259) circle[radius=1.5pt];
+        \fill[navy] (3.906,-3.717) circle[radius=1.5pt];
+        \fill[navy] (4.650,-3.794) circle[radius=1.5pt];
+        \node[anchor=north,align=center,font=\scriptsize,text width=4.8cm,inner sep=0pt] at (2.55,-4.65) {$\bar a=30.83,\quad \bar b=64.67$\\Same pattern, different brightness\\and contrast.};
+
+        \draw[navy,rounded corners=3pt,fill=white] (5.4,0) rectangle (10.5,-5.82);
+        \node[anchor=north,font=\small\bfseries,text=navy] at (7.95,-.15) {2. Subtract the means};
+        \draw[gray!20] (6.180,-3.634)--(10.200,-3.634); \node[font=\scriptsize,anchor=east,inner sep=2pt] at (6.180,-3.634) {-50};
+        \draw[gray!65] (6.180,-2.849)--(10.200,-2.849); \node[font=\scriptsize,anchor=east,inner sep=2pt] at (6.180,-2.849) {0};
+        \draw[gray!20] (6.180,-2.063)--(10.200,-2.063); \node[font=\scriptsize,anchor=east,inner sep=2pt] at (6.180,-2.063) {50};
+        \draw[gray!20] (6.180,-1.277)--(10.200,-1.277); \node[font=\scriptsize,anchor=east,inner sep=2pt] at (6.180,-1.277) {100};
+        \draw[gray!65] (6.180,-1.120)--(6.180,-3.870)--(10.200,-3.870);
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (6.330,-3.870) {1};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (7.074,-3.870) {2};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (7.818,-3.870) {3};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (8.562,-3.870) {4};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (9.306,-3.870) {5};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (10.050,-3.870) {6};
+        \node[font=\scriptsize] at (8.190000000000001,-4.39) {Aligned pixel index};
+        \draw[warn,dashed,thick] (6.330,-3.503)--(7.074,-2.560)--(7.818,-1.303)--(8.562,-2.560)--(9.306,-3.503)--(10.050,-3.660);
+        \draw[warn,thick,fill=white] (6.265,-3.568) rectangle (6.395,-3.438);
+        \draw[warn,thick,fill=white] (7.009,-2.625) rectangle (7.139,-2.495);
+        \draw[warn,thick,fill=white] (7.753,-1.368) rectangle (7.883,-1.238);
+        \draw[warn,thick,fill=white] (8.497,-2.625) rectangle (8.627,-2.495);
+        \draw[warn,thick,fill=white] (9.241,-3.568) rectangle (9.371,-3.438);
+        \draw[warn,thick,fill=white] (9.985,-3.725) rectangle (10.115,-3.595);
+        \draw[navy,solid,thick] (6.330,-3.176)--(7.074,-2.705)--(7.818,-2.076)--(8.562,-2.705)--(9.306,-3.176)--(10.050,-3.255);
+        \fill[navy] (6.330,-3.176) circle[radius=1.5pt];
+        \fill[navy] (7.074,-2.705) circle[radius=1.5pt];
+        \fill[navy] (7.818,-2.076) circle[radius=1.5pt];
+        \fill[navy] (8.562,-2.705) circle[radius=1.5pt];
+        \fill[navy] (9.306,-3.176) circle[radius=1.5pt];
+        \fill[navy] (10.050,-3.255) circle[radius=1.5pt];
+        \node[anchor=north,align=center,font=\scriptsize,text width=4.8cm,inner sep=0pt] at (7.95,-4.65) {$a_c=a-\bar a,\quad b_c=b-\bar b$\\Offset removed, but\\$b_c=2a_c$.};
+
+        \draw[navy,rounded corners=3pt,fill=white] (10.8,0) rectangle (15.9,-5.82);
+        \node[anchor=north,font=\small\bfseries,text=navy] at (13.350000000000001,-.15) {3. Divide by the lengths};
+        \draw[gray!20] (11.580,-3.674)--(15.600,-3.674); \node[font=\scriptsize,anchor=east,inner sep=2pt] at (11.580,-3.674) {-0.4};
+        \draw[gray!65] (11.580,-2.888)--(15.600,-2.888); \node[font=\scriptsize,anchor=east,inner sep=2pt] at (11.580,-2.888) {0};
+        \draw[gray!20] (11.580,-2.102)--(15.600,-2.102); \node[font=\scriptsize,anchor=east,inner sep=2pt] at (11.580,-2.102) {0.4};
+        \draw[gray!20] (11.580,-1.316)--(15.600,-1.316); \node[font=\scriptsize,anchor=east,inner sep=2pt] at (11.580,-1.316) {0.8};
+        \draw[gray!65] (11.580,-1.120)--(11.580,-3.870)--(15.600,-3.870);
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (11.730,-3.870) {1};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (12.474,-3.870) {2};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (13.218,-3.870) {3};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (13.962,-3.870) {4};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (14.706,-3.870) {5};
+        \node[font=\scriptsize,anchor=north,inner sep=2pt] at (15.450,-3.870) {6};
+        \node[font=\scriptsize] at (13.59,-4.39) {Aligned pixel index};
+        \draw[warn,dashed,thick] (11.730,-3.525)--(12.474,-2.607)--(13.218,-1.383)--(13.962,-2.607)--(14.706,-3.525)--(15.450,-3.678);
+        \draw[warn,thick,fill=white] (11.665,-3.590) rectangle (11.795,-3.460);
+        \draw[warn,thick,fill=white] (12.409,-2.672) rectangle (12.539,-2.542);
+        \draw[warn,thick,fill=white] (13.153,-1.448) rectangle (13.283,-1.318);
+        \draw[warn,thick,fill=white] (13.897,-2.672) rectangle (14.027,-2.542);
+        \draw[warn,thick,fill=white] (14.641,-3.590) rectangle (14.771,-3.460);
+        \draw[warn,thick,fill=white] (15.385,-3.743) rectangle (15.515,-3.613);
+        \draw[navy,solid,thick] (11.730,-3.525)--(12.474,-2.607)--(13.218,-1.383)--(13.962,-2.607)--(14.706,-3.525)--(15.450,-3.678);
+        \fill[navy] (11.730,-3.525) circle[radius=1.5pt];
+        \fill[navy] (12.474,-2.607) circle[radius=1.5pt];
+        \fill[navy] (13.218,-1.383) circle[radius=1.5pt];
+        \fill[navy] (13.962,-2.607) circle[radius=1.5pt];
+        \fill[navy] (14.706,-3.525) circle[radius=1.5pt];
+        \fill[navy] (15.450,-3.678) circle[radius=1.5pt];
+        \node[anchor=north,align=center,font=\scriptsize,text width=4.8cm,inner sep=0pt] at (13.350000000000001,-4.65) {$u=\dfrac{a_c}{\|a_c\|_2},\quad v=\dfrac{b_c}{\|b_c\|_2}$\\The unit vectors coincide.};
+
+        \draw[arr] (5.1,-.72)--(5.4,-.72);
+        \draw[arr] (10.5,-.72)--(10.8,-.72);
+        \node[tbox,text width=15.1cm,align=center,inner sep=5pt,anchor=north] at (7.95,-6.02) {%
+            \textbf{4. Compare the normalised patterns:}
+            $\mathrm{NCC}(a,b)=u^\top v=u^\top u=1$.\\
+            {\small In this ideal example, the patterns overlap exactly. Noise and clipping can reduce NCC in real images.}};
+    \end{tikzpicture}
+    \captionof{figure}{Visual explanation of the NCC formula using illustrative aligned intensity vectors $a$ and $b=2a+3$, without noise or clipping.
+    \textbf{Panel 1 (raw intensities):} $a_i$ and $b_i$ are the intensities at the same pixel position $i$. The grey copy has the same spatial pattern, but higher brightness and contrast.
+    \textbf{Panel 2 (centring):} subtracting $\bar a$ and $\bar b$ produces the terms $(a_i-\bar a)$ and $(b_i-\bar b)$ that appear in both the numerator and denominator of the NCC equation. This removes the global brightness offset.
+    \textbf{Panel 3 (normalisation):} the two square roots in the denominator, $\sqrt{\sum_i(a_i-\bar a)^2}$ and $\sqrt{\sum_i(b_i-\bar b)^2}$, are the Euclidean lengths of the centred vectors. Dividing by these lengths removes the positive contrast scaling and produces the unit vectors $u$ and $v$.
+    \textbf{Panel 4 (comparison):} the numerator $\sum_i(a_i-\bar a)(b_i-\bar b)$ is the dot product before length normalisation. The complete NCC fraction is equivalently the dot product $u^\top v$ after normalisation. The two unit vectors coincide here, so NCC equals 1. In real copies, noise and clipping can reduce the score. The plotted values are illustrative, not measured dataset intensities.}
+    \label{fig:ncc-visual}
+\end{gfig}
+
+
 
 \begin{beyond}{from the correlation of Lecture 06 to NCC}
     In \lec{06}, plain correlation compares a template $a$ with a patch $b$ using $\sum_i a_i b_i$. A very bright region can score highly even when it has the wrong shape. Consider the three-pixel template $a=(0,1,0)$ and two candidate patches. Patch A, $(10,11,10)$, has the same peak on a brighter background. Patch B, $(50,50,50)$, is a flat bright region.

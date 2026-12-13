@@ -1,5 +1,15 @@
 # Oral exam study guide changelog
 
+## v0.2.18
+
+- Add a native TikZ visualisation of NCC using aligned six-pixel profiles,
+  illustrating centring, length normalisation and the final dot product.
+- Expand the diagram caption to connect each panel to the NCC formula.
+- Explain the descriptive name grey corruption and distinguish it from an
+  explicit grayscale conversion.
+- Clarify why saturated pixels bias the affine fit, annotate the clipping
+  graph and explain the original and grey intensity cut-offs.
+
 ## v0.2.17
 
 - Refactor the six grey-corruption parameter-estimation steps into visual
