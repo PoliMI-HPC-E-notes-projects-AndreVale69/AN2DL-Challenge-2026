@@ -1,5 +1,12 @@
 # Oral exam study guide changelog
 
+## v0.2.14
+
+- Introduce the threshold only after explaining the per-image median and
+  measured histogram; define its units, empirical selection and decision rule.
+- Return to the worked example after introducing the threshold and distinguish
+  measurement, screening and confirmation.
+
 ## v0.2.13
 
 - Explain the red-channel choice in Section 3.1 using the observed bimodality
