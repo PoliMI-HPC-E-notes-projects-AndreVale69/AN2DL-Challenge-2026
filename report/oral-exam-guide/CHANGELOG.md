@@ -1,5 +1,10 @@
 # Oral exam study guide changelog
 
+## v0.2.19
+
+- Add a compact worked table illustrating both intensity cut-offs, near-saturation
+  exclusion and clipping before least-squares fitting.
+
 ## v0.2.18
 
 - Add a native TikZ visualisation of NCC using aligned six-pixel profiles,

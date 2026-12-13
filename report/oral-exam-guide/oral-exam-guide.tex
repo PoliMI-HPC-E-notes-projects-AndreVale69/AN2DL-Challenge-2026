@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.18}
+\newcommand{\guideversion}{v0.2.19}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -737,6 +737,24 @@ We estimate gain and offset by fitting a line $y=ax+b$ to corresponding pixel in
     \mathcal I=\{i:x_i<240,\ y_i<250\}.
 \]
 Here, intensity is the 8-bit pixel value in one RGB channel (0--255). Both cut-offs leave a safety margin below saturation without assuming the unknown gain or offset. Although 240 is high, the grey-copy condition is much more restrictive: with the fitted approximation $y\approx 2x+3$, ignoring noise, $y<250$ implies $x<123.5$. The mask $\mathcal I$ selects pixel positions for regression, not entire image pairs; it does not modify the images. These cut-offs are unrelated to the grey-detection threshold of 50.
+
+\Needspace{10\baselineskip}
+\begin{center}
+    \small
+    \begin{tabular}{@{}rrrrll@{}}
+        \toprule
+        Original $x$ & $2x+3$ & Stored $y$ & $x<240$ & $y<250$ & Fit? \\
+        \midrule
+        50  & 103 & 103 & Yes & Yes & \textcolor{accent}{Keep} \\
+        100 & 203 & 203 & Yes & Yes & \textcolor{accent}{Keep} \\
+        123 & 249 & 249 & Yes & Yes & \textcolor{accent}{Keep} \\
+        125 & 253 & 253 & Yes & No  & \textcolor{warn}{Exclude} \\
+        150 & 303 & 255 & Yes & No  & \textcolor{warn}{Exclude} \\
+        245 & 493 & 255 & No  & No  & \textcolor{warn}{Exclude} \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip{\small Illustrative values using $y=\min(255,2x+3)$ without noise. A pixel can be excluded even before clipping, as for $x=125$.}
+\end{center}
 
 \Needspace{6\baselineskip}
 \textbf{Fitting one image pair and channel (Steps 4--5).}
