@@ -1,5 +1,11 @@
 # Oral exam study guide changelog
 
+## v0.2.23
+
+- Align the two NCC denominator radicals and separate them with an explicit
+  multiplication dot; apply the same radical sizing in enumeration point 2
+  and the diagram caption for consistent mathematical typography.
+
 ## v0.2.22
 
 - Map each NCC explanation step to its exact numerator or denominator terms.

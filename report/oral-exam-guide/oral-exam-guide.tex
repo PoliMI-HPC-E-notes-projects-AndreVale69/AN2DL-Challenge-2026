@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.22}
+\newcommand{\guideversion}{v0.2.23}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -1068,13 +1068,14 @@ Ignoring noise, the representative transformation maps $10\mapsto23$, $100\mapst
 \[
     \mathrm{NCC}(a,b)=
     \frac{\sum_{i=1}^{m}(a_i-\bar a)(b_i-\bar b)}
-    {\sqrt{\sum_{i=1}^{m}(a_i-\bar a)^2}\,
-     \sqrt{\sum_{i=1}^{m}(b_i-\bar b)^2}}.
+    {\sqrt{\vphantom{\sum_{i=1}^{m}(b_i-\bar b)^2}\sum_{i=1}^{m}(a_i-\bar a)^2}
+     \;\cdot\;
+     \sqrt{\vphantom{\sum_{i=1}^{m}(b_i-\bar b)^2}\sum_{i=1}^{m}(b_i-\bar b)^2}}.
 \]
 Read the formula in three steps, following the corresponding terms:
 \begin{enumerate}[itemsep=3pt]
     \item \textbf{Centre each vector:} the differences $(a_i-\bar a)$ and $(b_i-\bar b)$ in both the numerator and denominator measure how much each pixel is brighter or darker than its own image mean. This removes a constant brightness offset.
-    \item \textbf{Normalise each vector:} the two square roots in the denominator, $\sqrt{\sum_i(a_i-\bar a)^2}$ and $\sqrt{\sum_i(b_i-\bar b)^2}$, measure the lengths of the centred vectors. Dividing each centred vector by its own length removes positive contrast scaling and gives unit vectors $u$ and $v$.
+    \item \textbf{Normalise each vector:} the two square roots in the denominator, $\sqrt{\vphantom{\sum_i(b_i-\bar b)^2}\sum_i(a_i-\bar a)^2}$ and $\sqrt{\vphantom{\sum_i(b_i-\bar b)^2}\sum_i(b_i-\bar b)^2}$, measure the lengths of the centred vectors. Dividing each centred vector by its own length removes positive contrast scaling and gives unit vectors $u$ and $v$.
     \item \textbf{Compare the two patterns:} the numerator $\sum_i(a_i-\bar a)(b_i-\bar b)$ multiplies corresponding centred intensities and adds the products. Deviations with the same sign contribute positively; opposite signs contribute negatively. The full fraction is the dot product $u^\top v$ after normalisation.
 \end{enumerate}
 For nonconstant signals, NCC lies between $-1$ and $1$: $1$ means the same centred pattern up to positive scaling; $-1$ means opposite patterns; $0$ means no linear correlation. Constant signals have undefined NCC because their centred length is zero.
@@ -1204,7 +1205,7 @@ The normalised patterns are identical, so their dot product is $1/2+1/2+0=1$. NC
     \captionof{figure}{Visual explanation of the NCC formula using illustrative aligned intensity vectors $a$ and $b=2a+3$, without noise or clipping.
     \textbf{Panel 1 (raw intensities):} $a_i$ and $b_i$ are the intensities at the same pixel position $i$. The grey copy has the same spatial pattern, but higher brightness and contrast.
     \textbf{Panel 2 (centring):} subtracting $\bar a$ and $\bar b$ produces the terms $(a_i-\bar a)$ and $(b_i-\bar b)$ that appear in both the numerator and denominator of the NCC equation. This removes the global brightness offset.
-    \textbf{Panel 3 (normalisation):} the two square roots in the denominator, $\sqrt{\sum_i(a_i-\bar a)^2}$ and $\sqrt{\sum_i(b_i-\bar b)^2}$, are the Euclidean lengths of the centred vectors. Dividing by these lengths removes the positive contrast scaling and produces the unit vectors $u$ and $v$.
+    \textbf{Panel 3 (normalisation):} the two square roots in the denominator, $\sqrt{\vphantom{\sum_i(b_i-\bar b)^2}\sum_i(a_i-\bar a)^2}$ and $\sqrt{\vphantom{\sum_i(b_i-\bar b)^2}\sum_i(b_i-\bar b)^2}$, are the Euclidean lengths of the centred vectors. Dividing by these lengths removes the positive contrast scaling and produces the unit vectors $u$ and $v$.
     \textbf{Panel 4 (comparison):} the numerator $\sum_i(a_i-\bar a)(b_i-\bar b)$ is the dot product before length normalisation. The complete NCC fraction is equivalently the dot product $u^\top v$ after normalisation. The two unit vectors coincide here, so NCC equals 1. In real copies, noise and clipping can reduce the score. The plotted values are illustrative, not measured dataset intensities.}
     \label{fig:ncc-visual}
 \end{gfig}
