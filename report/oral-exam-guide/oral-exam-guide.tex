@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.9}
+\newcommand{\guideversion}{v0.2.10}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -538,13 +538,37 @@ The challenge description warned that ``not every entry in the archive can be tr
 The following subsections explain each main training-image corruption (grey copies and alien overlays), how we detected it and why we excluded affected images. We then examine the membership ledger, which accounts for all exclusions. Test-set colour-channel correction is covered in Section~\ref{sec:rgb}.
 
 \subsection{Grey copies with swapped labels}
-The galaxy sits at the centre of each cutout, so the border of the image is mostly dark background sky. For each image we computed the \textbf{median border intensity}: sort the intensities of the border pixels and take the middle value. The median is robust: a few bright stars on the border barely change it, while they would pull up the mean. A histogram of this statistic over all training images has two separate peaks, so we call it \emph{bimodal}. One peak is the normal dark sky. The other is a population of images with a brighter, \emph{grey} sky. We flagged the 996 images with a border median above 50 as grey.
 
-According to the report, a grey copy is approximately
+\textbf{The problem.} Look at the first two images in Diagram~\ref{fig:data-examples}. They show the same galaxy, yet the second has a brighter, greyer background and a different label. If the underlying morphology has not changed, a brightness transformation alone should not change its class. We therefore needed to detect these suspicious images, find their originals and check whether their labels agreed.
+
+\textbf{Step 1: detect suspicious images using the background.} A galaxy is usually near the centre of its image cutout, so its border mostly represents the sky rather than the galaxy. Instead of measuring brightness over the entire image, where a naturally bright galaxy could affect the result, we measured the brightness of its border.
+
+The \definition{median border intensity} is the median of the intensity values collected from the image border. To compute a median, sort the values and take the middle one (or average the two middle values when their number is even).
+
+\textbf{Worked example (illustrative).} Suppose five border intensities are $8,9,10,11,200$. The value 200 might come from a bright star. The median is 10, but the arithmetic mean is $238/5=47.6$. The median describes the typical dark background much better in this example. This is why it is called a \definition{robust statistic}: a small number of extreme observations has a limited effect on it.
+
+A histogram counts how many images fall within each range of median border intensities. Our histogram had two distinct peaks, a property called \definition{bimodality}. The darker population represented normal backgrounds; the brighter population contained suspicious grey backgrounds. We flagged the 996 training images whose border median was strictly greater than 50.
+
+\begin{remarkbox}[Detection is not yet confirmation]
+    The border threshold identifies a suspicious population, not the original image or its correct label. A bright background alone does not prove that a galaxy is a corrupted duplicate. The following matching and label checks provide the additional evidence.
+\end{remarkbox}
+
+\Needspace{5\baselineskip}
+\textbf{Step 2: understand what happened to the pixels.} According to the delivered report, a grey copy approximately follows the intensity transformation
 \[
     y=\operatorname{clip}(2x+3+\varepsilon),
+    \qquad
+    \operatorname{clip}(z)=\min(255,\max(0,z)).
 \]
-where $x$ is the original intensity, $\varepsilon$ is extra random noise and $\operatorname{clip}$ forces the result into $[0,255]$. Diagram~\ref{fig:greymap} shows what this does: every intensity is doubled, the dark sky becomes grey, the noise becomes stronger, and every pixel brighter than 126 saturates at 255, which destroys detail in bright centres.
+Here $x$ is an original intensity, $y$ the corresponding corrupted intensity, and $\varepsilon$ represents additional random noise. The multiplication by 2 increases contrast, the addition of 3 shifts brightness, and \definition{clipping} forces values into the valid 8-bit range $[0,255]$.
+
+Ignoring noise, the following examples show why the background looks brighter and bright structures can lose detail:
+\[
+    10\longmapsto23,\qquad
+    100\longmapsto203,\qquad
+    150\longmapsto255.
+\]
+At $x=126$, the value $2x+3$ reaches 255. Above that point the output stays at 255: this is \definition{saturation}. Diagram~\ref{fig:greymap} compares the transformation to the unchanged image, $y=x$.
 
 \begin{gfig}
     \begin{tikzpicture}
@@ -565,45 +589,81 @@ where $x$ is the original intensity, $\varepsilon$ is extra random noise and $\o
     \label{fig:greymap}
 \end{gfig}
 
-\textbf{Finding the originals.} To decide whether two images show the same galaxy, we used \textbf{normalised cross-correlation} (NCC). Treat each image as a long list of numbers $a_i$ and $b_i$. Subtract each list's mean, then compute
+\begin{remarkbox}[Why not simply undo the transformation?]
+    Without noise or clipping, the inverse would be $x=(y-3)/2$. But original intensities 150 and 230 both become 255 after clipping. We cannot recover which value was present from 255 alone. Noise also prevents an exact reconstruction. A grey copy is therefore not just a reversible colour adjustment.
+\end{remarkbox}
+
+\Needspace{6\baselineskip}
+\textbf{Step 3: find the original galaxy.} A direct comparison of pixel intensities would penalise the brighter copy, even if its visible structures occur in the same places. We need a similarity measure that compares the spatial pattern of intensities while being insensitive to a global brightness offset and positive contrast scaling.
+
+\definition{Normalised cross-correlation (NCC)} measures the similarity between two centred, normalised intensity vectors. Flatten two aligned images into lists $a=(a_1,\ldots,a_m)$ and $b=(b_1,\ldots,b_m)$; $\bar a$ and $\bar b$ are their respective means. Then
 \[
     \mathrm{NCC}(a,b)=
-    \frac{\sum_i(a_i-\bar a)(b_i-\bar b)}
-    {\sqrt{\sum_i(a_i-\bar a)^2}\,\sqrt{\sum_i(b_i-\bar b)^2}}\in[-1,1].
+    \frac{\sum_{i=1}^{m}(a_i-\bar a)(b_i-\bar b)}
+    {\sqrt{\sum_{i=1}^{m}(a_i-\bar a)^2}\,
+     \sqrt{\sum_{i=1}^{m}(b_i-\bar b)^2}}.
 \]
-This is the cosine of the angle between the two centred vectors. It equals 1 when one image is an exact brighter or darker version of the other: if $b=2a+3$, the mean subtraction removes the ``$+3$'' and the division removes the ``$\times2$''. Noise and clipping lower the value slightly, but a true copy still scores far higher than two different galaxies. We compared each image with the others in all eight orientations (four quarter-turns, each with and without a mirror) and kept the best score, so a copy would be found even if it had been rotated.
+Read the formula in three steps:
+\begin{enumerate}[itemsep=1pt]
+    \item \textbf{Centre each vector:} subtract its own mean to remove the global brightness offset.
+    \item \textbf{Normalise each vector:} divide by its Euclidean length to remove its overall contrast scale.
+    \item \textbf{Compare the two patterns:} compute the dot product of the resulting unit vectors.
+\end{enumerate}
+For nonconstant signals, the result lies between $-1$ and $1$. A score of $1$ means identical centred patterns up to a positive scale; $-1$ means opposite patterns, and $0$ means no linear correlation between the aligned centred patterns.
 
 \begin{beyond}{from the correlation of Lecture 06 to NCC}
-    \lec{06} defines the correlation of a template $w$ with an image patch as $\sum_i w_i\,b_i$ and warns that it cannot be used for template matching as it is: every bright region at least as large as the template scores high, even with the wrong shape. Diagram~\ref{fig:ncc} shows this with three-pixel signals. The template is a peak, $a=(0,1,0)$. Patch A is the same peak, only brighter: $(10,11,10)$. Patch B is a flat bright region: $(50,50,50)$. Plain correlation prefers the wrong patch, $50>11$.
-
-    NCC repairs this in two steps. Subtracting the mean removes any brightness offset: A becomes $(-\tfrac13,\tfrac23,-\tfrac13)$, the same as the centred template, while B becomes $(0,0,0)$. Dividing by the lengths removes any contrast scale. So A scores exactly 1 and B scores 0: a flat patch has no shape at all, and implementations return 0 when the denominator vanishes. For our grey copies, the offset is the ``$+3$'' and the scale is the ``$\times2$'' of $\operatorname{clip}(2x+3)$.
+    In \lec{06}, plain correlation compares a template $a$ with a patch $b$ using $\sum_i a_i b_i$. A very bright region can score highly even when it has the wrong shape. Consider the three-pixel template $a=(0,1,0)$ and two candidate patches. Patch A, $(10,11,10)$, has the same peak on a brighter background. Patch B, $(50,50,50)$, is a flat bright region.
 
     \begin{gfig}
-        \begin{tikzpicture}[x=.42cm,y=.042cm]
-            \node[font=\scriptsize\bfseries,align=center] at (1.5,72) {template $a$};
-            \draw[gray] (-.2,0) -- (3.2,0);
-            \foreach \k/\h in {0/0,1/1,2/0} \node[font=\tiny,above] at (\k+.5,10*\h) {\h};
-            \foreach \dx/\title/\v in {8/patch A: same shape\\brighter/{10,11,10}, 16/patch B: flat\\and bright/{50,50,50}} {
-                \node[font=\scriptsize\bfseries,align=center] at (\dx+1.5,72) {\title};
-                \draw[gray] (\dx-.2,0) -- (\dx+3.2,0);
-                \foreach \h [count=\k from 0] in \v {
-                    \fill[navy!55] (\dx+\k+.15,0) rectangle (\dx+\k+.85,\h);
-                    \node[font=\tiny,above] at (\dx+\k+.5,\h) {\h};
-                }
-            }
-            \fill[navy!55] (1.15,0) rectangle (1.85,10);
-            \node[font=\scriptsize,align=center,text=warn] at (9.5,-12) {plain correlation $=11$\\NCC $=1.00$};
-            \node[font=\scriptsize,align=center,text=warn] at (17.5,-12) {plain correlation $=50$\\NCC $=0$};
-        \end{tikzpicture}
-        \captionof{figure}{Illustrative three-pixel template matching. Plain correlation $\sum_i a_ib_i$ rewards brightness; NCC rewards shape. The template's height is drawn ten times larger so that it is visible.}
+        \small
+        \begin{tabular}{@{}lccc@{}}
+            \toprule
+            & Template & Patch A & Patch B \\
+            \midrule
+            Original & $(0,1,0)$ & $(10,11,10)$ & $(50,50,50)$ \\
+            Mean & $1/3$ & $31/3$ & $50$ \\
+            Centred & $(-1,2,-1)/3$ & $(-1,2,-1)/3$ & $(0,0,0)$ \\
+            Plain correlation & -- & $11$ & $50$ \\
+            NCC & -- & $1$ & undefined \\
+            \bottomrule
+        \end{tabular}
+        \captionof{figure}{Illustrative comparison of three-pixel signals. Plain correlation prefers the flat bright patch; NCC identifies the matching nonconstant pattern. The constant patch has zero centred length, so its mathematical NCC is undefined.}
         \label{fig:ncc}
     \end{gfig}
-    \emph{Masked} NCC computes the means and sums only over the pixels where the template's mask is 1, so the alien's silhouette is compared with the image and the background inside its bounding box is ignored.
+
+    The same argument explains the transformation $b=2a+3$. Subtracting the mean gives $b-\bar b=2(a-\bar a)$; dividing by the centred length cancels the positive factor 2. Thus NCC is exactly 1 when the relation is exact and the signals have nonzero variance. Real grey copies contain noise and clipping, so their correlation need not be exactly 1. In numerical code, a constant patch requires a special case (for example assigning score zero rather than dividing by zero).
 \end{beyond}
 
-The search found a normal source image for 946 of the 996 grey images. The fitted copies involved no geometric change, only the intensity mapping. The labels were the surprise. Among 917 matched (original, grey copy) label pairs, 916 disagreed, and the disagreements followed a fixed swap pattern: $2\leftrightarrow3$ (Gnocchi and Ravioli) and $5\leftrightarrow6$ (barred and tight spirals). The 946 and 917 are counts from two separate audit steps, so the label-agreement fraction is $916/917$, not $916/946$.
+\begin{remarkbox}[Similarity is not a label]
+    A high NCC score is evidence that two aligned images contain the same intensity pattern, not proof that their labels are correct. Conversely, rotating or mirroring an image changes which pixels correspond. NCC alone is not rotation invariant.
+\end{remarkbox}
 
-\textbf{Why we removed all grey images.} A \textbf{shortcut} is an easy feature that happens to correlate with the label in the training data but does not carry over to new data. Here, ``grey sky'' correlates with the swapped labels 2, 3, 5 and 6. A network could learn ``grey sky means class 3'' instead of looking at the galaxy shape. That rule would be useless on the test set, where the report estimates only about 3\% grey images. Removing the grey images cost us some data, but they were copies of galaxies we already had, with labels that were almost certainly wrong.
+\textbf{How we matched the images.} We compared candidate images using the eight orientations obtained from four quarter-turns, each with and without a reflection, keeping the best NCC score. This search accommodates copies with different orientations. The grey copies described in the report were consistent with the photometric transformation above, without a geometric change. The search used rotations and reflections to check for correspondence, not because the fitted grey-copy transformation required a rotation.
+
+\Needspace{6\baselineskip}
+\textbf{Step 4: check the labels of matched images.} The delivered report records two complementary audit results:
+\begin{itemize}[itemsep=2pt]
+    \item 946 of the 996 grey images were identified as copies of normal images.
+    \item In the audit of 917 matched original--grey label pairs, 916 had swapped labels. The predominant swap pattern was
+    \[
+        2\leftrightarrow3\quad\text{(Gnocchi/Ravioli)},\qquad
+        5\leftrightarrow6\quad\text{(barred/tight spirals)}.
+    \]
+\end{itemize}
+For example, Diagram~\ref{fig:data-examples} shows an original labelled 2 and its grey copy labelled 3. The visible galaxy is the same; the recorded class changed. This is \definition{label noise}: an observed training label does not reliably represent the target class.
+
+\begin{remarkbox}[Keep the two audit counts separate]
+    The count 946 concerns the identified grey copies; the count 917 concerns the label-pair audit. The disagreement rate reported for the latter is $916/917\approx99.9\%$, not $916/946$. These figures do not establish that every flagged image has a verified original or an individually proven wrong label.
+\end{remarkbox}
+
+\Needspace{5\baselineskip}
+\textbf{Step 5: decide what to do with the grey images.} A \definition{shortcut} is an easy-to-learn cue correlated with the training labels but unreliable for the actual task. A network trained on the corrupted data could associate a grey background with classes 2, 3, 5 and 6 instead of learning galaxy morphology. Such a cue is particularly unreliable when the test set has a different distribution of grey backgrounds (only about 3\% grey images according to the report).
+
+We removed all 996 flagged grey training images. The matched copies add no new galaxy structure, most audited labels are swapped, and noise and clipping can damage useful visual details. Keeping or repairing them would require further decisions about their labels and quality. Exclusion was the adopted cleaning strategy; training with corrected grey-copy labels remained an untested alternative in the delivered report.
+
+\intuition{The important distinction is between detecting an artefact, establishing that an image is a copy, and checking its label. Each uses different evidence: the border median, NCC and the original--grey label comparison. Together they motivate removing the grey population before training.}
+
+The NCC idea also helps detect the second corruption. In the next subsection we will use a masked version to compare the alien's silhouette rather than the entire rectangular image patch.
 
 \subsection{Pasted alien overlays}
 Some training images contain the same opaque picture of an alien (from the film \emph{Paul}) pasted on top of the galaxy, at various positions, sizes and right-angle orientations. To find it, we built 40 templates: the alien picture in its 4 right-angle rotations, each at 10 scales in the range 0.7--1.15. We slid each template over each image and computed a \textbf{masked NCC}, that is, NCC computed only on the pixels that belong to the alien's silhouette. The mask matters: the template is a non-rectangular shape, and without the mask the background pixels inside its bounding box would dominate the comparison. The maximum score over all templates and positions was again bimodal. Clear high scores were flagged as overlays, and a small set of scores near the boundary between the two modes was flagged as uncertain. Both sets were removed.

@@ -1,5 +1,15 @@
 # Oral exam study guide changelog
 
+## v0.2.10
+
+- Refactor Section 3.1 into a step-by-step explanation of grey-copy
+  detection, the intensity transformation, normalised cross-correlation,
+  label verification and the cleaning decision.
+- Add Red3 definitions, illustrative calculations and remark boxes that
+  distinguish suspicious backgrounds from confirmed duplicates and label noise.
+- Preserve the original report audit counts and clarify the NCC example,
+  including its undefined constant-signal case.
+
 ## v0.2.9
 
 - Clarify the guide-to-report figure reference in Section 3 using an automatic
