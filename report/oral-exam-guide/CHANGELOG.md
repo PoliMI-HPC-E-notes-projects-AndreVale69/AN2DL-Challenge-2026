@@ -1,5 +1,12 @@
 # Oral exam study guide changelog
 
+## v0.2.5
+
+- Make the guide self-contained for standalone compilation and Overleaf.
+- Copy the Politecnico di Milano logo and the nine referenced report figures
+  into the guide’s own figures directory, without modifying the originals.
+- Resolve all graphics paths relative to the guide.
+
 ## v0.2.4
 
 - Expand Section 2.1 with a worked 100-galaxy one-vs-rest example, a numerical
