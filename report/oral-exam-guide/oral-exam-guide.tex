@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.33}
+\newcommand{\guideversion}{v0.2.34}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -2290,6 +2290,47 @@ Two words describe how a model reacts to such transformations. A model $f$ is \t
     \captionof{figure}{Both approaches average over views, but at different points. Shared-C4 averages features inside the network, before the classifier, and is trained that way. TTA averages output probabilities of an ordinary network. Because the head and the softmax are nonlinear, averaging features, logits or probabilities generally gives different results.}
     \label{fig:c4tta}
 \end{gfig}
+
+\Needspace{12\baselineskip}
+\begin{remarkbox}[Shared-C4: what is the encoder, and how did we build it?]
+    An \textbf{encoder} is a learned function that converts an input image into a feature representation. It is the feature-extraction part of a network (the backbone), not necessarily a separate pretrained model. In E02 we reused the \emph{architecture} of the small CNN from Route 3, not its trained weights. The encoder was trained from scratch together with the classification head.
+
+    Our encoder has four blocks. Each contains two $3\times3$ convolutions (stride 1, padding 1), each followed by batch normalisation and ReLU, then $2\times2$ max pooling. Pooling halves the spatial dimensions. For a $128\times128$ RGB input, the shapes (channels, height, width) are:
+    \begin{center}
+        \begin{tikzpicture}[node distance=3.5mm]
+            \node[box,text width=1.6cm] (i) {Input\\$3\times128^2$};
+            \node[trn,right=of i,text width=1.7cm] (b1) {Block 1\\$32\times64^2$};
+            \node[trn,right=of b1,text width=1.7cm] (b2) {Block 2\\$64\times32^2$};
+            \node[trn,right=of b2,text width=1.7cm] (b3) {Block 3\\$128\times16^2$};
+            \node[trn,right=of b3,text width=1.7cm] (b4) {Block 4\\$128\times8^2$};
+            \node[hot,right=of b4,text width=1.5cm] (g) {GAP\\128 features};
+            \foreach \a/\b in {i/b1,b1/b2,b2/b3,b3/b4,b4/g} \draw[arr] (\a)--(\b);
+        \end{tikzpicture}
+    \end{center}
+    Global average pooling (GAP) averages the $8\times8$ spatial values of each channel, giving one number per channel: a vector of 128 features. In the Shared-C4 computation, $E$ denotes this convolutional extractor followed by GAP.
+
+    \textbf{What is shared?} We create four rotations of each image, apply the \emph{same} encoder to each, and obtain four 128-dimensional vectors. We average these vectors element by element, then pass the resulting 128-dimensional vector through one head (dropout 0.3, linear $128\to10$). There are not four independently trained CNNs: all four branches use the same parameters. During training, the gradients from the four views contribute to updating those parameters. The implementation concatenates the views in one batch so that batch normalisation sees the complete orbit.
+\end{remarkbox}
+
+\Needspace{12\baselineskip}
+\begin{remarkbox}[Worked example: why Shared-C4 is rotation-invariant]
+    For illustration, suppose the encoder produces just two features instead of 128. Each rotation can produce a different vector:
+    \begin{center}
+        \begin{tabular}{@{}lcccc@{}}
+            \toprule
+            Input & $0^\circ$ & $90^\circ$ & $180^\circ$ & $270^\circ$ \\
+            \midrule
+            $x$ & $(2,4)$ & $(4,6)$ & $(6,8)$ & $(8,2)$ \\
+            $rx$ (rotated by $90^\circ$) & $(4,6)$ & $(6,8)$ & $(8,2)$ & $(2,4)$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    In both cases the orbit contains the same four views. Their order changes, but the element-wise mean is identical:
+    \[
+        \bar h=\left(\frac{2+4+6+8}{4},\frac{4+6+8+2}{4}\right)=(5,5).
+    \]
+    The classification head receives exactly the same representation and therefore gives the same prediction at inference, up to floating-point rounding. We average \emph{features}, not images or class probabilities. The individual encoder does not have to be rotation-invariant: it is the average over the complete C4 orbit that guarantees invariance. The same guarantee does not automatically cover reflections or arbitrary rotation angles.
+\end{remarkbox}
 
 In E02, the controlled comparison on fold~4 found Shared-C4 better than the same CNN without weight sharing by $+0.028$, with a 95\% bootstrap interval of $[-0.0001,0.055]$. The estimate is positive, and the interval just touches zero. Its recorded OOF score of 0.7367 uses the early protocol. The archived delivery notebook shows an interim Shared-C4 run; the dagger in the report marks the recorded completed OOF value.
 

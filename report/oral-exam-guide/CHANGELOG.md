@@ -1,5 +1,12 @@
 # Oral exam study guide changelog
 
+## v0.2.34
+
+- Explain the actual Shared-C4 encoder in Section 7.2, including convolutional
+  blocks, tensor shapes, global average pooling, shared parameters and head.
+- Add a worked two-feature example showing how the C4 orbit mean stays
+  unchanged when the input is rotated by a quarter turn.
+
 ## v0.2.33
 
 - Give each Section 6.1 route a paradigm heading and a specific subtitle.
