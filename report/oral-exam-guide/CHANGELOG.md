@@ -1,5 +1,13 @@
 # Oral exam study guide changelog
 
+## v0.2.4
+
+- Expand Section 2.1 with a worked 100-galaxy one-vs-rest example, a numerical
+  confusion matrix, step-by-step precision, recall and F1 calculations, and
+  a remark distinguishing binary from multiclass correctness.
+- Expand the linked table of contents to include the guide overview and all
+  numbered sections and subsections, with hierarchy and page numbers.
+
 ## v0.2.3
 
 - Illustrate galaxy morphology with four attributed Hubble photographs,

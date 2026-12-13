@@ -17,7 +17,7 @@
 \usepackage[skip=6pt,indent=0pt]{parskip}
 \usepackage{hyperref}
 \graphicspath{{../figures/}}
-\newcommand{\guideversion}{v0.2.3}
+\newcommand{\guideversion}{v0.2.4}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -124,17 +124,22 @@ title={Beyond the course: #1},before skip=10pt,after skip=8pt}
 \hypersetup{pageanchor=true}
 \pdfbookmark[0]{Contents}{guide-contents}
 \begingroup
-    \setcounter{tocdepth}{1}
+    \setcounter{tocdepth}{3}
     \renewcommand{\contentsname}{\textcolor{black}{Contents}}
     \makeatletter
     \renewcommand*\l@section[2]{%
-        \vspace{4pt}\@dottedtocline{1}{0em}{2.4em}{#1}{#2}}
+        \vspace{4pt}\@dottedtocline{1}{0em}{2.4em}{\textbf{#1}}{#2}}
+    \renewcommand*\l@subsection[2]{%
+        \@dottedtocline{2}{2.4em}{3.0em}{#1}{#2}}
+    \renewcommand*\l@subsubsection[2]{%
+        \@dottedtocline{3}{5.4em}{3.6em}{#1}{#2}}
     \makeatother
     \tableofcontents
 \endgroup
 
 \clearpage
-\pdfbookmark[0]{Guide overview}{guide-overview}
+\phantomsection
+\addcontentsline{toc}{section}{Guide overview}
 \section*{\textcolor{black}{Guide overview}}
 
 \oral{A one-minute explanation of our project}{We classified $256\times256$ colour images of galaxies into ten morphology classes. First we removed training images that were corrupted or carried misleading labels, and we built a validation split that keeps copies of the same galaxy together, so that validation measures performance on galaxies the model has never seen. We fine-tuned two families of pretrained models, Vision Transformers (DINOv2) and convolutional ConvNeXts (DINOv3). Some ConvNeXts saw the image in log-polar coordinates, with radius and angle as axes. At inference we corrected test images whose colour channels were shuffled, predicted several rotated and mirrored versions of each image, and averaged the class probabilities of all models. Our two final submissions scored 0.8700 and 0.8685 public weighted F1, and 0.8535 and 0.8521 on our strict local validation. The local evidence cannot reliably separate the two. Irregular galaxies remained the hardest class.}
@@ -288,13 +293,69 @@ A digital colour image is a grid of pixels. Each pixel stores three intensities,
 \end{gfig}
 
 \subsection{Precision, recall and F1 for one class}
-To score class $c$, we temporarily treat it as the \emph{positive} class and merge the other nine into \emph{negative}. This is called \textbf{one-vs-rest}. Each image then falls into one of four cases.
-\begin{itemize}
-    \item \textbf{True positive} ($TP_c$): the image is truly $c$ and we predicted $c$.
-    \item \textbf{False positive} ($FP_c$): we predicted $c$, but the true class is another one. This is a false alarm.
-    \item \textbf{False negative} ($FN_c$): the image is truly $c$, but we predicted another class. This is a miss.
-    \item \textbf{True negative}: neither true nor predicted class is $c$. F1 does not use this count.
+
+\textbf{From ten classes to one binary question.} Our network predicts one of ten labels for each galaxy. Suppose we want to know how well it recognises class 2 (Gnocchi), without averaging its performance over the other classes. We temporarily call Gnocchi the \emph{positive} class and merge the other nine labels into a single \emph{negative} category. For every image we ask: ``Is it Gnocchi or not?'' This is called \textbf{one-vs-rest}. We do not retrain the network or change its predictions; we only change how we count them for evaluation.
+
+\textbf{Worked example (illustrative, not measured results).} Imagine a validation set of 100 galaxies, 20 of which are truly Gnocchi. The model recognises 12 of these 20, misses the other 8, and wrongly predicts Gnocchi for 3 of the remaining 80 galaxies. Every image belongs to exactly one of the following four cases:
+\begin{itemize}[itemsep=1pt]
+    \item \textbf{True positive} ($TP_c=12$): actually Gnocchi, predicted Gnocchi (correct detection).
+    \item \textbf{False negative} ($FN_c=8$): actually Gnocchi, predicted another class (miss).
+    \item \textbf{False positive} ($FP_c=3$): actually another class, predicted Gnocchi (false alarm).
+    \item \textbf{True negative} ($TN_c=77$): neither actually nor predicted Gnocchi (correct rejection for this binary question).
 \end{itemize}
+
+\begin{gfig}
+    \begin{tikzpicture}[font=\small]
+        \node[font=\small\bfseries] at (4.1,2.1) {Predicted label};
+        \node at (2.9,1.55) {Gnocchi}; \node at (5.3,1.55) {Other};
+        \node[rotate=90,font=\small\bfseries] at (-.2,-.12) {True label};
+        \node[anchor=east] at (1.55,.65) {Gnocchi}; \node[anchor=east] at (1.55,-.9) {Other};
+        \foreach \x/\y/\col/\num/\kind in {1.7/1.35/navy/12/TP,4.1/1.35/warn/8/FN,1.7/-.20/accent/3/FP,4.1/-.20/gray/77/TN}{
+            \filldraw[fill=\col!16,draw=\col!75] (\x,\y) rectangle ++(2.4,-1.55);
+            \node[font=\Large\bfseries] at (\x+1.2,\y-.52) {\num};
+            \node at (\x+1.2,\y-1.10) {\kind};
+        }
+        \node[anchor=west] at (6.65,.65) {20 actual Gnocchi};
+        \node[anchor=west] at (6.65,-.90) {80 actual others};
+        \node[align=center] at (2.9,-2.14) {15 predicted\\Gnocchi};
+        \node[align=center] at (5.3,-2.14) {85 predicted\\others};
+        \node[anchor=west,font=\small\bfseries] at (6.65,-2.14) {100 images};
+    \end{tikzpicture}
+    \captionof{figure}{Illustrative one-vs-rest confusion matrix for Gnocchi. The first row contains all actual Gnocchi (20); the first column contains all predictions of Gnocchi (15). Their intersection contains the 12 correct detections.}
+    \label{fig:gnocchi-example}
+\end{gfig}
+
+\textbf{Precision: can I trust a positive prediction?} Look down the first column of Diagram~\ref{fig:gnocchi-example}. The network says Gnocchi 15 times, but only 12 of those predictions are correct. Precision is the fraction of predicted positives that are truly positive:
+\[
+ P_c=\frac{TP_c}{TP_c+FP_c}=\frac{12}{12+3}=0.80.
+\]
+Here, 80\% of Gnocchi predictions are correct. False positives lower precision.
+
+\textbf{Recall: did I find all the actual positives?} Look across the first row. There are 20 actual Gnocchi, of which the model finds 12. Recall is the fraction of actual positives that are correctly detected:
+\[
+ R_c=\frac{TP_c}{TP_c+FN_c}=\frac{12}{12+8}=0.60.
+\]
+Here, the network finds 60\% of the Gnocchi and misses 40\%. False negatives lower recall. Notice that precision and recall have the same numerator but different denominators.
+
+\begin{remarkbox}[Binary correctness is not multiclass correctness]
+    A true negative only means that an image is not Gnocchi and was not predicted as Gnocchi. For example, an actual Ravioli predicted as Penne is a true negative for Gnocchi, even though its original ten-class prediction is wrong. The one-vs-rest accuracy here is $(12+77)/100=89\%$, but we still miss 8 of the 20 Gnocchi. F1 deliberately ignores true negatives, which can otherwise dominate when the selected class is rare.
+\end{remarkbox}
+
+\textbf{F1: how do we balance precision and recall?} A model that predicts Gnocchi very rarely may have high precision but low recall. Conversely, a model that predicts Gnocchi too often may have high recall but low precision. F1 combines both using their harmonic mean:
+\[
+ \mathrm{F1}_c=\frac{2P_cR_c}{P_c+R_c}=\frac{2TP_c}{2TP_c+FP_c+FN_c}.
+\]
+For our example:
+\[
+ \mathrm{F1}_c=\frac{2\cdot0.80\cdot0.60}{0.80+0.60}
+ =\frac{24}{24+3+8}\approx0.686.
+\]
+
+\intuition{The harmonic mean gives more influence to the smaller of precision and recall. If a model correctly predicts Gnocchi just once out of 10 actual Gnocchi and makes no false alarms, its precision is 1.0 but recall is 0.1. Their ordinary average is 0.55, whereas F1 is only $2\cdot1.0\cdot0.1/1.1\approx0.18$. Both precision and recall must be high for F1 to be high. When no true positives are found, we use F1 = 0, including the zero-denominator case.}
+
+\begin{samepage}
+\textbf{Returning to the original ten-class confusion matrix.} The same counts can be obtained directly from the multiclass matrix. For class $c$, the diagonal cell is $TP_c$, the rest of row $c$ sums to $FN_c$, and the rest of column $c$ sums to $FP_c$. All remaining cells sum to $TN_c$. Diagram~\ref{fig:onevsrest} highlights these regions for class 2.
+\end{samepage}
 
 \begin{gfig}
     \begin{tikzpicture}[scale=.52]
@@ -317,14 +378,7 @@ To score class $c$, we temporarily treat it as the \emph{positive} class and mer
     \label{fig:onevsrest}
 \end{gfig}
 
-\textbf{Precision} asks: when we say $c$, how often are we right? \textbf{Recall} asks: of all true $c$ images, how many do we find? F1 combines both:
-\[
-    P_c=\frac{TP_c}{TP_c+FP_c},\qquad R_c=\frac{TP_c}{TP_c+FN_c},\qquad
-    \mathrm{F1}_c=\frac{2P_cR_c}{P_c+R_c}=\frac{2TP_c}{2TP_c+FP_c+FN_c}.
-\]
-\emph{Illustrative example.} There are 20 true class-$c$ images. We recover 12 of them, and we also wrongly assign 3 other images to $c$. Then $TP=12$, $FN=8$, $FP=3$, so precision is $12/15=0.80$, recall is $12/20=0.60$, and $\mathrm{F1}=24/35\approx0.686$. If a model never predicts $c$ correctly ($TP_c=0$), its F1 for $c$ is zero.
-
-\intuition{F1 is the \emph{harmonic} mean of $P$ and $R$, not the ordinary average. The harmonic mean is dominated by the smaller value. A lazy model that predicts class $c$ only once, correctly, out of 10 true $c$ images has $P=1.0$ and $R=0.1$. The ordinary average would be a flattering 0.55, while F1 is $2\cdot1.0\cdot0.1/1.1\approx0.18$. F1 is high only when both precision and recall are high.}
+We repeat this evaluation for each of the ten classes, using the same predictions but a different positive class each time. This produces ten F1 scores, which we combine into the official weighted F1 in the next subsection.
 
 \subsection{Weighted F1, the official score}
 The official score averages the ten per-class F1 values, weighting each class by its \textbf{support}, the number $n_c$ of \emph{true} images of class $c$ in the evaluation set:
