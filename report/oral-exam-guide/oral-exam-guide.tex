@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.19}
+\newcommand{\guideversion}{v0.2.20}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -831,11 +831,26 @@ The blue line has a lower error than the dashed line. To find the actual minimum
 \end{beyond}
 
 \Needspace{6\baselineskip}
-\textbf{5. Estimate the noise from what the fitted line cannot explain.}
-Even after applying the gain and offset, the predicted grey values differ from the observed ones. The \definition{residual} is this remaining difference:
+\textbf{5. Estimate the noise from the residuals.}
+Step 4 gives us the best affine prediction $\hat y_i=\hat a x_i+\hat b$ of each grey pixel. However, we already know its actual value $y_i$ from the matched grey image. Subtract the prediction from this observation: the \definition{residual} is the part of the observed intensity that the fitted gain and offset do not explain. In the unsaturated region, $y_i=ax_i+b+\varepsilon_i$, so this difference estimates the unknown noise $\varepsilon_i$:
 \[
     e_i=y_i-\hat y_i=y_i-(\hat a x_i+\hat b).
 \]
+
+\Needspace{8\baselineskip}
+\begin{center}
+    \small
+    \begin{tabular}{@{}rrrr@{}}
+        \toprule
+        Original $x_i$ & Predicted $\hat y_i=2x_i+3$ & Observed $y_i$ & Residual $e_i$ \\
+        \midrule
+        20 & 43  & 45  & $+2$ \\
+        40 & 83  & 79  & $-4$ \\
+        60 & 123 & 125 & $+2$ \\
+        \bottomrule
+    \end{tabular}
+    \par\smallskip{\small Same illustrative pixels as Step 4. Positive residuals are brighter than predicted; negative residuals are darker.}
+\end{center}
 
 \begin{gfig}
     \begin{tikzpicture}
@@ -856,7 +871,7 @@ Even after applying the gain and offset, the predicted grey values differ from t
     \par\smallskip{\small The same three pixels: predicted values $(43,83,123)$, observed values $(45,79,125)$. Zero means perfect agreement with the fitted line.}
 \end{gfig}
 
-The residuals $2,-4,2$ average to zero, but they still vary. We therefore calculate their standard deviation rather than their mean:
+\textbf{Why not just average the residuals?} The values $2,-4,2$ average to zero: positive and negative errors cancel. With an intercept, least squares makes the mean residual zero (up to numerical precision), even when there is substantial noise. To measure the typical size of the fluctuations, we calculate their standard deviation:
 \[
     \hat\sigma_\varepsilon=
     \sqrt{\frac{1}{|\mathcal I|}\sum_{i\in\mathcal I}(e_i-\bar e)^2}
@@ -864,6 +879,8 @@ The residuals $2,-4,2$ average to zero, but they still vary. We therefore calcul
     \approx2.83.
 \]
 This matches the notebook's \texttt{np.std} convention (divide by the number of retained pixels). For this illustrative pair and channel we have now estimated all three quantities: $(\hat a,\hat b,\hat\sigma_\varepsilon)=(2,3,2.83)$.
+
+\textbf{What do we use it for?} Gain and offset describe the systematic brightness change; $\hat\sigma_\varepsilon$ describes the remaining intensity fluctuations. Together they complete the statistical corruption model. For example, under the illustrative Gaussian hypothesis, an original intensity of 40 gives a mean prediction of 83 with noise standard deviation 2.83 intensity levels. This describes the uncertainty of the prediction, not the exact noise of a new pixel. Step 6 aggregates these estimates over all matched pairs and channels; the resulting noise scale helps explain why reversing the brightness change cannot recover the original image exactly.
 
 \begin{remarkbox}[Why use residuals?]
     Subtracting $x_i$ directly would mix the systematic brightness change with noise. Subtracting $\hat y_i$ first removes the fitted affine change. The remaining variation may also contain quantisation, alignment errors or model mismatch. Its standard deviation is a proxy for additional noise; it does not prove that the noise is Gaussian.

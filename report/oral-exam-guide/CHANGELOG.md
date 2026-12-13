@@ -1,5 +1,11 @@
 # Oral exam study guide changelog
 
+## v0.2.20
+
+- Clarify the origin and interpretation of residuals in Step 5, with a
+  worked pixel table, the reason for using standard deviation and its
+  role in the statistical corruption model and restoration limits.
+
 ## v0.2.19
 
 - Add a compact worked table illustrating both intensity cut-offs, near-saturation
