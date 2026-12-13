@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.14}
+\newcommand{\guideversion}{v0.2.15}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -613,20 +613,30 @@ Return to the worked example: the first image has $m_R=34\leq50$, so it is not f
 \end{remarkbox}
 
 \Needspace{5\baselineskip}
-\textbf{Step 2: reverse-engineer the grey corruption.} Once we had identified the two populations, Notebook 02 (Section 2, Q1) investigated what operation could turn a normal image into its grey copy. We had already observed a roughly doubled sky background (34 to 73), roughly doubled background noise (8.28 to 16.78) and brighter, often saturated regions. These observations motivated a hypothesis, not a known corruption formula:
+\textbf{Step 2: reverse-engineer the grey corruption.} Step 1 tells us \emph{which} images have an unusually bright background, but not \emph{how} they became grey. Notebook 02 (Section 2, Q1) asks a different question: given a presumed normal original and its grey copy, can we discover the operation that produced the copy? Understanding that operation tells us whether we can reverse it or whether information has been lost.
+
+Let $x$ be the intensity of one pixel in one colour channel of the original image, and $y$ the intensity of the corresponding pixel in the grey image. We want to estimate an unknown \definition{corruption function}, written $y=\mathcal{C}(x)$. For instance, if a particular red-channel pixel has intensity 30 in the original and 63 in the copy, the function must explain how 30 became 63. We investigate corresponding pixels of matched images, rather than trying to infer the function from the background median alone.
+
+\textbf{How did we construct the hypothesis?} Notebook 01 revealed that the typical sky level increased from 34 to 73, the background noise statistic from 8.28 to 16.78, and bright regions became more frequently saturated. A simple hypothesis (H1 in Notebook 02) is that the corruption acts on pixel intensities through the following operations. We introduce each operation separately; the example values below are illustrative.
+
+\begin{enumerate}[itemsep=3pt]
+    \item \definition{Gain} $a$: the brighter sky suggests a multiplicative change. Start with $y=ax$. With $a=2$, an original pixel of intensity 30 becomes 60. The same factor also amplifies differences between neighbouring intensities, including existing noise.
+    \item \definition{Offset} $b$: a multiplication alone might not explain the brightness change exactly. Allow a constant shift, so that $y=ax+b$. With $b=3$, the value 60 becomes 63. Unlike gain, the offset adds the same absolute amount to every pixel. Together $ax+b$ is called an \definition{affine intensity transformation}.
+    \item \definition{Added noise} $\varepsilon$: corresponding pixel values may deviate from the affine prediction. To allow for additional random variation, we hypothesise $y=ax+b+\varepsilon$. For example, if $\varepsilon=-4$, the predicted value 63 becomes 59. We model this term as Gaussian noise with mean zero and standard deviation $\sigma_\varepsilon$, written $\varepsilon\sim\mathcal{N}(0,\sigma_\varepsilon^2)$. It can increase or decrease an intensity; $\sigma_\varepsilon$ describes the typical size of the deviations.
+    \item \definition{Clipping}: an 8-bit channel cannot store intensities below 0 or above 255. We therefore constrain the result using $\operatorname{clip}_{[0,255]}(z)=\min(255,\max(0,z))$. For example, $2\cdot150+3=303$ becomes 255. The observed saturated regions motivate including this operation.
+\end{enumerate}
+
+Putting these operations together gives the proposed corruption model:
 \[
-    y=\operatorname{clip}_{[0,255]}(ax+b+\varepsilon),
+    \boxed{y=\operatorname{clip}_{[0,255]}(ax+b+\varepsilon)},
     \qquad
     \varepsilon\sim\mathcal{N}(0,\sigma_\varepsilon^2).
 \]
-Here $x$ and $y$ denote corresponding original and corrupted pixel intensities, for a given colour channel. The hypothesis models four operations:
-\begin{itemize}[itemsep=1pt]
-    \item \definition{Gain} $a$: multiply the intensity, so that brightness differences are scaled.
-    \item \definition{Offset} $b$: add the same amount to each intensity.
-    \item \definition{Added noise} $\varepsilon$: an additional random perturbation, modelled as Gaussian in the hypothesis.
-    \item \definition{Clipping}: constrain the result to $[0,255]$, i.e. $\operatorname{clip}_{[0,255]}(z)=\min(255,\max(0,z))$.
-\end{itemize}
-The unknown parameters $a$, $b$ and $\sigma_\varepsilon$ must be estimated from the images.
+In this expression $x$ is known for a matched original, $y$ is observed in the grey copy, and $a$, $b$ and $\sigma_\varepsilon$ are unknown parameters to be estimated. The formula describes a hypothesised pixel-level transformation, applied to corresponding pixels in each RGB channel, not a classifier or a formula for the border median.
+
+\begin{remarkbox}[A hypothesis, not a formula we already knew]
+    The doubled background suggests a gain near 2, but the ratio $73/34$ does not determine the gain and offset separately. Likewise, doubled noise could partly result from the gain amplifying existing noise. The observations motivate H1; they do not prove that the corruption was generated by this exact equation or that its added noise is Gaussian. We must test the model using matched originals and grey copies, estimating the affine parameters and examining the residuals.
+\end{remarkbox}
 
 \textbf{How did we estimate them?} The notebook used the duplicate groups found in Notebook 01 (the NCC matching method is explained in Step 3 below). It selected development-set groups with exactly one normal image and at least one grey image, so that each grey image had a unique candidate original. This produced 734 normal--grey pairs for fitting, a different population from the whole-training audit counts discussed later.
 

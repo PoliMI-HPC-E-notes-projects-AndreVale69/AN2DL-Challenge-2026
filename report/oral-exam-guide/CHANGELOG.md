@@ -1,5 +1,13 @@
 # Oral exam study guide changelog
 
+## v0.2.15
+
+- Clarify the motivation and construction of the grey-corruption hypothesis
+  in Step 2 of Section 3.1, with pixel-level examples for gain, offset, noise
+  and clipping.
+- Distinguish the hypothesised corruption function from the measured
+  statistics and subsequent parameter estimation.
+
 ## v0.2.14
 
 - Introduce the threshold only after explaining the per-image median and
