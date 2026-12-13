@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.6}
+\newcommand{\guideversion}{v0.2.7}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -376,30 +376,74 @@ For our example:
 
 \intuition{The harmonic mean gives more influence to the smaller of precision and recall. If a model correctly predicts Gnocchi just once out of 10 actual Gnocchi and makes no false alarms, its precision is 1.0 but recall is 0.1. Their ordinary average is 0.55, whereas F1 is only $2\cdot1.0\cdot0.1/1.1\approx0.18$. Both precision and recall must be high for F1 to be high. When no true positives are found, we use F1 = 0, including the zero-denominator case.}
 
-\begin{samepage}
-\textbf{Returning to the original ten-class confusion matrix.} The same counts can be obtained directly from the multiclass matrix. For class $c$, the diagonal cell is $TP_c$, the rest of row $c$ sums to $FN_c$, and the rest of column $c$ sums to $FP_c$. All remaining cells sum to $TN_c$. Diagram~\ref{fig:onevsrest} highlights these regions for class 2.
-\end{samepage}
+\Needspace{5\baselineskip}
+\textbf{Returning to the original ten-class confusion matrix.} Diagram~\ref{fig:gnocchi-example} reduced the model's ten labels to two categories: Gnocchi and Other. In practice, we can start with the original $10\times10$ matrix in Diagram~\ref{fig:onevsrest} and obtain exactly the same four counts. Here we use invented counts consistent with the earlier example, not measured challenge results.
+
+\definition{Confusion matrix}: a table in which cell $C_{ij}$ counts images whose true class is $i$ and whose predicted class is $j$. For example, $C_{2,3}=3$ means that three actual Gnocchi (class 2) were predicted as Ravioli (class 3). Read the row first, then the column. The main diagonal contains correct ten-class predictions.
 
 \begin{gfig}
-    \begin{tikzpicture}[scale=.52]
-        \foreach \j in {0,1,3,4,5} \fill[warn!30] (\j,-2) rectangle ++(1,-1);
-        \foreach \i in {0,1,3,4,5} \fill[accent!30] (2,-\i) rectangle ++(1,-1);
-        \fill[navy!65] (2,-2) rectangle ++(1,-1);
-        \foreach \i in {0,...,5} \foreach \j in {0,...,5} \draw[gray!55] (\j,-\i) rectangle ++(1,-1);
-        \foreach \j in {0,...,5} \node[font=\scriptsize] at (\j+.5,.45) {\j};
-        \foreach \i in {0,...,5} \node[font=\scriptsize] at (-.45,-\i-.5) {\i};
-        \node[font=\small] at (3,1.35) {predicted class};
-        \node[font=\small,rotate=90] at (-1.5,-3) {true class};
-        \node[font=\scriptsize,white] at (2.5,-2.5) {TP};
-        \begin{scope}[xshift=8cm]
-            \fill[navy!65] (0,-1) rectangle ++(.8,-.8); \node[right,font=\small] at (1,-1.4) {$TP_c$: true $c$, predicted $c$ (diagonal cell)};
-            \fill[warn!30] (0,-2.4) rectangle ++(.8,-.8); \node[right,font=\small] at (1,-2.8) {$FN_c$: rest of row $c$ (missed $c$ images)};
-            \fill[accent!30] (0,-3.8) rectangle ++(.8,-.8); \node[right,font=\small] at (1,-4.2) {$FP_c$: rest of column $c$ (false alarms)};
+    \begin{tikzpicture}[x=.60cm,y=.60cm,font=\small]
+        \foreach \i in {0,...,9}{
+            \foreach \j in {0,...,9}{
+                \filldraw[fill=gray!8,draw=gray!45,line width=.35pt] (\j,-\i) rectangle ++(1,-1);
+            }
+        }
+        \foreach \j in {0,1,3,4,5,6,7,8,9}
+            \filldraw[fill=warn!25,draw=gray!45,line width=.35pt] (\j,-2) rectangle ++(1,-1);
+        \foreach \i in {0,1,3,4,5,6,7,8,9}
+            \filldraw[fill=accent!22,draw=gray!45,line width=.35pt] (2,-\i) rectangle ++(1,-1);
+        \filldraw[fill=navy!35,draw=navy,line width=.7pt] (2,-2) rectangle ++(1,-1);
+        \foreach \row [count=\i from 0] in {{6,1,0,0,0,0,1,0,0,0},{0,6,1,1,0,0,0,0,0,0},{2,1,12,3,0,1,0,0,1,0},{0,0,1,6,1,0,0,0,1,0},{0,0,0,1,5,0,0,0,1,0},{0,0,0,0,0,8,1,1,0,0},{0,0,0,0,0,1,7,1,0,0},{0,0,1,0,0,0,1,7,0,0},{0,0,0,0,0,0,0,0,8,2},{0,0,0,0,0,0,0,0,2,8}}{
+            \foreach \val [count=\j from 0] in \row {
+                \ifnum\i=2\relax
+                    \ifnum\j=2\relax
+                        \node[font=\small\bfseries] at (\j+.5,-\i-.5) {\val};
+                    \else
+                        \node at (\j+.5,-\i-.5) {\val};
+                    \fi
+                \else
+                    \node at (\j+.5,-\i-.5) {\val};
+                \fi
+            }
+        }
+        \foreach \j in {0,...,9} \node at (\j+.5,.4) {\j};
+        \foreach \i in {0,...,9} \node at (-.4,-\i-.5) {\i};
+        \node[font=\small\bfseries] at (5,1.15) {Predicted class};
+        \node[font=\small\bfseries,rotate=90] at (-1.25,-5) {True class};
+        \node[font=\small\bfseries] at (10.95,.4) {Total};
+        \node[font=\small\bfseries] at (-1.0,-10.65) {Total};
+        \foreach \v [count=\i from 0] in {8,8,20,9,7,10,9,9,10,10}
+            \node[font=\small\bfseries] at (10.95,-\i-.5) {\v};
+        \foreach \v [count=\j from 0] in {8,8,15,11,6,10,10,9,13,10}
+            \node[font=\small\bfseries] at (\j+.5,-10.65) {\v};
+        \node[font=\small\bfseries] at (10.95,-10.65) {100};
+        \begin{scope}[shift={(12.3,0)},x=.60cm,y=.60cm]
+            \foreach \yy/\cc/\shade/\lab/\desc in {-.5/navy/35/TP/12: diagonal cell,-2.7/warn/25/FN/8: row 2 except TP,-4.9/accent/22/FP/3: column 2 except TP,-7.1/gray/8/TN/77: all other cells}{
+                \filldraw[fill=\cc!\shade,draw=\cc!65] (0,\yy) rectangle ++(.8,-.8);
+                \node[anchor=west,font=\small\bfseries] at (1,\yy-.1) {\lab};
+                \node[anchor=west,font=\scriptsize] at (1,\yy-.75) {\desc};
+            }
         \end{scope}
     \end{tikzpicture}
-    \captionof{figure}{Reading TP, FP and FN for class $c=2$ from a confusion matrix (only six classes drawn). Rows are true classes and columns are predicted classes. Row $c$ contains all true $c$ images; column $c$ contains all predictions of $c$.}
+    \captionof{figure}{Illustrative ten-class confusion matrix for the same 100 galaxies as Diagram~\ref{fig:gnocchi-example}. The highlighted row and column select class 2 (Gnocchi). The four coloured regions collapse into the four cells of the earlier binary matrix.}
     \label{fig:onevsrest}
 \end{gfig}
+
+\Needspace{4\baselineskip}
+\textbf{How to read Diagram~\ref{fig:onevsrest}, step by step.}
+\begin{enumerate}[itemsep=2pt]
+    \item \textbf{Blue intersection (TP):} cell $(2,2)$ contains 12. These galaxies are Gnocchi and were predicted as Gnocchi.
+    \item \textbf{Orange row (FN):} the total of row 2 is 20, because there are 20 actual Gnocchi. Excluding the blue cell leaves $20-12=8$ missed Gnocchi, including the three predicted as Ravioli.
+    \item \textbf{Teal column (FP):} the total of column 2 is 15, because the model predicted Gnocchi 15 times. Excluding the blue cell leaves $15-12=3$ false alarms, one each from classes 1, 3 and 7.
+    \item \textbf{Grey region (TN):} every cell outside row 2 and column 2 contains images that were neither actually nor predicted Gnocchi. Their total is $100-12-8-3=77$. For example, cell $(3,4)$ counts an actual Ravioli predicted as Penne: a multiclass mistake but a true negative for Gnocchi.
+\end{enumerate}
+
+\[
+    P_2=\frac{C_{22}}{\sum_{i=0}^{9}C_{i2}}=\frac{12}{15}=0.80,
+    \qquad
+    R_2=\frac{C_{22}}{\sum_{j=0}^{9}C_{2j}}=\frac{12}{20}=0.60.
+\]
+The column total is the denominator of precision; the row total is the denominator of recall. The two formulas reproduce the results from Diagram~\ref{fig:gnocchi-example}.
 
 We repeat this evaluation for each of the ten classes, using the same predictions but a different positive class each time. This produces ten F1 scores, which we combine into the official weighted F1 in the next subsection.
 

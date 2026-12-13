@@ -1,5 +1,12 @@
 # Oral exam study guide changelog
 
+## v0.2.7
+
+- Replace the abstract multiclass confusion matrix in Diagram 4 with a
+  complete illustrative ten-class matrix consistent with the 100-galaxy example.
+- Explain how to read individual cells, row and column totals, and the four
+  one-vs-rest regions, recovering the same precision and recall.
+
 ## v0.2.6
 
 - Introduce the Red3 definition style from the HPC university notes.
