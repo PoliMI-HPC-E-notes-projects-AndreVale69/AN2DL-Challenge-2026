@@ -1,5 +1,13 @@
 # Oral exam study guide changelog
 
+## v0.2.35
+
+- Expand the DINO self-supervision box with the Word2Vec analogy, teacher
+  and student initialisation, projection heads, crop matching, gradient and
+  EMA updates, and collapse prevention. Preserve the existing TikZ diagram.
+- Add a worked soft-target and EMA example, distinguish original DINO from
+  later pretraining/distillation and our downstream transfer learning.
+
 ## v0.2.34
 
 - Explain the actual Shared-C4 encoder in Section 7.2, including convolutional

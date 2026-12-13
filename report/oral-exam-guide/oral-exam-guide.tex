@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.34}
+\newcommand{\guideversion}{v0.2.35}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -2367,17 +2367,31 @@ A classifier has two parts. The \textbf{backbone} converts an image into a vecto
 \end{itemize}
 More adaptation lets the features specialise to galaxies, at the cost of more computation, more memory and a higher risk of overfitting a small dataset.
 
-\textbf{Self-supervised pretraining.} DINOv2 and DINOv3 learn visual features \emph{without any human labels}. The training signal comes from the images themselves. A \emph{student} network sees one crop or augmentation of an image and must produce the same representation as a \emph{teacher} network that sees a different view of the same image. The teacher is a slowly updated average of the student (``self-distillation''), and DINOv2 adds objectives on individual patches. Because no labels are needed, these methods can learn from enormous image collections: the DINOv2 authors describe 142 million curated images. The features turn out to be general: they describe shape, texture and structure, not just ImageNet categories. This is why they transferred so well to galaxies. We started from these public checkpoints and trained new galaxy heads and selected layers using only the competition labels.
+\textbf{Self-supervised pretraining.} DINOv2 and DINOv3 learn visual features \emph{without any human labels}. The training signal comes from the images themselves. In the original DINO self-distillation objective, a \emph{student} matches the output distribution of a \emph{teacher} on another view of the same image. The teacher follows the student through a moving average of its weights. DINOv2 also adds objectives on individual patches. Because no labels are needed, these methods can learn from enormous image collections: the DINOv2 authors describe 142 million curated images. The features turn out to be general: they describe shape, texture and structure, not just ImageNet categories. This is why they transferred so well to galaxies. We started from these public checkpoints and trained new galaxy heads and selected layers using only the competition labels.
 
 \begin{beyond}{how DINO learns without labels}
-    \lec{04} met two ways of learning a representation without labels: an autoencoder must reconstruct its input, and word2vec learns a word's vector from the words around it. DINO uses a third signal: two views of the same image should receive the same description. Diagram~\ref{fig:dino} shows one training step.
+    \textbf{The problem.} In supervised ImageNet training, the correct class tells the network which features are useful. What can replace this supervision when we have only images? DINO (self-distillation with no labels) constructs its own learning signal: different views of the same image should have compatible descriptions. Its objective is not to predict human-defined classes, but to learn an encoder whose features can later be reused for many tasks.
+
+    \textbf{Connection with Word2Vec (\lec{04}).} In Skip-gram, the sentence ``the galaxy has spiral arms'' provides training pairs automatically: from the centre word \emph{galaxy}, predict nearby words such as \emph{spiral}. CBOW reverses the task and predicts the centre word from its context. No one has to label the meaning of each word. Words occurring in similar contexts tend to acquire related embeddings. DINO applies the same broad principle to vision: create a prediction task using the data itself, then retain the learned representation. The difference is that DINO predicts a learned description of another image view, not an actual neighbouring word or its RGB pixels.
+
+    \textbf{What are the student and teacher?} In original DINO, both are copies of the same architecture (for example a ViT backbone followed by a small projection head), with separate parameter tensors. At the start the teacher copies the randomly initialised student: neither knows the meaning of an image. The student learns by backpropagation; the teacher is a slowly updated copy that supplies targets. It is not a human, an ImageNet classifier or an already trained expert. This is why the method is called \textbf{self-distillation}.
+
+    The backbone extracts an embedding $u$; the temporary projection head maps it to $K$ logits. Softmax turns these into a probability distribution over learned output coordinates. These coordinates are not labelled categories such as ``cat'', ``dog'' or our ten galaxy classes. We compare these distributions during training, not the pixels themselves.
+
+    \textbf{One training iteration.} Read Diagram~\ref{fig:dino} from left to right:
+    \begin{enumerate}[leftmargin=*,itemsep=1pt]
+        \item Take an unlabelled image and generate two large (global) crops and several smaller (local) crops, with other augmentations. For example, a global crop might show a whole bicycle, while a local crop shows its wheel.
+        \item The teacher processes only the global crops, producing target distributions $p_t$. The student processes all crops, producing predictions $p_s$.
+        \item Compare a teacher global view with the student's other views of that image. Minimise cross-entropy, treating $p_t$ as a fixed target for this step. No gradient flows into the teacher.
+        \item Update the student by backpropagation, then update the teacher as an exponential moving average (EMA) of the new student weights. Repeat with new images and crops.
+    \end{enumerate}
     \begin{gfig}
         \begin{tikzpicture}[every node/.append style={font=\scriptsize}]
             \node[box] (img) at (0,0) {one unlabelled\\image};
             \node[box] (g) at (2.9,1.1) {2 large crops\\(global views)};
             \node[box] (l) at (2.9,-1.1) {small crops\\(local views)};
-            \node[frz] (t) at (6.3,1.1) {teacher};
-            \node[trn] (st) at (6.3,-1.1) {student\\trained};
+            \node[frz] (t) at (6.3,1.1) {teacher\\encoder + head};
+            \node[trn] (st) at (6.3,-1.1) {student\\encoder + head};
             \node[box] (pt) at (9.4,1.1) {centre, sharpen,\\softmax $\to p_t$};
             \node[box] (ps) at (9.4,-1.1) {softmax $\to p_s$};
             \node[hot] (loss) at (12.6,0) {cross-entropy\\$-\sum p_t\log p_s$};
@@ -2387,16 +2401,39 @@ More adaptation lets the features specialise to galaxies, at the cost of more co
             \draw[garr] (st.north) -- node[right,lbl,text=warn,align=left] {weights: moving\\average of student} (t.south);
             \draw[garr] (loss.south) |- node[pos=.75,below,lbl,text=warn] {gradients only to the student} (st.south east);
         \end{tikzpicture}
-        \captionof{figure}{One DINO step. The student must predict, from any view and often from a small local crop, the description that the teacher gives to a global view.}
+        \captionof{figure}{One step of original DINO self-distillation. The teacher provides a soft target from a global view; the student matches it from another view. Only the student receives gradients. The teacher follows the student by a moving average.}
         \label{fig:dino}
     \end{gfig}
-    \begin{itemize}
-        \item \textbf{Why it learns meaning.} To match the teacher's description of the whole image from a small crop, the student must recognise what object or structure the crop belongs to. Colours, positions and crop sizes that change between views are exactly what it learns to ignore.
-        \item \textbf{The teacher.} It has the same architecture, but its weights are an exponential moving average of the student's, $\theta_t\leftarrow\lambda\theta_t+(1-\lambda)\theta_s$ with $\lambda$ close to 1. It is a slowly changing, more stable version of the student.
-        \item \textbf{Avoiding collapse.} A network that gives every image the same output would match itself perfectly and learn nothing. DINO prevents this by \emph{centering} the teacher's outputs (subtracting their running mean, so no single output can dominate) and \emph{sharpening} them (a low softmax temperature, so the output cannot become uniform).
-        \item \textbf{DINOv2} trains on a large curated collection and adds a masked-patch objective: the student sees an image with some patches hidden and must reproduce the teacher's tokens for them, which improves the per-patch features. \textbf{DINOv3} scales this further and, according to its paper, distils its large ViT teacher into smaller models, including the ConvNeXts we used.
-    \end{itemize}
+    \textbf{Why does a random teacher become useful?} At first its targets are uninformative. But repeatedly matching different views, while the teacher retains a smoothed history of the student's weights, encourages the network to capture visual information shared across views instead of simply memorising one crop. Across many diverse images, useful features such as shapes, parts and textures can emerge. EMA alone does not ensure this: the training objective and anti-collapse mechanisms below are essential.
+
+    \textbf{Avoiding collapse.} A trivial network could assign every image the same distribution. In original DINO, centering subtracts a running mean of teacher logits to discourage domination by a single coordinate; sharpening uses a low teacher softmax temperature to discourage uniform predictions. Together they counter competing collapse modes. These mechanisms promote informative representations empirically; neither by itself is a mathematical guarantee against all collapse.
 \end{beyond}
+
+\Needspace{25\baselineskip}
+\begin{remarkbox}[DINO: a worked student--teacher step]
+    Consider a toy projection head with three outputs, instead of the many learned coordinates used in practice. For two views of one image, suppose the teacher and student return:
+    \[
+        p_t=(0.80,0.15,0.05),\qquad p_s=(0.40,0.40,0.20).
+    \]
+    The teacher supplies a soft target without a human label. The student minimises
+    \[
+        \mathcal L=-\sum_{k=1}^{3}p_{t,k}\log p_{s,k}\approx0.951.
+    \]
+    The loss gradient with respect to the student logits is proportional to $p_s-p_t=(-0.40,0.25,0.15)$ (the softmax temperature supplies a scale factor). Gradient descent therefore pushes the first logit up and the others down, making the prediction closer to the teacher's. The teacher's output is held fixed during this calculation.
+
+    After updating the student, the teacher follows it slowly:
+    \[
+        \theta_t\leftarrow\lambda\theta_t+(1-\lambda)\theta_s.
+    \]
+    For example, if one teacher weight is $0.50$, the updated student weight is $0.70$, and $\lambda=0.99$, the new teacher weight is $0.99\cdot0.50+0.01\cdot0.70=0.502$. The teacher moves only a little, so the target does not chase every sudden student update. The numbers are illustrative, not measurements from our challenge.
+
+    \textbf{What do we keep afterwards?} Just as we keep the embeddings rather than the context-prediction head after Word2Vec training, we keep the pretrained visual backbone rather than the DINO projection head. For our labelled galaxy task, a new classification head predicts the ten actual classes. We did not perform DINO pretraining ourselves.
+\end{remarkbox}
+
+\textbf{From DINO to DINOv2 and DINOv3.} The diagram explains the original DINO image-level objective, not every component of its successors. DINOv2 combines it with an iBOT masked-patch objective (predict the teacher's representation at hidden student patch positions, not RGB reconstruction) and other stabilisation techniques. It also distils a large pretrained teacher into smaller ViTs. DINOv3 further scales visual pretraining and distils large ViT teachers into smaller architectures, including ConvNeXt. Such distillation of an already pretrained teacher is distinct from the original EMA self-distillation loop. Our challenge uses public DINOv2 and DINOv3 backbone checkpoints for supervised transfer learning.
+
+\noindent\footnotesize\emph{Further reading:} \href{https://arxiv.org/abs/1301.3781}{Mikolov et al. (Word2Vec, 2013)}; \href{https://arxiv.org/abs/2104.14294}{Caron et al. (DINO, 2021)}; \href{https://arxiv.org/abs/2304.07193}{Oquab et al. (DINOv2, 2023)}; \href{https://arxiv.org/abs/2508.10104}{Sim\'eoni et al. (DINOv3, 2025)}.\normalsize
+
 
 \subsection{What does a ViT do with a 224-pixel image?}
 A \textbf{Vision Transformer} (ViT) treats an image like a sentence of words (Diagram~\ref{fig:vit}). Our ViTs use $14\times14$-pixel patches, which is what ``/14'' in ``ViT-B/14'' means.
