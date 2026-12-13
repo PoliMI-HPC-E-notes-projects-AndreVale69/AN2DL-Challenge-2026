@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.35}
+\newcommand{\guideversion}{v0.2.36}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -2369,12 +2369,46 @@ More adaptation lets the features specialise to galaxies, at the cost of more co
 
 \textbf{Self-supervised pretraining.} DINOv2 and DINOv3 learn visual features \emph{without any human labels}. The training signal comes from the images themselves. In the original DINO self-distillation objective, a \emph{student} matches the output distribution of a \emph{teacher} on another view of the same image. The teacher follows the student through a moving average of its weights. DINOv2 also adds objectives on individual patches. Because no labels are needed, these methods can learn from enormous image collections: the DINOv2 authors describe 142 million curated images. The features turn out to be general: they describe shape, texture and structure, not just ImageNet categories. This is why they transferred so well to galaxies. We started from these public checkpoints and trained new galaxy heads and selected layers using only the competition labels.
 
+\Needspace{12\baselineskip}
+\begin{remarkbox}[Knowledge distillation versus self-distillation: why teacher and student?]
+    The names describe the roles in the learning process, not the intelligence or size of the two networks. A \textbf{teacher} provides the target to learn from. A \textbf{student} is trained to reproduce that target. The target plays the role of supervision in the loss function.
+
+    In conventional \textbf{knowledge distillation}, a previously trained teacher (often a large model) transfers knowledge to a student (often a smaller model). Rather than just giving the correct class, the teacher provides a soft probability distribution. For example, on a dog image:
+    \begin{center}
+        \begin{tabular}{@{}lrrr@{}}
+            \toprule
+            Target & Dog & Wolf & Cat \\
+            \midrule
+            Human label & 1.00 & 0.00 & 0.00 \\
+            Teacher prediction & 0.80 & 0.18 & 0.02 \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    The soft target conveys additional information: the teacher considers a wolf more plausible than a cat. By matching this distribution, the student can learn some of the relationships captured by the teacher. The student is updated by minimising the distillation loss; a conventional pretrained teacher is usually kept fixed.
+
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\scriptsize}]
+            \node[font=\small\bfseries] at (3.15,1.35) {Conventional distillation};
+            \node[font=\small\bfseries] at (10.4,1.35) {DINO self-distillation};
+            \node[frz,text width=2.3cm] (t1) at (1.3,0) {Pretrained teacher\\fixed weights};
+            \node[trn,text width=2.1cm] (s1) at (5.0,0) {Student\\trainable};
+            \draw[arr] (t1)--node[above,lbl]{soft target}(s1);
+            \node[frz,text width=2.3cm] (t2) at (8.5,0) {EMA teacher\\slowly updated};
+            \node[trn,text width=2.1cm] (s2) at (12.2,0) {Student\\trainable};
+            \draw[arr] (t2)--node[above,lbl]{soft target}(s2);
+            \draw[arr,accent] (s2.south) -- ++(0,-.55) -| node[pos=.25,below,lbl]{EMA of weights} (t2.south);
+            \draw[gray!60,dashed] (6.85,-1.05)--(6.85,1.7);
+        \end{tikzpicture}
+    \end{center}
+    \textbf{Why self-distillation?} In original DINO there is no externally pretrained expert. The teacher begins as a copy of the randomly initialised student and becomes a moving average of its weights. The student learns from the teacher's predictions on other views, while the teacher in turn follows the student. The supervision is generated within the learning system itself. Both networks have the same architecture; the teacher is called a teacher solely because its output supplies the target, not because it already knows the correct answer. This is one form of self-distillation; other variants need not use an EMA teacher.
+\end{remarkbox}
+
 \begin{beyond}{how DINO learns without labels}
     \textbf{The problem.} In supervised ImageNet training, the correct class tells the network which features are useful. What can replace this supervision when we have only images? DINO (self-distillation with no labels) constructs its own learning signal: different views of the same image should have compatible descriptions. Its objective is not to predict human-defined classes, but to learn an encoder whose features can later be reused for many tasks.
 
     \textbf{Connection with Word2Vec (\lec{04}).} In Skip-gram, the sentence ``the galaxy has spiral arms'' provides training pairs automatically: from the centre word \emph{galaxy}, predict nearby words such as \emph{spiral}. CBOW reverses the task and predicts the centre word from its context. No one has to label the meaning of each word. Words occurring in similar contexts tend to acquire related embeddings. DINO applies the same broad principle to vision: create a prediction task using the data itself, then retain the learned representation. The difference is that DINO predicts a learned description of another image view, not an actual neighbouring word or its RGB pixels.
 
-    \textbf{What are the student and teacher?} In original DINO, both are copies of the same architecture (for example a ViT backbone followed by a small projection head), with separate parameter tensors. At the start the teacher copies the randomly initialised student: neither knows the meaning of an image. The student learns by backpropagation; the teacher is a slowly updated copy that supplies targets. It is not a human, an ImageNet classifier or an already trained expert. This is why the method is called \textbf{self-distillation}.
+    \textbf{What are the student and teacher?} In original DINO, both are copies of the same architecture (for example a ViT backbone followed by a small projection head), with separate parameter tensors. At the start the teacher copies the randomly initialised student: neither knows the meaning of an image. The teacher supplies the target distribution, while the student learns by backpropagation to match it. These roles are asymmetric even though the architectures are identical. The teacher is a slowly updated copy, not an already trained expert. The preceding remark explains why this is called \textbf{self-distillation}.
 
     The backbone extracts an embedding $u$; the temporary projection head maps it to $K$ logits. Softmax turns these into a probability distribution over learned output coordinates. These coordinates are not labelled categories such as ``cat'', ``dog'' or our ten galaxy classes. We compare these distributions during training, not the pixels themselves.
 

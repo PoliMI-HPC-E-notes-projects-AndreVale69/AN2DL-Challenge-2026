@@ -1,5 +1,11 @@
 # Oral exam study guide changelog
 
+## v0.2.36
+
+- Introduce conventional knowledge distillation before DINO in Section 8.1.
+  Explain teacher and student roles through soft targets, a worked animal
+  example, and a TikZ comparison of fixed-teacher versus EMA self-distillation.
+
 ## v0.2.35
 
 - Expand the DINO self-supervision box with the Word2Vec analogy, teacher
