@@ -1,5 +1,15 @@
 # Oral exam study guide changelog
 
+## v0.2.17
+
+- Refactor the six grey-corruption parameter-estimation steps into visual
+  blocks for preparing the data, fitting one pair and aggregating results.
+- Add six native TikZ illustrations covering pair selection, alignment,
+  clipping, least-squares fitting, residuals and RGB aggregation.
+- Move the detailed least-squares derivation into a beyond-the-course box
+  and add a complete TikZ pipeline summary (Diagram 9).
+- Preserve the measured notebook values and the illustrative regression example.
+
 ## v0.2.16
 
 - Explain grey-copy parameter estimation step by step, from selecting and
