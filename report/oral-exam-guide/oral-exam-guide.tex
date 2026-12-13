@@ -17,23 +17,23 @@
 \usepackage[skip=6pt,indent=0pt]{parskip}
 \usepackage{hyperref}
 \graphicspath{{../figures/}}
-\newcommand{\guideversion}{v0.2.0}
+\newcommand{\guideversion}{v0.2.1}
 
 % ---------------------------------------------------------------- colours
-\definecolor{ink}{HTML}{182839}
+\definecolor{ink}{HTML}{000000}
 \definecolor{navy}{HTML}{174364}
 \definecolor{accent}{HTML}{006F68}
 \definecolor{pale}{HTML}{EAF4F2}
 \definecolor{warn}{HTML}{B5532A}
 \definecolor{sand}{HTML}{F6EEE3}
 
-\hypersetup{colorlinks,linkcolor=navy,urlcolor=accent,pdftitle={Galaxy Morphology Classification - Oral Exam Study Guide \guideversion},pdfauthor={Al Dente Layers study companion}}
+\hypersetup{colorlinks,linkcolor=black,urlcolor=accent,pdftitle={Galaxy Morphology Classification - Oral Exam Study Guide \guideversion},pdfauthor={Al Dente Layers study companion}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{navy}AL DENTE LAYERS}
-\fancyhead[R]{\small\color{navy}AN2DL 2026--2027}
-\fancyfoot[L]{\small\color{navy}Oral exam study guide \guideversion}
-\fancyfoot[R]{\small\color{navy}\thepage}
+\fancyhead[L]{\small\color{black}AL DENTE LAYERS}
+\fancyhead[R]{\small\color{black}AN2DL 2026--2027}
+\fancyfoot[L]{}
+\fancyfoot[R]{\small\color{black}\thepage}
 \setlist{leftmargin=*,itemsep=3pt,topsep=3pt}
 \setlength{\emergencystretch}{1.2em}
 \renewcommand{\arraystretch}{1.13}
@@ -66,7 +66,7 @@ title={Beyond the course: #1},before skip=10pt,after skip=8pt}
 \DeclareMathOperator*{\argmax}{arg\,max}
 
 % Figures are not floats: each one stays next to the text that explains it.
-\captionsetup[figure]{name=Diagram,font=small,labelfont={bf,color=navy}}
+\captionsetup[figure]{name=Diagram,font=small,labelfont={bf,color=black}}
 \newenvironment{gfig}{\par\medskip\noindent
 \begin{minipage}{\linewidth}\centering}{
 \end{minipage}\par\medskip}
@@ -92,7 +92,7 @@ title={Beyond the course: #1},before skip=10pt,after skip=8pt}
     \noindent\begin{minipage}{0.78\textwidth}
         {\large\bfseries Politecnico di Milano\par}
         \smallskip
-        {\color{navy}Artificial Neural Networks and Deep Learning\par}
+        {\color{black}Artificial Neural Networks and Deep Learning\par}
         {Academic year 2026--2027\par}
     \end{minipage}\hfill
     \begin{minipage}{0.16\textwidth}
@@ -103,7 +103,7 @@ title={Beyond the course: #1},before skip=10pt,after skip=8pt}
     \vfill
     {\color{accent}\rule{26mm}{2pt}\par}
     \vspace{7mm}
-    {\color{navy}\fontsize{40}{44}\selectfont\bfseries
+    {\color{black}\fontsize{40}{44}\selectfont\bfseries
         Galaxy morphology\\classification\par}
     \vspace{6mm}
     {\LARGE Oral exam study guide \guideversion\par}
@@ -119,7 +119,7 @@ title={Beyond the course: #1},before skip=10pt,after skip=8pt}
 \pdfbookmark[0]{Contents}{guide-contents}
 \begingroup
     \setcounter{tocdepth}{1}
-    \renewcommand{\contentsname}{\textcolor{navy}{Contents}}
+    \renewcommand{\contentsname}{\textcolor{black}{Contents}}
     \makeatletter
     \renewcommand*\l@section[2]{%
         \vspace{4pt}\@dottedtocline{1}{0em}{2.4em}{#1}{#2}}
@@ -129,7 +129,7 @@ title={Beyond the course: #1},before skip=10pt,after skip=8pt}
 
 \clearpage
 \pdfbookmark[0]{Guide overview}{guide-overview}
-\section*{\textcolor{navy}{Guide overview}}
+\section*{\textcolor{black}{Guide overview}}
 
 \oral{A one-minute explanation of our project}{We classified $256\times256$ colour images of galaxies into ten morphology classes. First we removed training images that were corrupted or carried misleading labels, and we built a validation split that keeps copies of the same galaxy together, so that validation measures performance on galaxies the model has never seen. We fine-tuned two families of pretrained models, Vision Transformers (DINOv2) and convolutional ConvNeXts (DINOv3). Some ConvNeXts saw the image in log-polar coordinates, with radius and angle as axes. At inference we corrected test images whose colour channels were shuffled, predicted several rotated and mirrored versions of each image, and averaged the class probabilities of all models. Our two final submissions scored 0.8700 and 0.8685 public weighted F1, and 0.8535 and 0.8521 on our strict local validation. The local evidence cannot reliably separate the two. Irregular galaxies remained the hardest class.}
 

@@ -1,5 +1,13 @@
 # Oral exam study guide changelog
 
+## v0.2.1
+
+- Use black typography for the cover, contents, body, internal links, running
+  headers, page numbers and figure caption labels.
+- Remove the running version footer while retaining the version on the cover
+  and in the PDF metadata.
+- Preserve the colour-coded diagrams and study boxes.
+
 ## v0.2.0
 
 - Move the guide and changelog into a dedicated folder alongside the final report.
