@@ -1,5 +1,11 @@
 # Oral exam study guide changelog
 
+## v0.2.28
+
+- Add a full-page native TikZ recap at the end of Section 4, covering duplicate
+  retrieval and DoG, stratified group-aware splitting, the three populations,
+  selection bias and the pooled four-fold OOF protocol and final inference.
+
 ## v0.2.27
 
 - Explain duplicate-group construction in Section 4.1, including D4 thumbnail
