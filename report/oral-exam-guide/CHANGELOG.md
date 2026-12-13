@@ -1,5 +1,15 @@
 # Oral exam study guide changelog
 
+## v0.2.24
+
+- Add a native TikZ workflow for alien-overlay detection, including rotated
+  and scaled templates, sliding positions, silhouette masking and score screening.
+- Explain the provenance and purpose of the membership ledger, with real CSV
+  rows, the distinction between clean and included, and the final manifest checks.
+- Add a full-page Section 3 visual recap combining grey corruption, masked NCC,
+  exclusive removal counts and final training membership; refine panel spacing
+  to keep the overlay screening text within its frame.
+
 ## v0.2.23
 
 - Align the two NCC denominator radicals and separate them with an explicit

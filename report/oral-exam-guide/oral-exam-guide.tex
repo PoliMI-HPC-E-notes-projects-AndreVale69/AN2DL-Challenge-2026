@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.23}
+\newcommand{\guideversion}{v0.2.24}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -1269,11 +1269,127 @@ The NCC idea also helps detect the second corruption. In the next subsection we 
 \subsection{Pasted alien overlays}
 Some training images contain the same opaque picture of an alien (from the film \emph{Paul}) pasted on top of the galaxy, at various positions, sizes and right-angle orientations. To find it, we built 40 templates: the alien picture in its 4 right-angle rotations, each at 10 scales in the range 0.7--1.15. We slid each template over each image and computed a \textbf{masked NCC}, that is, NCC computed only on the pixels that belong to the alien's silhouette. The mask matters: the template is a non-rectangular shape, and without the mask the background pixels inside its bounding box would dominate the comparison. The maximum score over all templates and positions was again bimodal. Clear high scores were flagged as overlays, and a small set of scores near the boundary between the two modes was flagged as uncertain. Both sets were removed.
 
+\begin{gfig}
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+        % A stylised silhouette, not the actual film image or dataset template.
+        \newcommand{\alienicon}{%
+            \filldraw[fill=accent!25,draw=accent,thick] (0,.70)
+              .. controls (-.90,.70) and (-.83,-.06) .. (-.41,-.49)
+              .. controls (-.20,-.77) and (.20,-.77) .. (.41,-.49)
+              .. controls (.83,-.06) and (.90,.70) .. (0,.70) -- cycle;
+            \fill[navy,rotate around={-25:(-.28,.12)}] (-.28,.12) ellipse (.20 and .11);
+            \fill[navy,rotate around={25:(.28,.12)}] (.28,.12) ellipse (.20 and .11);
+            \draw[navy] (-.13,-.39) -- (.13,-.39);}
+        \foreach \x/\heading in {0/{1. Build the template bank},5.35/{2. Slide over each image},10.7/{3. Compare only the mask}} {
+            \draw[navy!65,rounded corners=3pt] (\x,0) rectangle ++(5.05,4.35);
+            \node[font=\small\bfseries,text=navy,align=center] at ({\x+2.525},4.06) {\heading};
+        }
+        % Template and rotation bank.
+        \draw[gray!65,dashed] (.45,2.01) rectangle (2.05,3.54);
+        \begin{scope}[shift={(1.25,2.77)},scale=.80]\alienicon\end{scope}
+        \node[font=\scriptsize,align=center] at (1.25,1.76) {Template + mask};
+        \draw[arr] (2.14,2.77)--(2.64,2.77);
+        \foreach \x/\y/\a in {3.15/3.13/0,4.12/3.13/90,3.15/2.29/180,4.12/2.29/270} {
+            \begin{scope}[shift={(\x,\y)},rotate=\a,scale=.35]\alienicon\end{scope}}
+        \node[font=\scriptsize] at (3.64,1.76) {4 rotations};
+        \node[align=center,text width=4.5cm,font=\small] at (2.525,.84)
+            {10 scales per rotation\\$4\times10=40$ templates};
+        % Image and search windows.
+        \begin{scope}[shift={(6.28,1.63)}]
+            \filldraw[fill=navy!80!black,draw=navy] (0,0) rectangle (3.20,2.04);
+            \foreach \xx/\yy in {.18/.2,.4/1.82,.8/.32,1.23/1.82,2.15/.18,2.91/1.76,3.0/.30,.2/1.14,2.73/.87} \fill[white!65] (\xx,\yy) circle (.022);
+            \begin{scope}[shift={(1.35,1.03)},rotate=24]
+                \fill[white!12!navy] (0,0) ellipse (1.15 and .42);
+                \fill[white!34!navy] (0,0) ellipse (.75 and .24);
+                \fill[white!72!navy] (0,0) ellipse (.23 and .12);
+            \end{scope}
+            \begin{scope}[shift={(2.45,1.08)},rotate=90,scale=.63]\alienicon\end{scope}
+            \draw[white,dashed] (.12,.18) rectangle (1.12,1.18);
+            \draw[white,dashed] (.62,.54) rectangle (1.62,1.54);
+            \draw[accent!65!white,very thick] (1.90,.51) rectangle (3.03,1.65);
+            \draw[-Latex,white] (.60,.68)--(1.13,1.04);
+            \draw[-Latex,white] (1.19,1.04)--(1.83,1.04);
+        \end{scope}
+        \node[align=center,text width=4.6cm,font=\small] at (7.875,.84)
+            {Try template sizes, rotations\\and spatial positions};
+        % Mask excludes the rectangular background.
+        \begin{scope}[shift={(11.22,1.94)}]
+            \fill[gray!20] (0,0) rectangle (1.60,1.60);
+            \foreach \x in {0,.4,.8,1.2,1.6} \draw[gray!50] (\x,0)--(\x,1.6);
+            \foreach \y in {0,.4,.8,1.2,1.6} \draw[gray!50] (0,\y)--(1.6,\y);
+            \begin{scope}[shift={(.8,.80)},scale=.86]\alienicon\end{scope}
+        \end{scope}
+        \draw[arr] (12.95,2.74)--(13.45,2.74);
+        \node[tbox,text width=1.55cm,font=\scriptsize] at (14.47,2.74) {Masked\\NCC\\$\in[-1,1]$};
+        \node[font=\scriptsize,align=center] at (12.02,1.70) {Ignore grey background};
+        \node[align=center,text width=4.55cm,font=\small] at (13.225,.84)
+            {Only silhouette pixels enter\\the correlation calculation};
+        \draw[arr] (5.05,2.16)--(5.35,2.16);
+        \draw[arr] (10.4,2.16)--(10.7,2.16);
+        % Aggregate and classify.
+        \draw[arr] (13.225,0)--(13.225,-.33)--(7.875,-.33)--(7.875,-.68);
+        \node[tbox,text width=14.9cm,minimum height=1.0cm] (best) at (7.875,-1.23)
+            {\textbf{Keep the maximum masked NCC} over templates and positions; retain the best pose.};
+        \draw[arr] (best.south)--(7.875,-2.07);
+        \node[font=\small\bfseries,text=navy] at (7.875,-2.32) {Use the score distribution to screen candidates};
+        \fill[accent!15] (.3,-3.47) rectangle (6.0,-2.77);
+        \fill[warn!16] (6.0,-3.47) rectangle (9.75,-2.77);
+        \fill[warn!35] (9.75,-3.47) rectangle (15.45,-2.77);
+        \draw[navy!60] (.3,-3.47) rectangle (15.45,-2.77);
+        \draw[navy!60] (6.0,-3.47)--(6.0,-2.77) (9.75,-3.47)--(9.75,-2.77);
+        \node[font=\scriptsize,align=center] at (3.15,-3.12) {Low score: weak match};
+        \node[font=\scriptsize,align=center] at (7.875,-3.12) {Intermediate: review};
+        \node[font=\scriptsize,align=center] at (12.60,-3.12) {High score: overlay candidate};
+        \node[font=\scriptsize,align=center,text width=15cm] at (7.875,-3.87)
+            {Schematic score regions, not a histogram or calibrated probabilities. Final exclusions are recorded in the membership ledger.};
+    \end{tikzpicture}
+    \captionof{figure}{Masked NCC overlay detection. Generate rotated and scaled versions of the reference alien and its silhouette mask, search spatial positions in each galaxy image, and keep the highest masked correlation. The mask excludes the surrounding galaxy from the comparison. The detector flags weak, borderline and strong matches for the subsequent cleaning decision. The drawings are schematic, not dataset images.}
+    \label{fig:masked-ncc-workflow}
+\end{gfig}
+
 The detection notebook also compares the detector with \emph{pseudo-labels}, labels produced by a rule rather than by a human. Agreement with pseudo-labels shows consistency between rules. It is not a measurement of the detector's accuracy against independent human annotation.
 
 \enlargethispage{\baselineskip}
 \subsection{The membership ledger}
-The delivered file \texttt{membership\_ledger.csv} records, for every one of the 4,328 training images, whether it is used and why. Every exclusion is counted exactly once (Diagram~\ref{fig:funnel}).
+\textbf{What is a membership ledger?} It is a CSV audit register created by our project, not a file supplied with the challenge. It contains one row for each of the 4,328 original training images, including the rejected ones. Its purpose is to record the final decision about dataset membership and the reason for that decision.
+
+\textbf{Where does the CSV come from?} The earlier corruption analysis and cleaning decisions were consolidated into an inventory of the original images. The final membership procedure loads this inventory, starts from the 2,985 previously clean images, excludes the six images in acquisition families with unresolved conflicting labels, and records the result for every original ID. The archived implementation is \texttt{hp\_independent\_v3\_hp6.py}, function \texttt{manifest()}; it exports both \texttt{membership\_ledger.csv} and \texttt{final\_train.csv}. The latter lists only the 2,979 approved images.
+
+\begin{gfig}
+    \begin{tikzpicture}[node distance=4mm]
+        \node[box,text width=3.0cm] (raw) {Original training inventory\\4,328 IDs};
+        \node[tbox,text width=3.1cm,right=of raw] (audit) {Corruption decisions\\+ family label audit};
+        \node[tbox,text width=3.1cm,right=of audit] (ledger) {Membership ledger\\4,328 decisions};
+        \node[trn,text width=3.0cm,right=of ledger] (final) {Final training manifest\\2,979 approved IDs};
+        \draw[arr] (raw)--(audit);
+        \draw[arr] (audit)--(ledger);
+        \draw[arr] (ledger)--(final);
+        \node[font=\scriptsize,align=center,below=2mm of ledger] {Retain rejected IDs\\and reasons in the ledger};
+        \node[font=\scriptsize,align=center,below=2mm of final] {Select only\\\texttt{included=True}};
+    \end{tikzpicture}
+    \captionof{figure}{From the original inventory to the final training membership. The ledger records decisions; the final manifest selects approved images. The CSV files are metadata, not copies of image pixels.}
+    \label{fig:ledger-origin}
+\end{gfig}
+
+\textbf{What does one row look like?} The following rows are taken from the delivered CSV, with only the key columns shown.
+\begin{center}
+    \small
+    \begin{tabular}{@{}llll@{}}
+        \toprule
+        Image ID & Disposition & Clean & Included \\
+        \midrule
+        \texttt{train\_00000} & clean & True & True \\
+        \texttt{train\_00053} & detected\_overlay & False & False \\
+        \texttt{train\_00054} & grey\_only & False & False \\
+        \texttt{train\_00272} & nongrey\_borderline & False & False \\
+        \texttt{train\_00284} & clean & True & False \\
+        \texttt{train\_03848} & blank & False & False \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+The complete file also stores the original fold, acquisition family, guard group and textual reason. The \texttt{clean} field records the earlier cleaning decision, whereas \texttt{included} records final membership. For example, \texttt{train\_00284} is clean but excluded because its family has unresolved conflicting source labels.
+
+\textbf{Why keep the ledger?} The delivered Notebook 00 loads it from \texttt{inputs/}, checks that every original training ID appears in it, that the included IDs exactly match \texttt{final\_train.csv}, and that the approved labels have not changed. This makes the cleaning reproducible and auditable without rerunning the detector. Every exclusion is counted exactly once (Diagram~\ref{fig:funnel}).
 
 \begin{gfig}
     \begin{tikzpicture}[node distance=6.5mm]
@@ -1306,6 +1422,124 @@ The last step needs a word of explanation. Some galaxies appear more than once a
 \evidence{Delivered report pp.~1--2, Figure~1. Delivery ZIP \texttt{1\_data/} notebooks 01--03, plus \nb{00} and \texttt{inputs/membership\_ledger.csv}.}
 
 % =====================================================================
+\clearpage
+% Full-page visual recap of Section 3 (native TikZ, no external assets).
+\begin{gfig}
+\begin{tikzpicture}[x=1cm,y=-1cm,font=\small,
+    recaphead/.style={font=\small\bfseries,text=navy,anchor=west,inner sep=0pt},
+    recaptext/.style={font=\small,align=left,anchor=north west,inner sep=0pt},
+    recapnote/.style={font=\footnotesize,align=left,anchor=north west,inner sep=0pt}]
+    \path[use as bounding box] (0,0) rectangle (16.15,23.55);
+    % Header and shared input.
+    \node[anchor=north west,font=\scriptsize\bfseries,text=accent,inner sep=0pt] at (0,0) {SECTION 3 / VISUAL RECAP};
+    \node[anchor=north west,font=\Large\bfseries,text=navy,inner sep=0pt] at (0,.43) {From corrupted images to a clean dataset};
+    \node[anchor=north west,font=\small,inner sep=0pt] at (0,1.15) {Detect the artefact, establish the evidence, then decide which images to keep.};
+    \node[box,fill=navy,text=white,minimum width=15.95cm,minimum height=1.0cm,font=\bfseries] (input) at (8.075,2.14) {4,328 labelled training images};
+    \draw[arr] (8.075,2.64)--(8.075,2.94)--(4.73,2.94)--(4.73,3.26);
+    \draw[arr] (8.075,2.94)--(12.99,2.94)--(12.99,3.26);
+    % Grey branch.
+    \draw[navy!70,rounded corners=3pt] (0,3.28) rectangle (9.48,14.53);
+    \fill[navy,rounded corners=3pt] (0,3.28) rectangle (9.48,4.06);
+    \node[anchor=west,text=white,font=\small\bfseries] at (.16,3.67) {3.1 / GREY COPIES WITH SWAPPED LABELS};
+    \node[recaphead] at (.30,4.39) {1. Screen for abnormal brightness (Notebook 01)};
+    \foreach \x/\shadebg/\lab in {.34/black/{Normal},2.03/gray!62/{Grey}} {
+        \begin{scope}[shift={(\x,4.75)}]
+            \fill[\shadebg] (0,0) rectangle (1.45,1.45);
+            \shade[inner color=white,outer color=\shadebg] (.725,.725) ellipse (.53 and .36);
+            \draw[cyan!70!white,line width=.6pt] (.091,.091) rectangle (1.359,1.359);
+            \draw[cyan!70!white,line width=.6pt] (0,0) rectangle (1.45,1.45);
+            \node[font=\scriptsize] at (.725,1.68) {\lab};
+        \end{scope}}
+    \node[recaptext,text width=5.45cm] at (3.77,4.79) {Red median of outer 16-pixel ring.\\ Sky levels: 34 vs. 73.\\ $m_R>50\Rightarrow$ grey flag.\\ \textbf{996 flagged images.}};
+    \draw[navy!18] (.28,6.70)--(9.20,6.70);
+    \node[recaphead] at (.30,7.00) {2. Match corresponding galaxies};
+    \node[recaptext,text width=8.85cm] at (.30,7.26) {Try 8 orientations. Centre and normalise each vector; compute their dot product (NCC). High NCC indicates matching patterns, not correct labels.};
+    \draw[navy!18] (.28,8.48)--(9.20,8.48);
+    \node[recaphead] at (.30,8.78) {3. Reverse-engineer the corruption (Notebook 02)};
+    \node[recapnote,text width=8.85cm] at (.30,9.05) {734 normal--grey development pairs; all best aligned by identity. Fit only pixels with $x<240$ and $y<250$.};
+    \node[recapnote,text width=4.25cm] at (.30,9.90) {Fit gain and offset:\\[2pt] $\min_{a,b}\sum_i(y_i-ax_i-b)^2$\\[2pt] Noise from residuals:\\ $e_i=y_i-\hat y_i$, $\hat\sigma_\varepsilon=\operatorname{std}(e)$.};
+    % Small regression illustration.
+    \begin{scope}[shift={(5.13,11.42)},x=.051cm,y=.0089cm]
+        \draw[->,gray!80] (0,0)--(75,0) node[right,font=\scriptsize] {$x$};
+        \draw[->,gray!80] (0,0)--(0,145) node[above,font=\scriptsize] {$y$};
+        \draw[navy,thick] (0,3)--(69,141);
+        \foreach \xx/\yy/\pred in {20/45/43,40/79/83,60/125/123}{\draw[warn,thick] (\xx,\pred)--(\xx,\yy);\fill[warn] (\xx,\yy) circle[radius=1.5pt];}
+    \end{scope}
+    \node[font=\scriptsize,text=navy] at (7.02,11.72) {Illustrative affine fit};
+    \node[recapnote,text width=8.85cm] at (.30,11.93) {2,202 RGB fits; average the fitted parameters and round.};
+    \node[tbox,text width=8.25cm,minimum height=.80cm] at (4.74,12.62) {$\displaystyle y\approx\operatorname{clip}_{[0,255]}(2x+3+\varepsilon),\quad\sigma_\varepsilon\approx8$};
+    \draw[navy!18] (.28,13.16)--(9.20,13.16);
+    \node[recaphead] at (.30,13.42) {4. Audit labels and exclude};
+    \node[recapnote,text width=8.85cm] at (.30,13.68) {946 identified copies; 916/917 audited pairs had swapped labels ($2\leftrightarrow3$, $5\leftrightarrow6$). Exclude: clipping and label noise.};
+    % Alien branch.
+    \draw[navy!70,rounded corners=3pt] (9.82,3.28) rectangle (16.15,14.53);
+    \fill[navy,rounded corners=3pt] (9.82,3.28) rectangle (16.15,4.06);
+    \node[anchor=west,text=white,font=\small\bfseries] at (9.98,3.67) {3.2 / ALIEN OVERLAYS};
+    \node[recaphead] at (10.10,4.39) {1. Build the template bank};
+    \newcommand{\recapalien}{%
+        \filldraw[fill=accent!25,draw=accent,thick] (0,-.64) .. controls (-.80,-.64) and (-.77,.05) .. (-.36,.46) .. controls (-.18,.72) and (.18,.72) .. (.36,.46) .. controls (.77,.05) and (.80,-.64) .. (0,-.64) -- cycle;
+        \fill[navy,rotate around={25:(-.25,-.11)}] (-.25,-.11) ellipse (.17 and .09);
+        \fill[navy,rotate around={-25:(.25,-.11)}] (.25,-.11) ellipse (.17 and .09);
+        \draw[navy] (-.12,.34)--(.12,.34);}
+    \draw[gray!65,dashed] (10.20,4.72) rectangle (11.72,6.24);
+    \begin{scope}[shift={(10.96,5.48)},scale=.84]\recapalien\end{scope}
+    \draw[arr] (11.85,5.48)--(12.20,5.48);
+    \foreach \x/\y/\a in {12.72/5.15/0,13.57/5.15/90,12.72/5.90/180,13.57/5.90/270}{\begin{scope}[shift={(\x,\y)},rotate=\a,scale=.35]\recapalien\end{scope}}
+    \node[font=\scriptsize,align=center] at (14.80,5.48) {4 rotations\\$\times$ 10 scales\\\textbf{40 templates}};
+    \draw[navy!18] (10.10,6.70)--(15.87,6.70);
+    \node[recaphead] at (10.10,7.00) {2. Search positions and poses};
+    \begin{scope}[shift={(10.15,7.31)}]
+        \filldraw[fill=navy!80!black,draw=navy] (0,0) rectangle (2.12,1.48);
+        \shade[inner color=white!75!navy,outer color=navy!80!black] (.83,.72) ellipse (.70 and .38);
+        \begin{scope}[shift={(1.64,.72)},rotate=90,scale=.42]\recapalien\end{scope}
+        \draw[white,dashed] (.13,.21) rectangle (.94,1.02);
+        \draw[white,dashed] (.57,.36) rectangle (1.38,1.17);
+        \draw[accent!65!white,thick] (1.16,.22) rectangle (2.07,1.22);
+    \end{scope}
+    \node[recapnote,text width=3.30cm] at (12.57,7.37) {Slide each rotated, scaled template across the galaxy. Keep the best pose.};
+    \draw[navy!18] (10.10,9.05)--(15.87,9.05);
+    \node[recaphead] at (10.10,9.35) {3. Compute masked NCC};
+    \fill[gray!20] (10.25,9.70) rectangle (11.81,11.26);
+    \foreach \x in {10.25,10.64,11.03,11.42,11.81} \draw[gray!55] (\x,9.70)--(\x,11.26);
+    \foreach \y in {9.70,10.09,10.48,10.87,11.26} \draw[gray!55] (10.25,\y)--(11.81,\y);
+    \begin{scope}[shift={(11.03,10.48)},scale=.88]\recapalien\end{scope}
+    \node[recapnote,text width=3.80cm] at (12.10,9.77) {Only pixels inside the alien silhouette contribute. Ignore the galaxy background outside the mask.};
+    \node[recapnote,text width=5.75cm] at (10.10,11.46) {Maximise masked NCC over all poses.\\ Scores are bimodal.};
+    \draw[navy!18] (10.10,12.24)--(15.87,12.24);
+    \node[recaphead] at (10.10,12.53) {4. Screen and exclude};
+    \foreach \x/\w/\clr/\lab in {10.10/1.82/accent!15/{Weak},11.92/1.82/warn!15/{Borderline},13.74/2.12/warn!35/{Strong}}{
+        \fill[\clr] (\x,12.81) rectangle ++(\w,.53);
+        \node[font=\scriptsize] at ({\x+\w/2},13.075) {\lab};}
+    \node[recapnote,text width=5.75cm] at (10.10,13.45) {Exclude 332 clear + 14 borderline.\\ Non-grey only; overlap counted in 3.1.};
+    % Merge both audits into an exclusive membership accounting.
+    \draw[arr] (4.74,14.53)--(4.74,14.87)--(8.075,14.87)--(8.075,15.18);
+    \draw[arr] (12.99,14.53)--(12.99,14.87)--(8.075,14.87);
+    \draw[navy!70,rounded corners=3pt] (0,15.20) rectangle (16.15,19.74);
+    \fill[navy,rounded corners=3pt] (0,15.20) rectangle (16.15,15.98);
+    \node[anchor=west,text=white,font=\small\bfseries] at (.16,15.59) {3.3 / MEMBERSHIP ACCOUNTING: EACH IMAGE COUNTED ONCE};
+    \foreach \yy/\lab/\num in {16.32/{Grey only + grey with overlay flag}/996,16.91/{Clear non-grey alien overlays}/332,17.50/{Non-grey borderline overlays}/14,18.09/{Blank image}/1,18.68/{Clean images in conflicting-label families}/6}{
+        \node[anchor=west,font=\small] at (.28,\yy) {\lab};
+        \node[anchor=east,text=warn,font=\small\bfseries] at (8.13,\yy) {$-\num$};
+        \draw[navy!12] (.28,{\yy+.29})--(8.14,{\yy+.29});}
+    \draw[navy!20] (8.42,16.16)--(8.42,19.45);
+    \node[recaphead] at (8.73,16.39) {Approved population};
+    \node[anchor=west,font=\Large\bfseries,text=accent] at (8.70,17.10) {2,979 / 4,328};
+    \fill[warn!30,rounded corners=1pt] (8.75,17.65) rectangle (15.82,18.06);
+    \fill[accent,rounded corners=1pt] (8.75,17.65) rectangle (13.6163,18.06);
+    \node[recapnote,text width=6.9cm] at (8.73,18.32) {68.8\% kept; 1,349 excluded.\\No approved label was changed.};
+    % Ledger and manifest outputs.
+    \draw[arr] (8.075,19.74)--(8.075,20.03);
+    \node[tbox,text width=7.20cm,minimum height=1.30cm] (ledger) at (3.91,20.79) {\textbf{\texttt{membership\_ledger.csv}}\\4,328 rows: all original IDs,\\ decisions and reasons};
+    \node[trn,text width=7.20cm,minimum height=1.30cm] (manifest) at (12.24,20.79) {\textbf{\texttt{final\_train.csv}}\\2,979 approved IDs, original\\ labels and split metadata};
+    \draw[arr] (ledger.east)--(manifest.west);
+    \node[recapnote,text width=15.25cm] at (.35,21.70) {Notebook 00 checks all original IDs, exact agreement with the final manifest, and unchanged labels. The ledger makes cleaning auditable without rerunning detection.};
+    \draw[accent,rounded corners=3pt,fill=pale] (0,22.58) rectangle (16.15,23.51);
+    \node[align=center,text width=15.45cm,font=\small\bfseries,text=navy] at (8.075,23.045) {Takeaway: learn galaxy morphology, not artefacts or unreliable labels.};
+\end{tikzpicture}
+\captionof{figure}{Section 3 at a glance: detection, reverse engineering, masked matching and auditable training membership. Illustrations are schematic.}
+\label{fig:section3-recap}
+\end{gfig}
+
 \clearpage
 \section{Validation and leakage}
 \label{sec:validation}
