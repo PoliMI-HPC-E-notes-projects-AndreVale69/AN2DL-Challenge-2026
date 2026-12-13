@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.32}
+\newcommand{\guideversion}{v0.2.33}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -1997,7 +1997,9 @@ Why train with cross-entropy and not directly with weighted F1? Weighted F1 depe
 \subsection{What did we learn from the baselines?}
 A \textbf{baseline} is a simple reference model. It tells us what ``good'' means: a later, more complex idea is worth keeping only if it beats the baseline under the same evaluation. E01 compared three different routes.
 
-\textbf{Route 1. Transfer from ImageNet: ResNet-18.}
+\textbf{Route 1 --- Transfer learning}
+
+\textbf{Transfer from ImageNet: ResNet-18.}
 
 \begin{remarkbox}[General concepts: pretraining, backbone and head]
     \textbf{Pretraining} means learning weights on a source dataset before tackling the target task. \textbf{Transfer learning} reuses this prior knowledge instead of starting the entire network from random weights. It is particularly useful when the target dataset is small.
@@ -2084,9 +2086,78 @@ For architectural context, ResNet uses residual blocks: an identity skip connect
     \label{fig:residual}
 \end{gfig}
 
-\textbf{Route 2. Hand-crafted features with gradient boosting.} Here a human designs the features and a classical model combines them. We computed 36 numbers per image describing shape, colour and structure, for example how concentrated the light is towards the centre and how elongated the galaxy is. A \textbf{decision tree} predicts by asking a sequence of threshold questions such as ``is elongation $>0.6$?''. \textbf{Gradient boosting} trains many small trees one after another, each one correcting the remaining errors of the sum of the previous ones. Histogram gradient boosting (HGB) speeds up the search for thresholds by first grouping each feature's values into bins.
+\Needspace{7\baselineskip}
+\textbf{Route 2 --- Classical machine learning}
 
-\textbf{Route 3. A CNN trained from scratch.} Here the network learns both the features and the classifier from random initial weights. A \textbf{convolution} slides a small learned filter (for example $3\times3$) over the image and computes a weighted sum at every position. Because the same filter is used everywhere, a pattern such as an edge is detected wherever it appears, with few parameters. Stacking layers enlarges the \textbf{receptive field}, the region of the input that can influence one activation, so deeper layers see larger structures. \textbf{Pooling} reduces the spatial resolution. \textbf{Batch normalisation} (BN) rescales intermediate activations to a stable range: during training it uses the statistics of the current batch, and at evaluation it uses running averages collected during training. Our four-block CNN had about 0.58M parameters and was trained for 80 epochs with label smoothing and 8-view test-time augmentation.
+\textbf{Hand-crafted features with histogram gradient boosting.} Instead of learning a feature extractor, we designed 36 scalar morphology and colour measurements per image and trained a classical classifier on those numbers. This route tests how far explicit domain knowledge can take us without a neural network. It is computationally inexpensive, but information discarded by the feature extractor cannot be recovered by the classifier.
+
+\begin{remarkbox}[General concepts: decision trees and gradient boosting]
+    \textbf{Decision tree.} A tree is a sequence of learned questions about features, for example ``is elongation greater than 0.6?''. Each question splits the examples into two subsets. Following the answers from the root to a leaf produces a prediction. The questions, thresholds and leaf values are learned from training data; they are not manually assigned by us.
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \node[tbox,text width=3.0cm] (a) at (0,0) {Elongation $>0.6$?};
+            \node[box,text width=2.8cm] (b) at (-3,-1.2) {Concentration $>0.7$?};
+            \node[trn,text width=2.6cm] (c) at (3,-1.2) {Leaf C};
+            \node[trn,text width=1.6cm] (d) at (-4.65,-2.35) {Leaf A};
+            \node[trn,text width=1.6cm] (e) at (-1.35,-2.35) {Leaf B};
+            \draw[arr] (a)--node[above left,font=\scriptsize]{no}(b); \draw[arr] (a)--node[above right,font=\scriptsize]{yes}(c);
+            \draw[arr] (b)--node[above left,font=\scriptsize]{no}(d); \draw[arr] (b)--node[above right,font=\scriptsize]{yes}(e);
+        \end{tikzpicture}
+    \end{center}
+    The thresholds above are illustrative. In boosting, leaves return numerical corrections to the current model, rather than a final class vote.
+
+    \textbf{Gradient boosting.} Instead of building one large tree, train a sequence of small trees. Start from a constant prediction, measure the loss of the current ensemble, and fit the next tree to the direction that reduces that loss (the negative gradient). Add its contribution with a learning rate $\nu$:
+    \[
+        F_m(x)=F_{m-1}(x)+\nu h_m(x).
+    \]
+    Previously fitted trees stay fixed. With squared error, the negative gradient is simply target minus prediction: a new tree learns the remaining residual. For classification we instead reduce cross-entropy, correcting class logits. For ten classes, the model maintains ten logits and fits one tree per class at each boosting iteration; softmax gives the final probabilities. The trees cooperate sequentially, unlike a random forest whose trees are fitted independently of the previous trees' errors. Diagram~\ref{fig:boost} shows a simple numerical regression analogy.
+\end{remarkbox}
+
+\begin{remarkbox}[Histogram Gradient Boosting (HGB): why histograms?]
+    A standard tree can consider many distinct feature values when searching for a split. HGB makes this search cheaper by first mapping each continuous feature to a limited number of bins (scikit-learn defaults to at most 255 non-missing bins). For example, instead of considering every distinct elongation value, use four illustrative intervals:
+    \begin{center}
+        \begin{tikzpicture}[x=2.7cm,y=1cm]
+            \foreach \i/\lab/\shade in {0/{0--0.25}/navy!12,1/{0.25--0.5}/navy!22,2/{0.5--0.75}/accent!17,3/{0.75--1}/accent!28}{
+                \fill[\shade] (\i,0) rectangle ++(1,.65);
+                \draw[navy!55] (\i,0) rectangle ++(1,.65);
+                \node[font=\scriptsize] at ({\i+.5},.32) {\lab};}
+            \foreach \v in {.08,.16,.29,.43,.48,.54,.67,.72,.81,.94} \fill[navy] ({4*\v},.91) circle[radius=1.6pt];
+            \node[font=\scriptsize,anchor=south] at (2,1.10) {Original feature values};
+            \draw[warn,thick,dashed] (2,-.18)--(2,1.03);
+            \node[font=\scriptsize,text=warn,anchor=north] at (2,-.23) {Candidate split at a bin boundary};
+            \node[font=\scriptsize,anchor=north] at (2,-.68) {Illustrative bins, not the actual learned boundaries};
+        \end{tikzpicture}
+    \end{center}
+    For each candidate feature, the tree builder accumulates the loss gradients and second derivatives (Hessians) of the training examples in their bins. It scans the bin boundaries to find the split that yields the best estimated loss reduction. This avoids repeatedly evaluating every distinct feature value, reducing computation and memory usage. The bins approximate the split search, not the class labels; boosting still learns from errors, and the original image itself is not a histogram input.
+\end{remarkbox}
+
+\Needspace{13\baselineskip}
+\begin{beyond}{gradient boosting in one picture}
+    The regression example below makes the correction mechanism concrete: each tree predicts the remaining error, and the learning rate controls how much of that correction is added. In multiclass classification the same principle operates on the loss gradients of the class logits.
+    \begin{gfig}
+        \begin{tikzpicture}[x=1.5cm,y=.33cm]
+            \draw[gray,dashed] (-.3,10) -- (4.6,10) node[right,font=\scriptsize] {target 10};
+            \foreach \i/\v/\lab in {0/7/start,1/8.5/tree 1,2/9.25/tree 2,3/9.625/tree 3} {
+                \fill[navy!55] (\i,0) rectangle (\i+.6,\v);
+                \fill[warn!35] (\i,\v) rectangle (\i+.6,10);
+                \node[font=\scriptsize,below] at (\i+.3,0) {\lab};
+                \node[font=\tiny] at (\i+.3,\v-.8) {\v};
+            }
+            \node[font=\scriptsize,text=warn,anchor=west,align=left] at (4.6,6) {orange: residual\\the next tree learns it};
+        \end{tikzpicture}
+        \captionof{figure}{Illustrative boosting with $\nu=0.5$ and a squared error: start at 7, each tree predicts the remaining residual and half of it is added.}
+        \label{fig:boost}
+    \end{gfig}
+    Our HGB baseline applied this to the 36 hand-crafted features. Like every hand-crafted pipeline (\lec{01}), it can only use what the features describe.
+\end{beyond}
+
+\Needspace{9\baselineskip}
+\textbf{How did we use it?} Notebook 06 compared a majority-class baseline, logistic regression, RBF SVM, random forest and HGB. We used the class-balanced \texttt{HistGradientBoostingClassifier} on the clean training rows of historical folds 1--4, with 300 boosting iterations, learning rate 0.06, at most 31 leaves per tree, L2 regularisation 1.0 and early stopping disabled. Class balancing gives rarer classes more weight in the training loss. The clean fold-0 weighted F1 improved from 0.5957 (unweighted HGB) to 0.6198 (balanced HGB); the report records public F1 0.5741. This was competitive with the initial ResNet-18 baseline, but worse than the scratch CNN. These are historical validation results, not strict-development OOF scores.
+
+\Needspace{7\baselineskip}
+\textbf{Route 3 --- Deep learning from scratch}
+
+\textbf{A CNN trained directly on the galaxy dataset.} Here the network learns both the features and the classifier from random initial weights. A \textbf{convolution} slides a small learned filter (for example $3\times3$) over the image and computes a weighted sum at every position. Because the same filter is used everywhere, a pattern such as an edge is detected wherever it appears, with few parameters. Stacking layers enlarges the \textbf{receptive field}, the region of the input that can influence one activation, so deeper layers see larger structures. \textbf{Pooling} reduces the spatial resolution. \textbf{Batch normalisation} (BN) rescales intermediate activations to a stable range: during training it uses the statistics of the current batch, and at evaluation it uses running averages collected during training. Our four-block CNN had about 0.58M parameters and was trained for 80 epochs with label smoothing and 8-view test-time augmentation.
 
 Its input was preprocessed with astronomy-specific steps. Each channel was \emph{noise-normalised}: subtract the sky level and divide by the sky's noise level, so all images share a common scale. Then an $\operatorname{asinh}$ stretch $\operatorname{asinh}(x/3)$ was applied and the image was downsampled to $128\times128$. Diagram~\ref{fig:asinh} shows what the stretch does.
 
@@ -2126,24 +2197,7 @@ Its input was preprocessed with astronomy-specific steps. Each channel was \emph
 \end{center}
 The $\pm$ values are standard deviations over seeds 42--44. The dagger marks values recorded at submission time and not recomputed by a delivered notebook.
 
-\begin{beyond}{gradient boosting in one picture}
-    Boosting builds the model as a sum, $F_m(x)=F_{m-1}(x)+\nu\,h_m(x)$, where each $h_m$ is a small tree and $\nu<1$ is a learning rate. Each new tree is fitted to the negative gradient of the loss of the current sum. For a squared error that is just the \emph{residual}, target minus current prediction; for classification it is the analogous error signal of the cross-entropy. It is gradient descent of \lec{02}, done in the space of functions instead of the space of weights: each step adds a function rather than changing a weight. Diagram~\ref{fig:boost} shows four steps for one example.
-    \begin{gfig}
-        \begin{tikzpicture}[x=1.5cm,y=.33cm]
-            \draw[gray,dashed] (-.3,10) -- (4.6,10) node[right,font=\scriptsize] {target 10};
-            \foreach \i/\v/\lab in {0/7/start,1/8.5/tree 1,2/9.25/tree 2,3/9.625/tree 3} {
-                \fill[navy!55] (\i,0) rectangle (\i+.6,\v);
-                \fill[warn!35] (\i,\v) rectangle (\i+.6,10);
-                \node[font=\scriptsize,below] at (\i+.3,0) {\lab};
-                \node[font=\tiny] at (\i+.3,\v-.8) {\v};
-            }
-            \node[font=\scriptsize,text=warn,anchor=west,align=left] at (4.6,6) {orange: residual\\the next tree learns it};
-        \end{tikzpicture}
-        \captionof{figure}{Illustrative boosting with $\nu=0.5$ and a squared error: start at 7, each tree predicts the remaining residual and half of it is added.}
-        \label{fig:boost}
-    \end{gfig}
-    Our HGB baseline applied this to the 36 hand-crafted features. Like every hand-crafted pipeline (\lec{01}), it can only use what the features describe.
-\end{beyond}
+
 
 \subsection{Which transformations preserve a galaxy's class?}
 A \textbf{data augmentation} shows the model a modified copy of a training image with the same label. It is only valid if the modification does not change the correct answer. A galaxy rotated by $90^\circ$ or mirrored is still the same kind of galaxy, because there is no ``up'' in the sky. On a square pixel grid, quarter-turns and mirrors are exact: they only reorder the pixels. Rotation by an arbitrary angle such as $37^\circ$ instead requires \textbf{interpolation}, estimating new pixel values between grid points, which blurs the image slightly and leaves empty corners that must be filled. Arbitrary-angle rotation was worse in the baseline experiments. Moderate zoom helped the ResNet. Aggressive zoom or large crops can cut off faint arms or a companion galaxy, which would change the evidence for the label (a cropped Gemelli pair may look like a single galaxy).

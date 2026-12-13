@@ -1,5 +1,12 @@
 # Oral exam study guide changelog
 
+## v0.2.33
+
+- Give each Section 6.1 route a paradigm heading and a specific subtitle.
+- Expand Route 2 with decision-tree, gradient-boosting and histogram-binning
+  explanations, native TikZ examples, and the verified Notebook 06 settings
+  and class-balanced versus unweighted historical results.
+
 ## v0.2.32
 
 - Label the three baseline approaches in Section 6.1 as Route 1, Route 2
