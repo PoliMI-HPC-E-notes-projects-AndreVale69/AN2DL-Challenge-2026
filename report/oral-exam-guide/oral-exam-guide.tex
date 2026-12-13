@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.25}
+\newcommand{\guideversion}{v0.2.26}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -1598,12 +1598,26 @@ This problem is called \textbf{data leakage}: information about the validation e
 
 The strict split removed 278 images from the 2,382 historical development images ($2{,}382-278=2{,}104$). The archived audit records 272 exclusions of relatives of fold-0 images (``guarded'' membership) and the six label conflicts. Fold~0 was set aside during strict development. After model selection, the final fits train on all 2,979 images, fold~0 included, so there is no independent fold-0 score for the final fits. In the oral, say ``fold~0 was held out \emph{during strict development}''.
 
-\begin{remarkbox}[Model selection bias and why fold 0 was locked]
-    \textbf{Model selection bias.} Even when training and validation contain different galaxies, repeatedly testing architectures, learning rates or augmentations on the same validation data and choosing the highest score can produce an optimistic performance estimate. For example, among five configurations with similar true performance, one may achieve a validation F1 of 0.85 by chance, although it scores only 0.81 on fresh data (illustrative values). The validation set has indirectly influenced our choice of model, even though its images were not used to fit the weights. This differs from duplicate leakage.
+\begin{remarkbox}[Model selection bias: why the winning score can be too optimistic]
+    \textbf{Two different ways to learn.} The training set determines the model weights. The validation set determines our choice of architecture, learning rate, augmentation and other hyperparameters. For each configuration we train on the training set, measure validation F1, and use that score to decide what to try next. The validation images do not update the weights directly, but their scores influence our choices.
 
-    \textbf{Why fold 0?} It was the historically designated outer hold-out, not a mathematically special fold. An independent review found that its scores had already influenced earlier decisions and that some duplicate links had been missed. We therefore locked fold 0 against further development use and removed its detected relatives from folds 1--4. All later model-selection comparisons use the same four strict development folds.
+    \textbf{A worked example.} Imagine three configurations with exactly the same true F1 of 0.80 on the population of new galaxies. A finite validation set is only a sample of that population, so its measured F1 can fluctuate.
+    \begin{center}
+        \begin{tabular}{@{}lrrr@{}}
+            \toprule
+            Configuration & True F1 & Validation F1 & Error \\
+            \midrule
+            A & 0.80 & 0.78 & $-0.02$ \\
+            B & 0.80 & 0.80 & $0$ \\
+            C & 0.80 & \textbf{0.82} & $+0.02$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    We select C because its validation score is highest. But C is not actually better: all three have the same true F1. Selecting the highest observed score also selects its favourable fluctuation. Reporting 0.82 as C's expected F1 on new galaxies is therefore too optimistic by 0.02 in this example. This is \definition{model selection bias}. These numbers are illustrative; true population F1 is unknown in practice. Tuning on validation data is legitimate; the mistake is treating the winning validation score as an independent assessment.
 
-    \textbf{Could we use all five folds?} Yes, ordinary five-fold CV is valid for a fixed recipe, but repeatedly choosing recipes on the same CV scores can introduce selection bias. Locking fold 0 prevented further reuse; it did not undo its earlier exposure or make strict OOF model-selection scores unbiased. A fresh independent hold-out or nested CV would provide a stronger assessment. Once the final recipe was fixed, HP6 and ConvNeXt were fitted on all approved images, including fold 0; their final fits have no independent fold-0 score.
+    \textbf{How to reduce the bias.} Use development data for model selection, freeze the chosen recipe, and evaluate it on a separate hold-out that has never influenced any choice. Alternatively, use nested cross-validation. Group-aware splitting prevents related galaxies from crossing training/validation boundaries; it does not by itself prevent selection bias.
+
+    \textbf{Why fold 0 in our project?} Fold 0 was the historical outer hold-out, not a mathematically special fold. Earlier experiments had already reused its scores for decisions; an independent review also found missed duplicate links. We locked fold 0 against further development use and removed its detected relatives from folds 1--4. This prevented additional reuse, but did not make fold 0 pristine again. Strict OOF on folds 1--4 remains a model-selection estimate, not an independent final assessment. A fixed recipe could legitimately be evaluated using all five folds; repeated selection on the same scores is the issue. For the final HP6 and ConvNeXt fits we used all 2,979 approved images, including fold 0, after fixing the recipes, so no independent fold-0 score exists for those fits.
 \end{remarkbox}
 
 \subsection{How out-of-fold predictions work}

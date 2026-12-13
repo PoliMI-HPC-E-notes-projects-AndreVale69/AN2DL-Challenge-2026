@@ -1,5 +1,11 @@
 # Oral exam study guide changelog
 
+## v0.2.26
+
+- Rewrite the model-selection-bias remark with a concrete equal-performance
+  example, separate weight fitting from hyperparameter selection, and explain
+  why choosing the maximum validation score selects favourable fluctuations.
+
 ## v0.2.25
 
 - Explain model selection bias with a worked illustrative example and distinguish
