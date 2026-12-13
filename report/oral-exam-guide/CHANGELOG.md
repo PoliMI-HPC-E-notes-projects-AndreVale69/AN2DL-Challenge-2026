@@ -1,5 +1,11 @@
 # Oral exam study guide changelog
 
+## v0.2.29
+
+- Refine the Section 4 recap spacing around the DoG graph, group-aware
+  diagram, final population box and OOF locked column; remove the takeaway
+  panel and redistribute the freed space.
+
 ## v0.2.28
 
 - Add a full-page native TikZ recap at the end of Section 4, covering duplicate
