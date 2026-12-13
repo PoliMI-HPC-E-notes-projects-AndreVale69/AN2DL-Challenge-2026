@@ -4,7 +4,7 @@
 \usepackage{lmodern,microtype}
 \usepackage[a4paper,top=21mm,bottom=20mm,left=22mm,right=22mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem}
-\usepackage[dvipsnames]{xcolor}
+\usepackage[dvipsnames,x11names]{xcolor}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc,fit,shapes.geometric,decorations.pathreplacing,backgrounds}
@@ -15,9 +15,10 @@
 \usepackage[hypcap=false]{caption}
 \usepackage{fancyhdr}
 \usepackage[skip=6pt,indent=0pt]{parskip}
+\usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.5}
+\newcommand{\guideversion}{v0.2.6}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -42,6 +43,8 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 % ---------------------------------------------------------------- boxes and macros
+% Match the HPC university notes: bold Red3 for newly defined terms.
+\newcommand{\definition}[1]{\textcolor{Red3}{\textbf{#1}}}
 \newcommand{\evidence}[1]{\par\smallskip{\small\color{accent}\textbf{Where to verify.} #1}\par}
 \newcommand{\oral}[2]{\par\smallskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{#1}\par\smallskip #2}}\par\smallskip}
 \newcommand{\intuition}[1]{\par\smallskip\noindent\colorbox{sand}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{Intuition.} #1}}\par\smallskip}
@@ -296,7 +299,17 @@ A digital colour image is a grid of pixels. Each pixel stores three intensities,
 
 \textbf{From ten classes to one binary question.} Our network predicts one of ten labels for each galaxy. Suppose we want to know how well it recognises class 2 (Gnocchi), without averaging its performance over the other classes. We temporarily call Gnocchi the \emph{positive} class and merge the other nine labels into a single \emph{negative} category. For every image we ask: ``Is it Gnocchi or not?'' This is called \textbf{one-vs-rest}. We do not retrain the network or change its predictions; we only change how we count them for evaluation.
 
+\begin{remarkbox}[What exactly does ``positive'' mean?]
+    Positive means membership in the chosen class (Gnocchi), not goodness or correctness. There are two separate questions:
+    \begin{itemize}[leftmargin=*,itemsep=1pt]
+        \item \definition{Actual positive}: the ground-truth label is Gnocchi, regardless of what the model predicts. There are $TP_c+FN_c=20$ such images in the example below.
+        \item \definition{Predicted positive} (positive prediction): the model assigns the label Gnocchi, regardless of the true label. There are $TP_c+FP_c=15$ such predictions.
+    \end{itemize}
+    Their intersection consists of true positives ($TP_c=12$): actual positives can be missed, and predicted positives can be wrong.
+\end{remarkbox}
+
 \textbf{Worked example (illustrative, not measured results).} Imagine a validation set of 100 galaxies, 20 of which are truly Gnocchi. The model recognises 12 of these 20, misses the other 8, and wrongly predicts Gnocchi for 3 of the remaining 80 galaxies. Every image belongs to exactly one of the following four cases:
+\Needspace{6\baselineskip}
 \begin{itemize}[itemsep=1pt]
     \item \textbf{True positive} ($TP_c=12$): actually Gnocchi, predicted Gnocchi (correct detection).
     \item \textbf{False negative} ($FN_c=8$): actually Gnocchi, predicted another class (miss).
@@ -325,22 +338,32 @@ A digital colour image is a grid of pixels. Each pixel stores three intensities,
     \label{fig:gnocchi-example}
 \end{gfig}
 
-\textbf{Precision: can I trust a positive prediction?} Look down the first column of Diagram~\ref{fig:gnocchi-example}. The network says Gnocchi 15 times, but only 12 of those predictions are correct. Precision is the fraction of predicted positives that are truly positive:
+\definition{Precision}: \textbf{can I trust a positive prediction?} Look down the first column of Diagram~\ref{fig:gnocchi-example}. The network says Gnocchi 15 times, but only 12 of those predictions are correct. Precision is the fraction of predicted positives that are truly positive:
 \[
  P_c=\frac{TP_c}{TP_c+FP_c}=\frac{12}{12+3}=0.80.
 \]
 Here, 80\% of Gnocchi predictions are correct. False positives lower precision.
 
-\textbf{Recall: did I find all the actual positives?} Look across the first row. There are 20 actual Gnocchi, of which the model finds 12. Recall is the fraction of actual positives that are correctly detected:
+\definition{Recall}: \textbf{did I find all the actual positives?} Look across the first row. There are 20 actual Gnocchi, of which the model finds 12. Recall is the fraction of actual positives that are correctly detected:
 \[
  R_c=\frac{TP_c}{TP_c+FN_c}=\frac{12}{12+8}=0.60.
 \]
 Here, the network finds 60\% of the Gnocchi and misses 40\%. False negatives lower recall. Notice that precision and recall have the same numerator but different denominators.
 
+\begin{remarkbox}[Why are they called precision and recall?]
+    The terminology is also used in information retrieval: imagine asking a search engine to retrieve all relevant items. In our case, the relevant items are actual Gnocchi and the retrieved items are the images predicted as Gnocchi.
+    \begin{itemize}[leftmargin=*,itemsep=1pt]
+        \item \definition{Precision} of the retrieved set: how pure are the results? Of the 15 retrieved images, 12 are relevant. High precision means few irrelevant items among the returned results; it does not mean that all relevant items were found.
+        \item \definition{Recall} of the relevant set: how much of what exists was recovered? Of the 20 relevant images, 12 were retrieved. High recall means few relevant items were left behind; it does not mean that every returned item is relevant. Recall here means recovery, not the model's memory of its training data.
+    \end{itemize}
+    In short: precision looks at the predicted-positive set (the column); recall looks at the actual-positive set (the row). Both count the same 12 correct detections.
+\end{remarkbox}
+
 \begin{remarkbox}[Binary correctness is not multiclass correctness]
     A true negative only means that an image is not Gnocchi and was not predicted as Gnocchi. For example, an actual Ravioli predicted as Penne is a true negative for Gnocchi, even though its original ten-class prediction is wrong. The one-vs-rest accuracy here is $(12+77)/100=89\%$, but we still miss 8 of the 20 Gnocchi. F1 deliberately ignores true negatives, which can otherwise dominate when the selected class is rare.
 \end{remarkbox}
 
+\Needspace{5\baselineskip}
 \textbf{F1: how do we balance precision and recall?} A model that predicts Gnocchi very rarely may have high precision but low recall. Conversely, a model that predicts Gnocchi too often may have high recall but low precision. F1 combines both using their harmonic mean:
 \[
  \mathrm{F1}_c=\frac{2P_cR_c}{P_c+R_c}=\frac{2TP_c}{2TP_c+FP_c+FN_c}.

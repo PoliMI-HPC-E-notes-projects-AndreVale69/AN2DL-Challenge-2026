@@ -1,5 +1,12 @@
 # Oral exam study guide changelog
 
+## v0.2.6
+
+- Introduce the Red3 definition style from the HPC university notes.
+- Clarify actual and predicted positives in Section 2.1, and explain the
+  information-retrieval intuition behind precision and recall with the
+  existing Gnocchi example.
+
 ## v0.2.5
 
 - Make the guide self-contained for standalone compilation and Overleaf.
