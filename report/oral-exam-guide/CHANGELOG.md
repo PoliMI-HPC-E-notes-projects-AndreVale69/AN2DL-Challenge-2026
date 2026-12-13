@@ -1,5 +1,11 @@
 # Oral exam study guide changelog
 
+## v0.2.25
+
+- Explain model selection bias with a worked illustrative example and distinguish
+  it from duplicate leakage; clarify why fold 0 was historically reserved and
+  later locked, including the limits of strict OOF and final-pool evaluation.
+
 ## v0.2.24
 
 - Add a native TikZ workflow for alien-overlay detection, including rotated

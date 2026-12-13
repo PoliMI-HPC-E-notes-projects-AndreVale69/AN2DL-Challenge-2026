@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.24}
+\newcommand{\guideversion}{v0.2.25}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -1597,6 +1597,14 @@ This problem is called \textbf{data leakage}: information about the validation e
 \end{center}
 
 The strict split removed 278 images from the 2,382 historical development images ($2{,}382-278=2{,}104$). The archived audit records 272 exclusions of relatives of fold-0 images (``guarded'' membership) and the six label conflicts. Fold~0 was set aside during strict development. After model selection, the final fits train on all 2,979 images, fold~0 included, so there is no independent fold-0 score for the final fits. In the oral, say ``fold~0 was held out \emph{during strict development}''.
+
+\begin{remarkbox}[Model selection bias and why fold 0 was locked]
+    \textbf{Model selection bias.} Even when training and validation contain different galaxies, repeatedly testing architectures, learning rates or augmentations on the same validation data and choosing the highest score can produce an optimistic performance estimate. For example, among five configurations with similar true performance, one may achieve a validation F1 of 0.85 by chance, although it scores only 0.81 on fresh data (illustrative values). The validation set has indirectly influenced our choice of model, even though its images were not used to fit the weights. This differs from duplicate leakage.
+
+    \textbf{Why fold 0?} It was the historically designated outer hold-out, not a mathematically special fold. An independent review found that its scores had already influenced earlier decisions and that some duplicate links had been missed. We therefore locked fold 0 against further development use and removed its detected relatives from folds 1--4. All later model-selection comparisons use the same four strict development folds.
+
+    \textbf{Could we use all five folds?} Yes, ordinary five-fold CV is valid for a fixed recipe, but repeatedly choosing recipes on the same CV scores can introduce selection bias. Locking fold 0 prevented further reuse; it did not undo its earlier exposure or make strict OOF model-selection scores unbiased. A fresh independent hold-out or nested CV would provide a stronger assessment. Once the final recipe was fixed, HP6 and ConvNeXt were fitted on all approved images, including fold 0; their final fits have no independent fold-0 score.
+\end{remarkbox}
 
 \subsection{How out-of-fold predictions work}
 \textbf{OOF} means out-of-fold. Diagram~\ref{fig:oof} shows the procedure on the four strict development folds.
