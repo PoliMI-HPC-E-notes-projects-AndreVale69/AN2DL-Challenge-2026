@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.8}
+\newcommand{\guideversion}{v0.2.9}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -524,14 +524,18 @@ The Gnocchi contribution to the final score is $0.20\cdot(24/35)\approx0.1371$. 
 \clearpage
 \section{What was wrong with the training images?}
 \label{sec:clean}
+\enlargethispage{\baselineskip}
 \coursemap{\lec{06}: pixel-wise intensity transformations (the grey-copy mapping is one) and correlation as template matching, with the warning that plain correlation must be normalised. \lec{08}: class-specific artefacts leave hidden traces that a network learns instead of the content.}{normalised cross-correlation (NCC) and its masked version, robust statistics such as the median, shortcut learning, and an auditable record of every exclusion.}
 
-The challenge description warned that ``not every entry in the archive can be trusted''. Our data audit found two corruptions in the training set and one in the test set. Report Figure~1 shows one example of each.
+The challenge description warned that ``not every entry in the archive can be trusted''. Our data audit identified two main types of corruption in the training set and a separate colour-channel issue in the test set. Diagram~\ref{fig:data-examples} (Figure~1 of the delivered report) shows an example of each.
 
 \begin{gfig}
     \includegraphics[width=.92\linewidth]{fig_data_examples.pdf}
-    \captionof{figure}{Report Figure~1. From left: a kept training image; its grey copy, removed (label swapped from 2 to 3); an image with the pasted alien, removed; a test image with permuted colour channels (BGR); the same test image after our correction.}
+    \captionof{figure}{Report Figure~1, reproduced here. Left to right: kept original; grey copy (label 2 swapped to 3); pasted alien; test image with BGR channels; corrected RGB image. Both corrupted training images were removed.}
+    \label{fig:data-examples}
 \end{gfig}
+
+The following subsections explain each main training-image corruption (grey copies and alien overlays), how we detected it and why we excluded affected images. We then examine the membership ledger, which accounts for all exclusions. Test-set colour-channel correction is covered in Section~\ref{sec:rgb}.
 
 \subsection{Grey copies with swapped labels}
 The galaxy sits at the centre of each cutout, so the border of the image is mostly dark background sky. For each image we computed the \textbf{median border intensity}: sort the intensities of the border pixels and take the middle value. The median is robust: a few bright stars on the border barely change it, while they would pull up the mean. A histogram of this statistic over all training images has two separate peaks, so we call it \emph{bimodal}. One peak is the normal dark sky. The other is a population of images with a brighter, \emph{grey} sky. We flagged the 996 images with a border median above 50 as grey.

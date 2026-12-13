@@ -1,5 +1,12 @@
 # Oral exam study guide changelog
 
+## v0.2.9
+
+- Clarify the guide-to-report figure reference in Section 3 using an automatic
+  cross-reference to the reproduced data examples.
+- Introduce the two training-image investigations and membership ledger, and
+  direct readers to the separate section on test-set colour-channel correction.
+
 ## v0.2.8
 
 - Expand Section 2.2 with a worked weighted F1 calculation derived from the
