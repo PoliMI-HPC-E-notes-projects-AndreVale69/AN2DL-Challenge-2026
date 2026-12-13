@@ -1,5 +1,15 @@
 # Oral exam study guide changelog
 
+## v0.2.11
+
+- Clarify why background measurements use the outer 16-pixel ring and red
+  channel median, with a schematic and a worked sky-versus-star example.
+- Explain the observed bimodal distribution and the empirical threshold of 50.
+- Derive the representative grey-copy model from the delivered notebooks:
+  hypothesis, 734 development pairs, alignment, unsaturated least-squares
+  fitting, per-channel estimates and residual noise.
+- Keep Steps 3 onward unchanged.
+
 ## v0.2.10
 
 - Refactor Section 3.1 into a step-by-step explanation of grey-copy

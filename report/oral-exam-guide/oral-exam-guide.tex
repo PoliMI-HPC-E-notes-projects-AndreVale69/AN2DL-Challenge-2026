@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.10}
+\newcommand{\guideversion}{v0.2.11}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -541,34 +541,109 @@ The following subsections explain each main training-image corruption (grey copi
 
 \textbf{The problem.} Look at the first two images in Diagram~\ref{fig:data-examples}. They show the same galaxy, yet the second has a brighter, greyer background and a different label. If the underlying morphology has not changed, a brightness transformation alone should not change its class. We therefore needed to detect these suspicious images, find their originals and check whether their labels agreed.
 
-\textbf{Step 1: detect suspicious images using the background.} A galaxy is usually near the centre of its image cutout, so its border mostly represents the sky rather than the galaxy. Instead of measuring brightness over the entire image, where a naturally bright galaxy could affect the result, we measured the brightness of its border.
+\textbf{Step 1: detect suspicious images using the background.} Our objective here is to detect abnormal brightness, not to classify the galaxy's shape. Notebook 01 (Section 8) calls such measurements \definition{photometric statistics}: numerical descriptions of brightness, colour, contrast and noise.
 
-The \definition{median border intensity} is the median of the intensity values collected from the image border. To compute a median, sort the values and take the middle one (or average the two middle values when their number is even).
+\textbf{Why the border rather than the centre?} The centre contains the object we want to classify. A compact galaxy with a very bright core and a diffuse galaxy with a dim core may both be perfectly normal, yet have very different central intensities. Measuring the centre would mix two effects: natural differences between galaxies and unwanted changes in brightness. The outer region, by contrast, mostly contains background sky because the galaxies are generally centred in their cutouts. Its intensity is a useful reference for the overall brightness of the image. If a global brightness corruption affects the galaxy, it also affects this background.
 
-\textbf{Worked example (illustrative).} Suppose five border intensities are $8,9,10,11,200$. The value 200 might come from a bright star. The median is 10, but the arithmetic mean is $238/5=47.6$. The median describes the typical dark background much better in this example. This is why it is called a \definition{robust statistic}: a small number of extreme observations has a limited effect on it.
+\begin{gfig}
+    \begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+        \foreach \dx/\bg/\core/\lab in {0/black/white/Normal: bright core,4/black/gray/Normal: dim core,8/gray!65/white/Grey: brighter sky}{
+            \begin{scope}[shift={(\dx,0)}]
+                \fill[\bg] (0,0) rectangle (2.5,2.5);
+                \shade[inner color=\core,outer color=\bg] (1.25,1.25) ellipse (.88 and .62);
+                \draw[cyan!70!white,line width=.9pt] (.15625,.15625) rectangle (2.34375,2.34375);
+                \draw[cyan!70!white,line width=.9pt] (0,0) rectangle (2.5,2.5);
+                \node[font=\scriptsize,align=center] at (1.25,-.28) {\lab};
+            \end{scope}
+        }
+        \node[align=center,font=\scriptsize] at (5.25,-.78) {Cyan outlines mark the outer 16-pixel ring used for the sky statistic.};
+    \end{tikzpicture}
+    \captionof{figure}{Schematic illustration, not actual dataset images. Two normal galaxies may have different central brightness but similar dark backgrounds. A global brightness corruption also changes the background. The outer ring is used to estimate this change.}
+    \label{fig:sky-border}
+\end{gfig}
 
-A histogram counts how many images fall within each range of median border intensities. Our histogram had two distinct peaks, a property called \definition{bimodality}. The darker population represented normal backgrounds; the brighter population contained suspicious grey backgrounds. We flagged the 996 training images whose border median was strictly greater than 50.
+\textbf{What did we actually measure?} For each $256\times256$ RGB image, we extracted the outermost 16 pixels on every side (Diagram~\ref{fig:sky-border}). This ring contains $256^2-224^2=15{,}360$ pixels. We computed the median of each colour channel separately. The \definition{median border intensity} is the middle intensity after sorting the values in that ring (the average of the two middle values for an even number of pixels). The detector uses the red-channel median, called \texttt{bg\_r} in the notebook.
+
+\textbf{Worked example (illustrative, five red-channel border pixels).} Imagine that four pixels belong to the background sky and one to a bright star. Compare a normal image with a suspicious image:
+\begin{center}
+    \small
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        & Normal image & Grey image \\
+        \midrule
+        Sorted sky pixels & $32,\ 33,\ 34,\ 35$ & $69,\ 71,\ 73,\ 75$ \\
+        Bright star pixel & $200$ & $240$ \\
+        All five sorted & $32,\ 33,\ \mathbf{34},\ 35,\ 200$ & $69,\ 71,\ \mathbf{73},\ 75,\ 240$ \\
+        Median (third value) & $34$ & $73$ \\
+        Mean (sum divided by 5) & $334/5=66.8$ & $528/5=105.6$ \\
+        Median $>50$? & No & Yes \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+The mean of the normal image is 66.8 because the bright star pulls it upward; the median is still representative of the dark sky (34). The grey image has a high median because most of its background pixels are bright, not just one star. This is why the median is a \definition{robust statistic}: isolated extreme values have a limited influence on it. The threshold is defined for the median, not the mean.
+
+\textbf{Why 50?} We did not choose this threshold arbitrarily or infer it from the toy example. Notebook 01 plotted the distribution of red-channel border medians across the 4,328 training images. The histogram (a count of images in each intensity interval) exhibited \definition{bimodality}: a narrow peak around 34, a broader population around 55--110, and an empty gap near 50. The median background of the grey population was 73, compared with 34 for the normal population. We therefore defined $\text{grey}=(\texttt{bg\_r}>50)$ and flagged 996 images (23\% of training).
 
 \begin{remarkbox}[Detection is not yet confirmation]
-    The border threshold identifies a suspicious population, not the original image or its correct label. A bright background alone does not prove that a galaxy is a corrupted duplicate. The following matching and label checks provide the additional evidence.
+    The border is a proxy for the sky, not a guarantee: a large galaxy can extend into it. The threshold identifies a suspicious population, not its original images or their correct labels. Matching and label checks are separate investigations.
 \end{remarkbox}
 
 \Needspace{5\baselineskip}
-\textbf{Step 2: understand what happened to the pixels.} According to the delivered report, a grey copy approximately follows the intensity transformation
+\textbf{Step 2: reverse-engineer the grey corruption.} Once we had identified the two populations, Notebook 02 (Section 2, Q1) investigated what operation could turn a normal image into its grey copy. We had already observed a roughly doubled sky background (34 to 73), roughly doubled background noise (8.28 to 16.78) and brighter, often saturated regions. These observations motivated a hypothesis, not a known corruption formula:
 \[
-    y=\operatorname{clip}(2x+3+\varepsilon),
+    y=\operatorname{clip}_{[0,255]}(ax+b+\varepsilon),
     \qquad
-    \operatorname{clip}(z)=\min(255,\max(0,z)).
+    \varepsilon\sim\mathcal{N}(0,\sigma_\varepsilon^2).
 \]
-Here $x$ is an original intensity, $y$ the corresponding corrupted intensity, and $\varepsilon$ represents additional random noise. The multiplication by 2 increases contrast, the addition of 3 shifts brightness, and \definition{clipping} forces values into the valid 8-bit range $[0,255]$.
+Here $x$ and $y$ denote corresponding original and corrupted pixel intensities, for a given colour channel. The hypothesis models four operations:
+\begin{itemize}[itemsep=1pt]
+    \item \definition{Gain} $a$: multiply the intensity, so that brightness differences are scaled.
+    \item \definition{Offset} $b$: add the same amount to each intensity.
+    \item \definition{Added noise} $\varepsilon$: an additional random perturbation, modelled as Gaussian in the hypothesis.
+    \item \definition{Clipping}: constrain the result to $[0,255]$, i.e. $\operatorname{clip}_{[0,255]}(z)=\min(255,\max(0,z))$.
+\end{itemize}
+The unknown parameters $a$, $b$ and $\sigma_\varepsilon$ must be estimated from the images.
 
-Ignoring noise, the following examples show why the background looks brighter and bright structures can lose detail:
+\textbf{How did we estimate them?} The notebook used the duplicate groups found in Notebook 01 (the NCC matching method is explained in Step 3 below). It selected development-set groups with exactly one normal image and at least one grey image, so that each grey image had a unique candidate original. This produced 734 normal--grey pairs for fitting, a different population from the whole-training audit counts discussed later.
+
+For each pair, the notebook first checked the eight rotations and reflections using correlation of smoothed grayscale images. The identity transformation was best for all 734 pairs. We then compared the corresponding pixel intensities in the red, green and blue channels separately. Pixels with original intensity $x_i\ge240$ or grey intensity $y_i\ge250$ were excluded from the fit, because clipping near the upper limit would bias the estimated gain.
+
+For the remaining pixels we fit the linear model $y_i\approx ax_i+b$ using \definition{least squares}:
 \[
-    10\longmapsto23,\qquad
-    100\longmapsto203,\qquad
-    150\longmapsto255.
+    (\hat a,\hat b)=\arg\min_{a,b}\sum_{i\in\mathcal{I}}
+        \big(y_i-(ax_i+b)\big)^2,
+    \qquad
+    \mathcal{I}=\{i:x_i<240,\ y_i<250\}.
 \]
-At $x=126$, the value $2x+3$ reaches 255. Above that point the output stays at 255: this is \definition{saturation}. Diagram~\ref{fig:greymap} compares the transformation to the unchanged image, $y=x$.
+In other words, we find the straight line whose predictions are as close as possible to the observed grey intensities, in the squared-error sense. The notebook implements this with \texttt{np.linalg.lstsq}, using a matrix with columns $x_i$ and 1.
+
+\textbf{Worked example (illustrative).} Suppose three corresponding, unsaturated pixels have the following values:
+\[
+    (x,y)=(20,43),\ (40,83),\ (60,123).
+\]
+Each increase of 20 in the original gives an increase of 40 in the grey image. Thus the slope is $a=40/20=2$, and the offset is $b=43-2\cdot20=3$. The fitted line is $y=2x+3$. Real image pixels do not lie exactly on one line. For each fitted pair and channel, we compute the residuals $e_i=y_i-(\hat a x_i+\hat b)$ and estimate the new noise magnitude by their standard deviation.
+
+\textbf{What did the actual fit tell us?} Notebook 02 reports the following means over the fitted pairs:
+\begin{center}
+    \small
+    \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        Estimated parameter & Red & Green & Blue \\
+        \midrule
+        Gain $\hat a$ & 2.064 & 2.041 & 2.050 \\
+        Offset $\hat b$ & 2.878 & 3.685 & 3.331 \\
+        Residual std.\ $\hat\sigma_\varepsilon$ & 7.869 & 7.790 & 7.629 \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+The gains are close to 2 across channels, the offsets are small and around 3, and the residual standard deviations are around 8 intensity levels. This is the empirical origin of the representative formulation:
+\[
+    \boxed{y\approx\operatorname{clip}_{[0,255]}(2x+3+\varepsilon)},
+    \qquad \sigma_\varepsilon\approx8.
+\]
+The coefficients are not universal constants: the notebook found gains varying approximately from 1.7 to 2.4. The fit supports the proposed intensity-corruption model; we do not know the exact original corruption program.
+
+Ignoring noise, the representative transformation maps $10\mapsto23$, $100\mapsto203$ and $150\mapsto255$. At $x=126$, $2x+3$ reaches 255, and all larger intensities map to the same maximum value. This is \definition{saturation}. The fraction of pixels with at least one channel reaching 250 or higher rose from 0.3\% in normal images to 4.2\% in grey copies, on average in the fit.
 
 \begin{gfig}
     \begin{tikzpicture}
@@ -590,8 +665,10 @@ At $x=126$, the value $2x+3$ reaches 255. Above that point the output stays at 2
 \end{gfig}
 
 \begin{remarkbox}[Why not simply undo the transformation?]
-    Without noise or clipping, the inverse would be $x=(y-3)/2$. But original intensities 150 and 230 both become 255 after clipping. We cannot recover which value was present from 255 alone. Noise also prevents an exact reconstruction. A grey copy is therefore not just a reversible colour adjustment.
+    If the gain and offset were known, and there were no noise or clipping, we could recover $x=(y-b)/a$. But the original intensities 150 and 230 both become 255 in the representative model. From 255 alone we cannot recover which value was present. Noise also prevents exact recovery. These are reasons to prefer an available clean original to its corrupted copy.
 \end{remarkbox}
+
+\evidence{Delivery notebooks \texttt{1\_data/01\_dataset\_reading.ipynb}, Section~8 (photometric statistics), and \texttt{1\_data/02\_corruption\_analysis.ipynb}, Section~2 (Q1, fitted grey-corruption model).}
 
 \Needspace{6\baselineskip}
 \textbf{Step 3: find the original galaxy.} A direct comparison of pixel intensities would penalise the brighter copy, even if its visible structures occur in the same places. We need a similarity measure that compares the spatial pattern of intensities while being insensitive to a global brightness offset and positive contrast scaling.
