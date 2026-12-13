@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.20}
+\newcommand{\guideversion}{v0.2.21}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -625,25 +625,37 @@ Return to the worked example: the first image has $m_R=34\leq50$, so it is not f
 
 Let $x$ be the intensity of one pixel in one colour channel of the original image, and $y$ the intensity of the corresponding pixel in the grey image. We want to estimate an unknown \definition{corruption function}, written $y=\mathcal{C}(x)$. For instance, if a particular red-channel pixel has intensity 30 in the original and 63 in the copy, the function must explain how 30 became 63. We investigate corresponding pixels of matched images, rather than trying to infer the function from the background median alone.
 
-\textbf{How did we construct the hypothesis?} Notebook 01 revealed that the typical sky level increased from 34 to 73, the background noise statistic from 8.28 to 16.78, and bright regions became more frequently saturated. A simple hypothesis (H1 in Notebook 02) is that the corruption acts on pixel intensities through the following operations. We introduce each operation separately; the example values below are illustrative.
+\textbf{Observations: what did we know before fitting?} Notebook 01 revealed the following differences between normal and grey images:
 
+\begin{center}
+    \small
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Measured statistic & Normal & Grey \\
+        \midrule
+        Typical sky intensity & 34 & 73 \\
+        Background noise statistic & 8.28 & 16.78 \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+The sky and the background noise statistic both roughly doubled, and bright regions became more frequently saturated. These are clues about the transformation, not estimates of its coefficients.
+
+\textbf{Hypothesis: what could explain these observations?} A simple candidate (H1 in Notebook 02) combines four operations on corresponding pixel intensities:
 \begin{enumerate}[itemsep=3pt]
-    \item \definition{Gain} $a$: the brighter sky suggests a multiplicative change. Start with $y=ax$. With $a=2$, an original pixel of intensity 30 becomes 60. The same factor also amplifies differences between neighbouring intensities, including existing noise.
-    \item \definition{Offset} $b$: a multiplication alone might not explain the brightness change exactly. Allow a constant shift, so that $y=ax+b$. With $b=3$, the value 60 becomes 63. Unlike gain, the offset adds the same absolute amount to every pixel. Together $ax+b$ is called an \definition{affine intensity transformation}.
-    \item \definition{Added noise} $\varepsilon$: corresponding pixel values may deviate from the affine prediction. To allow for additional random variation, we hypothesise $y=ax+b+\varepsilon$. For example, if $\varepsilon=-4$, the predicted value 63 becomes 59. We model this term as Gaussian noise with mean zero and standard deviation $\sigma_\varepsilon$, written $\varepsilon\sim\mathcal{N}(0,\sigma_\varepsilon^2)$. It can increase or decrease an intensity; $\sigma_\varepsilon$ describes the typical size of the deviations.
-    \item \definition{Clipping}: an 8-bit channel cannot store intensities below 0 or above 255. We therefore constrain the result using $\operatorname{clip}_{[0,255]}(z)=\min(255,\max(0,z))$. For example, $2\cdot150+3=303$ becomes 255. The observed saturated regions motivate including this operation.
+    \item \definition{Gain} $a$: multiplication ($y=ax$) changes intensity and also scales differences between neighbouring pixels, including existing noise. The increase in sky brightness and noise is consistent with this mechanism.
+    \item \definition{Offset} $b$: a constant shift ($y=ax+b$) allows for a brightness change that is not purely multiplicative. Gain and offset together define an \definition{affine intensity transformation}.
+    \item \definition{Added noise} $\varepsilon$: the actual value can differ from the affine prediction, so allow $y=ax+b+\varepsilon$. We use a Gaussian hypothesis with zero mean and unknown standard deviation $\sigma_\varepsilon$ to describe such fluctuations.
+    \item \definition{Clipping}: an 8-bit channel cannot store values outside $[0,255]$. Define $\operatorname{clip}_{[0,255]}(z)=\min(255,\max(0,z))$. This accounts for the observed saturation of bright regions.
 \end{enumerate}
-
-Putting these operations together gives the proposed corruption model:
+Combining these operations gives our \emph{candidate} corruption model:
 \[
     \boxed{y=\operatorname{clip}_{[0,255]}(ax+b+\varepsilon)},
-    \qquad
-    \varepsilon\sim\mathcal{N}(0,\sigma_\varepsilon^2).
+    \qquad \varepsilon\sim\mathcal{N}(0,\sigma_\varepsilon^2).
 \]
-In this expression $x$ is known for a matched original, $y$ is observed in the grey copy, and $a$, $b$ and $\sigma_\varepsilon$ are unknown parameters to be estimated. The formula describes a hypothesised pixel-level transformation, applied to corresponding pixels in each RGB channel, not a classifier or a formula for the border median.
+For a matched pair, $x$ and $y$ are observed pixel values; $a$, $b$ and $\sigma_\varepsilon$ are still unknown. We chose the form of the equation, not its coefficients.
 
 \begin{remarkbox}[A hypothesis, not a formula we already knew]
-    The doubled background suggests a gain near 2, but the ratio $73/34$ does not determine the gain and offset separately. Likewise, doubled noise could partly result from the gain amplifying existing noise. The observations motivate H1; they do not prove that the corruption was generated by this exact equation or that its added noise is Gaussian. We must test the model using matched originals and grey copies, estimating the affine parameters and examining the residuals.
+    The ratio $73/34$ cannot identify both gain and offset: many combinations of $a$ and $b$ could explain the same sky intensity. The increased background noise can also partly result from the gain amplifying existing noise. These observations motivate H1 but do not establish that the exact corruption is affine or that its added noise is Gaussian. We test the hypothesis by comparing corresponding pixels in matched images, fitting the affine part and examining the residuals.
 \end{remarkbox}
 
 \textbf{How did we estimate the unknown parameters?}
@@ -707,7 +719,7 @@ For each pair we compare the corresponding pixels in one colour channel at a tim
 
 \Needspace{5\baselineskip}
 \textbf{3. Keep only pixels suitable for a straight-line fit.}
-We estimate gain and offset by fitting a line $y=ax+b$ to corresponding pixel intensities. However, an 8-bit image cannot store values above 255. Once a pixel reaches this limit, increasing its original intensity no longer increases its stored value. These saturated points do not follow the line we want to estimate.
+We estimate gain and offset by fitting a line $y=ax+b$ to corresponding pixel intensities. However, an 8-bit image cannot store values above 255. Once a pixel reaches this limit, increasing its original intensity no longer increases its stored value. These saturated points do not follow the line we want to estimate. The next diagram and table use the later representative model $2x+3$ solely to illustrate clipping and the selection rule; its coefficients are derived in Steps 4--6, not assumed by the fitting procedure.
 
 \begin{gfig}
     \begin{tikzpicture}
@@ -736,7 +748,7 @@ We estimate gain and offset by fitting a line $y=ax+b$ to corresponding pixel in
     \qquad
     \mathcal I=\{i:x_i<240,\ y_i<250\}.
 \]
-Here, intensity is the 8-bit pixel value in one RGB channel (0--255). Both cut-offs leave a safety margin below saturation without assuming the unknown gain or offset. Although 240 is high, the grey-copy condition is much more restrictive: with the fitted approximation $y\approx 2x+3$, ignoring noise, $y<250$ implies $x<123.5$. The mask $\mathcal I$ selects pixel positions for regression, not entire image pairs; it does not modify the images. These cut-offs are unrelated to the grey-detection threshold of 50.
+Here, intensity is the 8-bit pixel value in one RGB channel (0--255). Both cut-offs leave a safety margin below saturation without assuming the unknown gain or offset. Although 240 is high, the grey-copy condition is much more restrictive: with the later fitted approximation $y\approx 2x+3$, ignoring noise, $y<250$ implies $x<123.5$. The mask $\mathcal I$ selects pixel positions for regression, not entire image pairs; it does not modify the images. These cut-offs are unrelated to the grey-detection threshold of 50.
 
 \Needspace{10\baselineskip}
 \begin{center}
@@ -761,7 +773,7 @@ Here, intensity is the 8-bit pixel value in one RGB channel (0--255). Both cut-o
 We now have many corresponding intensity pairs. We use them to estimate the straight line and then measure what the line cannot explain.
 
 \textbf{4. Estimate the gain and offset.}
-Think of each retained pixel as a point in a scatter plot. Its horizontal coordinate is $x_i$ (the original intensity), and its vertical coordinate is $y_i$ (the observed grey intensity). The slope of the fitted line is the gain; its vertical intercept is the offset.
+Think of each retained pixel as a point in a scatter plot. Its horizontal coordinate is $x_i$ (the original intensity), and its vertical coordinate is $y_i$ (the observed grey intensity). The slope of the fitted line is the gain; its vertical intercept is the offset. We do not know either coefficient yet. For a small illustrative example, take the three observed pairs $(20,45)$, $(40,79)$ and $(60,125)$ and compare candidate lines with different slopes and intercepts. The observed points are fixed; only the coefficients change.
 
 \begin{gfig}
     \begin{tikzpicture}
@@ -771,6 +783,7 @@ Think of each retained pixel as a point in a scatter plot. Its horizontal coordi
             tick label style={font=\scriptsize},label style={font=\small},
             legend style={font=\scriptsize,at={(.03,.97)},anchor=north west}]
             \addplot[gray,dashed,domain=0:72]{2*x};\addlegendentry{$y=2x$}
+            \addplot[accent,densely dotted,thick,domain=0:72]{1.5*x+23};\addlegendentry{$y=1.5x+23$}
             \addplot[navy,thick,domain=0:72]{2*x+3};\addlegendentry{$\hat y=2x+3$}
             \addplot[only marks,mark=*,mark size=2.7pt,warn] coordinates {(20,45)(40,79)(60,125)};
             \addlegendentry{Observed pixels}
@@ -779,7 +792,7 @@ Think of each retained pixel as a point in a scatter plot. Its horizontal coordi
             \node[font=\scriptsize,anchor=south east,text=warn] at (axis cs:60,125) {$(60,125)$};
         \end{axis}
     \end{tikzpicture}
-    \par\smallskip{\small Worked example: three illustrative retained pixels. The blue line is the least-squares solution, not a line chosen in advance.}
+    \par\smallskip{\small Worked example: three illustrative retained pixels and three candidate lines. Their squared errors are 51 (dashed), 224 (dotted) and 24 (blue). The blue line is the least-squares solution, not a line chosen in advance.}
 \end{gfig}
 
 The \definition{least-squares} method finds the slope and intercept that minimise the sum of squared prediction errors:
@@ -804,7 +817,7 @@ The hats denote estimates; $\arg\min$ returns the parameters that make the sum s
     \end{tabular}
 \end{center}
 
-The blue line has a lower error than the dashed line. To find the actual minimum, the notebook uses \texttt{np.linalg.lstsq}. This is a two-parameter regression, not neural-network training.
+The table compares two candidates pixel by pixel. A third candidate, $y=1.5x+23$, predicts $(53,83,113)$ and has squared error $(-8)^2+(-4)^2+12^2=224$. The blue line has the smallest error of the three. Rather than guessing candidate lines, the notebook uses \texttt{np.linalg.lstsq} to minimise the squared error over all possible slopes and intercepts. For these three illustrative observations, it returns $\hat a=2$ and $\hat b=3$. This is a two-parameter regression, not neural-network training; the actual dataset fits use all retained pixels of each pair and channel.
 
 \begin{beyond}{how the least-squares solution is calculated}
     With an intercept and nonconstant $x_i$, simple linear regression gives
@@ -915,18 +928,24 @@ The other eight means are computed in the same way. This gives equal weight to e
 
 \begin{center}
     \small
-    \begin{tabular}{@{}lrrr@{}}
+    \begin{tabular}{@{}lrrrr@{}}
         \toprule
-        Mean over 734 pairs & Red & Green & Blue \\
+        Mean over 734 pairs & Red & Green & Blue & Overall mean \\
         \midrule
-        Gain $\hat a$ & 2.064 & 2.041 & 2.050 \\
-        Offset $\hat b$ & 2.878 & 3.685 & 3.331 \\
-        Residual std.\ $\hat\sigma_\varepsilon$ & 7.869 & 7.790 & 7.629 \\
+        Gain $\hat a$ & 2.064 & 2.041 & 2.050 & \textbf{2.052} \\
+        Offset $\hat b$ & 2.878 & 3.685 & 3.331 & \textbf{3.298} \\
+        Residual std.\ $\hat\sigma_\varepsilon$ & 7.869 & 7.790 & 7.629 & \textbf{7.763} \\
         \bottomrule
     \end{tabular}
 \end{center}
 
-The gain is dimensionless; offset and residual standard deviation are in intensity levels. Rounding these empirical means gives the representative model
+The overall column averages the three displayed channel means (rounded to three decimals); it is not a grayscale conversion. For example,
+\[
+    \bar a=\frac{2.064+2.041+2.050}{3}\approx2.052\approx2.
+\]
+Similarly, $\bar b\approx3.298\approx3$ and $\bar\sigma_\varepsilon\approx7.763\approx8$. The gain is dimensionless; offset and residual standard deviation are in intensity levels.
+
+\textbf{Final representative model.} We started with an unknown affine transformation plus noise and clipping. Only now, after fitting and averaging the measured coefficients, can we substitute the rounded values into the original hypothesis:
 \[
     \boxed{y\approx\operatorname{clip}_{[0,255]}(2x+3+\varepsilon)},
     \qquad \sigma_\varepsilon\approx8.

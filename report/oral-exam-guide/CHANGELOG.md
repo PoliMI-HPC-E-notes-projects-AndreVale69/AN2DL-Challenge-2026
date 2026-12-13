@@ -1,5 +1,13 @@
 # Oral exam study guide changelog
 
+## v0.2.21
+
+- Reorganise grey-corruption identification around observations, a coefficient-free
+  hypothesis, data preparation, least-squares fitting, residuals and aggregation.
+- Compare three candidate regression lines, distinguish illustrative examples
+  from measured coefficients, and explicitly calculate the overall RGB means
+  and rounded representative model.
+
 ## v0.2.20
 
 - Clarify the origin and interpretation of residuals in Step 5, with a
