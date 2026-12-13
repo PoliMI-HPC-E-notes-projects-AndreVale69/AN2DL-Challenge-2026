@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.12}
+\newcommand{\guideversion}{v0.2.13}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -583,6 +583,10 @@ The following subsections explain each main training-image corruption (grey copi
     \end{tabular}
 \end{center}
 To see the effect of the star alone, replace the normal image's bright pixel 200 with 36, leaving the other four values unchanged. The mean becomes $(32+33+34+35+36)/5=34$, but the median is still 34. If the star becomes as bright as 255, the mean increases to $389/5=77.8$ while the median remains 34. In the grey image, by contrast, the middle sky pixel itself has increased from 34 to 73. The median therefore responds to a widespread brightness change while resisting an isolated bright pixel. This is why the median is a \definition{robust statistic}: isolated extreme values have a limited influence on it. The threshold is defined for the median, not the mean.
+
+\begin{remarkbox}[Why use the red channel?]
+    Notebook 01 computed the border median separately for red, green and blue. It plotted the red-channel median and found a clear separation between the normal and grey populations (Diagram~\ref{fig:sky-histogram}). A single channel was therefore sufficient for the adopted detector. The later analysis in Notebook 02 supports this choice: the mean fitted gains were 2.064 (red), 2.041 (green) and 2.050 (blue), so the corruption increases intensities in all three channels similarly. Red is not intrinsically better: the notebooks do not establish its superiority over green or blue. Either alternative, or an RGB-average intensity, could be investigated, but its distribution and threshold would need to be checked separately.
+\end{remarkbox}
 
 \textbf{Why 50?} We did not choose this threshold arbitrarily or infer it from the toy example. Notebook 01 plotted the distribution of red-channel border medians across the 4,328 training images. The histogram (Diagram~\ref{fig:sky-histogram}) exhibited \definition{bimodality}: a narrow peak around 34 and a much broader population beginning around 55. Between the two main populations there are very few images. The median background of the grey population was 73, compared with 34 for the normal population.
 

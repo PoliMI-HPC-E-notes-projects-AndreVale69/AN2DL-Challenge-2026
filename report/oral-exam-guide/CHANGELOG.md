@@ -1,5 +1,10 @@
 # Oral exam study guide changelog
 
+## v0.2.13
+
+- Explain the red-channel choice in Section 3.1 using the observed bimodality
+  and fitted RGB gains, distinguishing sufficiency from proven optimality.
+
 ## v0.2.12
 
 - Clarify the median-versus-mean reasoning with a controlled bright-pixel
