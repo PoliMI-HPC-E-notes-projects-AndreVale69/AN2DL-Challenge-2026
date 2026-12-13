@@ -1,5 +1,10 @@
 # Oral exam study guide changelog
 
+## v0.2.32
+
+- Label the three baseline approaches in Section 6.1 as Route 1, Route 2
+  and Route 3 instead of plain numbered headings.
+
 ## v0.2.31
 
 - Clarify why transfer learning typically freezes early layers and fine-tunes

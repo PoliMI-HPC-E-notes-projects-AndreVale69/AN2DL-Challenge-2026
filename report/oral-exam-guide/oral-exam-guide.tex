@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.31}
+\newcommand{\guideversion}{v0.2.32}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -1997,7 +1997,7 @@ Why train with cross-entropy and not directly with weighted F1? Weighted F1 depe
 \subsection{What did we learn from the baselines?}
 A \textbf{baseline} is a simple reference model. It tells us what ``good'' means: a later, more complex idea is worth keeping only if it beats the baseline under the same evaluation. E01 compared three different routes.
 
-\textbf{1. Transfer from ImageNet: ResNet-18.}
+\textbf{Route 1. Transfer from ImageNet: ResNet-18.}
 
 \begin{remarkbox}[General concepts: pretraining, backbone and head]
     \textbf{Pretraining} means learning weights on a source dataset before tackling the target task. \textbf{Transfer learning} reuses this prior knowledge instead of starting the entire network from random weights. It is particularly useful when the target dataset is small.
@@ -2084,9 +2084,9 @@ For architectural context, ResNet uses residual blocks: an identity skip connect
     \label{fig:residual}
 \end{gfig}
 
-\textbf{2. Hand-crafted features with gradient boosting.} Here a human designs the features and a classical model combines them. We computed 36 numbers per image describing shape, colour and structure, for example how concentrated the light is towards the centre and how elongated the galaxy is. A \textbf{decision tree} predicts by asking a sequence of threshold questions such as ``is elongation $>0.6$?''. \textbf{Gradient boosting} trains many small trees one after another, each one correcting the remaining errors of the sum of the previous ones. Histogram gradient boosting (HGB) speeds up the search for thresholds by first grouping each feature's values into bins.
+\textbf{Route 2. Hand-crafted features with gradient boosting.} Here a human designs the features and a classical model combines them. We computed 36 numbers per image describing shape, colour and structure, for example how concentrated the light is towards the centre and how elongated the galaxy is. A \textbf{decision tree} predicts by asking a sequence of threshold questions such as ``is elongation $>0.6$?''. \textbf{Gradient boosting} trains many small trees one after another, each one correcting the remaining errors of the sum of the previous ones. Histogram gradient boosting (HGB) speeds up the search for thresholds by first grouping each feature's values into bins.
 
-\textbf{3. A CNN trained from scratch.} Here the network learns both the features and the classifier from random initial weights. A \textbf{convolution} slides a small learned filter (for example $3\times3$) over the image and computes a weighted sum at every position. Because the same filter is used everywhere, a pattern such as an edge is detected wherever it appears, with few parameters. Stacking layers enlarges the \textbf{receptive field}, the region of the input that can influence one activation, so deeper layers see larger structures. \textbf{Pooling} reduces the spatial resolution. \textbf{Batch normalisation} (BN) rescales intermediate activations to a stable range: during training it uses the statistics of the current batch, and at evaluation it uses running averages collected during training. Our four-block CNN had about 0.58M parameters and was trained for 80 epochs with label smoothing and 8-view test-time augmentation.
+\textbf{Route 3. A CNN trained from scratch.} Here the network learns both the features and the classifier from random initial weights. A \textbf{convolution} slides a small learned filter (for example $3\times3$) over the image and computes a weighted sum at every position. Because the same filter is used everywhere, a pattern such as an edge is detected wherever it appears, with few parameters. Stacking layers enlarges the \textbf{receptive field}, the region of the input that can influence one activation, so deeper layers see larger structures. \textbf{Pooling} reduces the spatial resolution. \textbf{Batch normalisation} (BN) rescales intermediate activations to a stable range: during training it uses the statistics of the current batch, and at evaluation it uses running averages collected during training. Our four-block CNN had about 0.58M parameters and was trained for 80 epochs with label smoothing and 8-view test-time augmentation.
 
 Its input was preprocessed with astronomy-specific steps. Each channel was \emph{noise-normalised}: subtract the sky level and divide by the sky's noise level, so all images share a common scale. Then an $\operatorname{asinh}$ stretch $\operatorname{asinh}(x/3)$ was applied and the image was downsampled to $128\times128$. Diagram~\ref{fig:asinh} shows what the stretch does.
 
