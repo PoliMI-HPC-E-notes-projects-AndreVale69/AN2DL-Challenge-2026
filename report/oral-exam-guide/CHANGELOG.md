@@ -1,5 +1,11 @@
 # Oral exam study guide changelog
 
+## v0.2.31
+
+- Clarify why transfer learning typically freezes early layers and fine-tunes
+  deeper layers, distinguishing reusable fine-grained features from
+  task-specific combinations through an ImageNet-to-galaxy example.
+
 ## v0.2.30
 
 - Expand Section 6.1 with separate general transfer-learning remark boxes:

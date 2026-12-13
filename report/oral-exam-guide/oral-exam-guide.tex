@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.30}
+\newcommand{\guideversion}{v0.2.31}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -2027,7 +2027,11 @@ A \textbf{baseline} is a simple reference model. It tells us what ``good'' means
     \]
     Freezing parameters alone does not freeze batch-normalisation running statistics; keeping such statistics fixed also requires the appropriate evaluation mode.
 
-    \textbf{Why unfreeze?} Early CNN layers often detect reusable patterns such as edges, colour gradients and textures. Deeper layers combine them into more task-specific representations. Features learned on everyday photographs may therefore need adaptation to recognise galaxy arms, nuclei, elongation and symmetry. Updating some pretrained weights on the new task is called \textbf{fine-tuning}.
+    \textbf{Why unfreeze the last layers rather than the first?} A CNN builds a hierarchy of features. Early layers learn fine-grained, low-level patterns (edges, orientations, colour gradients); intermediate layers combine them into curves, textures and shapes. These basic visual building blocks are often useful across many datasets. Deep layers combine them into higher-level representations that tend to be more specific to the source dataset and its classification task.
+
+    For example, recognising a car wheel on ImageNet requires detecting edges, curves and circular shapes. Those same basic patterns are useful for galaxy images, but the higher-level combinations that identify a car are not necessarily useful for recognising spiral arms or galactic nuclei. We therefore preserve the early filters and allow the later layers to learn new combinations of the existing features. A small learning rate adapts the pretrained weights gradually rather than relearning everything from scratch. This is \textbf{fine-tuning}.
+
+    This is a practical heuristic, not a rule: when the target images differ greatly from the pretraining domain, adapting early layers may also help.
 
     \begin{center}
         \begin{tabularx}{\linewidth}{@{}p{.27\linewidth}Y Y@{}}
