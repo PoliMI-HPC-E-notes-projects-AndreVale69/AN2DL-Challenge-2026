@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.21}
+\newcommand{\guideversion}{v0.2.22}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -1064,21 +1064,36 @@ Ignoring noise, the representative transformation maps $10\mapsto23$, $100\mapst
 \Needspace{6\baselineskip}
 \textbf{Step 3: find the original galaxy.} A direct comparison of pixel intensities would penalise the brighter copy, even if its visible structures occur in the same places. We need a similarity measure that compares the spatial pattern of intensities while being insensitive to a global brightness offset and positive contrast scaling.
 
-\definition{Normalised cross-correlation (NCC)} measures the similarity between two centred, normalised intensity vectors. Flatten two aligned images into lists $a=(a_1,\ldots,a_m)$ and $b=(b_1,\ldots,b_m)$; $\bar a$ and $\bar b$ are their respective means. Then
+\definition{Normalised cross-correlation (NCC)} compares the spatial pattern of two images, rather than their absolute brightness. Flatten two aligned images into lists $a=(a_1,\ldots,a_m)$ and $b=(b_1,\ldots,b_m)$; $a_i$ and $b_i$ are intensities at the same pixel position, and $\bar a$ and $\bar b$ are their respective means. Here $a$ and $b$ denote image vectors, not the gain and offset of the corruption model. Then
 \[
     \mathrm{NCC}(a,b)=
     \frac{\sum_{i=1}^{m}(a_i-\bar a)(b_i-\bar b)}
     {\sqrt{\sum_{i=1}^{m}(a_i-\bar a)^2}\,
      \sqrt{\sum_{i=1}^{m}(b_i-\bar b)^2}}.
 \]
-Read the formula in three steps:
-\begin{enumerate}[itemsep=1pt]
-    \item \textbf{Centre each vector:} subtract its own mean to remove the global brightness offset.
-    \item \textbf{Normalise each vector:} divide by its Euclidean length to remove its overall contrast scale.
-    \item \textbf{Compare the two patterns:} compute the dot product of the resulting unit vectors.
+Read the formula in three steps, following the corresponding terms:
+\begin{enumerate}[itemsep=3pt]
+    \item \textbf{Centre each vector:} the differences $(a_i-\bar a)$ and $(b_i-\bar b)$ in both the numerator and denominator measure how much each pixel is brighter or darker than its own image mean. This removes a constant brightness offset.
+    \item \textbf{Normalise each vector:} the two square roots in the denominator, $\sqrt{\sum_i(a_i-\bar a)^2}$ and $\sqrt{\sum_i(b_i-\bar b)^2}$, measure the lengths of the centred vectors. Dividing each centred vector by its own length removes positive contrast scaling and gives unit vectors $u$ and $v$.
+    \item \textbf{Compare the two patterns:} the numerator $\sum_i(a_i-\bar a)(b_i-\bar b)$ multiplies corresponding centred intensities and adds the products. Deviations with the same sign contribute positively; opposite signs contribute negatively. The full fraction is the dot product $u^\top v$ after normalisation.
 \end{enumerate}
-For nonconstant signals, the result lies between $-1$ and $1$. A score of $1$ means identical centred patterns up to a positive scale; $-1$ means opposite patterns, and $0$ means no linear correlation between the aligned centred patterns.
+For nonconstant signals, NCC lies between $-1$ and $1$: $1$ means the same centred pattern up to positive scaling; $-1$ means opposite patterns; $0$ means no linear correlation. Constant signals have undefined NCC because their centred length is zero.
 
+\textbf{A small example before the diagram.} Imagine three aligned pixels through a galaxy. The original intensities are $a=(10,30,20)$ and a brighter copy has $b=(23,63,43)$. The raw values differ, but both have the same relative pattern: dark, bright, intermediate.
+\begin{center}
+    \small
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        Operation & Original $a$ & Grey copy $b$ \\
+        \midrule
+        Raw intensities & $(10,30,20)$ & $(23,63,43)$ \\
+        Mean & $20$ & $43$ \\
+        Subtract own mean & $(-10,10,0)$ & $(-20,20,0)$ \\
+        Divide by own length & $(-1,1,0)/\sqrt{2}$ & $(-1,1,0)/\sqrt{2}$ \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+The normalised patterns are identical, so their dot product is $1/2+1/2+0=1$. NCC recognises the same structure even though the copy is brighter and has higher contrast. This is why we use it to identify corresponding galaxies; real noise or clipping can lower the score. The next diagram shows the same operations on six aligned pixels.
 
 \begin{gfig}
     \begin{tikzpicture}[x=1cm,y=1cm,font=\small]

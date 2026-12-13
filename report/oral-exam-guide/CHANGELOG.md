@@ -1,5 +1,11 @@
 # Oral exam study guide changelog
 
+## v0.2.22
+
+- Map each NCC explanation step to its exact numerator or denominator terms.
+- Add a compact three-pixel worked example before the existing diagram and
+  explain score interpretation and brightness/contrast invariance.
+
 ## v0.2.21
 
 - Reorganise grey-corruption identification around observations, a coefficient-free
