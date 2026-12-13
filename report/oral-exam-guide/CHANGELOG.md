@@ -1,5 +1,13 @@
 # Oral exam study guide changelog
 
+## v0.2.3
+
+- Illustrate galaxy morphology with four attributed Hubble photographs,
+  linked to their original sources and stored alongside the guide.
+- Add a beyond-the-course explanation of elliptical galaxies, including
+  how their appearance differs from a nearly edge-on disk.
+- Clarify morphology and its connection to supervised multiclass classification.
+
 ## v0.2.2
 
 - Expand the opening course connection section with worked examples of the

@@ -17,7 +17,7 @@
 \usepackage[skip=6pt,indent=0pt]{parskip}
 \usepackage{hyperref}
 \graphicspath{{../figures/}}
-\newcommand{\guideversion}{v0.2.2}
+\newcommand{\guideversion}{v0.2.3}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -221,7 +221,32 @@ These topics are used in the project but are not covered by the lecture slides. 
 \label{sec:task}
 \coursemap{\lec{02} and \lec{06}: a softmax output layer with one neuron per class and one-hot targets; an RGB image stored as an $H\times W\times3$ array of 8-bit intensities.}{precision, recall and F1 per class, reading them from a confusion matrix, and the weighted average used by Kaggle.}
 
-A galaxy's \textbf{morphology} is its visible structure. A bright smooth oval, a disk with visible spiral arms, and a thin disk seen from the side look very different. Our task was \textbf{supervised multiclass classification}. \emph{Supervised} means that every training image comes with the correct answer (its \textbf{label}). \emph{Multiclass} means that there are more than two possible answers, here ten, and each image has exactly one. Each prediction is one integer from 0 to 9. There were 4,328 labelled training images and 14,736 unlabelled test images.
+A galaxy's \textbf{morphology} is its visible structure: its overall shape, the distribution of light, and features such as spiral arms or a central bulge. Diagram~\ref{fig:morphology-examples} illustrates four recognisable patterns. The same kind of disk can also look different depending on whether we see it face-on or edge-on.
+
+\begin{gfig}
+    \begin{tabular}{@{}c@{\hspace{2mm}}c@{\hspace{2mm}}c@{\hspace{2mm}}c@{}}
+        \includegraphics[width=.235\linewidth]{figures/morphology/ngc4449.jpg} &
+        \includegraphics[width=.235\linewidth]{figures/morphology/ngc1132.jpg} &
+        \includegraphics[width=.235\linewidth]{figures/morphology/m74.jpg} &
+        \includegraphics[width=.235\linewidth]{figures/morphology/m104.jpg} \\
+        \small\textbf{Irregular} & \small\textbf{Elliptical} & \small\textbf{Face-on spiral} & \small\textbf{Nearly edge-on disk} \\
+        \scriptsize\href{https://esahubble.org/images/heic0711a/}{NGC 4449} &
+        \scriptsize\href{https://esahubble.org/images/heic0804a/}{NGC 1132} &
+        \scriptsize\href{https://esahubble.org/images/heic0719a/}{M74 (Phantom)} &
+        \scriptsize\href{https://esahubble.org/images/opo0328a/}{M104 (Sombrero)}
+    \end{tabular}
+    \captionof{figure}{Four real galaxies photographed by the Hubble Space Telescope. Compare the clumpy irregular structure, smooth elliptical light profile, winding spiral arms, and flattened disk with a central bulge and dust lane. These public photographs illustrate morphology only; they are not competition samples or training data.}
+    \label{fig:morphology-examples}
+    {\par\raggedright\scriptsize\textbf{Image credits (left to right).} NGC 4449: NASA, ESA, A. Aloisi (STScI/ESA), and The Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. NGC 1132: NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgment: M. West (ESO, Chile). M74: NASA, ESA, and The Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. M104: NASA/ESA and The Hubble Heritage Team (STScI/AURA). Images resized and padded, without cropping; \href{https://esahubble.org/copyright/}{CC BY 4.0}.\par}
+\end{gfig}
+
+\begin{beyond}{what makes a galaxy elliptical?}
+    An elliptical galaxy is a three-dimensional, roughly ellipsoidal collection of stars, rather than a thin rotating disk with spiral arms. In a photograph, its light typically forms smooth, nested oval contours, brightest at the centre and gradually fading outward. A nearly round galaxy can also be elliptical: a circle is a special case of an ellipse. Unlike stars in a spiral disk, stars in an elliptical generally follow orbits with many different orientations. Ellipticals tend to contain older stars and relatively little cold gas or dust, so they usually form few new stars.
+
+    \textbf{Why does this matter for classification?} An edge-on spiral may also look elongated, but its thin disk and sometimes a dark dust lane distinguish it from the smooth light distribution of an elliptical. A two-dimensional silhouette alone is not enough: viewing angle and image quality can hide these clues. Compare NGC 1132 with M104 in Diagram~\ref{fig:morphology-examples}. For further reading, see \href{https://science.nasa.gov/universe/galaxies/types/}{NASA's galaxy types overview}.
+\end{beyond}
+
+Our task was therefore \textbf{supervised multiclass classification}. \emph{Supervised} means that every training image comes with the correct answer (its \textbf{label}). \emph{Multiclass} means that there are more than two possible answers, here ten, and each image has exactly one. Each prediction is one integer from 0 to 9. There were 4,328 labelled training images and 14,736 unlabelled test images.
 
 A digital colour image is a grid of pixels. Each pixel stores three intensities, conventionally red, green and blue (RGB), and the competition files use 8-bit intensities from 0 (dark) to 255 (bright). So one decoded image is an array of shape $(256,256,3)$: height, width, channels. Neural networks in PyTorch process many images at once and expect the channel axis first, so a \textbf{batch} of $N$ images has shape $(N,3,H,W)$.
 
