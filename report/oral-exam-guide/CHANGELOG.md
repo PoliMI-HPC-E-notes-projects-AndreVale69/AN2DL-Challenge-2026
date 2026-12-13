@@ -1,5 +1,12 @@
 # Oral exam study guide changelog
 
+## v0.2.12
+
+- Clarify the median-versus-mean reasoning with a controlled bright-pixel
+  example and separate the role of the border from the role of the statistic.
+- Reproduce the measured sky-background histogram from Notebook 01, mark
+  the threshold of 50 and explain the two modes and logarithmic count axis.
+
 ## v0.2.11
 
 - Clarify why background measurements use the outer 16-pixel ring and red

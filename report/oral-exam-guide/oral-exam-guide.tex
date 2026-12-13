@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.11}
+\newcommand{\guideversion}{v0.2.12}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -562,6 +562,8 @@ The following subsections explain each main training-image corruption (grey copi
     \label{fig:sky-border}
 \end{gfig}
 
+\textbf{Why the median rather than the mean?} Even after choosing the border, we have not isolated pure sky: a bright star or part of a galaxy may still be present. We want one number per image that describes the \emph{typical background}, not the total light in the border. The mean adds all intensities, so an unusually bright pixel can pull it upward. The median instead depends on the order of the values. When most border pixels are sky, the middle value usually belongs to that sky. A global brightness change affects many of those pixels together, whereas an isolated star affects only a few.
+
 \textbf{What did we actually measure?} For each $256\times256$ RGB image, we extracted the outermost 16 pixels on every side (Diagram~\ref{fig:sky-border}). This ring contains $256^2-224^2=15{,}360$ pixels. We computed the median of each colour channel separately. The \definition{median border intensity} is the middle intensity after sorting the values in that ring (the average of the two middle values for an even number of pixels). The detector uses the red-channel median, called \texttt{bg\_r} in the notebook.
 
 \textbf{Worked example (illustrative, five red-channel border pixels).} Imagine that four pixels belong to the background sky and one to a bright star. Compare a normal image with a suspicious image:
@@ -580,9 +582,17 @@ The following subsections explain each main training-image corruption (grey copi
         \bottomrule
     \end{tabular}
 \end{center}
-The mean of the normal image is 66.8 because the bright star pulls it upward; the median is still representative of the dark sky (34). The grey image has a high median because most of its background pixels are bright, not just one star. This is why the median is a \definition{robust statistic}: isolated extreme values have a limited influence on it. The threshold is defined for the median, not the mean.
+To see the effect of the star alone, replace the normal image's bright pixel 200 with 36, leaving the other four values unchanged. The mean becomes $(32+33+34+35+36)/5=34$, but the median is still 34. If the star becomes as bright as 255, the mean increases to $389/5=77.8$ while the median remains 34. In the grey image, by contrast, the middle sky pixel itself has increased from 34 to 73. The median therefore responds to a widespread brightness change while resisting an isolated bright pixel. This is why the median is a \definition{robust statistic}: isolated extreme values have a limited influence on it. The threshold is defined for the median, not the mean.
 
-\textbf{Why 50?} We did not choose this threshold arbitrarily or infer it from the toy example. Notebook 01 plotted the distribution of red-channel border medians across the 4,328 training images. The histogram (a count of images in each intensity interval) exhibited \definition{bimodality}: a narrow peak around 34, a broader population around 55--110, and an empty gap near 50. The median background of the grey population was 73, compared with 34 for the normal population. We therefore defined $\text{grey}=(\texttt{bg\_r}>50)$ and flagged 996 images (23\% of training).
+\textbf{Why 50?} We did not choose this threshold arbitrarily or infer it from the toy example. Notebook 01 plotted the distribution of red-channel border medians across the 4,328 training images. The histogram (Diagram~\ref{fig:sky-histogram}) exhibited \definition{bimodality}: a narrow peak around 34 and a much broader population beginning around 55. Between the two main populations there are very few images. The median background of the grey population was 73, compared with 34 for the normal population.
+
+\begin{gfig}
+    \includegraphics[width=.73\linewidth]{fig_sky_background_histogram.png}
+    \captionof{figure}{Measured red-channel border-median histogram from Notebook 01, Section~8, cropped from the saved three-panel output. The dashed marker at intensity 50 was added for this guide. The horizontal axis is one median per image; the vertical axis is the number of images in a bin, on a logarithmic scale (1, 10, 100, 1000).}
+    \label{fig:sky-histogram}
+\end{gfig}
+
+\textbf{How to read the graph.} The large peak on the left represents images with dark backgrounds. The broader peak on the right represents the suspicious grey population. The threshold 50 sits in the sparsely populated valley between these modes, rather than cutting through either main population. It is an empirical separation of the observed groups, not a universal astronomical brightness threshold. A few bins in the surrounding valley contain rare observations; it is not necessary for the entire valley to be empty. We therefore defined $\text{grey}=(\texttt{bg\_r}>50)$ and flagged 996 images (23\% of training).
 
 \begin{remarkbox}[Detection is not yet confirmation]
     The border is a proxy for the sky, not a guarantee: a large galaxy can extend into it. The threshold identifies a suspicious population, not its original images or their correct labels. Matching and label checks are separate investigations.
