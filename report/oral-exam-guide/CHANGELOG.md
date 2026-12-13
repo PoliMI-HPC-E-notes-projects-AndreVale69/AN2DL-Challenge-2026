@@ -1,5 +1,14 @@
 # Oral exam study guide changelog
 
+## v0.2.16
+
+- Explain grey-copy parameter estimation step by step, from selecting and
+  aligning matched pairs to excluding near-saturated pixels and fitting
+  gain and offset with least squares.
+- Add a noisy numerical regression example, derive residual standard
+  deviation and explain the 734-pair aggregation behind the reported
+  RGB means, with limitations of the noise estimate.
+
 ## v0.2.15
 
 - Clarify the motivation and construction of the grey-corruption hypothesis
