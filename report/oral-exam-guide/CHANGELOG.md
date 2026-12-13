@@ -1,5 +1,12 @@
 # Oral exam study guide changelog
 
+## v0.2.8
+
+- Expand Section 2.2 with a worked weighted F1 calculation derived from the
+  existing ten-class confusion matrix, including support and class weights.
+- Define macro F1 and multiclass accuracy, compare their results on the same
+  predictions, and clarify how class imbalance affects the official metric.
+
 ## v0.2.7
 
 - Replace the abstract multiclass confusion matrix in Diagram 4 with a

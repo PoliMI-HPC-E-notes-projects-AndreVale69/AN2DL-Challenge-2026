@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.7}
+\newcommand{\guideversion}{v0.2.8}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -448,11 +448,66 @@ The column total is the denominator of precision; the row total is the denominat
 We repeat this evaluation for each of the ten classes, using the same predictions but a different positive class each time. This produces ten F1 scores, which we combine into the official weighted F1 in the next subsection.
 
 \subsection{Weighted F1, the official score}
-The official score averages the ten per-class F1 values, weighting each class by its \textbf{support}, the number $n_c$ of \emph{true} images of class $c$ in the evaluation set:
+
+\textbf{From ten scores to one competition score.} In Section~2.1 we evaluated only Gnocchi, obtaining $\mathrm{F1}_2\approx0.686$. But our model predicts ten classes. If we want a single number for the whole model, we must first calculate a separate F1 score for each class, then decide how to combine those ten numbers. The challenge uses \definition{weighted F1}.
+
+\definition{Support}: the number $n_c$ of images whose true label is class $c$ in the evaluation set. It is the total of row $c$ in the confusion matrix, not the number of predictions of that class. In Diagram~\ref{fig:onevsrest}, Gnocchi has support 20 out of $N=100$ images. Its weight is therefore $w_2=20/100=0.20$. Penne has support 7, so its weight is $w_4=7/100=0.07$.
+
+\begin{remarkbox}[Why is it called weighted F1?]
+    An ordinary mean gives every class the same importance. A weighted mean instead multiplies each class's F1 by its fraction of the actual evaluation images. Since 20\% of the example images are Gnocchi, the Gnocchi F1 receives 20\% of the weight. The ten weights add up to one. The weights come from the ground truth, so they do not increase if the model simply predicts a class more often.
+\end{remarkbox}
+
+\textbf{Step 1: calculate the ten class scores.} In the same illustrative confusion matrix, denote the predicted count of class $c$ by $q_c=TP_c+FP_c$. Since $n_c=TP_c+FN_c$, we can use the row total, column total and diagonal cell directly:
 \[
-    \wf=\sum_{c=0}^{9}\frac{n_c}{N}\,\mathrm{F1}_c,\qquad N=\sum_c n_c.
+    \mathrm{F1}_c=\frac{2TP_c}{2TP_c+FP_c+FN_c}
+       =\frac{2C_{cc}}{n_c+q_c}.
 \]
-A class that makes up 2\% of the evaluation set has weight 0.02. Raising its F1 by 0.10 raises the weighted score by only $0.02\times0.10=0.002$. So weighted F1 rewards doing well on the large classes. Two related scores are useful for comparison. \textbf{Macro F1} gives all ten classes the same weight $1/10$, so rare classes matter as much as common ones. \textbf{Accuracy} is simply the fraction of correct predictions. A single summary number can hide a weak class, so we always also looked at the per-class scores (Section~\ref{sec:analysis}).
+For example, Gnocchi has $TP_2=12$, $n_2=20$ and $q_2=15$, giving $24/35\approx0.6857$. Repeat for all ten classes without changing any prediction.
+
+\textbf{Step 2: multiply each F1 by its weight, then sum.} The official formula, as given in the challenge description, is
+\[
+    \wf=\sum_{c=0}^{9}\underbrace{\frac{n_c}{N}}_{\text{class weight}}\,\mathrm{F1}_c,
+    \qquad N=\sum_{c=0}^{9}n_c.
+\]
+The Gnocchi contribution to the final score is $0.20\cdot(24/35)\approx0.1371$. This is a contribution to the sum, not a new F1 score for Gnocchi.
+
+\begin{gfig}
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{rrrrrrr}
+        \toprule
+        Class $c$ & Actual $n_c$ & Pred. $q_c$ & $TP_c$ & $\mathrm{F1}_c$ & $w_c$ & $w_c\mathrm{F1}_c$ \\
+        \midrule
+        0 & 8 & 8 & 6 & 0.7500 & 0.08 & 0.0600 \\
+        1 & 8 & 8 & 6 & 0.7500 & 0.08 & 0.0600 \\
+        \textbf{2} & \textbf{20} & \textbf{15} & \textbf{12} & \textbf{0.6857} & \textbf{0.20} & \textbf{0.1371} \\
+        3 & 9 & 11 & 6 & 0.6000 & 0.09 & 0.0540 \\
+        4 & 7 & 6 & 5 & 0.7692 & 0.07 & 0.0538 \\
+        5 & 10 & 10 & 8 & 0.8000 & 0.10 & 0.0800 \\
+        6 & 9 & 10 & 7 & 0.7368 & 0.09 & 0.0663 \\
+        7 & 9 & 9 & 7 & 0.7778 & 0.09 & 0.0700 \\
+        8 & 10 & 13 & 8 & 0.6957 & 0.10 & 0.0696 \\
+        9 & 10 & 10 & 8 & 0.8000 & 0.10 & 0.0800 \\
+        \midrule
+        Total & 100 & 100 & 73 & -- & 1.00 & \textbf{0.7309} \\
+        \bottomrule
+    \end{tabular}
+    \captionof{figure}{Weighted F1 calculation for the 100 illustrative galaxies in Diagram~\ref{fig:onevsrest}. The final column is summed using unrounded values; the displayed entries are rounded. The highlighted Gnocchi row reproduces Section~2.1.}
+    \label{fig:weighted-example}
+\end{gfig}
+
+\textbf{Step 3: interpret the result.} The weighted F1 is $0.7309$: a weighted average of class scores, not the fraction of correctly classified galaxies. Kaggle computes it using the true labels and supports of its evaluation subset, which are not part of our prediction file.
+
+\Needspace{6\baselineskip}
+\textbf{How does this differ from other metrics?} The predictions are identical in all three cases; only the way we summarise them changes.
+\begin{itemize}[itemsep=3pt]
+    \item \definition{Macro F1}: take the ordinary average of the ten class F1 scores, giving each class weight $1/10$ regardless of its support. Here $\mathrm{F1}_{\mathrm{macro}}=\frac{1}{10}\sum_{c=0}^{9}\mathrm{F1}_c\approx0.7365$. It gives rare classes the same importance as frequent classes.
+    \item \definition{Accuracy}: count all correct ten-class predictions, i.e. the diagonal cells of the original confusion matrix, and divide by the number of images. Here $\mathrm{Accuracy}=\frac{\sum_{c=0}^{9}C_{cc}}{N}=73/100=0.73$. It is not the binary accuracy of the Gnocchi one-vs-rest problem.
+\end{itemize}
+
+\begin{remarkbox}[What changes when the dataset is imbalanced?]
+    Suppose one class represents 2\% of the evaluation set and another 20\%. If either class improves its F1 by $0.10$, with all other F1 scores unchanged, its contribution increases by $0.02\cdot0.10=0.002$ or $0.20\cdot0.10=0.020$, respectively. Under macro F1, both improvements would contribute $0.10/10=0.010$. Weighted F1 thus gives more influence to frequent classes. A high overall score can hide poor recognition of a rare class; this is why we also inspected per-class F1 and confusion matrices (Section~\ref{sec:analysis}).
+\end{remarkbox}
 
 \begin{summarybox}
     \begin{itemize}[leftmargin=*,itemsep=1pt]
@@ -463,7 +518,7 @@ A class that makes up 2\% of the evaluation set has weight 0.02. Raising its F1 
     \end{itemize}
 \end{summarybox}
 
-\evidence{Delivered report pp.~1 and 7, the official metric transcribed in \texttt{CHALLENGE.md}, and \nb{00} with \texttt{final\_train.csv}.}
+\evidence{Report pp.~1, 7; \texttt{CHALLENGE.md} (official metric); \nb{00}, \texttt{final\_train.csv}.}
 
 % =====================================================================
 \clearpage
