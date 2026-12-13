@@ -1,5 +1,13 @@
 # Oral exam study guide changelog
 
+## v0.2.2
+
+- Expand the opening course connection section with worked examples of the
+  course map, beyond-the-course, remark and section summary boxes.
+- Introduce a reusable green remark box for concise clarifications, assumptions,
+  limitations and common misconceptions in future sections.
+- Explain how to use the boxes for a first reading and oral-exam revision.
+
 ## v0.2.1
 
 - Use black typography for the cover, contents, body, internal links, running

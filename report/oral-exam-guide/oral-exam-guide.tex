@@ -17,7 +17,7 @@
 \usepackage[skip=6pt,indent=0pt]{parskip}
 \usepackage{hyperref}
 \graphicspath{{../figures/}}
-\newcommand{\guideversion}{v0.2.1}
+\newcommand{\guideversion}{v0.2.2}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -26,6 +26,8 @@
 \definecolor{pale}{HTML}{EAF4F2}
 \definecolor{warn}{HTML}{B5532A}
 \definecolor{sand}{HTML}{F6EEE3}
+\definecolor{remarkgreen}{HTML}{28633F}
+\definecolor{remarkpale}{HTML}{F0F7EF}
 
 \hypersetup{colorlinks,linkcolor=black,urlcolor=accent,pdftitle={Galaxy Morphology Classification - Oral Exam Study Guide \guideversion},pdfauthor={Al Dente Layers study companion}}
 \pagestyle{fancy}
@@ -60,6 +62,10 @@ title={Section summary},before skip=10pt,after skip=6pt}
 \newtcolorbox{beyond}[1]{enhanced,breakable,colback=sand!60,colupper=ink,colframe=warn,boxrule=0.6pt,arc=2pt,
     left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,
 title={Beyond the course: #1},before skip=10pt,after skip=8pt}
+% Short clarification, assumption or caveat worth remembering during the oral.
+\newtcolorbox{remarkbox}[1][]{enhanced,breakable,colback=remarkpale,colupper=ink,colframe=remarkgreen,boxrule=0.6pt,arc=2pt,
+    left=6pt,right=6pt,top=4pt,bottom=4pt,fontupper=\small,fonttitle=\bfseries\small,
+    title={Remark\if\relax\detokenize{#1}\relax\else: #1\fi},before skip=8pt,after skip=8pt}
 \newcommand{\wf}{\mathrm{F1}_{\mathrm{weighted}}}
 \newcommand{\ViT}{\mathrm{ViT\!\mbox{-}\!L}}
 \DeclareMathOperator{\softmax}{softmax}
@@ -141,12 +147,39 @@ title={Beyond the course: #1},before skip=10pt,after skip=8pt}
 % =====================================================================
 \section{How this guide connects to the course}
 \label{sec:course}
-You have studied the course slides, so the guide does not teach those ideas again from zero. Three kinds of boxes tell you where to slow down.
-\begin{itemize}
-    \item At the start of every section, a white box with two lines. \textcolor{accent}{\textbf{From the course}} names the lectures whose ideas the section relies on: those parts are reminders, skim them. \textcolor{warn}{\textbf{New in this section}} names the ideas that are \emph{not} in the slides: read those slowly.
-    \item An orange \textbf{Beyond the course} box explains one new idea in more depth. It always starts from something you know from the lectures and builds from there.
-    \item A blue \textbf{Section summary} closes every section. Reading only the summaries, in order, is a good revision the evening before the oral.
-\end{itemize}
+This guide connects the theory you studied in the course to the decisions we made in our galaxy classification project. Its aim is not just to remind you what an algorithm does, but to help you explain \emph{why} we used it, how we adapted it, and what its limitations are. Four kinds of boxes help you distinguish what to revise, learn, notice and remember. The examples below all use the same topic: validation (Section~\ref{sec:validation}).
+
+\textbf{1. Course map: what do I already know, and what do I need to learn?}
+This white box separates the lecture material to revise from the additional topics to learn. Use its second line as a study checklist.
+
+\coursemap{\lec{03}: training, validation and test sets; $k$-fold and stratified cross-validation.}{Group-aware splitting, leakage through near-duplicates and out-of-fold (OOF) predictions.}
+
+\textbf{2. Beyond the course: how do we extend the theory?}
+The orange box extends a familiar lecture concept to explain the reasoning behind a project decision, rather than merely naming a new technique.
+
+\begin{beyond}{from ordinary to group-aware cross-validation}
+    In \lec{03}, we hold out a fold to estimate performance on unseen samples. In our project, two images may be copies of the same galaxy. If one is in training and the other in validation, the model can appear to generalise while recognising a galaxy it has already seen. We therefore assign related images to the same fold. The goal is unchanged, but the independent unit is now the group of related images, not the individual file.
+\end{beyond}
+
+\textbf{3. Remark: what should I be careful not to misunderstand?}
+The green box highlights a short clarification, assumption, limitation or common misconception. Unlike an orange box, it does not introduce a full new topic. Use it to make your oral answers more precise.
+
+\begin{remarkbox}[Grouping is not stratification]
+    Grouping keeps related images in the same fold; stratification aims to balance class proportions across folds. These are different goals: class balance alone does not prevent leakage.
+\end{remarkbox}
+
+\textbf{4. Section summary: what should I be able to explain at the oral?}
+The blue box gathers the key takeaways. Try to explain each point aloud; return to its explanation and figures if you cannot justify it.
+
+\begin{summarybox}
+    \begin{itemize}[leftmargin=*,itemsep=1pt]
+        \item Ordinary cross-validation estimates generalisation; grouping prevents related images from crossing fold boundaries.
+        \item Our strict split keeps each galaxy group together to reduce data leakage.
+        \item OOF predictions come from models that did not train on the corresponding fold; we pool them before computing weighted F1.
+    \end{itemize}
+\end{summarybox}
+
+On a first reading, follow the course map, explanations and remarks, then test yourself using the summary. During revision, revisit the remarks and any concepts you cannot explain.
 
 \subsection{What each lecture contributes to the project}
 \begin{center}
