@@ -1,0 +1,701 @@
+% Last-minute revision sheet, condensed from ../oral-exam-guide/oral-exam-guide.tex (v1.0.0).
+% From this directory: latexmk -pdf oral-exam-summary.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,top=17mm,bottom=17mm,left=17mm,right=17mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem,multicol}
+\usepackage[dvipsnames,x11names]{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,shapes.geometric,decorations.pathreplacing,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage[hypcap=false]{caption}
+\usepackage{fancyhdr}
+\usepackage[skip=4pt,indent=0pt]{parskip}
+\usepackage{needspace}
+\usepackage{hyperref}
+\graphicspath{{../figures/}{../oral-exam-guide/figures/}}
+
+% ---------------------------------------------------------------- colours (same palette as the guide)
+\definecolor{ink}{HTML}{000000}
+\definecolor{navy}{HTML}{174364}
+\definecolor{accent}{HTML}{006F68}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warn}{HTML}{B5532A}
+\definecolor{sand}{HTML}{F6EEE3}
+\definecolor{remarkgreen}{HTML}{28633F}
+\definecolor{remarkpale}{HTML}{F0F7EF}
+
+\hypersetup{colorlinks,linkcolor=navy,urlcolor=accent,pdftitle={Oral exam revision summary - Al Dente Layers}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small AL DENTE LAYERS \textperiodcentered\ revision summary}
+\fancyhead[R]{\small AN2DL 2026--2027}
+\fancyfoot[R]{\small\thepage}
+\setlist{leftmargin=*,itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\captionsetup[figure]{font=small,labelfont=bf}
+
+\newcommand{\wf}{\mathrm{F1}_{\mathrm{weighted}}}
+\DeclareMathOperator{\softmax}{softmax}
+
+% Key takeaways of a section
+\newtcolorbox{remember}{enhanced,breakable,colback=pale!70,colframe=navy,boxrule=0.6pt,arc=2pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,fontupper=\small,fonttitle=\bfseries\small,title={Remember},before skip=6pt,after skip=6pt}
+% A likely oral question with a short model answer
+\newtcolorbox{qa}[1]{enhanced,breakable,colback=sand!55,colframe=warn,boxrule=0.6pt,arc=2pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,fontupper=\small,fonttitle=\bfseries\small,title={Q: #1},before skip=6pt,after skip=6pt}
+% Pitfall or caveat
+\newtcolorbox{careful}{enhanced,breakable,colback=remarkpale,colframe=remarkgreen,boxrule=0.6pt,arc=2pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,fontupper=\small,fonttitle=\bfseries\small,title={Careful},before skip=6pt,after skip=6pt}
+
+\newenvironment{gfig}{\par\smallskip\noindent\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+
+\tikzset{
+  box/.style={draw=navy,rounded corners=2pt,fill=white,align=center,font=\small,inner sep=3.5pt,minimum height=6.5mm},
+  tbox/.style={box,fill=pale},
+  frz/.style={box,fill=gray!15,draw=gray!70},
+  trn/.style={box,fill=accent!18,draw=accent},
+  hot/.style={box,fill=warn!15,draw=warn},
+  arr/.style={-{Latex[length=2mm]},navy,thick},
+  garr/.style={-{Latex[length=2mm]},warn,thick,dashed},
+  lbl/.style={font=\scriptsize,align=center},
+}
+
+\begin{document}
+\color{ink}
+
+% ===================================================================== cover strip
+\noindent\begin{minipage}{0.8\linewidth}
+  {\sffamily\small Politecnico di Milano \textperiodcentered\ Artificial Neural Networks and Deep Learning \textperiodcentered\ 2026--2027\par}
+  \smallskip
+  {\sffamily\bfseries\LARGE Galaxy classification: oral exam revision summary\par}
+  \smallskip
+  {\sffamily\small Team Al Dente Layers \textperiodcentered\ condensed from the oral exam study guide v1.0.0 and the delivered report\par}
+\end{minipage}\hfill
+\begin{minipage}{0.15\linewidth}\raggedleft\includegraphics[width=19mm]{polimi.png}\end{minipage}
+
+\medskip
+\begin{tcolorbox}[enhanced,colback=navy!6,colframe=navy,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries\small,title={The project in one minute (say this aloud)}]
+\small We classified $256\times256$ colour images of galaxies into ten morphology classes, scored with weighted F1. First we
+\textbf{audited the data}: 996 grey copies with swapped labels and 346 pasted alien overlays were removed, leaving 2,979 images.
+We built a \textbf{group-aware validation} that keeps copies of the same galaxy in one fold, so the score measures unseen galaxies.
+We fine-tuned two families of \textbf{self-supervised pretrained} models: DINOv2 Vision Transformers and DINOv3 ConvNeXts, some of them
+fed a \textbf{log-polar} view. At inference we \textbf{corrected permuted colour channels}, averaged rotated and mirrored views (TTA)
+and \textbf{soft-voted} 35\% ViT, 65\% ConvNeXt. Finals: S-next-12 and W6-ViTL14, strict OOF 0.8521 / 0.8535, public 0.8685 / 0.8700;
+the bootstrap cannot separate them. Irregular galaxies (class 0) remain the hardest class.
+\end{tcolorbox}
+
+\begin{gfig}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=3.5mm,every node/.append style={font=\scriptsize}]
+  \node[box] (raw) {4,328 labelled\\images};
+  \node[hot,right=of raw] (aud) {audit: grey copies,\\aliens, conflicts};
+  \node[trn,right=of aud] (clean) {2,979\\approved};
+  \node[box,right=of clean] (split) {strict group split\\2,104 dev images, OOF};
+  \node[box,right=of split] (sel) {choose recipes\\and weights on OOF};
+  \node[tbox,below=9mm of raw,xshift=6mm] (vit) {ViT slot (0.35)\\HP6, ViT-L};
+  \node[tbox,below=3mm of vit] (cnx) {ConvNeXt slot (0.65)\\LP, B, L, LPL};
+  \node[box,anchor=west] (fit) at ($(vit.east)!.5!(cnx.east)+(8mm,0)$) {final fits on 2,979\\(ViT-L: 12 fold models)};
+  \node[box,right=of fit] (test) {14,736 test images:\\colour-order detector};
+  \node[box,right=of test] (tta) {TTA views and\\colour hypotheses};
+  \node[hot,right=of tta] (avg) {average seeds,\\members, slots};
+  \node[trn,below=5mm of avg] (csv) {argmax $\to$\\CSV};
+  \foreach \a/\b in {raw/aud,aud/clean,clean/split,split/sel,fit/test,test/tta,tta/avg,avg/csv} \draw[arr] (\a) -- (\b);
+  \draw[arr] (sel.south) |- ++(0,-.45) -| ($(vit.north)+(0,.15)$);
+  \draw[arr] (vit.east) -- (fit); \draw[arr] (cnx.east) -- (fit);
+\end{tikzpicture}}
+\captionof{figure}{The whole pipeline, from raw data to the submitted CSV.}
+\end{gfig}
+
+\subsection*{Numbers to remember}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Yr@{\qquad}Yr@{}}
+  \toprule
+  Number & Value & Number & Value \\
+  \midrule
+  Training / test images & 4,328 / 14,736 & Approved training images & 2,979 \\
+  Grey copies / aliens removed & 996 / 332 + 14 & Blank + conflicting copies & 1 + 6 \\
+  Grey pairs with swapped label & 916 of 917 & Flagged test files (colour order) & 4,522 ($\approx$31\%) \\
+  Fold 0 held out / OOF folds 1--4 & 603 / 2,382 & Strict development images & 2,104 \\
+  HP6 strict OOF (public) & 0.8161 (0.8250) & Best single member, LPL & 0.8417 \\
+  S-next-12 OOF / public / private & .8521 / .8685 / .8758 & W6-ViTL14 OOF / public / private & .8535 / .8700 / .8744 \\
+  W6 $-$ S-next-12, 95\% interval & $[-0.0034,0.0060]$ & OOF vs public Pearson $r$ & 0.99 (10 subs) \\
+  ECE members / finals & 0.06--0.11 / 0.034--0.035 & Class-0 F1 of the finals & $\approx$0.49 \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+{\footnotesize The private scores were released after the deadline and are \emph{not} in the report; quote them only if asked. They confirm the tie: the order of the two finals flips.}
+
+% =====================================================================
+\Needspace{12\baselineskip}
+\section{Task and metric}
+\begin{gfig}
+  \begin{tabular}{@{}c@{\hspace{2mm}}c@{\hspace{2mm}}c@{\hspace{2mm}}c@{}}
+    \includegraphics[width=.23\linewidth]{morphology/ngc4449.jpg} &
+    \includegraphics[width=.23\linewidth]{morphology/ngc1132.jpg} &
+    \includegraphics[width=.23\linewidth]{morphology/m74.jpg} &
+    \includegraphics[width=.23\linewidth]{morphology/m104.jpg} \\
+    \small\textbf{Irregular} & \small\textbf{Elliptical} & \small\textbf{Face-on spiral} & \small\textbf{Edge-on disk}
+  \end{tabular}
+  \captionof{figure}{What ``morphology'' means: four public Hubble images (not challenge data). Irregular galaxies, our hardest class, have no clean shape. Credits: NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration (NGC 4449 also A.~Aloisi; NGC 1132 also M.~West); CC BY 4.0.}
+\end{gfig}
+Ten classes, one label per image (argmax of the softmax). Classes are imbalanced: after cleaning most hold 10--15\% of the images, but classes 8, 0 and 4 only 8\%, 6\% and 2\%.
+\[
+  \mathrm{F1}_c=\frac{2P_cR_c}{P_c+R_c}=\frac{TP_c}{TP_c+\tfrac12(FP_c+FN_c)},\qquad
+  \wf=\sum_{c=0}^{9}\frac{n_c}{N}\,\mathrm{F1}_c .
+\]
+\begin{gfig}
+\begin{tikzpicture}[x=9mm,y=9mm,every node/.append style={font=\scriptsize}]
+  \foreach \i in {0,...,3} \foreach \j in {0,...,3} \draw[gray!50,fill=white] (\j,-\i) rectangle ++(1,-1);
+  \fill[accent!45] (1,-1) rectangle ++(1,-1);
+  \foreach \i in {0,2,3} \fill[warn!25] (1,-\i) rectangle ++(1,-1);
+  \foreach \j in {0,2,3} \fill[navy!20] (\j,-1) rectangle ++(1,-1);
+  \fill[accent!45] (1,-1) rectangle ++(1,-1);
+  \node at (1.5,-1.5) {TP$_c$};
+  \node at (1.5,-0.5) {FP}; \node at (1.5,-2.5) {FP}; \node at (1.5,-3.5) {FP};
+  \node at (0.5,-1.5) {FN}; \node at (2.5,-1.5) {FN}; \node at (3.5,-1.5) {FN};
+  \node[rotate=90] at (-0.4,-2) {true class};
+  \node at (2,0.35) {predicted class};
+  \node[anchor=west,text width=58mm,align=left] at (4.5,-2) {Row $c$ (true $c$): FN are missed images $\Rightarrow$ recall $R_c=\frac{TP_c}{TP_c+FN_c}$.\\[3pt]
+    Column $c$ (predicted $c$): FP are false alarms $\Rightarrow$ precision $P_c=\frac{TP_c}{TP_c+FP_c}$.\\[3pt]
+    $n_c$ = row sum = number of true images of class $c$.};
+\end{tikzpicture}
+\captionof{figure}{Reading one class from a confusion matrix (here class $c=1$).}
+\end{gfig}
+\begin{remember}
+\begin{itemize}
+  \item F1 is the harmonic mean of precision and recall: high only when \emph{both} are high.
+  \item Weighted F1 weights each class by its number of \emph{true} images: big classes dominate, a rare class barely moves the score. Always read per-class F1 too.
+  \item We train on cross-entropy, not on F1: F1 is computed from hard argmax decisions, so it is piecewise constant in the weights and its gradient is zero almost everywhere.
+\end{itemize}
+\end{remember}
+
+% =====================================================================
+\Needspace{12\baselineskip}
+\section{What was wrong with the training data}
+\begin{gfig}
+  \includegraphics[width=0.82\linewidth]{fig_data_examples.pdf}
+  \captionof{figure}{Report Figure 1: a kept original and its grey copy (label 2 $\to$ 3), an alien overlay, a BGR test image and its correction.}
+\end{gfig}
+
+\begin{multicols}{2}
+\textbf{Grey copies.} The median sky level of the image border is bimodal; border median $>50$ flags \textbf{996} grey images.
+Matching every image to its nearest neighbours with NCC over the 8 rotations/reflections shows 946 are copies of a normal image,
+$y\approx\operatorname{clip}(2x+3+\varepsilon)$, with no geometric change; in \textbf{916 of 917} pairs the label is swapped
+($2\leftrightarrow3$, $5\leftrightarrow6$).
+
+\begin{gfig}
+  \includegraphics[width=0.92\linewidth]{fig_sky_background_histogram.png}
+  \captionof{figure}{Red-channel border median, one value per training image (log counts): a narrow peak near 34 and a second population from $\approx$55. The cut at 50 sits in the empty valley.}
+\end{gfig}
+
+\textbf{Alien overlays.} Always the same opaque picture (the film \emph{Paul}), rotated by $k\cdot90^\circ$, rescaled 0.7--1.15 and placed
+anywhere. The maximum \emph{masked} NCC against 40 rotated and scaled templates is bimodal: 332 clear + 14 uncertain removed.
+
+\textbf{Normalised cross-correlation} compares patterns, not brightness:
+\[
+  \mathrm{NCC}(a,b)=\frac{\sum_i(a_i-\bar a)(b_i-\bar b)}{\sqrt{\sum_i(a_i-\bar a)^2}\,\sqrt{\sum_i(b_i-\bar b)^2}}\in[-1,1].
+\]
+Centring removes the offset ($+3$), normalising removes the gain ($\times2$): for $b=2a+3$, $\mathrm{NCC}=1$. NCC is not rotation-invariant, hence the 8-orientation search.
+
+\begin{gfig}
+\begin{tikzpicture}[x=5mm,y=4mm,every node/.append style={font=\scriptsize}]
+  \foreach \v [count=\i] in {1,3,2,5,4,1} {\fill[navy!55] (\i,0) rectangle ++(.7,\v);}
+  \foreach \v [count=\i] in {1,3,2,5,4,1} {\pgfmathsetmacro{\w}{(2*\v+3)/2.2}\fill[warn!60] (\i+8,0) rectangle ++(.7,\w);}
+  \draw[gray] (.8,0)--(7,0); \draw[gray] (8.8,0)--(15,0);
+  \node at (4,-1) {original $a$}; \node at (12,-1) {grey copy $b=2a+3$ (scaled)};
+  \draw[arr] (7.2,2.5)--node[above]{centre,}node[below]{normalise}(8.7,2.5);
+  \node[draw=accent,fill=pale,rounded corners=2pt,align=center] at (8,-2.6) {same centred, unit-length pattern $u=v\ \Rightarrow\ \mathrm{NCC}=u^\top v=1$};
+\end{tikzpicture}
+\captionof{figure}{Brighter and higher-contrast, but the same pattern.}
+\end{gfig}
+
+\columnbreak
+\begin{gfig}
+\begin{tikzpicture}[node distance=2.2mm,every node/.append style={font=\small}]
+  \node[box,minimum width=52mm] (a) {4,328 labelled images};
+  \node[hot,below=of a,minimum width=52mm] (b) {$-$ 996 grey copies};
+  \node[hot,below=of b,minimum width=52mm] (c) {$-$ 346 alien overlays (332 + 14)};
+  \node[hot,below=of c,minimum width=52mm] (d) {$-$ 1 blank, $-$ 6 conflicting copies};
+  \node[trn,below=of d,minimum width=52mm] (e) {\textbf{2,979} approved images};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[arr] (\x)--(\y);
+\end{tikzpicture}
+\captionof{figure}{The membership ledger: every image accounted for.}
+\end{gfig}
+
+\begin{qa}{Why remove the grey copies instead of using them as augmentation?}
+Their labels are almost certainly wrong (fixed swap pattern), they add no new galaxies, and ``grey'' is a \emph{shortcut} for classes 2, 3, 5, 6 that
+the test set does not share (only $\approx$3\% grey). An augmentation must preserve the label and give realistic variation; these do neither.
+\end{qa}
+\end{multicols}
+
+\textbf{The test set is different:} $\approx$3\% grey, almost no aliens, but 31\% of images have permuted colour channels (Section~\ref{sec:rgb}).
+
+% =====================================================================
+\Needspace{12\baselineskip}
+\section{Validation and leakage}
+\begin{gfig}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \i in {0,...,4} {
+    \pgfmathsetmacro{\xx}{\i*2.65}
+    \ifnum\i=0 \node[box,fill=navy,text=white,minimum width=24mm,minimum height=9mm] at (\xx,0) {fold 0\\held out (603)};
+    \else \node[trn,minimum width=24mm,minimum height=9mm] at (\xx,0) {fold \i}; \fi
+  }
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt},navy] (1.45,-.6) -- (11.8,-.6)
+    node[midway,below=6pt,lbl] {OOF: each fold predicted by a model trained on the other three\\2,382 images; \textbf{strict} split (relatives of fold 0 removed): \textbf{2,104} images};
+  \node[lbl,text width=40mm] at (0,-1.25) {never used during\\strict development};
+\end{tikzpicture}
+\captionof{figure}{Stratified 5-fold split in which near-duplicates (safety groups) never cross a fold boundary.}
+\end{gfig}
+
+\begin{multicols}{2}
+\begin{remember}
+\begin{itemize}
+  \item The independent unit is the \emph{group of related images}, not the file. Otherwise a model recognises a galaxy it has seen and validation is optimistic.
+  \item Grouping $\neq$ stratification: stratification balances classes, grouping prevents leakage.
+  \item OOF: pool the predictions of the 4 held-out folds, compute weighted F1 \emph{once}.
+  \item Seeds 42--44: mean $\pm$ std; a \emph{bag} averages the seeds' softmax outputs.
+\end{itemize}
+\end{remember}
+\columnbreak
+\begin{qa}{Why no early stopping?}
+Picking the best epoch on a validation fold and reporting that fold's score uses the same data twice and inflates the score. A fixed budget
+(20 epochs ViT, 12 ConvNeXt) chosen in advance keeps the evaluation honest and runs comparable.
+\end{qa}
+\textbf{Three populations to keep apart:} strict OOF (fold models, $\approx$1,580 training images each), final fits (2,979 images) and the
+public leaderboard (part of the test set). Public $\approx$ OOF $+0.015$ because final models see more data.
+\end{multicols}
+
+% =====================================================================
+\Needspace{12\baselineskip}
+\section{Training recipe}
+\begin{gfig}
+\begin{tikzpicture}[node distance=4mm,every node/.append style={font=\small}]
+  \node[box] (x) {image $x$};
+  \node[box,right=of x] (f) {network};
+  \node[box,right=of f] (z) {logits $z$};
+  \node[box,right=of z] (p) {$p=\softmax(z)$};
+  \node[hot,right=of p] (l) {$\mathcal{L}=-\log p_y$};
+  \node[trn,right=of l] (u) {AdamW step};
+  \foreach \a/\b in {x/f,f/z,z/p,p/l} \draw[arr] (\a)--(\b);
+  \draw[garr] (l.south) -- ++(0,-.5) -| node[pos=.25,below,lbl,text=warn] {backpropagation} (f.south);
+  \draw[arr] (l)--(u);
+\end{tikzpicture}
+\end{gfig}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+  \toprule
+  Optimiser & AdamW (decoupled weight decay 0.01 ViT, 0.05 ConvNeXt), batch 32, linear warm-up then cosine decay \\
+  Learning rates & low for pretrained layers ($3\cdot10^{-5}$ ViT; $2$--$5\cdot10^{-5}$ ConvNeXt), $10^{-3}$ for the new head \\
+  Regularisation & head dropout 0.1 or 0.3, random right-angle rotation (and reflection) per image \\
+  Inputs & pretrained: $224\times224$ bicubic, ImageNet mean/std (channel order matters!); scratch CNNs: $128\times128$, noise-normalised, asinh-stretched \\
+  Test time & average of the softmax over 4 (HP6) or 8 (others) right-angle views (TTA) \\
+  Compute & GTX 1050 (4\,GB), GTX 1050 Ti, Intel Arc; Kaggle $2\times$T4 for ViT-L (float16 autocast, grad clipping 1.0) \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+% =====================================================================
+\Needspace{12\baselineskip}
+\section{E01--E02: baselines and symmetry}
+\begin{gfig}
+\begin{tikzpicture}[every node/.append style={font=\sffamily\bfseries\Huge,text=navy}]
+  \foreach \a [count=\i from 0] in {0,90,180,270} {
+    \node[draw=navy!40,rounded corners=2pt,minimum size=13mm,rotate=\a] at (\i*1.75,0) {F};
+    \node[draw=warn!50,rounded corners=2pt,minimum size=13mm,rotate=\a,xscale=-1,text=warn] at (\i*1.75,-1.7) {F};
+    \node[font=\scriptsize,text=black] at (\i*1.75,.95) {$\a^\circ$};
+  }
+  \node[font=\small,text=navy,anchor=west] at (6.2,0) {C4: 4 rotations};
+  \node[font=\small,text=warn,anchor=west] at (6.2,-1.7) {+ mirrors = D4 (8 views)};
+\end{tikzpicture}
+\captionof{figure}{The 8 views of D4 on an asymmetric glyph. For a galaxy every view has the same label; arbitrary angles would need interpolation and create corner artefacts.}
+\end{gfig}
+\begin{multicols}{2}
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+  \toprule
+  Variant & Offline & Public \\
+  \midrule
+  ResNet-18, last 2 stages & .6190 & .5361 \\
+  36 features + grad.\ boosting & .6198 & .5741 \\
+  CNN from scratch (3 seeds) & .7454 & .6661 \\
+  ResNet + flips + rotations & .7231 & -- \\
+  \quad + moderate zoom & .7442 & .6771 \\
+  \textbf{Shared-C4 CNN} (OOF) & \textbf{.7367} & \textbf{.7365} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+ImageNet ResNet-18 overfits (loses 8 points public); weight decay, label smoothing, head warm-up did not help. The 0.58\,M-parameter scratch CNN
+does better. Arbitrary-angle rotations were worse than right angles (interpolation, border artefacts).
+
+\textbf{Symmetry groups.} C4 = the 4 quarter-turns; D4 = C4 and their mirrors (8 elements). A galaxy keeps its class under all of them, so they are \emph{exact}, label-preserving augmentations.
+
+\columnbreak
+\begin{gfig}
+\begin{tikzpicture}[node distance=3mm,every node/.append style={font=\scriptsize}]
+  \foreach \a [count=\i from 0] in {0,90,180,270} {
+    \node[box,minimum width=11mm] (r\i) at (\i*1.45,0) {$\a^\circ$};
+  }
+  \node[trn,minimum width=58mm] (enc) at (2.175,-1.1) {one \textbf{shared} encoder $f$};
+  \foreach \i in {0,...,3} \draw[arr] (r\i) -- (r\i |- enc.north);
+  \node[box,fill=navy,text=white,minimum width=58mm] (avg) at (2.175,-2.05) {average the 4 feature vectors};
+  \node[hot,minimum width=58mm] (head) at (2.175,-3.0) {head $\to$ rotation-invariant prediction};
+  \draw[arr] (enc)--(avg); \draw[arr] (avg)--(head);
+\end{tikzpicture}
+\captionof{figure}{Shared-C4: features averaged \emph{inside} the network.}
+\end{gfig}
+\[
+  \bar p(x)=\frac{1}{|G|}\sum_{g\in G}p(g\cdot x)\ \Rightarrow\ \bar p(h\cdot x)=\bar p(x)\ \ \forall h\in G
+\]
+Transforming the input only \emph{reorders} the terms of the sum.
+Shared-C4 averages features before the head; \textbf{TTA} averages probabilities of a normal network at test time. Shared-C4 vs.\ the same CNN without sharing: $+0.028$ on fold 4, 95\% interval $[-0.0001,0.055]$ (just touches zero).
+\end{multicols}
+
+% =====================================================================
+\Needspace{12\baselineskip}
+\section{E03: DINOv2 Vision Transformer}
+\begin{multicols}{2}
+\textbf{Transfer.} DINOv2 learned its features without labels on 142\,M images (a student matches a teacher on different views of the same image),
+so it transfers better to $\approx$2,400 galaxies than ImageNet-supervised EfficientNetV2-S (0.7185 OOF, 0.7074 public).
+
+\textbf{Tokens.} $224\times224$ image, $14\times14$ patches $\Rightarrow 16\times16=256$ patch tokens + 1 CLS = \textbf{257 tokens}. CLS starts
+content-free but reads all patches through attention; the head (LayerNorm, dropout 0.1, linear) maps the final CLS vector to 10 logits.
+
+\textbf{Self-attention.}
+\[
+  a_{ij}=\softmax_j\!\Big(\tfrac{q_i^\top k_j}{\sqrt{d_k}}\Big),\qquad \mathrm{out}_i=\sum_j a_{ij}v_j .
+\]
+$\sqrt{d_k}$ keeps the softmax from becoming too peaked. Cost grows with the square of the number of tokens.
+
+\columnbreak
+\begin{gfig}
+\begin{tikzpicture}
+\begin{axis}[xbar,width=0.98\linewidth,height=55mm,xmin=0.55,xmax=0.9,
+  symbolic y coords={frozen,last 1,last 2,last 4,HP6: last 6},ytick=data,y dir=reverse,
+  bar width=7pt,nodes near coords,nodes near coords style={font=\scriptsize,anchor=west,xshift=1pt},enlarge y limits=0.15,
+  point meta=explicit symbolic,xlabel={offline weighted F1},tick label style={font=\scriptsize},label style={font=\scriptsize},
+  axis x line*=bottom,axis y line*=left,xmajorgrids,grid style={gray!25}]
+  \addplot[fill=accent!45,draw=accent] coordinates {(0.635,frozen)[0.635 f4] (0.789,last 1)[0.789 f4] (0.7861,last 2)[0.7861 OOF]
+    (0.8037,last 4)[0.8037 OOF] (0.8161,HP6: last 6)[0.8161 strict]};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Unfreezing ViT-B/14 step by step. Protocols differ (fold 4, OOF, strict OOF): compare with care.}
+\end{gfig}
+HP6 = last 6 of 12 blocks, LR $3\cdot10^{-5}$ / head $10^{-3}$, 20 epochs, C4 views: 0.8161 strict OOF, \textbf{0.8250 public}.
+\end{multicols}
+
+\begin{gfig}
+\begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+  \foreach \i in {0,...,3} \foreach \j in {0,...,3} \draw[navy,fill=pale] (\i*.42,-\j*.42) rectangle ++(.4,-.4);
+  \node at (.84,.35) {$224\times224$ image, $14\times14$ patches};
+  \node at (.84,-1.95) {($16\times16$ grid, 4 shown)};
+  \draw[arr] (1.9,-.85) -- (2.6,-.85);
+  \node[box,fill=warn!20,minimum width=6mm] (cls) at (3.1,-.85) {CLS};
+  \foreach \k in {1,...,6} \node[box,minimum width=5mm] (t\k) at (3.1+\k*.62,-.85) {};
+  \node at (7.2,-.85) {$\cdots$};
+  \node at (5.3,-1.6) {257 tokens of dim.\ 768 (+ position embeddings)};
+  \draw[arr] (7.6,-.85) -- (8.2,-.85);
+  \node[frz,text width=17mm] (blk) at (9.2,-.85) {12 blocks:\\attention + MLP};
+  \draw[arr] (10.15,-.85) -- (10.7,-.85);
+  \node[trn,text width=19mm] (head) at (11.8,-.85) {final CLS $\to$ LN, dropout, linear $\to$ 10 logits};
+\end{tikzpicture}
+\captionof{figure}{From a $224\times224$ image to 10 logits in a ViT-B/14.}
+\end{gfig}
+
+\begin{gfig}
+\begin{tikzpicture}[node distance=4mm,every node/.append style={font=\scriptsize}]
+  \node[box] (img) {image\\4 C4 views};
+  \node[frz,right=of img] (pre) {embeddings +\\blocks 1--6\\frozen};
+  \node[cylinder,shape border rotate=90,aspect=.22,draw=navy,fill=sand,minimum width=24mm,minimum height=14mm,align=center,right=of pre] (cache) {cache on disk\\$2{,}979\times4\times257\times768$\\float32, 9.4\,GB};
+  \node[trn,right=of cache] (tail) {blocks 7--12\\trained};
+  \node[trn,right=of tail] (head) {head\\trained};
+  \node[hot,right=of head] (loss) {loss};
+  \foreach \a/\b in {img/pre,pre/cache,cache/tail,tail/head,head/loss} \draw[arr] (\a) -- (\b);
+  \draw[garr] (loss.south) -- ++(0,-.6) -| node[pos=.25,below,lbl,text=warn] {gradients stop at block 7} (tail.south);
+\end{tikzpicture}
+\captionof{figure}{HP6 fits a 4\,GB GPU: the frozen prefix is deterministic, so its 257 tokens are computed once per view and memory-mapped. The tail still needs all 257 tokens, not only CLS. ViT-L (E06) trains the last 12 of 24 blocks on Kaggle; first 12 under \texttt{no\_grad}.}
+\end{gfig}
+
+% =====================================================================
+\Needspace{12\baselineskip}
+\section{E04: ConvNeXt and the log-polar view}
+\begin{multicols}{2}
+\textbf{Why a second family?} Convolution has a strong locality bias, attention a weak one: the two families make different mistakes, which is what an ensemble needs.
+ConvNeXt = ResNet-like CNN modernised with Transformer ideas: $4\times4$ patchify stem, $7\times7$ depthwise conv, channel-mixing MLP, LayerNorm, GELU.
+DINOv3 ConvNeXt-T/B/L, \textbf{all layers} fine-tuned, 12 epochs, layer-wise LRs. All layers beat last-two-stages: 0.8371 vs 0.8198 public (T).
+
+\textbf{Log-polar view.} One row per ring around the centre, rings spaced evenly in $\log r$ (radius 1.5 to 128\,px), 224 angles per ring.
+\begin{itemize}
+  \item rotation $\Rightarrow$ circular shift of the columns (quarter-turn = 56 columns);
+  \item mirror $\Rightarrow$ reversed columns; change of size $\Rightarrow$ shift of the rows.
+\end{itemize}
+Zero padding means the network is not itself invariant: TTA does the averaging (8 views).
+
+\begin{center}\small
+\begin{tabular}{@{}lc@{}}
+  \toprule
+  Member (seeds) & Offline \\
+  \midrule
+  ConvNeXt-B, cartesian (2) & .8301 $\pm$ .0005 \\
+  ConvNeXt-L, cartesian (3) & .8333 $\pm$ .0043 \\
+  LP: ConvNeXt-T, log-polar (3) & .8327 $\pm$ .0067 \\
+  LPL: ConvNeXt-L, log-polar (3) & .8372 $\pm$ .0079 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\end{multicols}
+\begin{gfig}
+  \includegraphics[width=0.62\linewidth]{fig_logpolar_m74.png}
+  \captionof{figure}{Illustration on a public Hubble image (M74), not challenge data: a $90^\circ$ turn is a 56-column roll. Credit: NASA, ESA, Hubble Heritage; CC BY 4.0.}
+\end{gfig}
+\begin{remember}
+As accurate, but \textbf{different errors}: Jaccard overlap of error sets LP--B 0.55, B--L 0.74, LP--HP6 0.46. Different members matter more than individually stronger ones.
+\end{remember}
+
+
+\begin{gfig}
+  \includegraphics[width=0.88\linewidth]{fig_logpolar_shapes.png}
+  \captionof{figure}{Synthetic shapes through the actual LP/LPL grid: a ring becomes a horizontal band, a ray a vertical band, a logarithmic spiral ($\log r=\log a+b\theta$) a straight diagonal.}
+\end{gfig}
+
+\begin{gfig}
+\begin{tikzpicture}[node distance=3mm,every node/.append style={font=\scriptsize}]
+  \node[box] (in) {$224\times224$ input\\(cartesian or log-polar)};
+  \node[box,right=of in] (stem) {stem: $4\times4$\\patchify conv};
+  \node[trn,right=of stem] (blk) {4 stages of ConvNeXt blocks:\\$7\times7$ depthwise conv $\to$ LN $\to$\\MLP (expand $\times4$, GELU, project)\\+ residual, layer scale};
+  \node[box,right=of blk] (gap) {global average\\pool $\to$ LN};
+  \node[hot,right=of gap] (out) {linear\\10 logits};
+  \foreach \a/\b in {in/stem,stem/blk,blk/gap,gap/out} \draw[arr] (\a)--(\b);
+\end{tikzpicture}
+\captionof{figure}{A ConvNeXt member: a ResNet modernised with Transformer design choices. All layers were fine-tuned.}
+\end{gfig}
+
+% =====================================================================
+\Needspace{12\baselineskip}
+\section{E05: colour-order correction}
+\label{sec:rgb}
+\begin{multicols}{2}
+About 31\% of test files have permuted channels ($3!=6$ orders). Since inputs are standardised with ImageNet statistics, a wrong order changes the input distribution.
+\begin{itemize}
+  \item \textbf{Detector:} logistic regression on 27 colour statistics, trained on $2{,}979\times6$ \emph{permuted training images}: the order is known by construction, so no test labels are needed. CV accuracy 96.9\%.
+  \item \textbf{Rule:} correct only if a non-RGB order has $q\ge0.8$: 4,522 files ($\approx$30.7\%); the five wrong orders are roughly equally frequent.
+  \item \textbf{Soft correction} (HP6, ConvNeXts) = marginalisation, the law of total probability:
+\end{itemize}
+\[
+  p(y\mid x)=\sum_{o}q(o\mid x)\,p(y\mid x,o).
+\]
+A hard correction puts $q=1$ on the top order; soft hedges where the detector is unsure. ViT-L uses the single stored order.
+Simulated on OOF: $+0.0185$ on permuted images, nothing lost on normal ones.
+\columnbreak
+\begin{gfig}
+\begin{tikzpicture}[node distance=3mm,every node/.append style={font=\scriptsize}]
+  \node[box] (x) {flagged\\image $x$};
+  \node[box,below=of x] (det) {detector\\$q(o\mid x)$, 6 orders};
+  \node[box,below left=6mm and -6mm of det] (o1) {undo $o_1$ $\to p(\cdot\mid x,o_1)$};
+  \node[box,below right=6mm and -6mm of det] (o2) {undo $o_2$ $\to p(\cdot\mid x,o_2)$};
+  \node[hot,below=16mm of det] (mix) {$\sum_o q(o\mid x)\,p(\cdot\mid x,o)$};
+  \draw[arr] (x)--(det);
+  \draw[arr] (det)--node[left,lbl]{$q_1$}(o1); \draw[arr] (det)--node[right,lbl]{$q_2$}(o2);
+  \draw[arr] (o1)--(mix); \draw[arr] (o2)--(mix);
+\end{tikzpicture}
+\captionof{figure}{Soft correction: every plausible order contributes in proportion to its probability.}
+\end{gfig}
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+  \toprule
+  Ensemble & OOF & Public \\
+  \midrule
+  .5 HP6 + .5 ConvNeXt-T & -- & .8413 \\
+  \quad + colour correction & -- & .8552 \\
+  .35 HP6 + .65 mean(T,B,L) & .8466 & .8646 \\
+  .35 HP6 + .65 mean(LP,B,L) & .8499 & .8688 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\end{multicols}
+
+% =====================================================================
+\Needspace{12\baselineskip}
+\section{E05--E06: ensembles and final submissions}
+\textbf{Vocabulary.} A \emph{network} is one trained fit; a \emph{member} is a recipe (possibly a seed or fold bag); a \emph{slot} groups members of one family.
+\textbf{Soft voting} averages probabilities and takes the argmax once (hard voting counts labels). Within a slot members have equal weight; the ViT slot
+weight $w=0.35$ was chosen early by nested OOF selection and then kept fixed.
+
+\begin{gfig}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\scriptsize}]
+  \node[box,text width=3cm] (im) at (6.5,0) {same test image};
+  \foreach \x/\lab/\n in {0/HP6/1,2.7/ViT-L/12,5.4/LP/3,8.1/B/2,10.8/L/3}{
+    \node[frz,text width=2.05cm] (n-\lab) at (\x+1.05,-1.2) {\lab\\\n\ net(s), TTA};
+    \draw[arr] (im.south)--(n-\lab.north);
+  }
+  \node[tbox,text width=4.2cm] (v) at (2.4,-2.5) {ViT slot $p_V=(p_{HP6}+p_{ViT\text{-}L})/2$};
+  \node[trn,text width=5.0cm] (c) at (9.15,-2.5) {ConvNeXt slot $p_C=(p_{LP}+p_B+p_L)/3$};
+  \foreach \lab in {HP6,ViT-L} \draw[arr] (n-\lab)--(v);
+  \foreach \lab in {LP,B,L} \draw[arr] (n-\lab)--(c);
+  \node[hot,text width=5.1cm] (mix) at (6.5,-3.7) {$p=0.35\,p_V+0.65\,p_C$ $\to$ argmax};
+  \draw[arr] (v)--node[pos=.5,above left,lbl]{0.35}(mix);
+  \draw[arr] (c)--node[pos=.5,above right,lbl]{0.65}(mix);
+\end{tikzpicture}
+\captionof{figure}{W6-ViTL14 at inference. S-next-12 has HP6 alone in the ViT slot and LP, B, L, LPL in the ConvNeXt slot.}
+\end{gfig}
+\[
+  p_{\text{S-next-12}}=0.35\,\mathrm{HP6}+0.65\,\tfrac{\mathrm{LP}+\mathrm{B}+\mathrm{L}+\mathrm{LPL}}{4},\qquad
+  p_{\text{W6-ViTL14}}=0.35\,\tfrac{\mathrm{HP6}+\mathrm{ViT\text{-}L}}{2}+0.65\,\tfrac{\mathrm{LP}+\mathrm{B}+\mathrm{L}}{3}.
+\]
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lYcccc@{}}
+  \toprule
+  Member & Backbone, trained layers, view & Epochs & Seeds & Strict OOF (bag) & Nets \\
+  \midrule
+  HP6 & DINOv2 ViT-B/14, last 6 of 12 blocks, cartesian, 4 views & 20 & 42 & .8161 & 1 \\
+  ViT-L & DINOv2 ViT-L/14, last 12 of 24 blocks, cartesian, 8 views & 20 & 42--44 & .8229 & 12 (fold fits) \\
+  LP & DINOv3 ConvNeXt-T, all layers, log-polar & 12 & 42--44 & .8382 & 3 \\
+  B & DINOv3 ConvNeXt-B, all layers, cartesian & 12 & 42--43 & .8339 & 2 \\
+  L & DINOv3 ConvNeXt-L, all layers, cartesian & 12 & 42--44 & .8408 & 3 \\
+  LPL & DINOv3 ConvNeXt-L, all layers, log-polar & 12 & 42--44 & .8417 & 3 \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{multicols}{2}
+\textbf{Why ViT-L?} 61\% of the remaining OOF errors were shared by all families, so a stronger ViT was tried: bag 0.823 strict OOF.
+
+\textbf{Paired group bootstrap.} Resample the groups with replacement (2,000 draws), score \emph{both} ensembles on the same draw, take the middle 95\% of the differences.
+W6 $-$ S-next-12 $=+0.0013$, interval $[-0.0034,0.0060]$ contains 0 $\Rightarrow$ not separable: we submitted both.
+\columnbreak
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+  \toprule
+  Final & Strict OOF & Public & Private$^*$ \\
+  \midrule
+  S-next-12 & .8521 & .8685 & \textbf{.8758} \\
+  W6-ViTL14 & \textbf{.8535} & \textbf{.8700} & .8744 \\
+  \bottomrule
+\end{tabular}
+
+{\footnotesize $^*$after the deadline, not in the report}
+\end{center}
+\end{multicols}
+
+\begin{qa}{Is W6 proven better than S-next-12?}
+No. The OOF interval contains zero, and one public score has a standard error of about 0.004--0.005. The private leaderboard even reverses the order. Both are strong ensembles; the evidence does not rank them.
+\end{qa}
+
+\begin{gfig}
+\begin{tikzpicture}
+\begin{axis}[width=0.75\linewidth,height=42mm,domain=-0.008:0.01,samples=120,xmin=-0.008,xmax=0.010,ymin=0,
+  axis y line=none,axis x line*=bottom,xlabel={W6 $-$ S-next-12 (strict OOF weighted F1)},
+  xtick={-0.0034,0,0.0013,0.006},xticklabels={$-0.0034$,$0$,$+0.0013$,$0.0060$},tick label style={font=\scriptsize},label style={font=\scriptsize}]
+  \addplot[draw=none,fill=accent!25,domain=-0.0034:0.006] {exp(-((x-0.0013)^2)/(2*0.0024^2))} \closedcycle;
+  \addplot[navy,thick] {exp(-((x-0.0013)^2)/(2*0.0024^2))};
+  \draw[warn,dashed,thick] (axis cs:0,0) -- (axis cs:0,1.05);
+  \node[font=\scriptsize,text=accent] at (axis cs:0.0013,0.45) {95\%};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Schematic of the paired group bootstrap (2,000 resamples of the groups): zero lies inside the 95\% interval.}
+\end{gfig}
+
+% =====================================================================
+\Needspace{12\baselineskip}
+\section{Defending the results}
+\begin{gfig}
+  \includegraphics[width=0.9\linewidth]{fig_development_path_short.pdf}
+  \captionof{figure}{Report Figure 2: public score of every submission with the best so far.}
+\end{gfig}
+\begin{multicols}{2}
+\textbf{Where the gains came from:} self-supervised backbones on clean data ($0.71\to0.825$), second family + colour correction ($\to0.856$), log-polar and larger ConvNeXts ($\to0.869$).
+
+\textbf{Offline vs public:} Pearson $r=0.99$ over 10 submissions for big changes, but Spearman only 0.10 among near-ties. Public is on average 0.0149 higher, plausibly because final fits see 2,979 instead of $\approx$1,580 images.
+\columnbreak
+\begin{careful}
+\begin{itemize}
+  \item A \emph{timeline} (Figure 2) is not an \emph{ablation}: several things changed between submissions.
+  \item Effects below 0.01 (most ablations, the two finals) are the size of the noise: call them tendencies.
+  \item We used the leaderboard to report, not to select: choices were made on strict OOF.
+\end{itemize}
+\end{careful}
+\end{multicols}
+
+\begin{gfig}
+  \includegraphics[width=0.62\linewidth]{fig_oof_vs_public.pdf}
+  \captionof{figure}{Supplementary (not in the delivered report): strict OOF against public score for 10 submissions. Points lie on a line about 0.015 above ``public = OOF''.}
+\end{gfig}
+
+% =====================================================================
+\Needspace{12\baselineskip}
+\section{Error analysis, calibration and limits}
+\begin{gfig}
+  \includegraphics[width=0.78\linewidth]{fig_per_class_f1.pdf}
+  \captionof{figure}{Report Figure 3: per-class F1 on strict OOF. Class 0 (irregular) is the weakest for every model.}
+\end{gfig}
+
+\begin{gfig}
+  \begin{minipage}{0.52\linewidth}\centering\includegraphics[width=\linewidth]{fig_confusion_snext12.pdf}\\{\scriptsize Report Fig.\ 4: 24\% of class 0 $\to$ class 7}\end{minipage}\hfill
+  \begin{minipage}{0.45\linewidth}\centering\includegraphics[width=\linewidth]{fig_error_overlap.pdf}\\{\scriptsize Report Fig.\ 5: error overlap (Jaccard)}\end{minipage}
+\end{gfig}
+\begin{gfig}
+  \begin{minipage}{0.55\linewidth}\centering\includegraphics[width=\linewidth]{fig_calibration.pdf}\\{\scriptsize Report Fig.\ 8: reliability diagram}\end{minipage}
+\end{gfig}
+
+\begin{gfig}
+  \includegraphics[width=0.9\linewidth]{fig_leave_one_out.pdf}
+  \captionof{figure}{Report Figure 9: change of strict OOF F1 when one member is removed (negative = the member was helping).}
+\end{gfig}
+\begin{gfig}
+  \begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{fig_weight_sweep.pdf}\\{\scriptsize Report Fig.\ 6: ViT-slot weight sweep ($w=0.35$ used)}\end{minipage}\hfill
+  \begin{minipage}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{fig_seed_bagging.pdf}\\{\scriptsize Report Fig.\ 7: averaging 1, 2 or 3 seeds}\end{minipage}
+\end{gfig}
+
+\begin{multicols}{2}
+\textbf{Class 0:} F1 $\approx$0.49 for both finals; 172 of the 304 OOF errors are shared by all six members $\Rightarrow$ ambiguous images or label noise rather than one weak model.
+
+\textbf{Leave-one-out (Fig.\ 9):} removing LP costs most ($-0.0041$ S-next-12, $-0.0072$ W6) although LP is not the best member. Removing HP6 from S-next-12 gives $+0.0021$, interval $[-0.010,0.006]$: inconclusive. In W6 both ViTs help.
+
+\textbf{Weights and seeds (Figs.\ 6, 7):} at $w=0$ the four ConvNeXt bags reach 0.8543; the ViT slot helps W6 (0.8485 $\to$ 0.8535). A second seed helps, a third adds little.
+\columnbreak
+
+\textbf{Calibration:} does confidence 0.8 mean correct 80\% of the time?
+\[
+  \mathrm{ECE}=\sum_{b=1}^{15}\frac{|B_b|}{N}\,\bigl|\mathrm{acc}(B_b)-\mathrm{conf}(B_b)\bigr|.
+\]
+HP6 0.107 and ViT-L 0.089 (overconfident), ConvNeXts 0.055--0.070, finals 0.035 / 0.034: averaging softens overconfidence. No temperature scaling was fitted.
+
+\begin{remember}
+\textbf{Well supported:} the large gains, the cleaning, the simulated colour test. \textbf{Not supported:} a ranking of the two finals.
+\textbf{Untested:} higher resolution, full ViT fine-tuning, grey copies with labels swapped back.
+\end{remember}
+\end{multicols}
+
+% =====================================================================
+\Needspace{12\baselineskip}
+\section{Rapid-fire oral drill}
+Answer aloud first: mechanism, then evidence.
+\begin{multicols}{2}\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=4pt]
+  \item \textbf{How could a near-duplicate inflate validation?} A copy in training and one in validation lets the model recognise the galaxy instead of its shape. Safety groups travel together.
+  \item \textbf{Explain C4 invariance in one sentence.} Averaging over all four rotations makes the starting orientation irrelevant: rotating again only reorders the sum.
+  \item \textbf{What does CLS do?} It holds no image content at first, reads every patch through attention in every block; the head maps its final vector to 10 logits.
+  \item \textbf{When HP6 caches, what still learns?} Blocks 7--12 and the head, on all 257 tokens. Only the deterministic frozen prefix is cached (verified against a fresh computation).
+  \item \textbf{90$^\circ$ rotation in log-polar?} Radii unchanged, angle $+90^\circ$: a circular shift by 56 of 224 columns, no new interpolation.
+  \item \textbf{BGR wins with probability 0.79?} Not flagged (threshold 0.80): ordinary TTA on the stored image. The threshold trades missed corrections against wrong ones.
+  \item \textbf{Why does LP matter most in the removal test?} Ensembles gain where one member is right and others wrong; LP's errors overlap least.
+  \item \textbf{Why keep HP6 in S-next-12?} Weight and slots were fixed before final members were added; the $+0.0021$ from removing it is inside the noise: deciding on it would be tuning on noise.
+  \item \textbf{Why is public higher than strict OOF?} Final fits train on 2,979 vs $\approx$1,580 images, and the public subset is a different population; $r=0.99$ for large differences.
+  \item \textbf{Explain overconfidence with Fig.\ 8.} A bin with 0.90 mean confidence but 0.75 accuracy lies below the diagonal; it adds $\text{share}\times0.15$ to ECE.
+  \item \textbf{Why not train on weighted F1?} Piecewise constant in the weights: zero gradient almost everywhere; cross-entropy is a smooth surrogate.
+  \item \textbf{What would you investigate first?} Class-0 errors predicted as 7: compare visual assessments with recorded labels and member disagreement, then test one change on the same group-aware validation, reporting class-0 precision and recall.
+\end{enumerate}
+\end{multicols}
+
+\begin{remember}
+Every important decision must be explainable by every member. The delivered ZIP holds data notebooks, early experiments, six member notebooks (01--06), the ensemble notebook (07, rebuilds both CSVs byte for byte from stored probabilities, SHA-256 check) and the analysis notebook (08). Retrained seed-42 members agree with the submitted labels on 99\% of a 2,048-image test subset.
+\end{remember}
+
+\end{document}
