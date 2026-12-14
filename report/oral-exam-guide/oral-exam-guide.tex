@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.41}
+\newcommand{\guideversion}{v0.2.42}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -3377,6 +3377,26 @@ Our two submission recipes differ in the members they include, not in the basic 
 \end{remarkbox}
 
 \subsection{The two submissions: S-next-12 and W6-ViTL14}
+\textbf{Reading the member names.} The six symbols used in the submission formulas refer to the following complete recipes (see Sections 8--11). HP6 is the internal name of the six-block ViT recipe developed on the HP laptop; the project history documents this origin rather than a formal acronym. The other names indicate the backbone size or the input representation.
+
+\begin{center}
+    \small
+    \begin{tabularx}{\linewidth}{@{}lYYr@{}}
+        \toprule
+        Name & Meaning and pretrained backbone & Input and fine-tuning & Nets \\
+        \midrule
+        HP6 & HP recipe, 6 blocks; DINOv2 ViT-B/14 & Cartesian; last 6 of 12 blocks & 1 \\
+        ViT-L & Vision Transformer Large; DINOv2 ViT-L/14 & Cartesian; last 12 of 24 blocks & 12 \\
+        LP & Log-polar; DINOv3 ConvNeXt-Tiny & Log-polar; all layers & 3 \\
+        B & Base; DINOv3 ConvNeXt-Base & Cartesian; all layers & 2 \\
+        L & Large; DINOv3 ConvNeXt-Large & Cartesian; all layers & 3 \\
+        LPL & Log-polar Large; DINOv3 ConvNeXt-Large & Log-polar; all layers & 3 \\
+        \bottomrule
+    \end{tabularx}
+\end{center}
+All members predict the same ten galaxy classes. The ViTs train for 20 epochs; the ConvNeXts for 12. HP6 uses seed 42, B uses seeds 42--43, and the other recipes use seeds 42--44. HP6 and all ConvNeXt final fits use the 2,979 approved training images. ViT-L instead uses four strict-development fold fits per seed: each is trained without its own held-out fold, for $3\times4=12$ networks. Thus LP and LPL differ in backbone capacity, while L and LPL share the Large architecture but use different input views.
+
+
 The delivered notebook 07 implements the two exact formulas below. Here each member symbol denotes its probability vector, not an architecture or a scalar F1 score:
 \begin{align*}
     p_{\mathrm{S\text{-}next\text{-}12}} &=0.35\,\mathrm{HP6}+0.65\,\frac{\mathrm{LP}+\mathrm{B}+\mathrm{L}+\mathrm{LPL}}{4},\\
@@ -3420,6 +3440,28 @@ The delivered notebook 07 implements the two exact formulas below. Here each mem
     \captionof{figure}{Effective member weights in the two final submissions. Each bar totals 100\% (21.67\% is rounded). The weights go to member recipes, not to individual trained networks.}
     \label{fig:ensembles}
 \end{gfig}
+
+\Needspace{12\baselineskip}
+\begin{remarkbox}[Did we really combine 21 trained networks?]
+    Yes, in W6-ViTL14, but not 21 different architectures. Each independently trained fit has its own learned weights. The two submissions reuse nine networks (HP6, LP, B and L) and add different members:
+    \begin{center}
+        \begin{tabular}{@{}lrrr@{}}
+            \toprule
+            Member & S-next-12 & W6-ViTL14 & Shared \\
+            \midrule
+            HP6 & 1 & 1 & 1 \\
+            ViT-L & -- & $3\times4=12$ & -- \\
+            LP & 3 & 3 & 3 \\
+            B & 2 & 2 & 2 \\
+            L & 3 & 3 & 3 \\
+            LPL & 3 & -- & -- \\
+            \midrule
+            Total & 12 & 21 & 9 \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    Across the two submissions there are $12+21-9=24$ distinct trained fits, not counting earlier experiments or OOF-only fits. For each test image, each network contributes a probability vector after its own TTA and colour-order handling. We first average the fits belonging to a member, then the members belonging to a slot, then the two slots. We never average all 21 networks with equal weight. For example, in W6 each ViT-L fit contributes $0.175/12\approx1.46\%$, while the single HP6 fit contributes $17.5\%$. This is a hierarchical probability ensemble, not a single hybrid network.
+\end{remarkbox}
 
 \textbf{Why not average every network equally?} In W6, the ViT-L member averages 12 networks but receives exactly the same weight (17.5\%) as HP6, which has one network. Otherwise, a recipe with many fits would dominate simply because we trained more copies. The ConvNeXt slot receives 65\% regardless of how many seed fits it contains.
 

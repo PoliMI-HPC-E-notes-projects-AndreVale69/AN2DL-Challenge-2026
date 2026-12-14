@@ -1,5 +1,12 @@
 # Oral exam study guide changelog
 
+## v0.2.42
+
+- Clarify Section 13.5 member names, backbones, input views, fine-tuning
+  depths, epochs, seeds and final fit counts.
+- Explain the 12- and 21-network submissions, nine shared fits, 24 distinct
+  fits across both, and hierarchical rather than equal per-network weights.
+
 ## v0.2.41
 
 - Fix Diagram 58: separate the probability bars, vote labels and shared
