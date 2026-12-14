@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.42}
+\newcommand{\guideversion}{v0.2.43}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -3504,8 +3504,85 @@ Notebook 07 aligns the probability files by image ID, applies the formulas to ea
 \end{beyond}
 
 
-\subsection{Why fix the ViT weight at 0.35?}
-The number 0.35 is not a property of Transformers or CNNs. It is a selected \textbf{hyperparameter of the averaging rule}. We considered $p(w)=w p_V+(1-w)p_C$, with $w=0$ meaning only ConvNeXt, $w=1$ only ViT. We selected the weight early, when the ConvNeXt slot held only ConvNeXt-T, using nested selection on OOF predictions, and kept it fixed as new members were introduced.
+\subsection{How did we choose the members and their weights?}
+There are three separate decisions: which recipes to include, how much weight to give each architecture family, and how to distribute that weight among its members. The slots are our design choice, not a feature imposed by DINO or by the competition. They keep the total contribution of each family independent of how many recipes or seeds we add.
+
+\textbf{Decision 1: why 0.35 for the ViT family?} The original experiment (research log, 30 November, 02:56) combined HP6 with five seed fits of the full-fine-tuned ConvNeXt-Tiny (D2 full, seeds 42--46). We already had their strict OOF probability vectors. We could therefore try candidate weights from 0.20 to 0.70 without any new neural-network training:
+\[
+    p(w)=w p_{\mathrm{HP6}}+(1-w)p_{\mathrm{Tiny\ bag}}.
+\]
+For each candidate, take the argmax of each combined vector and compute weighted F1 on the selection folds. The full-OOF sweep peaked near 0.30--0.35, but choosing the maximum on those same labels would be optimistic. Instead we held out each fold in turn when selecting the weight.
+
+\begin{center}
+    \small
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        Held-out fold & 1 & 2 & 3 & 4 \\
+        \midrule
+        Selected HP6 weight & .35 & .30 & .30 & .35 \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+\begin{gfig}
+    \begin{tikzpicture}[x=1cm,y=1cm]
+        \node[box,text width=3.0cm] (v) at (1.8,0) {HP6 OOF\\one probability vector};
+        \node[trn,text width=3.8cm] (c) at (7.4,0) {Tiny bag OOF\\mean of 5 seed vectors};
+        \node[hot,text width=5.0cm] (m) at (4.6,-1.65) {Try candidate weights\\$w p_V+(1-w)p_C$};
+        \draw[arr] (v)--(m); \draw[arr] (c)--(m);
+        \node[box,text width=5.0cm] (f) at (4.6,-3.0) {Argmax and weighted F1\\on 3 selection folds};
+        \draw[arr] (m)--(f);
+        \node[frz,text width=5.0cm] (o) at (4.6,-4.35) {Use selected weight on excluded fold\\repeat for 4 folds};
+        \draw[arr] (f)--(o);
+    \end{tikzpicture}
+    \captionof{figure}{Original weight selection: the trained models remain fixed. Only the arithmetic combination of their stored predictions is changed.}
+    \label{fig:original-weight-selection}
+\end{gfig}
+
+The five-seed Tiny bag alone scored 0.8308; an equal HP6/Tiny mixture scored 0.8344; the pooled nested selection scored 0.8367. The post-hoc full-OOF scores at 0.30 and 0.35 were 0.8379 and 0.8376. Thus 0.35 was a reasonable fixed choice in the stable range, not a uniquely optimal value: the log does not establish that it is better than 0.30, nor a specific tie-breaking reason for preferring it. None of the four nested selections chose 0.40. S-next-7 adopted 0.35/0.65, and subsequent submissions retained that split.
+
+\textbf{Decision 2: why these particular members?} HP6 was the original strong ViT. A second family, ConvNeXt, was introduced for its convolutional inductive bias and different errors. We then tested changes to the composition of the ensemble on OOF predictions, rather than simply taking the highest-scoring individual models. The following development path explains why the final recipes are grouped into slots.
+
+\begin{center}
+    \small
+    \begin{tabularx}{\linewidth}{@{}lYr@{}}
+        \toprule
+        Stage & Change in the ensemble & Strict OOF F1 \\
+        \midrule
+        S-next-7 & HP6 + five-seed Tiny bag; fixed 35/65 & .8367$^*$ \\
+        T+B+L & Add Base and Large to ConvNeXt slot & .8466 \\
+        10c & Replace Cartesian Tiny with log-polar Tiny (LP) & .8499 \\
+        S-next-12 & Add log-polar Large (LPL) to ConvNeXt slot & .8521 \\
+        13b & From 10c, add a second ViT-B bag to ViT slot & .8520 \\
+        W6-ViTL14 & Replace second ViT-B bag with ViT-L bag & .8535 \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip\raggedright\footnotesize $^*$Nested weight-selection score, not a fixed-weight score; later rows are fixed-weight strict OOF.
+\end{center}
+
+ViT-L was not automatically selected because it is larger. The first six-block ViT-L experiment was unsuccessful. The later 12-block ViT-L bag, evaluated as a replacement for the second ViT-B bag in 13b, gained 0.0015 OOF (paired bootstrap interval $[-0.0024,+0.0056]$). SigLIP2 and MaxViT replacements gave negative OOF changes. We retained W6 as one of two final candidates, not as a statistically proven winner. Grouping HP6 and ViT-L is a deliberate architectural grouping: both are DINOv2 Vision Transformers; LP, B, L and LPL are convolutional DINOv3 ConvNeXts.
+
+\textbf{Decision 3: why equal member weights within a slot?} This too was checked experimentally. On 1 December, \texttt{mix\_weights.py} compared equal weights for T:B:L against doubling Large's contribution, keeping HP6 at 0.35. Equal thirds gave 0.8466 OOF; the 1:1:2 ratio gave 0.8444, with bootstrap $P(\Delta>0)=0.07$ for doubling Large. We kept equal member weights as the simpler rule. The later final recipes inherited it. We have no documented exhaustive optimisation of each individual final network weight, or separate search proving the 50/50 HP6/ViT-L split optimal.
+
+\begin{remarkbox}[The actual per-network weights in W6]
+    The 35/65 split is between families, not between individual neural networks. First divide the family weight equally among its member recipes, then divide each recipe's weight equally among its trained fits:
+    \begin{center}
+        \small
+        \begin{tabular}{@{}lrrr@{}}
+            \toprule
+            Member & Total weight & Fits & Weight per fit \\
+            \midrule
+            HP6 & 17.50\% & 1 & 17.50\% \\
+            ViT-L & 17.50\% & 12 & 1.46\% \\
+            LP & 21.67\% & 3 & 7.22\% \\
+            B & 21.67\% & 2 & 10.83\% \\
+            L & 21.67\% & 3 & 7.22\% \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    Rounded percentages. In general a fit in a member with $n$ fits, in a slot of $m$ members and total weight $w_s$, receives $w_s/(mn)$. These weights follow from the hierarchical averaging rule, not from separately optimising 21 coefficients.
+\end{remarkbox}
+
+\textbf{Why not change 0.35 to 0.40 now?} The later full-OOF sweep (notebook 08) does find W6's best retrospective weight at 0.40 (0.8553 versus 0.8535 at 0.35). S-next-12 instead peaks at 0.05 (0.8548). These are retrospective maxima on data already used for development, not independent evidence that changing the weight will generalise. We deliberately kept the historical choice rather than chase small validation gains.
 
 \textbf{How does nested weight selection work?} The later benchmark notebook 08 repeats this procedure on the final ensembles, using the grid $0,0.05,0.10,\ldots,1$. For each of the four development folds in turn, it tries weights on the other three folds' already computed OOF predictions and chooses the weight that maximises weighted F1 there. It then uses that weight on the excluded fold. No new backbone is trained for each weight. Finally it pools the four held-out predictions and computes weighted F1 once.
 

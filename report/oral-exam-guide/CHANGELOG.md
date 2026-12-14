@@ -1,5 +1,12 @@
 # Oral exam study guide changelog
 
+## v0.2.43
+
+- Expand Section 13.6 with the original 30 November weight-selection evidence,
+  the member-selection history, equal-member-weight experiment, per-network
+  coefficients and the later retrospective 0.40 sweep.
+- Distinguish documented experiments from unproven optimality.
+
 ## v0.2.42
 
 - Clarify Section 13.5 member names, backbones, input views, fine-tuning
