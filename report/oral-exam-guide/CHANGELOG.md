@@ -1,5 +1,13 @@
 # Oral exam study guide changelog
 
+## v0.2.39
+
+- Expand Section 12.1 into the actual four-step RGB order detection workflow.
+- Add diagrams for synthetic order labels, the 27 feature groups and the
+  separate training/inference pipelines, plus a worked inverse permutation.
+- Clarify simulated validation versus unlabelled test detections and preserve
+  the member-specific hard/soft correction explanation in Section 12.2.
+
 ## v0.2.38
 
 - Clarify the geometric inductive bias of log-polar inputs in Section 11.1:
