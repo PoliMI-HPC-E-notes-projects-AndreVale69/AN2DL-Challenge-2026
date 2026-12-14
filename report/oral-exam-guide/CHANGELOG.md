@@ -1,5 +1,13 @@
 # Oral exam study guide changelog
 
+## v1.0.0 — 2026-12-14
+
+- First major release of the oral exam study guide, consolidating the
+  explanations, worked examples, figures and experimental evidence developed
+  throughout the v0.2 series.
+- Promote the reviewed v0.2.43 content to v1.0.0; no scientific results or
+  experimental claims are changed in this release.
+
 ## v0.2.43
 
 - Expand Section 13.6 with the original 30 November weight-selection evidence,
