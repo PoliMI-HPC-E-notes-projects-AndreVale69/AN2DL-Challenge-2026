@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.37}
+\newcommand{\guideversion}{v0.2.38}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -2934,8 +2934,42 @@ Rotating the galaxy by an angle $\phi$ around the centre leaves every point's ra
 
 During training each log-polar image receives a random roll by any of the 224 columns, optionally with the angle axis reversed: $224\times2=448$ possible views. This is a much finer set of rotations than the 8 D4 views available in the cartesian grid, and it costs nothing because rolling reorders already sampled values. The TTA uses the rolls by 0, 56, 112 and 168 columns, each with and without reversal: 8 views. One caveat: the ConvNeXt convolutions pad the image edges with zeros, not circularly, so the network does not know that the first and last columns are neighbours. The log-polar representation makes rotations easy to apply and compare, but it does not by itself make the network rotation-invariant; TTA does the averaging.
 
+\Needspace{16\baselineskip}
+\begin{remarkbox}[The key idea: change the input representation, not the CNN]
+    Recall the problem from Section 7: an ordinary convolution shares a filter across spatial positions, but does not automatically rotate that filter when an image rotates. A vertical edge can become a horizontal edge, and the same filter may no longer respond. We want the galaxy class to be independent of orientation.
+
+    \textbf{Our alternative.} Instead of building a special rotation-invariant encoder, we change the coordinates of the input \emph{before} passing it to a standard pretrained ConvNeXt. We map Cartesian positions $(x,y)$ to polar coordinates $(r,\theta)$, then use $\log r$ as the radial coordinate. In practice, each output pixel samples the original RGB image at the corresponding radius and angle. We do not rotate the convolution filters, learn a new coordinate system, or average the four views inside the encoder.
+
+    When the original galaxy rotates by $\phi$, its radius is unchanged and its angle becomes $\theta+\phi$. Thus the same arm in the log-polar image retains its local orientation and moves horizontally (with wrap-around). The transformation changes the symmetry that the CNN has to handle: \emph{rotation in Cartesian space becomes translation in log-polar space}. This conversion is already true in ordinary polar coordinates; the logarithmic radial axis additionally allocates more samples near the centre and straightens ideal logarithmic spirals.
+
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\scriptsize}]
+            \node[font=\small\bfseries] at (3.15,1.30) {Cartesian input};
+            \node[font=\small\bfseries] at (10.15,1.30) {Log-polar input};
+            \foreach \x/\ang in {0/0,3.8/90} {
+                \draw[navy,fill=navy!8] (\x,-.15) rectangle ++(2.4,1.15);
+                \begin{scope}[shift={(\x+1.2,.425)},rotate=\ang]
+                    \draw[warn,very thick,line cap=round] (-.45,-.35)--(.45,.35);
+                \end{scope}
+            }
+            \draw[arr] (2.55,.425)--node[above,lbl]{rotate}(3.65,.425);
+            \foreach \x/\off in {7/0,10.8/.65} {
+                \draw[navy,fill=navy!8] (\x,-.15) rectangle ++(2.4,1.15);
+                \draw[warn,very thick,line cap=round] (\x+.35+\off,.05)--(\x+1.05+\off,.80);
+                \draw[accent,dashed] (\x+.20+\off,-.02) rectangle (\x+1.20+\off,.90);
+            }
+            \draw[arr] (9.55,.425)--node[above,lbl]{shift}(10.65,.425);
+            \node[lbl,align=center] at (3.15,-.55) {Different pattern orientation\\one fixed filter may miss it};
+            \node[lbl,align=center] at (10.15,-.55) {Same pattern orientation\\same filter, different position};
+        \end{tikzpicture}
+    \end{center}
+    \textbf{Why this helps.} A convolution scans the same weights across the image. If a local pattern is only shifted, the same filter can detect it at a different location. The resulting feature map shifts too (translation equivariance); pooling can then reduce the dependence on location. This is a geometric \textbf{inductive bias}: we use prior knowledge of the problem to make learning easier, rather than expecting the network to discover the entire symmetry from examples.
+
+    \textbf{Compared with Shared-C4 (Section 7).} Shared-C4 changes the computation of the model: one shared encoder processes four rotated views and their features are averaged. Log-polar changes the input coordinates: a single view is passed through an ordinary ConvNeXt for each forward pass. The latter does not guarantee invariant predictions, so our LP/LPL members still use rotation augmentation and eight-view TTA.
+\end{remarkbox}
+
 \begin{beyond}{why turning rotations into shifts suits a CNN}
-    The convolution of \lec{08} already handles translations well: a shifted pattern produces the same features, shifted. In the log-polar image a rotation \emph{is} a horizontal shift, so a rotated spiral arm activates the same filters, only in other columns. Global average pooling then sums over all positions and hardly sees the shift (Diagram~\ref{fig:lpgap}). In the cartesian image a rotation changes the pattern itself, which needs different filters (Diagram~\ref{fig:edge}).
+    The convolution of \lec{08} already handles translations well: a shifted pattern produces the same features, shifted. In the log-polar image a rotation \emph{is} a horizontal shift, so a rotated spiral arm activates the same filters, only in other columns. Global average pooling then averages over all positions and is invariant to a pure permutation of the feature-map positions (Diagram~\ref{fig:lpgap}). In the cartesian image a rotation changes the pattern itself, which needs different filters (Diagram~\ref{fig:edge}).
     \begin{gfig}
         \begin{tikzpicture}[x=.45cm,y=.45cm]
             \foreach \y/\lab/\s in {0/original/0,-2.2/rotated/5} {
@@ -2950,7 +2984,7 @@ During training each log-polar image receives a random roll by any of the 224 co
         \captionof{figure}{A feature detected on a spiral arm moves by some columns when the galaxy rotates; averaging over all positions gives the same number.}
         \label{fig:lpgap}
     \end{gfig}
-    The equality is only approximate: the zero padding at the left and right edges, the strided downsampling and the corners that the circular footprint drops all break it. That is why the members still use TTA.
+    In the actual CNN the feature maps need not be exact shifted copies: zero padding at the angular seam and strided downsampling can break shift equivariance. The finite radial footprint also discards information, and off-centre rotations or resampling can change the input. That is why the members still use TTA. The diagram is an idealised example, not a proof of invariance of ConvNeXt.
 \end{beyond}
 
 \textbf{Advantages and costs.} A plausible advantage is that spiral arms and their winding become features at a fixed position and orientation in the new image, so patterns are easier to compare across galaxies. The costs: the view depends on the galaxy being centred, an off-centre companion (Gemelli) gets distorted, the circular footprint drops the four corners of the square, and detail is redistributed (more rows near the centre, fewer in the outer disk). The real test is empirical. LP's errors overlap less with the cartesian ConvNeXt-B (Jaccard 0.55) than the two cartesian models B and L overlap with each other (0.74). The log-polar view does make different mistakes.

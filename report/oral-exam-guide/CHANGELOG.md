@@ -1,5 +1,12 @@
 # Oral exam study guide changelog
 
+## v0.2.38
+
+- Clarify the geometric inductive bias of log-polar inputs in Section 11.1:
+  contrast rotated and translated patterns, explain shared convolutional
+  filters and pooling, and distinguish input resampling from Shared-C4.
+- Clarify the limits of translation equivariance and why TTA is retained.
+
 ## v0.2.37
 
 - Expand Section 11 with an intuitive ring-unrolling explanation, the
