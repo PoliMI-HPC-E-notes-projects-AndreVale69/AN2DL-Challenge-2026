@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.39}
+\newcommand{\guideversion}{v0.2.40}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -3214,76 +3214,220 @@ This soft correction is called \textbf{marginalisation}, averaging over an unkno
 \clearpage
 \section{E05 and E06: how the submissions were assembled}
 \label{sec:final}
-\coursemap{\lec{03}: dropout behaves like an implicit ensemble whose members are averaged at test time; choosing a hyperparameter by cross-validation. \lec{08}--\lec{09}: AlexNet's ensemble of seven CNNs.}{soft versus hard voting, seed bags, slot weights, and nested selection of an ensemble weight.}
+\coursemap{\lec{03}: dropout as an implicit ensemble and hyperparameter selection by cross-validation. \lec{08}--\lec{09}: AlexNet's ensemble of seven CNNs.}{Independent models, hard and soft voting, seed bags, architectural slots, weighted probability aggregation and nested weight selection.}
 
-A \textbf{member recipe} fixes a backbone, an input view and a training procedure. Training the same recipe with different seeds gives slightly different models, and averaging their class probabilities gives a \textbf{seed bag}. This reduces the randomness of any single training run. Do not confuse the team's word \emph{bag} with classical \emph{bagging} (bootstrap aggregating), which trains each model on a resampled training set; our seed bags all train on the same images. The \emph{bootstrap} used later to compare predictions is again a separate thing.
+\subsection{What is an ensemble, and when do we use it?}
+An \textbf{ensemble} combines the predictions of multiple models to obtain one final prediction. In our project, a ViT and a ConvNeXt are not connected in a single neural network. Each is fine-tuned independently on labelled galaxy images, with its own parameters, loss and optimiser. After training, their weights are fixed. During inference, the same test image is processed by each model (with its own preprocessing), and only their output probabilities are combined.
+
+\begin{gfig}
+    \begin{tikzpicture}[x=1cm,y=1cm]
+        \node[box,text width=3.0cm] (data) at (0,0) {Labelled training images};
+        \node[trn,text width=3.1cm] (v) at (4.7,.85) {Train ViT\\its own weights};
+        \node[trn,text width=3.1cm] (c) at (4.7,-.85) {Train ConvNeXt\\its own weights};
+        \node[frz,text width=3.2cm] (sv) at (9.5,.85) {Saved ViT weights};
+        \node[frz,text width=3.2cm] (sc) at (9.5,-.85) {Saved ConvNeXt weights};
+        \draw[arr] (data)--(v); \draw[arr] (data)--(c);
+        \draw[arr] (v)--(sv); \draw[arr] (c)--(sc);
+        \node[font=\small\bfseries] at (4.7,1.75) {Training: separate optimisation};
+        \draw[gray,dashed] (-1.9,-1.65)--(11.45,-1.65);
+        \node[font=\small\bfseries] at (4.7,-2.05) {Inference: combine predictions};
+        \node[box,text width=2cm] (x) at (-.5,-3.45) {Test image};
+        \node[frz,text width=2.8cm] (v2) at (3,-2.95) {Fixed ViT};
+        \node[frz,text width=2.8cm] (c2) at (3,-4.05) {Fixed ConvNeXt};
+        \node[box,text width=1.65cm,font=\scriptsize] (pv) at (6,-2.95) {$p_V$\\10 values};
+        \node[box,text width=1.65cm,font=\scriptsize] (pc) at (6,-4.05) {$p_C$\\10 values};
+        \node[hot,text width=2.35cm] (mix) at (9.0,-3.5) {Weighted mean\\then argmax};
+        \draw[arr] (x)--(v2); \draw[arr] (x)--(c2);
+        \draw[arr] (v2)--(pv); \draw[arr] (c2)--(pc);
+        \draw[arr] (pv)--(mix); \draw[arr] (pc)--(mix);
+    \end{tikzpicture}
+    \captionof{figure}{The ensemble is formed from predictions, not by joining layers or averaging neural-network weights. Its combination rule is selected using validation predictions before being applied to the test set.}
+    \label{fig:ensemble-training-inference}
+\end{gfig}
+
+\textbf{Why use more than one model?} Different architectures or training runs can make different mistakes. A ViT may use global relations between patches; a ConvNeXt may capture local structures differently, and log-polar inputs expose spiral patterns in another way. Combining predictions can compensate for some individual errors. If all models make the same mistakes, adding more of them cannot fix those mistakes. An ensemble is not guaranteed to beat its best member, and inference is more expensive.
+
+\subsection{Hard voting and soft voting}
+Suppose five independently trained classifiers predict two classes, A and B. Each returns a probability vector after softmax. \textbf{Hard voting} keeps only the predicted class of each model and counts votes. \textbf{Soft voting} retains the whole probability vector, averages it across models and takes the argmax only at the end.
+
+\begin{gfig}
+    \begin{tikzpicture}[x=1cm,y=1cm]
+        \node[lbl,anchor=west] at (0,1.0) {Five model outputs (illustrative)};
+        \foreach \k/\pa/\pb/\vote in {0/.49/.51/B,1/.49/.51/B,2/.49/.51/B,3/.90/.10/A,4/.90/.10/A}{
+            \pgfmathsetmacro{\xx}{2.75*\k}
+            \node[box,text width=2.35cm,font=\scriptsize] (m\k) at (\xx+1.15,0) {Model \pgfmathparse{int(\k+1)}\pgfmathresult\\$p_A=\pa$, $p_B=\pb$};
+            \fill[navy!55] (\xx+.15,-.69) rectangle ++({2*\pa},.18);
+            \fill[warn!55] (\xx+.15+2*\pa,-.69) rectangle (\xx+2.15,-.51);
+            \node[lbl] at (\xx+1.15,-.98) {Vote: \vote};
+        }
+        \node[box,text width=5.5cm] (hard) at (3.15,-2.05) {\textbf{Hard voting}\\A: 2 votes; B: 3 votes\\Prediction: B};
+        \node[hot,text width=5.5cm] (soft) at (10.15,-2.05) {\textbf{Soft voting}\\$\bar p_A=0.654$, $\bar p_B=0.346$\\Prediction: A};
+        \draw[arr] (6.65,-1.20) -- (6.65,-1.42) -| (hard.north);
+        \draw[arr] (6.65,-1.20) -- (6.65,-1.42) -| (soft.north);
+    \end{tikzpicture}
+    \captionof{figure}{Hard voting discards confidence: a 51\% vote counts the same as a 90\% vote. Soft voting keeps this information. The example does not assume which class is truly correct.}
+    \label{fig:hard-soft-voting}
+\end{gfig}
+
+For $M$ models and $C$ classes, equal-weight soft voting gives
+\[
+    \bar p_c=\frac{1}{M}\sum_{m=1}^{M}p_{m,c},
+    \qquad \hat y=\argmax_c \bar p_c.
+\]
+Weighted soft voting replaces $1/M$ by nonnegative weights $w_m$ with $\sum_m w_m=1$. In the example, $(0.49+0.49+0.49+0.90+0.90)/5=0.654$. In our challenge, $C=10$ and we average probabilities, not logits, class IDs, features or neural-network parameters. These are model confidence scores, not necessarily perfectly calibrated probabilities (Section 16).
+
+\subsection{Our six member recipes and the meaning of a slot}
+A \textbf{network} is one trained instance of a model. A \textbf{member recipe} fixes an architecture, input representation and training procedure. We can train that recipe several times with different random seeds; we call the mean of their predictions a \textbf{seed bag}. The seed changes such things as head initialisation, data ordering and augmentation draws. It is not classical bootstrap aggregating: our final seed fits of a recipe use the same approved images, not bootstrap-resampled datasets. ViT-L is a special case, additionally averaging fold models.
+
+A \textbf{slot} is only a logical group of member predictions, not a layer of a network. We use a ViT slot and a ConvNeXt slot. HP6 is the name of our DINOv2 ViT-B/14 recipe with the last six of its twelve Transformer blocks fine-tuned (Sections 8--9); it is not a separate architecture or an ensemble by itself.
 
 \begin{center}
     \small
-    \begin{tabularx}{\linewidth}{@{}lYlrr@{}}
+    \begin{tabularx}{\linewidth}{@{}lYlrrr@{}}
         \toprule
-        Member & Architecture and input & Seeds & TTA views & Strict OOF \\
+        Member & Backbone / input & Seeds & Nets$^*$ & Views & OOF F1 \\
         \midrule
-        HP6 & DINOv2 ViT-B/14, last 6 of 12 blocks, cartesian & 42 & 4 & 0.8161 \\
-        ViT-L & DINOv2 ViT-L/14, last 12 of 24 blocks, cartesian & 42--44 & 8 & 0.8229 \\
-        LP & DINOv3 ConvNeXt-T, all layers, log-polar & 42--44 & 8 & 0.8382 \\
-        B & DINOv3 ConvNeXt-B, all layers, cartesian & 42--43 & 8 & 0.8339 \\
-        L & DINOv3 ConvNeXt-L, all layers, cartesian & 42--44 & 8 & 0.8408 \\
-        LPL & DINOv3 ConvNeXt-L, all layers, log-polar & 42--44 & 8 & 0.8417 \\
+        HP6 & ViT-B/14, Cartesian & 42 & 1 & 4 & .8161 \\
+        ViT-L & ViT-L/14, Cartesian & 42--44 & 12 & 8 & .8229 \\
+        \midrule
+        LP & ConvNeXt-T, log-polar & 42--44 & 3 & 8 & .8382 \\
+        B & ConvNeXt-B, Cartesian & 42--43 & 2 & 8 & .8339 \\
+        L & ConvNeXt-L, Cartesian & 42--44 & 3 & 8 & .8408 \\
+        LPL & ConvNeXt-L, log-polar & 42--44 & 3 & 8 & .8417 \\
         \bottomrule
     \end{tabularx}
+    \par\smallskip\raggedright\footnotesize $^*$Number of trained networks used at test time, not the number of folds in an OOF evaluation. All ViTs use DINOv2, and all ConvNeXts use DINOv3. OOF scores are strict weighted F1.
 \end{center}
 
-\subsection{Soft voting}
-Our ensembles average probability vectors. This is \textbf{soft voting}, as opposed to \emph{hard voting} where each model casts one vote for its argmax class. \emph{Illustrative two-class example:} five models give class A the probabilities $0.49,0.49,0.49,0.90,0.90$. Hard voting gives class A only 2 of 5 votes, so it loses. The mean probability is $0.654$, so soft voting picks A: three models were nearly undecided, while two were very confident. Soft voting keeps this information about confidence.
+HP6 and the ConvNeXt recipes have final fits on all 2,979 approved images. ViT-L instead averages $3$ seeds $\times$ $4$ strict-fold models, giving 12 networks at test time. For strict OOF, each image receives predictions only from the fits for its held-out fold; we do not use the full test-time bag to score training images.
 
-Averaging happens in nested levels, always on aligned 10-element vectors for the same image: first over TTA views and colour hypotheses (Sections~\ref{sec:symmetry} and~\ref{sec:rgb}), then over the seed fits of a member, then over the members inside each slot, and finally over the two slots:
-\begin{align*}
-    p_{\mathrm{S\text{-}next\text{-}12}} &= 0.35\,\mathrm{HP6}+0.65\,\frac{\mathrm{LP}+\mathrm{B}+\mathrm{L}+\mathrm{LPL}}{4},\\
-    p_{\mathrm{W6\text{-}ViTL14}} &= 0.35\,\frac{\mathrm{HP6}+\ViT}{2}
-    +0.65\,\frac{\mathrm{LP}+\mathrm{B}+\mathrm{L}}{3}.
-\end{align*}
-The submitted label is $\argmax_c p_c$.
+\Needspace{12\baselineskip}
+\begin{remarkbox}[TTA, seed bag and ensemble: three different levels]
+    \begin{center}
+        \begin{tabularx}{\linewidth}{@{}lYY@{}}
+            \toprule
+            Operation & What varies? & What is averaged? \\
+            \midrule
+            TTA (Section 7) & Input orientation; same fixed model & Predictions across views \\
+            Seed bag & Trained weights; same recipe & Predictions across fits \\
+            Final ensemble & Member recipes and families & Predictions across members \\
+            \bottomrule
+        \end{tabularx}
+    \end{center}
+    All three operate on probability vectors at inference. For flagged colour images there is an additional order-hypothesis combination (Section 12): HP6 and ConvNeXt use soft correction, whereas ViT-L uses a hard correction. The specific order of operations and view weights depend on the member. We do not train a new neural network to combine these outputs.
+\end{remarkbox}
+
+\subsection{How a test image becomes one final prediction}
+Our two submission recipes differ in the members they include, not in the basic averaging rule. Each member first produces a 10-element vector for the image, after its own correction, TTA and seed/fold averaging. Within each slot, we give each member equal weight. Finally we give the ViT slot weight $w=0.35$ and the ConvNeXt slot $1-w=0.65$.
 
 \begin{gfig}
-    \resizebox{.49\linewidth}{!}{%
-        \begin{tikzpicture}[level distance=15mm,
-                level 1/.style={sibling distance=36mm},
-                level 2/.style={sibling distance=16mm},
-            edge from parent/.style={draw,navy,thick}]
-            \node[hot] {S-next-12}
-            child {node[box,font=\scriptsize] {ViT slot}
-                child {node[box,font=\scriptsize] {HP6\\1 net\\[1pt]\textbf{0.350}}}
-            edge from parent node[left,lbl] {0.35}}
-            child {node[box,font=\scriptsize] {ConvNeXt slot}
-                child {node[trn,font=\scriptsize] {LP\\3 nets\\[1pt]\textbf{0.163}}}
-                child {node[trn,font=\scriptsize] {B\\2 nets\\[1pt]\textbf{0.163}}}
-                child {node[trn,font=\scriptsize] {L\\3 nets\\[1pt]\textbf{0.163}}}
-                child {node[trn,font=\scriptsize] {LPL\\3 nets\\[1pt]\textbf{0.163}}}
-            edge from parent node[right,lbl] {0.65}};
-    \end{tikzpicture}}%
-    \hfill
-    \resizebox{.47\linewidth}{!}{%
-        \begin{tikzpicture}[level distance=15mm,
-                level 1/.style={sibling distance=36mm},
-                level 2/.style={sibling distance=16mm},
-            edge from parent/.style={draw,navy,thick}]
-            \node[hot] {W6-ViTL14}
-            child {node[box,font=\scriptsize] {ViT slot}
-                child {node[box,font=\scriptsize] {HP6\\1 net\\[1pt]\textbf{0.175}}}
-                child {node[box,font=\scriptsize] {ViT-L\\12 nets\\[1pt]\textbf{0.175}}}
-            edge from parent node[left,lbl] {0.35}}
-            child {node[box,font=\scriptsize] {ConvNeXt slot}
-                child {node[trn,font=\scriptsize] {LP\\3 nets\\[1pt]\textbf{0.217}}}
-                child {node[trn,font=\scriptsize] {B\\2 nets\\[1pt]\textbf{0.217}}}
-                child {node[trn,font=\scriptsize] {L\\3 nets\\[1pt]\textbf{0.217}}}
-            edge from parent node[right,lbl] {0.65}};
-    \end{tikzpicture}}
-    \captionof{figure}{The two final ensembles. The bold number in each leaf is the member's effective weight in the final average (slot weight times share inside the slot). ``Nets'' counts the trained networks behind each member at test time: S-next-12 uses $1+3+2+3+3=12$, W6-ViTL14 uses $1+12+3+2+3=21$.}
+    \begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\scriptsize}]
+        \node[box,text width=3cm] (im) at (6.5,0) {Same test image ID};
+        \foreach \x/\lab/\n in {0/HP6/1,2.7/ViT-L/12,5.4/LP/3,8.1/B/2,10.8/L/3}{
+            \node[frz,text width=2.05cm,font=\scriptsize] (n\n-\lab) at (\x+1.05,-1.45) {\lab\\\n\ net(s)};
+            \node[box,text width=2.05cm,font=\scriptsize] (p\lab) at (\x+1.05,-2.85) {Mean vector\\10 classes};
+            \draw[arr] (im.south)--(n\n-\lab.north);
+            \draw[arr] (n\n-\lab)--(p\lab);
+        }
+        \node[box,text width=4.2cm] (v) at (2.4,-4.35) {ViT slot\\$(p_{HP6}+p_{ViT-L})/2$};
+        \node[trn,text width=5.0cm] (c) at (9.15,-4.35) {ConvNeXt slot\\$(p_{LP}+p_B+p_L)/3$};
+        \foreach \lab in {HP6,ViT-L} \draw[arr] (p\lab)--(v);
+        \foreach \lab in {LP,B,L} \draw[arr] (p\lab)--(c);
+        \node[hot,text width=5.1cm] (mix) at (6.5,-5.95) {$p=0.35\,p_V+0.65\,p_C$\\10 probabilities};
+        \draw[arr] (v)--node[pos=.55,above left,lbl]{0.35}(mix);
+        \draw[arr] (c)--node[pos=.55,above right,lbl]{0.65}(mix);
+        \node[box,text width=4.2cm,font=\scriptsize] (out) at (6.5,-7.2) {Argmax $\to$ galaxy class};
+        \draw[arr] (mix)--(out);
+    \end{tikzpicture}
+    \captionof{figure}{W6-ViTL14 at inference, from image to submitted class. Each trained network internally handles its own TTA and colour correction before contributing to the member mean. All vectors are aligned to the same image and class order.}
+    \label{fig:ensemble-flow}
+\end{gfig}
+
+\Needspace{17\baselineskip}
+\begin{remarkbox}[Worked example: our 35/65 soft vote]
+    For clarity, use three classes instead of ten. Imagine these are the final member probabilities for one image, after TTA and seed/fold averaging:
+    \begin{center}
+        \begin{tabular}{@{}lrrr@{}}
+            \toprule
+            Member / slot & A & B & C \\
+            \midrule
+            HP6 & .60 & .30 & .10 \\
+            ViT-L & .80 & .10 & .10 \\
+            \textbf{ViT slot mean} & \textbf{.70} & \textbf{.20} & \textbf{.10} \\
+            \midrule
+            LP & .30 & .60 & .10 \\
+            B & .40 & .50 & .10 \\
+            L & .20 & .70 & .10 \\
+            \textbf{ConvNeXt slot mean} & \textbf{.30} & \textbf{.60} & \textbf{.10} \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    We multiply the two slot vectors by their weights and add them:
+    \[
+        0.35(.70,.20,.10)+0.65(.30,.60,.10)
+        =(.44,.46,.10).
+    \]
+    The final prediction is B. The ViT slot alone prefers A, but the combined confidence and the larger ConvNeXt weight change the result. These numbers are illustrative, not a measured test prediction.
+\end{remarkbox}
+
+\subsection{The two submissions: S-next-12 and W6-ViTL14}
+The delivered notebook 07 implements the two exact formulas below. Here each member symbol denotes its probability vector, not an architecture or a scalar F1 score:
+\begin{align*}
+    p_{\mathrm{S\text{-}next\text{-}12}} &=0.35\,\mathrm{HP6}+0.65\,\frac{\mathrm{LP}+\mathrm{B}+\mathrm{L}+\mathrm{LPL}}{4},\\
+    p_{\mathrm{W6\text{-}ViTL14}} &=0.35\,\frac{\mathrm{HP6}+\ViT}{2}
+    +0.65\,\frac{\mathrm{LP}+\mathrm{B}+\mathrm{L}}{3}.
+\end{align*}
+
+\begin{gfig}
+    \begin{tikzpicture}[x=1cm,y=1cm]
+        \foreach \y/\title/\score in {0/{S-next-12}/{0.8685 public},-2.6/{W6-ViTL14}/{0.8700 public}}{
+            \node[font=\small\bfseries,anchor=west] at (0,\y+.65) {\title};
+            \node[lbl,anchor=east] at (13.5,\y+.65) {\score};
+            \fill[navy!18] (0,\y) rectangle (4.725,\y+.45);
+            \fill[accent!20] (4.725,\y) rectangle (13.5,\y+.45);
+            \node[lbl] at (2.3625,\y+.225) {ViT slot: 35\%};
+            \node[lbl] at (9.1125,\y+.225) {ConvNeXt slot: 65\%};
+        }
+        \fill[navy!55] (0,-.8) rectangle (4.725,-.12);
+        \node[font=\scriptsize,text=white,align=center] at (2.3625,-.46) {HP6\\35\%};
+        \foreach \k/\lab in {0/LP,1/B,2/L,3/LPL}{
+            \pgfmathsetmacro{\l}{4.725+2.19375*\k}
+            \fill[accent!50] (\l,-.8) rectangle ++(2.19375,.68);
+            \draw[white] (\l,-.8)--(\l,-.12);
+            \node[font=\scriptsize,align=center] at (\l+1.096875,-.46) {\lab\\16.25\%};
+        }
+        \foreach \k/\lab in {0/HP6,1/ViT-L}{
+            \pgfmathsetmacro{\l}{2.3625*\k}
+            \fill[navy!55] (\l,-3.4) rectangle ++(2.3625,.68);
+            \draw[white] (\l,-3.4)--(\l,-2.72);
+            \node[font=\scriptsize,text=white,align=center] at (\l+1.18125,-3.06) {\lab\\17.5\%};
+        }
+        \foreach \k/\lab in {0/LP,1/B,2/L}{
+            \pgfmathsetmacro{\l}{4.725+2.925*\k}
+            \fill[accent!50] (\l,-3.4) rectangle ++(2.925,.68);
+            \draw[white] (\l,-3.4)--(\l,-2.72);
+            \node[font=\scriptsize,align=center] at (\l+1.4625,-3.06) {\lab\\21.67\%};
+        }
+        \node[lbl,anchor=west] at (0,-1.12) {1+3+2+3+3 = 12 trained networks};
+        \node[lbl,anchor=west] at (0,-3.72) {1+12+3+2+3 = 21 trained networks};
+    \end{tikzpicture}
+    \captionof{figure}{Effective member weights in the two final submissions. Each bar totals 100\% (21.67\% is rounded). The weights go to member recipes, not to individual trained networks.}
     \label{fig:ensembles}
 \end{gfig}
 
-Notice that the weight goes to \emph{members}, not to networks: in W6 the ViT-L member gets 0.175 even though it averages 12 networks, the same as HP6 with one. Notebook 07 aligns all rows by image ID and writes the CSV file with columns \texttt{id,label} and 14,736 rows.
+\textbf{Why not average every network equally?} In W6, the ViT-L member averages 12 networks but receives exactly the same weight (17.5\%) as HP6, which has one network. Otherwise, a recipe with many fits would dominate simply because we trained more copies. The ConvNeXt slot receives 65\% regardless of how many seed fits it contains.
+
+\begin{center}
+    \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Submission & Strict OOF weighted F1 & Public weighted F1 \\
+        \midrule
+        S-next-12 & .8521 & .8685 \\
+        W6-ViTL14 & .8535 & .8700 \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+Notebook 07 aligns the probability files by image ID, applies the formulas to each of the 14,736 test images and writes \texttt{id,label} with the final argmax. Both submitted CSVs are reconstructed byte for byte. Section 14 explains why the small score difference did not justify choosing just one submission.
 
 \begin{beyond}{why averaging helps, and why diversity matters}
     \lec{03} explains dropout as an average over many thinned networks, and \lec{08}--\lec{09} show AlexNet lowering its error with an ensemble of seven CNNs. A simple formula shows when averaging pays off. Suppose $k$ members make random errors (in their predicted probabilities) of equal variance $\sigma^2$, and every pair of members has error correlation $\rho$. The error of their average has variance
@@ -3309,24 +3453,51 @@ Notice that the weight goes to \emph{members}, not to networks: in W6 the ViT-L 
     \end{gfig}
     This is an idealisation, but it explains three observations of Section~\ref{sec:analysis}. Seeds of one recipe have highly correlated errors, so the third seed adds little. Two cartesian ConvNeXts overlap strongly (Jaccard 0.74), so adding a second one helps less than adding LP, whose errors differ. And the leave-one-out ablation finds LP the most valuable member although it is not the most accurate.
 
-    The nested selection of $w$ below is the procedure of \lec{03} for choosing a hyperparameter such as $\gamma$ by cross-validation, with one extra loop so that the chosen value is also scored on folds that did not choose it.
 \end{beyond}
 
-\subsection{Why fix the ViT weight at 0.35?}
-The slot weight $w$ was chosen early, in the first two-family ensemble, by \textbf{nested selection} on OOF predictions. For each fold in turn, try several weights on the other three folds, pick the best one, and evaluate it on the held-out fold. Choosing and evaluating on the same labels would give an optimistically biased score; the nested procedure avoids that. We then kept $w=0.35$ fixed while the members changed, so as not to re-tune it on every small change.
 
-The later sweep in Report Figure~6 (Section~\ref{sec:analysis}) shows the sensitivity of the final ensembles to $w$. It is not proof that 0.35 is optimal. When the nested procedure is re-run on the final S-next-12, the four folds pick quite different weights (0.35, 0.05, 0.05 and 0.20), and the nested OOF score is 0.8494, against 0.8521 for the fixed 0.35. In other words, the data do not pin down the best weight precisely.
+\subsection{Why fix the ViT weight at 0.35?}
+The number 0.35 is not a property of Transformers or CNNs. It is a selected \textbf{hyperparameter of the averaging rule}. We considered $p(w)=w p_V+(1-w)p_C$, with $w=0$ meaning only ConvNeXt, $w=1$ only ViT. We selected the weight early, when the ConvNeXt slot held only ConvNeXt-T, using nested selection on OOF predictions, and kept it fixed as new members were introduced.
+
+\textbf{How does nested weight selection work?} The later benchmark notebook 08 repeats this procedure on the final ensembles, using the grid $0,0.05,0.10,\ldots,1$. For each of the four development folds in turn, it tries weights on the other three folds' already computed OOF predictions and chooses the weight that maximises weighted F1 there. It then uses that weight on the excluded fold. No new backbone is trained for each weight. Finally it pools the four held-out predictions and computes weighted F1 once.
+
+\begin{gfig}
+    \begin{tikzpicture}[x=1cm,y=1cm]
+        \node[lbl,anchor=west] at (0,1.05) {Example: hold out fold 1 when choosing the weight};
+        \foreach \k in {1,2,3,4}{
+            \pgfmathsetmacro{\xx}{2.6*(\k-1)}
+            \ifnum\k=1
+                \node[frz,text width=2.05cm] (f\k) at (\xx+1.1,0) {Fold \k\\evaluate};
+            \else
+                \node[trn,text width=2.05cm] (f\k) at (\xx+1.1,0) {Fold \k\\choose $w$};
+            \fi
+        }
+        \node[box,text width=5.5cm] (search) at (6.3,-1.65) {Try candidate weights on folds 2--4\\choose highest weighted F1};
+        \foreach \k in {2,3,4} \draw[arr] (f\k)--(search);
+        \node[hot,text width=3.4cm] (apply) at (2.1,-3.1) {Predict fold 1\\using selected $w_1$};
+        \draw[arr] (f1.south)--(apply.north);
+        \draw[arr] (search.south)--node[below right,lbl] {$w_1$}(apply.east);
+        \node[box,text width=5.1cm] (repeat) at (8.5,-3.1) {Repeat for folds 2, 3, 4\\pool predictions, compute F1};
+        \draw[arr] (apply)--(repeat);
+    \end{tikzpicture}
+    \captionof{figure}{Nested selection of the ensemble weight on existing OOF predictions. The excluded fold's labels do not select its weight. This tests the weight-selection procedure, not an entirely new nested training of the backbones.}
+    \label{fig:ensemble-nested-weight}
+\end{gfig}
+
+The final S-next-12 picks were $0.35,0.05,0.05,0.20$ for the four held-out folds, giving 0.8494 pooled nested OOF versus 0.8521 with the previously fixed weight. W6-ViTL14 picked $0.45,0.45,0.15,0.45$ and gave 0.8517 versus 0.8535 fixed. This variability is why we did not keep re-tuning the weight. Choosing the highest score on the entire OOF curve and reporting it as independent evidence would be optimistic. The weight-selection procedure separates the labels used for choosing a weight from those used for evaluating that choice, but it does not undo earlier model-selection bias or guarantee fully independent validation.
 
 \begin{summarybox}
     \begin{itemize}[leftmargin=*,itemsep=1pt]
-        \item Six members: HP6 and ViT-L (ViT slot); LP, B, L, LPL (ConvNeXt slot). Each member is a seed bag of one recipe.
-        \item Soft voting: average probability vectors in nested levels (views, colour hypotheses, seeds, members, slots), then take the argmax.
-        \item S-next-12 $=0.35\,$HP6 $+\,0.65\,$mean(LP, B, L, LPL); W6 $=0.35\,$mean(HP6, ViT-L) $+\,0.65\,$mean(LP, B, L).
-        \item $w=0.35$ came from nested selection early on and was then kept fixed; re-running the selection shows the data do not pin it down precisely.
+        \item Our ensemble combines independently trained models at inference; it does not join their architectures.
+        \item Hard voting counts labels; soft voting averages class probabilities and takes the argmax once.
+        \item A network is one trained fit, a member is a recipe (possibly a seed/fold bag), and a slot groups members by architecture family.
+        \item HP6 is the ViT-B/14 recipe with its last six blocks fine-tuned. Both finals use 35\% ViT and 65\% ConvNeXt.
+        \item S-next-12 includes LPL; W6-ViTL14 replaces that extra member with ViT-L in the ViT slot. Their strict OOF scores are .8521 and .8535.
+        \item The slot weight was selected early and kept fixed; the later nested sweep shows that the best weight varies with the held-out fold.
     \end{itemize}
 \end{summarybox}
 
-\evidence{Report E05--E06, Table~8 and Figure~6. Delivery notebooks 07 and 08, sections on the submission formulas and the weight sweep.}
+\evidence{Report E05--E06, Table~8 and Figure~6. Delivery notebooks 07 and 08, sections on the exact submission formulas, seed/fold bags and nested weight sweep.}
 
 % =====================================================================
 \clearpage

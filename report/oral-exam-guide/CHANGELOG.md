@@ -1,5 +1,14 @@
 # Oral exam study guide changelog
 
+## v0.2.40
+
+- Rebuild Section 13 from ensemble fundamentals through hard/soft voting,
+  member recipes, seed and fold bags, slots and the exact submission formulas.
+- Add TikZ training/inference, voting, full W6 pipeline, effective weights
+  and nested selection diagrams; add a worked three-class 35/65 example.
+- Preserve the diversity explanation and verified OOF/public results; clarify
+  that weight selection operates on stored OOF predictions.
+
 ## v0.2.39
 
 - Expand Section 12.1 into the actual four-step RGB order detection workflow.
