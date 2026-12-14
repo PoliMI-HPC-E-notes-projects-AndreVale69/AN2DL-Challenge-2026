@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.40}
+\newcommand{\guideversion}{v0.2.41}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -3256,14 +3256,20 @@ Suppose five independently trained classifiers predict two classes, A and B. Eac
         \foreach \k/\pa/\pb/\vote in {0/.49/.51/B,1/.49/.51/B,2/.49/.51/B,3/.90/.10/A,4/.90/.10/A}{
             \pgfmathsetmacro{\xx}{2.75*\k}
             \node[box,text width=2.35cm,font=\scriptsize] (m\k) at (\xx+1.15,0) {Model \pgfmathparse{int(\k+1)}\pgfmathresult\\$p_A=\pa$, $p_B=\pb$};
-            \fill[navy!55] (\xx+.15,-.69) rectangle ++({2*\pa},.18);
-            \fill[warn!55] (\xx+.15+2*\pa,-.69) rectangle (\xx+2.15,-.51);
-            \node[lbl] at (\xx+1.15,-.98) {Vote: \vote};
+            \fill[navy!55] (\xx+.15,-.92) rectangle ++({2*\pa},.18);
+            \fill[warn!55] (\xx+.15+2*\pa,-.92) rectangle (\xx+2.15,-.74);
+            \node[lbl] (vote\k) at (\xx+1.15,-1.20) {Vote: \vote};
         }
-        \node[box,text width=5.5cm] (hard) at (3.15,-2.05) {\textbf{Hard voting}\\A: 2 votes; B: 3 votes\\Prediction: B};
-        \node[hot,text width=5.5cm] (soft) at (10.15,-2.05) {\textbf{Soft voting}\\$\bar p_A=0.654$, $\bar p_B=0.346$\\Prediction: A};
-        \draw[arr] (6.65,-1.20) -- (6.65,-1.42) -| (hard.north);
-        \draw[arr] (6.65,-1.20) -- (6.65,-1.42) -| (soft.north);
+        \node[box,text width=5.5cm] (hard) at (3.15,-3.05) {\textbf{Hard voting}\\A: 2 votes; B: 3 votes\\Prediction: B};
+        \node[hot,text width=5.5cm] (soft) at (10.15,-3.05) {\textbf{Soft voting}\\$\bar p_A=0.654$, $\bar p_B=0.346$\\Prediction: A};
+        % Collect all five outputs on a shared bus, with separate vertical
+        % branches ending at the outside of each result box.
+        \draw[navy,thick] (1.15,-1.80)--(12.15,-1.80);
+        \foreach \k in {0,...,4} {
+            \draw[navy,thick] (vote\k.south)--(vote\k.south |- 0,-1.80);
+        }
+        \draw[arr] (3.15,-1.80)--(hard.north);
+        \draw[arr] (10.15,-1.80)--(soft.north);
     \end{tikzpicture}
     \captionof{figure}{Hard voting discards confidence: a 51\% vote counts the same as a 90\% vote. Soft voting keeps this information. The example does not assume which class is truly correct.}
     \label{fig:hard-soft-voting}

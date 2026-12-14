@@ -1,5 +1,11 @@
 # Oral exam study guide changelog
 
+## v0.2.41
+
+- Fix Diagram 58: separate the probability bars, vote labels and shared
+  connector bus from the hard/soft voting result boxes; route both arrows
+  vertically without crossing the box headings.
+
 ## v0.2.40
 
 - Rebuild Section 13 from ensemble fundamentals through hard/soft voting,
