@@ -435,7 +435,36 @@ stat(s, rx, 3.15, rw, "172 / 304", "OOF errors shared by all six members: ambigu
 stat(s, rx, 4.7, rw, "0.034", "expected calibration error of the ensembles (0.06–0.11 for members)", { color: C.accent3, lh: 0.7 });
 card(s, M, 6.05, iw, 0.65, "class card");
 s.addText("Classes 2, 3, 8 and 9 exceed 0.90 F1; class 0 is the weakest for every model.", tb({ x: M + 0.2, y: 6.05, w: iw - 0.4, h: 0.65, fontSize: 14, valign: "middle" }));
-s.addNotes(`[~1:15] The main limitation is class 0: F1 0.49 for both finals, with 24% of its images predicted as class 7 (confusion matrix in backup). 172 of the 304 OOF errors are shared by all six members, which suggests ambiguous images or label noise rather than a weakness of one model. The ensembles are also better calibrated than any member: ECE 0.034-0.035 against 0.06-0.11.`);
+s.addNotes(`[~0:50] The main limitation is class 0: F1 0.49 for both finals, with 24% of its images predicted as class 7 (confusion matrix in backup). 172 of the 304 OOF errors are shared by all six members, which suggests ambiguous images or label noise rather than a weakness of one model. The ensembles are also better calibrated than any member: ECE 0.034-0.035 against 0.06-0.11.`);
+
+// 12b. Why class 0 fails
+s = content("Analysis", "Error analysis", "Why class 0 still fails");
+const why = [
+  ["Few, diverse examples", "213 originals, 179 after cleaning (6%). Aliens were pasted at a similar count in every class, so cleaning removed 16% of class 0.", "−16%"],
+  ["A catch-all class", "“Irregular or disturbed” is defined by the lack of a regular shape: errors spread over loose spirals (24% → 7), and round smooth galaxies (12% → 3, 7.5% → 2).", "24%"],
+  ["Hard for every model", "57 of the 133 class-0 development images (43%) are wrong for all six members; no member exceeds 0.48 F1, so averaging cannot fix them.", "43%"],
+  ["Under-predicted on test", "The finals predict class 0 for 4.3–4.6% of test images, against a 6.0% training share; class 7 is over-predicted.", "4.5%"]];
+heading(s, M, 1.6, 7.4, "Measured in our notebooks");
+why.forEach(([h, d, n], i) => {
+  const y = 2.05 + i * 1.17;
+  card(s, M, y, 7.45, 1.02, "why " + i);
+  s.addText(n, tb({ x: M + 0.15, y, w: 1.45, h: 1.02, fontSize: 22, bold: true, color: i === 2 ? C.accent6 : C.text2, fontFace: "Arial", valign: "middle", align: "center" }));
+  s.addText([{ text: h, options: { bold: true, color: C.text2, breakLine: true } }, { text: d, options: { fontSize: 12.5 } }],
+    tb({ x: M + 1.75, y: y + 0.08, w: 5.55, h: 0.9, fontSize: 14, valign: "middle" }));
+});
+const hx = 8.35, hw = 4.38;
+heading(s, hx, 1.6, hw, "Hypotheses, not tested", C.accent2);
+card(s, hx, 2.05, hw, 2.9, "hypotheses", "FDEFE4");
+bullets(s, [
+  [{ text: "Label noise or ambiguity: ", options: { bold: true } }, { text: "irregular is a judgement call; needs independent relabelling" }],
+  [{ text: "Little incentive: ", options: { bold: true } }, { text: "unweighted cross-entropy and a 6% weight in the metric" }],
+  [{ text: "Resolution: ", options: { bold: true } }, { text: "224 px resizing may blur faint, clumpy structure" }],
+], { x: hx + 0.2, y: 2.22, w: hw - 0.4, h: 2.65, fontSize: 15 });
+card(s, hx, 5.15, hw, 1.43, "next step", C.text2);
+s.addText([{ text: "Next step: ", options: { bold: true, color: C.background1 } },
+  { text: "inspect the 57 always-wrong images, then test class weighting on the same group-aware validation, reporting class-0 precision and recall.", options: { color: C.background2 } }],
+  tb({ x: hx + 0.2, y: 5.15, w: hw - 0.4, h: 1.43, fontSize: 14, valign: "middle" }));
+s.addNotes(`[~1:00] Why class 0 still fails. Four measured facts, from the delivered notebooks (01 dataset reading, 08 report benchmarks), not printed in the report body. (1) Few examples: 213 original class-0 images, 179 after cleaning; the aliens were pasted at a similar count in every class (chi-square test of equal counts not rejected, p = 0.28), so the rare classes lost a larger share: 16% of class 0. (2) It is a catch-all class, defined by the absence of a regular shape: its errors spread over three classes, loose spirals (24% to class 7), Ravioli (12%) and Gnocchi (7.5%). (3) It is hard for every model: 57 of the 133 class-0 development images, 43%, are wrong for all six members, and no single member exceeds 0.48 F1, so the ensemble cannot fix them. (4) On the test set the finals predict class 0 less than its training share (4.3-4.6% vs 6.0%). Hypotheses we did not test: label noise or ambiguous labels (would need an independent relabelling), little incentive in the unweighted loss and the metric, and the 224-pixel resizing. The report itself says: ambiguous images or label noise.`);
 
 // 13. Conclusions
 s = content("Analysis", "Conclusions", "What we learned");

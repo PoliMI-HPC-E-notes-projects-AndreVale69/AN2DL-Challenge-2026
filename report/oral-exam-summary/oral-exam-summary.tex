@@ -644,6 +644,18 @@ No. The OOF interval contains zero, and one public score has a standard error of
   \begin{minipage}{0.55\linewidth}\centering\includegraphics[width=\linewidth]{fig_calibration.pdf}\\{\scriptsize Report Fig.\ 8: reliability diagram}\end{minipage}
 \end{gfig}
 
+\begin{qa}{Why does class 0 still fail?}
+\textbf{Measured} (delivered notebooks 01 and 08, not in the report body):
+\begin{itemize}
+  \item \textbf{Few examples:} 213 originals, 179 approved (6\%). Aliens were pasted at a similar \emph{count} per class ($\chi^2$ test of equal counts, $p=0.28$), so rare classes lost a larger share: $-16\%$ for class 0.
+  \item \textbf{Catch-all class:} ``irregular or disturbed'' means no regular shape, so errors spread over three classes: 24\% $\to$ 7 (loose spiral), 12\% $\to$ 3, 7.5\% $\to$ 2.
+  \item \textbf{Hard for everyone:} 57 of the 133 class-0 development images (43\%) are wrong for all six members; no member exceeds 0.48 F1, so averaging cannot help.
+  \item \textbf{Under-predicted on test:} 4.3--4.6\% of predictions against a 6.0\% training share; class 7 over-predicted.
+\end{itemize}
+\par\smallskip\textbf{Hypotheses, untested:} label noise or ambiguity (needs independent relabelling, the report's own explanation); little incentive from the unweighted loss and a 6\% metric weight; 224\,px resizing blurring faint clumpy structure.
+\par\smallskip\textbf{Next step:} inspect the 57 always-wrong images, then test class weighting on the same group-aware validation, reporting class-0 precision and recall.
+\end{qa}
+
 \begin{gfig}
   \includegraphics[width=0.9\linewidth]{fig_leave_one_out.pdf}
   \captionof{figure}{Report Figure 9: change of strict OOF F1 when one member is removed (negative = the member was helping).}
