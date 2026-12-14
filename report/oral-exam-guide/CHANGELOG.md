@@ -1,5 +1,13 @@
 # Oral exam study guide changelog
 
+## v0.2.37
+
+- Expand Section 11 with an intuitive ring-unrolling explanation, the
+  polar versus log-polar sampling distinction, and actual numerical
+  transformations of synthetic shapes and the credited M74 photograph.
+- Add a reproducible figure script using the delivered grid and verify the
+  90-degree rotation against a 56-column circular roll.
+
 ## v0.2.36
 
 - Introduce conventional knowledge distillation before DINO in Section 8.1.

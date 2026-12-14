@@ -18,7 +18,7 @@
 \usepackage{needspace}
 \usepackage{hyperref}
 \graphicspath{{figures/}}
-\newcommand{\guideversion}{v0.2.36}
+\newcommand{\guideversion}{v0.2.37}
 
 % ---------------------------------------------------------------- colours
 \definecolor{ink}{HTML}{000000}
@@ -2852,6 +2852,23 @@ Imagine walking around a circle of fixed radius and writing down each pixel you 
     \label{fig:logpolar}
 \end{gfig}
 
+\Needspace{9\baselineskip}
+\begin{remarkbox}[How to read a log-polar image: unrolling the circles]
+    Think of a transparent grid of concentric rings placed on top of the original RGB image. Choose a centre, start on its right-hand side ($0^\circ$), and walk around a ring clockwise. Write down the RGB value at every sampled angle, from left to right. When the circle is complete, start the next row with a slightly larger radius. This produces a rectangular image, even though its sampling grid in the original image is circular.
+
+    \textbf{One output pixel} is the colour at one particular radius and one particular angle in the original image. The output's top row is close to the centre, its bottom row samples the outskirts, and its left and right edges represent almost the same direction. Nothing is being classified or averaged across the entire ring: we preserve the individual angular samples.
+
+    \textbf{Polar versus log-polar.} Ordinary polar sampling might take rings at radii $2,4,6,8,10$ pixels (equal additive steps). Log-polar sampling might use $2,4,8,16,32$ (equal multiplicative steps; illustrative factor 2). The latter allocates more rows per unit distance near the centre, and fewer towards the outskirts. In our actual grid the factor is much smaller, approximately $1.0201$ between consecutive rows.
+\end{remarkbox}
+
+\begin{gfig}
+    \includegraphics[width=.94\linewidth]{figures/fig_logpolar_shapes.png}
+    \captionof{figure}{Three synthetic images (top) transformed with the actual LP/LPL sampling grid (bottom). A ring of constant radius becomes a horizontal band. A ray of constant angle becomes a vertical band. A logarithmic spiral becomes diagonal segments, because its angle changes linearly with $\log r$; it wraps at the $0^\circ/360^\circ$ boundary. The cross marks the fixed centre; the dotted circle marks the sampled footprint.}
+    \label{fig:lp-shapes}
+\end{gfig}
+
+\textbf{Why the spiral becomes a line.} A logarithmic spiral satisfies $r=a e^{b\theta}$, hence $\log r=\log a+b\theta$. Its equation is linear in the two coordinates of the log-polar image. Real galaxy arms need not be perfect logarithmic spirals, but the transformation can make their winding easier to represent.
+
 \textbf{Our exact grid.} For both LP and LPL the centre is $(127.5,127.5)$, the exact centre of the $256\times256$ image. The output has 224 rows and 224 columns:
 \[
     r_i=1.5\cdot\Big(\frac{128}{1.5}\Big)^{i/223},\qquad \theta_j=\frac{2\pi j}{224},\qquad i,j=0,\dots,223,
@@ -2885,6 +2902,13 @@ so the radii run from 1.5 to 128 pixels and the angles cover a full circle. Samp
 \end{beyond}
 
 \subsection{Rotation becomes a shift}
+
+\begin{gfig}
+    \includegraphics[width=.88\linewidth]{figures/fig_logpolar_m74.png}
+    \captionof{figure}{A real spiral galaxy, M74, shown in its original orientation and after a clockwise quarter-turn (top). The corresponding log-polar images (bottom) differ by a circular roll of 56 columns. The photograph is the public illustrative image from Section 2, resized to $256\times256$ before applying the same sampling code as our LP/LPL members. The transformed images are not additional challenge data. Credit: NASA, ESA, and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration; \href{https://esahubble.org/images/heic0719a/}{original image}, \href{https://esahubble.org/copyright/}{CC BY 4.0}.}
+    \label{fig:lp-m74}
+\end{gfig}
+
 Rotating the galaxy by an angle $\phi$ around the centre leaves every point's radius unchanged and adds $\phi$ to its angle. In the log-polar image this is a \emph{circular shift} of the columns by $224\,\phi/(2\pi)$. A quarter-turn is exactly $224/4=56$ columns. Mirroring becomes a reversal of the angle axis. A change of size would become a vertical shift, because multiplying all radii by a constant adds a constant to $\log r$.
 
 \begin{gfig}
